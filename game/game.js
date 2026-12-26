@@ -356,6 +356,28 @@ const MusicPlayer = (() => {
     for (let k = 0; k < tracks.length; k++) if (tracks[k] && tracks[k].title === t) return k;
     return -1;
   }
+  function idxById(id) {
+    const s = String(id);
+    for (let k = 0; k < tracks.length; k++) if (tracks[k] && String(tracks[k].id) === s) return k;
+    return -1;
+  }
+  function getTracks() {
+    return tracks.map((t, k) => ({ index: k, id: t && t.id, title: t && t.title, dur: t && t.dur }));
+  }
+  function playByTitle(t, opts) {
+    const k = idxByTitle(t);
+    if (k < 0) return false;
+    if (opts && opts.mode) setMode(opts.mode);
+    changeTrack(k, !!(opts && opts.force));
+    return true;
+  }
+  function playById(id, opts) {
+    const k = idxById(id);
+    if (k < 0) return false;
+    if (opts && opts.mode) setMode(opts.mode);
+    changeTrack(k, !!(opts && opts.force));
+    return true;
+  }
   // K–Pg 撞击开始：当前不是「极盛之寂灭」就切过去（淡出淡入），并锁成单曲循环；记住原状态
   function dramaStart() {
     if (!CAN || override) return;
@@ -620,6 +642,7 @@ const MusicPlayer = (() => {
   return {
     unlock, play, pause, toggle, next: advance, prev, setMode, cycleMode, setVol, getVol,
     dramaStart, dramaEnd,
+    changeTrack, idxByTitle, idxById, getTracks, playByTitle, playById,
     syncUI: syncToggles,
     open, close, snapshot, _can: CAN, _paint: paint,
     _audio: () => audio,          // 诊断用：?audio=1 时打印时长/进度/readyState
@@ -652,8 +675,29 @@ const TOTAL_SEC = 4330;                 // 17 段（228→66 Ma），见 timebud
 // 卡在功能性灭绝线上），而 50 kg 有 28–30 个区、300 kg 有 52–53 个。
 // 三叠纪的捕食者本来就分两档——小型食虫的，和 50 kg 以上的——
 // 20 kg 正好落在中间的空档。旧值让开局没有任何金色陆地可选。
-const SEED_TIER = 5;                    // 50 kg
-const SEED_NODES = ['僵直尾', '三趾承重', '锯齿齿', '上颌窗'];
+const BASE_SEED_TIER = 5;
+const BASE_SEED_NODES = ['僵直尾', '三趾承重', '锯齿齿', '上颌窗'];
+const BASE_SEED_DIET = 'carn';
+let SEED_TIER = BASE_SEED_TIER;                    // 50 kg
+let SEED_NODES = BASE_SEED_NODES.slice();
+let SEED_DIET = BASE_SEED_DIET;
+const DIFF_MODS = { epRateMul: 1, crisisSeverityMul: 1, mvpMul: 1 };
+let i18nAdapter = null;
+let audioDirector = null;
+let storageAdapter = null;
+let EXTRA_ENDINGS = [];
+let ACTIVE_CLADE_DEF = null;
+let _refreshMenuDeck = null;
+function emitBus(ev, payload) {
+  if (window.MESO_BUS && typeof window.MESO_BUS.emit === 'function') {
+    window.MESO_BUS.emit(ev, payload);
+  }
+}
+function callDirector(method, arg) {
+  if (!audioDirector || typeof audioDirector[method] !== 'function') return undefined;
+  try { return audioDirector[method](arg); }
+  catch (e) { console.error('[MESO_AUDIO_DIRECTOR]', method, e); return undefined; }
+}
 // 开局落地点的「短期前瞻」：排除生态陷阱区（§3.38）。
 // 前 CAND_LOOKAHEAD 帧（228→203 Ma）内，20 kg 肉食者平衡量若跌破开局的
 // CAND_FLOOR 比例，该区就不该作为推荐落脚点——它开局份额高，但生态位很快崩塌
@@ -796,7 +840,8 @@ function refDens(tier, trim) {
 function mvpOf(area, owned, rm, tier, trim) {
   if (!(area > 0)) return 0;
   const A = Math.max(area, MVP_AREA_MIN);
-  return MVP_PHI * refDens(tier, trim) * A / (rm == null ? rMvp(owned) : rm);
+  const base = MVP_PHI * refDens(tier, trim) * A / (rm == null ? rMvp(owned) : rm);
+  return DIFF_MODS.mvpMul === 1 ? base : base * DIFF_MODS.mvpMul;
 }
 function mvpFloorOf(area, owned, rm, tier, trim) {
   return mvpOf(area, owned, rm, tier, trim) * MVP_FLOOR_REL;
@@ -1044,23 +1089,36 @@ const fmtPct = v => (100 * v).toFixed(1) + '%';
 // ═══════════════════════════════════════════════════════════
 // 世界数据索引
 // ═══════════════════════════════════════════════════════════
-const W = window.WORLD, TREE = window.TREE, EV = window.EVENTS, PT = window.PTABLE;
+const W = window.WORLD, PT = window.PTABLE;
+const BASE_TREE = window.TREE, BASE_EV = window.EVENTS;
+let TREE = BASE_TREE, EV = BASE_EV;
 const FR = W.frames;                       // 34 帧，降序
 const FR_MA = FR.map(f => f.ma);
-const NODES = {}; TREE.nodes.forEach(n => NODES[n.id] = n);
-const LADDER = TREE.axes.ladders.coel;
-const LADDER_AX = TREE.axes.axes.coel;
-const TIER_OF = {}; LADDER_AX.forEach((x, i) => TIER_OF[x.id] = i);
+const NODES = {};
+let LADDER = [];
+let LADDER_AX = [];
+const TIER_OF = {};
+let LADDER_ROOT = [];
+let ROOT_ONLY = new Set();
+function syncTreeTables(treeObj) {
+  const src = (treeObj && Array.isArray(treeObj.nodes)) ? treeObj : BASE_TREE;
+  TREE = src;
+  for (const k of Object.keys(NODES)) delete NODES[k];
+  for (const n of TREE.nodes) NODES[n.id] = n;
+  const axObj = (TREE.axes && TREE.axes.ladders && TREE.axes.axes) ? TREE.axes : BASE_TREE.axes;
+  LADDER = (axObj.ladders && axObj.ladders.coel) ? axObj.ladders.coel : BASE_TREE.axes.ladders.coel;
+  LADDER_AX = (axObj.axes && axObj.axes.coel) ? axObj.axes.coel : BASE_TREE.axes.axes.coel;
+  for (const k of Object.keys(TIER_OF)) delete TIER_OF[k];
+  LADDER_AX.forEach((x, i) => { if (x && x.id != null) TIER_OF[x.id] = i; });
+  LADDER_ROOT = (axObj.ladders && axObj.ladders.root) || [];
+  ROOT_ONLY = new Set(LADDER_ROOT.filter(x => x && TIER_OF[x] === undefined));
+}
+syncTreeTables(BASE_TREE);
 // 档位型体重门（v2026.392）：节点字段 `maxTier` 写档位名（如「轻度小型化」「小型化 III」），
 // 该档及其以下（更轻，tier 索引更小）才成立。与 `maxMass`（连续 kg 阈值）不同，它按
 // `S.tier` 索引比较、不受档内 trim（±1 个八度）影响——相邻档的 trim 区间本身是重叠的
 // （小型化 III 最高 1.68 kg、小型化 II 最低 1.5 kg），用 kg 阈值分不开档。
 const tierOk = (nd, t) => !nd.maxTier || TIER_OF[nd.maxTier] === undefined || t <= TIER_OF[nd.maxTier];
-// 基干恐龙那一条体型链（8 kg → 中型化 300 → …）。当前主角走的是兽脚类
-// 链（coel），root 链上的节点拿不到 ptable 的档位行，买了也不改体重——
-// 与其让玩家花 8 EP 买一个 `mass=40` 的死文案，不如明确说「不属于你这支」。
-const LADDER_ROOT = (TREE.axes.ladders && TREE.axes.ladders.root) || [];
-const ROOT_ONLY = new Set(LADDER_ROOT.filter(x => x && TIER_OF[x] === undefined));
 
 // 帧索引 → ptable 帧（按 ma 对齐，不靠顺序）
 const PT_BY_MA = {}; PT.frames.forEach(f => PT_BY_MA[f.ma] = f);
@@ -2019,6 +2077,7 @@ function hitRegion(px, py) {
 // 游戏状态
 // ═══════════════════════════════════════════════════════════
 const S = {
+  clade: 'thero',
   phase: 'intro',        // intro | pick | play | over
   t: 0, ma: START_MA, fi: 0,
   ep: START_EP, epAcc: 0, spent: 0, epRate: 0,
@@ -2026,13 +2085,13 @@ const S = {
   deflected: false,                   // 行星防御成功：K–Pg 没发生
   prevented: false,                   // 深空拦截成功：撞击根本没有发生（与 deflected 不是一个量级）
   ascended: false,                    // 飞升（v2026.92）：全族停下、退回采集，时间轴在 66.3 提前收束
-  tier: SEED_TIER, trim: 0, diet: 'carn',
+  tier: SEED_TIER, trim: 0, diet: SEED_DIET,
   // 温度带不再以落地地为中心：区间是绝对的 15–25 ℃（v2026.87），见 tempBand。
   _tempC: null, _tempH: null,    // 冷端下限 / 热端上限的累计值（℃，v2026.86），缓存键 AX_GEN
   // 起点档也是「你拥有的一档」：`S.tier` 指向它，节点却不在 owned 里时，
   // 节点卡会显示「已经在这个档」而不是「拥有」——玩家看到的就是「白送了一个
   // 小型化 I，但树上是灰的」。开局把它并进 owned，状态才自洽（且不可退化）。
-  owned: new Set(SEED_NODES.concat([LADDER[SEED_TIER]])),
+  owned: new Set(SEED_NODES.concat(LADDER[SEED_TIER] ? [LADDER[SEED_TIER]] : [])),
   mutGot: new Set(),
   regions: [],           // {id, N, B(竞争者生物量 kg), share}
   branches: [],
@@ -2824,19 +2883,27 @@ function recomputeDiet() {
     acc.plant += d.plant; acc.meat += d.meat; acc.fish += d.fish; acc.insect += d.insect;
   }
   acc.meat = Math.max(0, acc.meat);
-  let tag = 'carn';
+  let tag = SEED_DIET || 'carn';
   const hasFishTeeth = FISH_TEETH.some(id => S.owned.has(id));
-  if (acc.fish >= 0.30 && acc.fish >= acc.plant && hasFishTeeth) tag = 'pisc';
-  // 虫食档放在植食**之前**：无齿喙自己就带 plant+0.50，若按原顺序会先落
-  // herb——「喙 + 食虫专精」这种最典型的食虫组合反而进不了虫食档。
-  // 判据是「虫食增量够显著（≥0.45）且不小于植食」。
-  else if (acc.insect >= 0.45 && acc.insect >= acc.plant) tag = 'insect';
-  else if (acc.plant >= 0.40 && acc.plant > acc.fish) tag = 'herb';
-  // 杂食只看 plant/insect：鱼是**肉的一种**，只吃鱼不算杂食（v2026.45）。
-  // 旧写法把 `fish >= 0.05` 也算进来，于是「会游泳的纯肉食者」被标成杂食，
-  // 而杂食在 `dietOverlap` 里与四种食性都有 0.4~0.6 的重叠——那等于
-  // 换了个更差的标签又白拿一层竞争豁免。
-  else if (acc.plant >= 0.05 || acc.insect >= 0.05) tag = 'omni';
+  if (tag === 'carn') {
+    if (acc.fish >= 0.30 && acc.fish >= acc.plant && hasFishTeeth) tag = 'pisc';
+    // 虫食档放在植食**之前**：无齿喙自己就带 plant+0.50，若按原顺序会先落
+    // herb——「喙 + 食虫专精」这种最典型的食虫组合反而进不了虫食档。
+    // 判据是「虫食增量够显著（≥0.45）且不小于植食」。
+    else if (acc.insect >= 0.45 && acc.insect >= acc.plant) tag = 'insect';
+    else if (acc.plant >= 0.40 && acc.plant > acc.fish) tag = 'herb';
+    // 杂食只看 plant/insect：鱼是**肉的一种**，只吃鱼不算杂食（v2026.45）。
+    // 旧写法把 `fish >= 0.05` 也算进来，于是「会游泳的纯肉食者」被标成杂食，
+    // 而杂食在 `dietOverlap` 里与四种食性都有 0.4~0.6 的重叠——那等于
+    // 换了个更差的标签又白拿一层竞争豁免。
+    else if (acc.plant >= 0.05 || acc.insect >= 0.05) tag = 'omni';
+  } else {
+    if (acc.fish >= 0.30 && acc.fish >= acc.plant && hasFishTeeth) tag = 'pisc';
+    else if (acc.insect >= 0.45 && acc.insect >= acc.plant) tag = 'insect';
+    else if (acc.meat >= 0.40 && acc.meat > acc.plant) tag = 'carn';
+    else if (acc.plant >= 0.40 && acc.plant >= acc.meat) tag = 'herb';
+    else if ((acc.plant >= 0.05 && acc.meat >= 0.05) || acc.insect >= 0.05) tag = 'omni';
+  }
   // 散点图要给杂食混色，得有各通道的**实际占比**。这里把四元组归一化存下来；
   // 非杂食也存，取色时只在 omni 分支用到。
   // 专性窄化（v2026.54）：`食虫专精` 带 `dietNarrow = 0.35`——把肉/鱼/植按 0.35 压掉、鱼与植归零。
@@ -2906,8 +2973,12 @@ function channelsOf(owned, mass) {
     insect: clamp(acc.insect + w, 0, 1),
   };
   // 主食：**只看 acc**（节点原始值，不含宽度、不含这 0.2 本身），加在 clamp 之外。
-  let staple = STAPLE_ORDER[0];
-  for (const k of STAPLE_ORDER) if (acc[k] > acc[staple]) staple = k;
+  const seedCh = SEED_DIET && DOM_CH[SEED_DIET];
+  const order = (seedCh && seedCh !== STAPLE_ORDER[0])
+    ? [seedCh].concat(STAPLE_ORDER.filter(x => x !== seedCh))
+    : STAPLE_ORDER;
+  let staple = order[0];
+  for (const k of order) if (acc[k] > acc[staple]) staple = k;
   f[staple] += STAPLE_BONUS;
   // 鱼通道同样由 width 管：`f.fish = acc.fish + w`，**不再有齿列硬门**。
   // （旧版在这里 `if (!filt && !FISH_TEETH…) f.fish = 0`，等于把鱼食锁在牙齿上；
@@ -3901,6 +3972,15 @@ function trySqueeze(s) {
 // 只是把 regionTarget 内部的局部量倒出来，**不参与任何结算**。
 let _TRACE = null;
 function regionTarget(rid, fi, noEnv) {
+  if (window.MESO_AI && window.MESO_AI.getProvider()) {
+    return window.MESO_AI.evaluateBranchTarget(
+      { kind: 'region', rid, fi, noEnv: !!noEnv, state: S },
+      () => _regionTargetCore(rid, fi, noEnv)
+    );
+  }
+  return _regionTargetCore(rid, fi, noEnv);
+}
+function _regionTargetCore(rid, fi, noEnv) {
   // noEnv（v2026.400）：只给繁盛度当分母用——去掉**临时 Env 因子**
   // （kOf / liveOf / pressOf 一律按 1，焦土不判），算的是「正常年份这块地能养你多少」。
   // 默认不传时三个因子照旧，行为与原来逐位相同。
@@ -4188,7 +4268,8 @@ function epParts() {
   const mass = massFactor();
   const build = Math.min(1.8, 0.7 * Math.sqrt(ownedNodeCost() / 100));
   const mult = 1 + area + mass + build;
-  return { f, area, mass, build, mult, rate: EP_BASE * mult };
+  const rate = DIFF_MODS.epRateMul === 1 ? EP_BASE * mult : EP_BASE * mult * DIFF_MODS.epRateMul;
+  return { f, area, mass, build, mult, rate };
 }
 function totalN() { return S.regions.reduce((x, r) => x + r.N, 0); }
 
@@ -4514,6 +4595,14 @@ function advance(dt) {
     prefetchLand(fi);
     settleFrame(fi);
     requestDraw();
+    callDirector('onEra', {
+      fi, prevFi, ma: S.ma, period: periodName(S.ma), epoch: epochName(S.ma),
+      civEra: civEra(), inCrisis: !!S.crisis
+    });
+    emitBus('frame:advance', {
+      fi, prevFi, ma: S.ma, t: S.t, period: periodName(S.ma), epoch: epochName(S.ma),
+      clade: S.clade, regions: S.regions.length, totalN: totalN(), ep: S.ep, fracHeld: fracHeld()
+    });
   }
   // EP：占据的地盘大小（fracProd）× 体型回报（高风险高回报，加法项）。
   // 地盘项 = 有效疆域（份额对数加权，见 heldW）× 采食效率 √tempFit（见 fracProd），再套 ^1.5 凸函数：
@@ -4648,12 +4737,25 @@ function advance(dt) {
     if (viable && s.share >= 0.75 && s.N >= floor) {
       s._domT = (s._domT || 0) + dt;
       if (s._domT >= 20 && Math.random() < dt / 15) {
-        trySqueeze(s);
+        if (window.MESO_AI && window.MESO_AI.getProvider()) {
+          window.MESO_AI.stepCompetitors(
+            { kind: 'squeeze', dt, fi: S.fi, ma: S.ma, region: s, regions: S.regions, state: S },
+            () => trySqueeze(s)
+          );
+        } else {
+          trySqueeze(s);
+        }
         s._domT = 0;
       }
     } else {
       s._domT = 0;
     }
+  }
+  if (window.MESO_AI && window.MESO_AI.getProvider()) {
+    window.MESO_AI.stepCompetitors(
+      { kind: 'tick', dt, fi: S.fi, ma: S.ma, regions: S.regions, state: S, trySqueeze, rivalN, regionTarget },
+      () => {}
+    );
   }
   // 内置玩家（?bot=1）：放在判定之前，让它先把这一秒该做的事做完
   if (S.bot) botStep(dt);
@@ -4683,10 +4785,11 @@ function advance(dt) {
   // 灭绝判定。先看濒危：总种群跌破濒危线时给玩家一次预警 + 自救机会，
   // 而不是毫无预警地突然 Game Over（§3.36）。
   // dbg（?auto/ff 快进）与机器人局不触发——它们没有手点弹窗，弹了只会卡死快进。
-  if (S.regions.length && totalN() < MVP * ENDANGER_MUL && !S.endangered && !S.bot && !S.crisis && !S.dbg) {
+  const mvpLine = DIFF_MODS.mvpMul === 1 ? MVP : MVP * DIFF_MODS.mvpMul;
+  if (S.regions.length && totalN() < mvpLine * ENDANGER_MUL && !S.endangered && !S.bot && !S.crisis && !S.dbg) {
     warnEndangered();
   }
-  if (S.regions.length && totalN() < MVP) {
+  if (S.regions.length && totalN() < mvpLine) {
     // 主线灭绝：若有存活支系，给玩家一次夺舍机会，而不是直接 Game Over（§3.40）。
     if (tryPossess()) return;
     finish(false, '种群跌破 500 只'); return;
@@ -4815,7 +4918,7 @@ function killOf(mass, ev, ctx) {
   }
   // 食性：K–Pg 的碎屑/昆虫食者与淡水类群活得最好（小型化之外最稳的一条选择性）。
   if (mods.diet && mods.diet[c.diet] != null) m *= mods.diet[c.diet];
-  return m;
+  return DIFF_MODS.crisisSeverityMul === 1 ? m : m * DIFF_MODS.crisisSeverityMul;
 }
 // 灾害级的绝对灭绝阈值（v2026.108）：优先读灾害自己带的 `hardKill`（兼容旧数据），
 // 否则读本场危机里已经落地的灾害留下的 `S._hardKill`。危机对象不再写它。
@@ -5117,7 +5220,11 @@ const PRESS_AMP = { tox: 0.42, ash: 0.54, uv: 0.48, fire: 0.47 };
     // v2026.255：允许负 res（下限 −0.3）。`base + (1−base)·res` 在 res<0 时会低于 base，
     // 也就是「负 resist 让灾害更重」——这才是负值该有的代价。
     const res = clamp(axSum(owned || S.owned, 'resist') * RESIST_PRESS_W, -0.30, RESIST_PRESS_CAP);
-    return base + (1 - base) * res;
+    let surv = base + (1 - base) * res;
+    if (S.crisis && DIFF_MODS.crisisSeverityMul !== 1) {
+      surv = clamp(1 - (1 - surv) * DIFF_MODS.crisisSeverityMul, 0.01, 1);
+    }
+    return surv;
   }
   // 本物种在这一区被四条通道合起来压掉多少（0.12 = −12%），横幅与面板用。
   function pressLoss(rid, diet, owned) { return 1 - pressOf(rid, diet, owned); }
@@ -5381,7 +5488,7 @@ function tickRand(dt) {
 // 「未触发某事件」的分支正是为这种局准备的。
 // 插图统一走 `civ`（8 张卡共用一张 3:1 的林冠晨光）。
 // ═══════════════════════════════════════════════════════════
-const CIV_EV = [
+const BASE_CIV_EV = [
   {
     id: '积累知识', own: '文化累积', title: '积累知识',
     body: '你的物种用复杂鸣声和手势轮廓表示万物，一段旋律和动作会在它们脑内展开为同一片林冠、' +
@@ -5473,11 +5580,13 @@ const CIV_EV = [
 ];
 // 存档里的 civSeen 位图按此顺序打包。已删除事件的位必须留占位，
 // 否则老档里它后面的「计算体 / 飞向蓝天」会整体错位。
-const CIV_SAVE_IDS = [
+const BASE_CIV_SAVE_IDS = [
   '积累知识', '定居', '文明的诞生', '不安的预示', '观测天象', '界限之外',
   '另一种立场', // 已删除事件，仅作旧档位图占位
   '计算体', '飞向蓝天',
 ];
+let CIV_EV = BASE_CIV_EV;
+let CIV_SAVE_IDS = BASE_CIV_SAVE_IDS;
 
 // 弹一张通知卡。已弹过 / 分支返回空 → 不弹，返回 false。
 function fireCivEvent(e) {
@@ -5486,6 +5595,10 @@ function fireCivEvent(e) {
   if (!body) return false;
   S.civSeen.add(e.id);
   delete S.civNext[e.id];
+  emitBus('civ:milestone', {
+    kind: 'event', id: e.id, title: e.title,
+    civEra: civEra(), knowAll: S.knowAll, ma: S.ma, clade: S.clade
+  });
   // 调试/自动跑（?auto=2）不暂停：否则每买一个节点就被一张叙事卡拦住，
   // 长程压测跑不完；正式游戏里一律自动暂停等确认。
   if (!S.dbg) holdFor('civ');
@@ -5668,6 +5781,7 @@ function doomChoose(pick) {
   if (!S.doom || S.doom.phase !== 'choice') return false;
   if (!DOOM_PICK_CFG[pick] && pick !== 'd') return false;
   const cfg = DOOM_PICK_CFG[pick];
+  const prevEra = civEra();
   if (cfg) {
     const st = doomOptState(pick);
     if (!st.on) return false;
@@ -5679,6 +5793,17 @@ function doomChoose(pick) {
   }
   S.doom.pick = pick;
   S.doom.phase = pick === 'c' ? 'done' : 'echo';
+  const nextEra = civEra();
+  emitBus('civ:milestone', {
+    kind: 'doom', pick, nodeId: cfg ? cfg.node : null,
+    civEra: nextEra, knowAll: S.knowAll, ma: S.ma, clade: S.clade
+  });
+  if (nextEra > prevEra) {
+    emitBus('civ:milestone', {
+      kind: 'era', era: nextEra, prevEra, eraInfo: CIV_ERAS[nextEra],
+      nodeId: cfg ? cfg.node : null, knowAll: S.knowAll, ma: S.ma, clade: S.clade
+    });
+  }
   closeModal();
   releaseFrom('doom');
   paintHUD(); requestDraw();
@@ -5755,8 +5880,16 @@ function tickEvent(dt) {
     // 大灭绝用 phase0（如托阿尔/OAE2 是 warm、J/K 是 cold）。
     S._phase = active.phase0 || 'none';
     toast('<b>' + active.name + '</b> 开始了。<small>' + active.note + '</small>', 'bad');
+    emitBus('crisis:start', {
+      id: active.id, name: active.name, grade: active.grade,
+      t0: active.t0, t1: active.t1, ma: S.ma, clade: S.clade
+    });
     // v2026.419：K–Pg 撞击开始 → 音乐切「极盛之寂灭」+ 单曲循环（深空拦截会直接进结局，不算撞击）
-    if (active.id === 'kpg' && !(S.owned.has('深空拦截') && !S.prevented)) MusicPlayer.dramaStart();
+    const handledMusic = callDirector('onCrisisStart', {
+      id: active.id, name: active.name, grade: active.grade,
+      ma: S.ma, prevented: !!(S.owned.has('深空拦截') && !S.prevented), clade: S.clade
+    });
+    if (!handledMusic && active.id === 'kpg' && !(S.owned.has('深空拦截') && !S.prevented)) MusicPlayer.dramaStart();
     // 灾变弹窗自动暂停：三个选项要读、要权衡，时间还在跑的话，
     // 你读这几行的工夫种群已经在按秒掉了——选择权就成了摆设。
     // 行星防御：看得见、也算得出来的话，这场撞击根本不会发生。
@@ -5808,7 +5941,7 @@ function tickEvent(dt) {
   // hardKill 不吃这个倍率（K–Pg 的大体型照样硬死）；hold / shed 仍是 ×1。
   const defl = S.crisisMode === 'deflect';   // 推开了：整段零伤亡
   const hk = hardKillOf(active);
-  const hard = !defl && hk != null && massOf() >= hk;
+  const hard = !defl && DIFF_MODS.crisisSeverityMul > 0 && hk != null && massOf() >= hk;
   const refMode = S.crisisMode === 'refuge';
   const refMulOf = r => (refMode && r && r.fr != null) ? Math.max(0, 1 - r.fr) : 1;
   const ctxOf = r => ({ owned: S.owned, T: r ? r.T : 20, phase: S._phase, diet: S.diet });
@@ -5880,17 +6013,26 @@ function openCrisis(ev) {
 // 拦截成功（第三档）：撞击**没有发生**。和「推偏」的区别是这一场根本不进
 // `S.extinctions`——所以生存条的分母要按 4 算（见 finish），不能伪造 5/5。
 function preventImpact() {
+  const prevEv = S.crisis;
   S.prevented = true;
   S.crisis = null; S.crisisMode = null; S._planFor = null; S._planIdx = 0;
   S._hardKill = null; S._hardFor = null;
   releaseFrom('crisis');
   AudioFX.play('complete');
   toast('<b>那颗陨石没有来。</b><small>你的物种早在二十年前就改变了它的轨道。</small>');
+  const cid = (prevEv && prevEv.id) || 'kpg';
+  const cname = (prevEv && prevEv.name) || 'K–Pg 撞击';
+  callDirector('onCrisisEnd', { id: cid, name: cname, mode: 'prevent', deflected: false, prevented: true, ma: S.ma, clade: S.clade });
+  emitBus('crisis:resolve', {
+    id: cid, name: cname, mode: 'prevent', deflected: false, prevented: true,
+    bonus: 0, survivedCount: S.extinctions.length, ma: S.ma, clade: S.clade
+  });
   finish(true);
 }
 
 function endCrisis() {
   const ev = S.crisis;
+  const prevMode = S.crisisMode;
   const held = S.crisisMode === 'hold';
   const defl = S.crisisMode === 'deflect';
   S.crisis = null; S.crisisMode = null;
@@ -5908,6 +6050,11 @@ function endCrisis() {
   S._worst = null; S._worstSev = 0;
   toast('<b>' + ev.name + '</b> 结束了。' +
         '<small>' + worst + '度过危机 +' + bonus + ' EP</small>', '');
+  callDirector('onCrisisEnd', { id: ev.id, name: ev.name, mode: prevMode, deflected: !!S.deflected, prevented: false, ma: S.ma, clade: S.clade });
+  emitBus('crisis:resolve', {
+    id: ev.id, name: ev.name, mode: prevMode, deflected: !!S.deflected, prevented: false,
+    bonus, survivedCount: S.extinctions.length, ma: S.ma, clade: S.clade
+  });
   // 立刻在新条件下解算一次，辐射红利自动出现在 N 上
   window.setTimeout(() => {
     settleFrame(S.fi);
@@ -6091,7 +6238,7 @@ const W_BASE = 0.05, W_NEUTRAL = 0.30;
 // 这张表原来是手写数组，已经漂过两处：里头的 `骨化腱` 早就不在树上了（悬空 id），
 // 而数据里标了 `irreversible` 的 `头骨加固 / 实心鼻骨 / 动力飞行` 反而不在表里——
 // 结果是这三个节点的卡面写着「不可逆」，却照样能变异出来。以数据为准，只有一处来源。
-const IRREVERSIBLE = TREE.nodes.filter(n => n.irreversible).map(n => n.id);
+let IRREVERSIBLE = TREE.nodes.filter(n => n.irreversible).map(n => n.id);
 
 function pressures(fi) {
   const p = { arid: 0, wet: 0, pred: 0, comp: 0, tiny: 0 };
@@ -6551,7 +6698,7 @@ function massEffText(nd) {
 // 于是「换了深切齿却还在跟植食者抢饭」。
 // 现在：**同系列可以买，买了自动退掉旧的**（不退 EP，那是「换档」不是「退货」）；
 // 并且系列内**不许手动退化**——只能往上换一档。
-const SERIES = {
+const BASE_SERIES = {
   // 齿型：8 个「齿列形态」。**锯齿齿也在里面**（v2026.99）——它是开局的祖征基线，
   // 但基线同样是一档：一只动物不可能同时长着锯齿齿和叶状齿。以前把它排除在外，
   // 结果是「买了叶状齿之后，锯齿齿的 weapon+0.04/jaw+0.03/width+0.03 还挂着」，
@@ -6566,6 +6713,7 @@ const SERIES = {
   // 头骨**内容**（大脑化、小头、牙）同样不在此列。
   skull: ['狭长颅', '短高颅', '深颌短脸'],
 };
+let SERIES = BASE_SERIES;
 const SERIES_ZH = { tooth: '齿型', skull: '头骨形态', size: '体型' };
 function seriesOf(id) {
   for (const k in SERIES) if (SERIES[k].indexOf(id) >= 0) return k;
@@ -6588,7 +6736,7 @@ const sameSeries = (a, b) => { const k = seriesOf(a); return !!k && k === series
 // `not` 里放的是**最强的竞争标记**（例如暴龙科排除深切齿、鲨齿龙科排除前肢退化）——
 // 节点可以自由买，不给互斥的话两条规则会互相抢。
 // v2026.395：分类规则与文案按《物种分类规则与文案.xlsx》（用户 2026-12-20 修订版）同步。
-const FAMILY_RULES = [
+const BASE_FAMILY_RULES = [
   { id: '孔子鸟科', latin: 'Confuciusornithidae', need: ['无齿喙', '尾综骨', '飞羽'], max: 3,
     text: '早白垩世热河生物群中物种多样性最高的基干鸟类之一，具有无牙角质喙和愈合尾综骨，有一定的飞行能力。' },
   { id: '金翅鸟科', latin: 'Jinguofortisidae', need: ['尾综骨', '动力飞行'], not: ['无齿喙'], max: 3,
@@ -6640,7 +6788,7 @@ const FAMILY_RULES = [
     text: '中侏罗世至晚侏罗世的一类大型掠食者，与棘龙科亲缘关系较近。' },
 ];
 // 亚科 / 族：只有先命中该科才继续往下走；命中即输出「科 · 亚科」。
-const SUBFAMILY_RULES = {
+const BASE_SUBFAMILY_RULES = {
   '暴龙科': [
     { id: '分支龙族', latin: 'Alioramini', need: ['狭长颅', '密列齿', '长腿'], min: 500, max: 1000,
       text: '牙齿数量多，体型相对纤细，具有不错的奔跑能力。' },
@@ -6683,7 +6831,7 @@ const SUBFAMILY_RULES = {
   ],
 };
 // 未定科：按名下最派生的那个标记逐层回落，必须说清「属于哪一支」。
-const FAMILY_FALLBACK = [
+const BASE_FAMILY_FALLBACK = [
   { need: ['尾综骨'], parent: '会鸟类' },
   { need: ['飞羽'], parent: '鸟翼类' },
   { need: ['半月腕骨'], parent: '手盗龙类' },
@@ -6692,6 +6840,9 @@ const FAMILY_FALLBACK = [
   { need: ['方颧骨接触'], parent: '角鼻龙类' },
   { need: [], parent: '宽阔兽脚类', base: true },
 ];
+let FAMILY_RULES = BASE_FAMILY_RULES;
+let SUBFAMILY_RULES = BASE_SUBFAMILY_RULES;
+let FAMILY_FALLBACK = BASE_FAMILY_FALLBACK;
 function famHit(r, o, m) {
   if (r.not && r.not.some(x => o.has(x))) return false;
   if (r.need && !r.need.every(x => o.has(x))) return false;
@@ -6897,7 +7048,7 @@ function dagOrder() {
 // 之所以要手排：自动布局（重心迭代）会把同 tier 的节点硬塞成一列，
 // 而头部/躯干这两条链上「同一层不能并排」的有多对。
 // 表里没有的栏仍走自动布局。
-const GRID_LAYOUT = {
+const BASE_GRID_LAYOUT = {
   '头部': {
     '上颌窗': [0, 1],
     '叶状齿': [5, 0],
@@ -7028,6 +7179,7 @@ const GRID_LAYOUT = {
     '深空拦截': [7, 1]
   }
 };
+let GRID_LAYOUT = BASE_GRID_LAYOUT;
 
 
 
@@ -7338,10 +7490,14 @@ const NODE_BG = {
   '骨盆气腔':'n_骨盆气腔', '小型化 V':'n_小型化 V', '小型化 IV':'n_小型化 IV', '超巨型化':'n_超巨型化'
 };
 function nodePic(k) {
+  if (typeof k === 'string' && (/^data:|^(?:https?:)?\/|\.(?:png|jpg|jpeg|webp|svg)$/i.test(k))) return k;
   return (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.png');
 }
 // 非 png 的图（目前只有开场背景）：单文件版走内联 data URI，网页版回落到相对路径。
-const imgUrl = (k, ext) => (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.' + (ext || 'png'));
+const imgUrl = (k, ext) => {
+  if (typeof k === 'string' && (/^data:|^(?:https?:)?\/|\.(?:png|jpg|jpeg|webp|svg)$/i.test(k))) return k;
+  return (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.' + (ext || 'png'));
+};
 
 function nodeEl(nd) {
   const own = S.owned.has(nd.id), cb = canBuy(nd.id);
@@ -8280,6 +8436,7 @@ function buyNode(id, force) {
   // 能退，只是退完科名会跟着变（`familyOf()` 现算）。拒绝的代价是玩家被锁死在当前档位。
   let gate = null;
   if (isTier && TIER_OF[id] !== S.tier) gate = massGateBroken(TIER_OF[id]);
+  const prevEra = civEra();
   if (cb.kCost) { S.know -= cb.kCost; S.kSpent = (S.kSpent || 0) + cb.kCost; }
   else { S.ep -= cb.price; S.spent += cb.price; }
   // 同系列替换（v2026.44）：新档上来，旧档静默下（不返 EP——这是换牙，不是退货）。
@@ -8337,6 +8494,17 @@ function buyNode(id, force) {
   selectNode(id);
   paintHUD();
   log('购买：' + id + '（' + (cb.kCost ? cb.kCost + ' 知识' : cb.price + ' EP') + '）');
+  emitBus('node:buy', {
+    id, node: nd, isTier, price: cb.price, kCost: cb.kCost || 0,
+    replaced: cb.replace || null, ownedCount: S.owned.size, clade: S.clade, ma: S.ma
+  });
+  const nextEra = civEra();
+  if (nextEra > prevEra) {
+    emitBus('civ:milestone', {
+      kind: 'era', era: nextEra, prevEra, eraInfo: CIV_ERAS[nextEra],
+      nodeId: id, knowAll: S.knowAll, ma: S.ma, clade: S.clade
+    });
+  }
   // 文明线通知卡：买下触发节点的那一刻弹（纯叙事，不改数值）
   checkCivOwn(id);
 }
@@ -8506,7 +8674,7 @@ function sellNode(id) {
 
 // 候选变异节点：挑一个「不是体型档、没被玩家拥有、有真实适应度」的普通节点，
 // 作为旁支的「新性状」。按当前压力（pressures）加权，让旁支带的是**适应**变异。
-function divergeMutation(press) {
+function _divergeMutationCore(press) {
   const pool = [];
   for (const nd of TREE.nodes) {
     if (!canMutate(nd.id)) continue;
@@ -8521,11 +8689,29 @@ function divergeMutation(press) {
   for (const x of pool) { r -= x.w; if (r <= 0) return x.nd; }
   return pool[pool.length - 1].nd;
 }
+function divergeMutation(press) {
+  if (window.MESO_AI && typeof window.MESO_AI.chooseDivergence === 'function') {
+    return window.MESO_AI.chooseDivergence(
+      { kind: 'mutation', press, fi: S.fi, ma: S.ma, state: S, nodes: TREE.nodes },
+      () => _divergeMutationCore(press)
+    );
+  }
+  return _divergeMutationCore(press);
+}
 
 // 尝试触发分化事件。占领 ≥2 区、非危机、非濒危时，以低概率触发（频率一般）。
 // 触发后暂停游戏弹窗，玩家可接受（生成带变异的旁支）或拒绝（无事发生）。
 // 机器人局自动接受，让回归仍能测到分叉路径（§3.40）。
 function tryDiverge(dt) {
+  if (window.MESO_AI && window.MESO_AI.getProvider()) {
+    return window.MESO_AI.chooseDivergence(
+      { kind: 'tryDiverge', dt, fi: S.fi, ma: S.ma, regions: S.regions, branches: S.branches, state: S, pressures, divergeMutation, spawnBranch, openDiverge },
+      () => _tryDivergeCore(dt)
+    );
+  }
+  return _tryDivergeCore(dt);
+}
+function _tryDivergeCore(dt) {
   if (S.phase !== 'play' || S.crisis || S.paused) return;
   if (S.regions.length < 2) return;
   if (S.branches.length >= 4) return;                // 支系太多会无限稀释主线，设上限
@@ -9566,6 +9752,10 @@ function expand(rid, cost) {
   paintHUD();
   requestDraw();
   log('扩张：' + rid + (S.crisis ? '（危机期）' : ''));
+  emitBus('region:expand', {
+    rid, cost, biome: r ? r.b : null, area: r ? r.a : 0,
+    inCrisis: !!S.crisis, regionsCount: S.regions.length, ma: S.ma, clade: S.clade
+  });
 }
 
 function retract(rid) {
@@ -9636,6 +9826,7 @@ const EV_PIC = {
 function evShot(id, fallback) {
   const k = EV_PIC[id] || fallback;
   if (!k) return EV_IMG;
+  if (typeof k === 'string' && (/^data:|^(?:https?:)?\/|\.(?:jpg|jpeg|png|webp|svg)$/i.test(k))) return k;
   // 成品走 build_standalone 注入的 data URI；开发页回落相对路径
   return (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.jpg');
 }
@@ -9778,7 +9969,7 @@ function tryPossess() {
 // 把一条存档支系展开成一份夺舍方案：
 //   身体  = 快照里的节点 + **3 个按当前压力随机点出的新节点**
 //   落点  = 存档所在区 + 至多 2 个可达邻区（保证落地后不孤立）
-function possessCand(br) {
+function _possessCandCore(br) {
   const press = pressures(S.fi);
   const owned = new Set(br.owned);
   const add = [];
@@ -9792,6 +9983,15 @@ function possessCand(br) {
     regs.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
   }
   return { br, owned, add, regs };
+}
+function possessCand(br) {
+  if (window.MESO_AI && typeof window.MESO_AI.evaluateBranchTarget === 'function') {
+    return window.MESO_AI.evaluateBranchTarget(
+      { kind: 'possess', branch: br, fi: S.fi, ma: S.ma, state: S },
+      () => _possessCandCore(br)
+    );
+  }
+  return _possessCandCore(br);
 }
 
 // 夺舍事件卡：一张卡列出全部后路，每条写明「身体 + 新点出的节点 + 可落地/可扩散的区」
@@ -9851,7 +10051,12 @@ function finish(win, why) {
   if (S.phase === 'over') return;
   S.phase = 'over'; running = false;
   // v2026.419：结局卡片弹出 → 音乐切回原来的歌（除非原来就是极盛之寂灭）并恢复原来的播放模式
-  try { MusicPlayer.dramaEnd(); } catch (_) {}
+  const handledEndMusic = callDirector('onFinish', {
+    win: !!win, why: why || '', ascended: !!S.ascended,
+    prevented: !!S.prevented, deflected: !!S.deflected,
+    ma: S.ma, clade: S.clade, crisis: S.crisis ? S.crisis.id : null
+  });
+  if (!handledEndMusic) { try { MusicPlayer.dramaEnd(); } catch (_) {} }
   const fi = S.fi, land = FR[fi].land || 138;
   const frac = fracHeld();
   const surv = S.extinctions.length;               // 通过几次实筛
@@ -10006,6 +10211,24 @@ function finish(win, why) {
     sub = '陨石落下之前，你的物种' + civCulture +
       '只是在新生代，它们真的还能延续下去吗？';
   }
+  if (EXTRA_ENDINGS && EXTRA_ENDINGS.length) {
+    const endCtx = {
+      win: !!win, why: why || '', clade: S.clade, ma: S.ma, t: S.t,
+      owned: S.owned, regions: S.regions, extinctions: S.extinctions,
+      stars, starSurv, starArea, survivedKpg, surv, fracHeld: frac,
+      know, civ, deflected: !!S.deflected, prevented: !!S.prevented, ascended: !!S.ascended
+    };
+    const ordered = EXTRA_ENDINGS.slice().sort((a, b) => ((b && b.priority) || 0) - ((a && a.priority) || 0));
+    for (const ex of ordered) {
+      try {
+        if (ex && typeof ex.match === 'function' && ex.match(endCtx)) {
+          if (ex.title != null) title = typeof ex.title === 'function' ? ex.title(endCtx) : String(ex.title);
+          if (ex.sub != null) sub = typeof ex.sub === 'function' ? ex.sub(endCtx) : String(ex.sub);
+          break;
+        }
+      } catch (e) { console.error('[MESO_CLADES] extraEnding error:', e); }
+    }
+  }
   // 记一份结局快照：调试与回归用（`__end()` 读它），也方便以后做"成就"。
   S.endTitle = title; S.endStars = stars;
   S.endSurv = S.prevented ? (surv + ' / 4') : S.ascended ? (surv + ' / ' + surv) : surv + ' / 5';
@@ -10034,6 +10257,14 @@ function finish(win, why) {
       root.querySelector('#mAgain').onclick = () => { AudioFX.play('complete'); try { MusicPlayer.snapshot(); } catch (_) {} location.reload(); };
       root.querySelector('#mLook').onclick = closeModal;
     });
+  emitBus('game:finish', {
+    win: !!win, why: why || '', title, stars, maxStars, starSurv, starArea,
+    survivedKpg, surv, fracHeld: frac, realFrac: realFrac(), know, civ,
+    deflected: !!S.deflected, prevented: !!S.prevented, ascended: !!S.ascended,
+    clade: S.clade, ma: S.ma, t: S.t, owned: [...S.owned], mutGot: [...S.mutGot],
+    regions: S.regions.length, branches: S.branches.length,
+    spent: Math.floor(S.spent), family: familyOf()
+  });
 }
 function barLine(lab, v, txt) {
   const p = clamp(v, 0, 1) * 100;
@@ -10578,17 +10809,104 @@ function closeEvo() {
 }
 
 // ═══════════════════════════════════════════════════════════
-// 开局
+// 开局与类群激活
 // ═══════════════════════════════════════════════════════════
+function activateClade(cladeId, opts) {
+  const reg = window.MESO_CLADES;
+  const reqId = cladeId || (reg && reg.getDefaultId ? reg.getDefaultId() : 'thero');
+  const def = (reg && typeof reg.get === 'function')
+    ? (reg.get(reqId) || reg.get('thero'))
+    : null;
+  const cid = (def && def.id) || 'thero';
+  S.clade = cid;
+  ACTIVE_CLADE_DEF = def;
+
+  SEED_TIER = (def && typeof def.seedTier === 'number') ? def.seedTier : BASE_SEED_TIER;
+  SEED_NODES = (def && Array.isArray(def.seedNodes)) ? def.seedNodes.slice() : BASE_SEED_NODES.slice();
+  SEED_DIET = (def && def.seedDiet) ? def.seedDiet : BASE_SEED_DIET;
+
+  syncTreeTables((def && def.tree) ? def.tree : BASE_TREE);
+  IRREVERSIBLE = TREE.nodes.filter(n => n.irreversible).map(n => n.id);
+  SAVE_NODES = TREE.nodes.map(n => n.id);
+  _dagOrd = null;
+
+  const rt = def && def.routes;
+  if (rt) {
+    SERIES = rt.series || (cid === 'thero' ? BASE_SERIES : {});
+    FAMILY_RULES = rt.familyRules || (cid === 'thero' ? BASE_FAMILY_RULES : []);
+    SUBFAMILY_RULES = rt.subfamilyRules || (cid === 'thero' ? BASE_SUBFAMILY_RULES : {});
+    FAMILY_FALLBACK = rt.familyFallback || (cid === 'thero'
+      ? BASE_FAMILY_FALLBACK
+      : [{ need: [], parent: (def.meta && def.meta.n) || cid, base: true }]);
+    GRID_LAYOUT = rt.gridLayout || (cid === 'thero' ? BASE_GRID_LAYOUT : {});
+  } else if (cid === 'thero') {
+    SERIES = BASE_SERIES;
+    FAMILY_RULES = BASE_FAMILY_RULES;
+    SUBFAMILY_RULES = BASE_SUBFAMILY_RULES;
+    FAMILY_FALLBACK = BASE_FAMILY_FALLBACK;
+    GRID_LAYOUT = BASE_GRID_LAYOUT;
+  } else {
+    SERIES = {};
+    FAMILY_RULES = [];
+    SUBFAMILY_RULES = {};
+    FAMILY_FALLBACK = [{ need: [], parent: (def && def.meta && def.meta.n) || cid, base: true }];
+    GRID_LAYOUT = {};
+  }
+
+  const evDef = def && def.events;
+  if (evDef && typeof evDef === 'object') {
+    const segs = Array.isArray(evDef.segs) ? evDef.segs : BASE_EV.segs;
+    const kill = Array.isArray(evDef.kill) ? evDef.kill
+      : (Array.isArray(evDef.extraKill) ? BASE_EV.kill.concat(evDef.extraKill) : BASE_EV.kill);
+    const rand = Array.isArray(evDef.rand)
+      ? (evDef.replaceRand ? evDef.rand : BASE_EV.rand.concat(evDef.rand))
+      : (Array.isArray(evDef.extraRand) ? BASE_EV.rand.concat(evDef.extraRand) : BASE_EV.rand);
+    EV = Object.assign({}, BASE_EV, { segs, kill, rand });
+    if (Array.isArray(evDef.civ)) {
+      CIV_EV = evDef.civ;
+      CIV_SAVE_IDS = evDef.civ.map(e => e.id);
+    } else if (Array.isArray(evDef.extraCiv)) {
+      CIV_EV = BASE_CIV_EV.concat(evDef.extraCiv);
+      CIV_SAVE_IDS = BASE_CIV_SAVE_IDS.concat(evDef.extraCiv.map(e => e.id));
+    } else {
+      CIV_EV = BASE_CIV_EV;
+      CIV_SAVE_IDS = BASE_CIV_SAVE_IDS;
+    }
+  } else {
+    EV = BASE_EV;
+    CIV_EV = BASE_CIV_EV;
+    CIV_SAVE_IDS = BASE_CIV_SAVE_IDS;
+  }
+
+  EXTRA_ENDINGS = (def && Array.isArray(def.extraEndings)) ? def.extraEndings.slice() : [];
+
+  if (!(opts && opts.preserveOwned)) {
+    S.tier = SEED_TIER;
+    S.trim = 0;
+    S.diet = SEED_DIET;
+    const seedTierId = LADDER[SEED_TIER];
+    S.owned = new Set(seedTierId ? SEED_NODES.concat([seedTierId]) : SEED_NODES);
+    S.mutGot = new Set();
+    S.mutN = 0;
+    evQ = null;
+    bumpAx();
+    recomputeDiet();
+  } else {
+    bumpAx();
+  }
+  return cid;
+}
+
 function findCands() {
-  const F = FR[0], cap = C_DISP * Math.cbrt(20);
+  const candMass = S.clade === 'thero' ? 20 : tierMass(SEED_TIER);
+  const F = FR[0], cap = C_DISP * Math.cbrt(candMass);
   const out = [];
   for (const r of F.regions) {
     if (!['稀树草原', '温带森林'].includes(r.b)) continue;
     if (r.a < 2.5) continue;                                  // 太碎的地方撑不起第一群
     const nbOK = r.nb.filter(([nid, g]) => g <= cap && regionOf(0, nid));
     if (nbOK.length < 2) continue;
-    const c = cellOf(0, r.i, SEED_TIER, 'carn');
+    const c = cellOf(0, r.i, SEED_TIER, SEED_DIET);
     if (!c || c.N <= 0) continue;
     // 平衡量不到最小可维持只数＝残群区：落进去 2.5 Myr 就会散，不能当起点。
     // 判据与 `advance` 里那条残群计时同源，别写成两个数。`c.N` 是空身平衡量
@@ -10602,12 +10920,12 @@ function findCands() {
     const n0 = c.N;
     let minRatio = 1;
     for (let fi = 1; fi <= CAND_LOOKAHEAD && fi < FR.length; fi++) {
-      const cc = cellOf(fi, r.i, SEED_TIER, 'carn');
+      const cc = cellOf(fi, r.i, SEED_TIER, SEED_DIET);
       if (!cc) { minRatio = 0; break; }
       minRatio = Math.min(minRatio, cc.N / n0);
     }
     if (minRatio < CAND_FLOOR) continue;
-    const bio = (c.N * 20) / (c.N * 20 + (r.bm || 1));
+    const bio = (c.N * candMass) / (c.N * candMass + (r.bm || 1));
     out.push({ id: r.i, score: bio * (1 + 0.2 * nbOK.length) * Math.sqrt(r.a) });
   }
   // 兜底：上面五道筛子只要有一道在整帧上全不满足，out 就会是空数组，
@@ -10619,7 +10937,7 @@ function findCands() {
   // 偏好仍按 N √面积 排序，不改变正常情况下的选择。
   if (!out.length) {
     for (const r of F.regions) {
-      const c = cellOf(0, r.i, SEED_TIER, 'carn');
+      const c = cellOf(0, r.i, SEED_TIER, SEED_DIET);
       if (c && c.N > 0) out.push({ id: r.i, score: c.N * Math.sqrt(Math.max(r.a, 0.1)) });
     }
   }
@@ -10630,7 +10948,7 @@ function findCands() {
 // ── 开场菜单（v2026.306）─────────────────────────────────
 // 两级：主菜单（「中生代进化」+ 开始/载入/设置）→ 类群（「恐龙」+ 兽脚/蜥脚/鸟臀）。
 // 点类群从右侧滑出介绍卡（材质同地区卡），返回＝收起，下一步＝进游戏。
-// **只有兽脚类能往下走**：另外两支的「下一步」是 disabled，只给看。
+// **默认展示三支**：当类群经 window.MESO_CLADES 注册为 open:true 时自动解锁。
 const MN_CLADE = {
   thero: {
     n: '兽脚类', s: 'THEROPODA', icon: 'tl_mid', pic: 'diverge', open: true,
@@ -10648,6 +10966,31 @@ const MN_CLADE = {
     reps: '梁龙、腕龙、马门溪龙、阿根廷龙。'
   },
 };
+function getMenuClades() {
+  const out = {};
+  const keys = Object.keys(MN_CLADE);
+  const regList = (window.MESO_CLADES && typeof window.MESO_CLADES.list === 'function')
+    ? window.MESO_CLADES.list() : [];
+  for (const c of regList) {
+    if (c && c.id && keys.indexOf(c.id) < 0) keys.push(c.id);
+  }
+  for (const k of keys) {
+    const base = MN_CLADE[k] || {};
+    const reg = (window.MESO_CLADES && typeof window.MESO_CLADES.get === 'function')
+      ? window.MESO_CLADES.get(k) : null;
+    const rm = (reg && reg.meta) || null;
+    out[k] = {
+      n: (rm && rm.n) || base.n || k,
+      s: (rm && rm.s) || base.s || k.toUpperCase(),
+      icon: (rm && rm.icon) || base.icon || 'tl_mid',
+      pic: (rm && rm.pic) || base.pic || 'diverge',
+      open: rm && typeof rm.open === 'boolean' ? rm.open : (reg ? true : !!base.open),
+      intro: (rm && rm.intro) || base.intro || '',
+      reps: (rm && rm.reps) || base.reps || ''
+    };
+  }
+  return out;
+}
 function bindMenu() {
   // 开场背景插画：**宽度撑满、底边中点钉在屏幕底边中点**。
   // `100% auto` 保证宽度永远等于视口宽；`center bottom` 保证底边中点不动。
@@ -10655,9 +10998,10 @@ function bindMenu() {
   // 的必然结果，不是 bug。底色取图顶部的近黑，手机上（图比屏矮）接缝看不出来。
   const introEl = $('#intro');
   introEl.style.backgroundColor = '#0a0a0a';
+  const bgUrl = imgUrl('menubg', 'jpg');
   introEl.style.backgroundImage =
     'linear-gradient(180deg,rgba(4,9,9,.78) 0%,rgba(4,9,9,.20) 30%,' +
-    'rgba(4,9,9,.24) 60%,rgba(4,9,9,.82) 100%),url("' + imgUrl('menubg', 'jpg') + '")';
+    'rgba(4,9,9,.24) 60%,rgba(4,9,9,.82) 100%),url(' + JSON.stringify(bgUrl) + ')';
   introEl.style.backgroundSize = 'auto,100% auto';
   introEl.style.backgroundPosition = 'center,center bottom';
   introEl.style.backgroundRepeat = 'no-repeat,no-repeat';
@@ -10680,13 +11024,18 @@ function bindMenu() {
     document.body.classList.toggle('view-dino', v === 'dino');
     title.textContent = v === 'dino' ? '请选择类群' : v === 'slots' ? '载入存档'
       : v === 'set' ? '设置' : '中生代进化';
-    if (v === 'dino') $('#intro').scrollTop = 0;
+    if (v === 'dino') {
+      renderCladeDeck();
+      $('#intro').scrollTop = 0;
+    }
     closeCard();
     // 离开设置屏就把音乐面板收掉，别让它跟着飘到别的屏上
     if (v !== 'set') { try { MusicPlayer.close(); } catch (_) {} }
     // 窄屏下这块面板在菜单里要换个位置（见 index.html 的 .menu-audio）
     document.body.classList.toggle('menu-audio', v === 'set');
     if (v === 'slots') renderSlots();
+    callDirector('onMenu', { view: v, clade: S.clade });
+    emitBus('menu:open', { view: v, clade: S.clade });
   }
 
   // 载入屏：三个槽。空槽置灰不可点，有档的写「存档 N：189.8 Ma，2 区」。
@@ -10706,21 +11055,12 @@ function bindMenu() {
     });
   }
 
-  $('#mnStart').onclick = () => { AudioFX.play('select'); showView('dino'); };
-  $('#mnOpt').onclick = () => { AudioFX.play('select'); showView('set'); };
-  // 「音乐」直接把局内那块音频面板拉出来（同一个面板，不是另做一个）
-  $('#mnMusic').onclick = () => { AudioFX.play('hover'); MusicPlayer.open(); };
-  // 载入键**永远可点**：点进去看槽位，空槽自己会置灰。
-  // 以前按「有没有档」把它整个禁掉，一旦读档判定出岔子，玩家看到的就是个死按钮，
-  // 也看不到「为什么读不了」。
-  $('#mnLoad').onclick = () => { AudioFX.play('select'); showView('slots'); };
-  $('#mnBack').onclick = () => { AudioFX.play('close'); showView('main'); };
-  // 类群卡（v2026.406）：由 MN_CLADE 表渲染，加新类群只要往表里添一条 + 放一张图标。
-  // 卡片本身就是介绍（简介 / 代表），原先的右侧介绍卡（#mnCard）不再触发。
-  {
+  function renderCladeDeck() {
     const deck = $('#mnDeck');
-    deck.innerHTML = Object.keys(MN_CLADE).map(k => {
-      const d = MN_CLADE[k], ico = imgUrl(d.icon), pic = imgUrl(d.pic, 'jpg');
+    if (!deck) return;
+    const clades = getMenuClades();
+    deck.innerHTML = Object.keys(clades).map(k => {
+      const d = clades[k], ico = imgUrl(d.icon), pic = imgUrl(d.pic, 'jpg');
       return '<div class="clade ' + (d.open ? 'on' : 'lock') + '" data-clade="' + k + '">' +
         '<div class="in">' +
           '<div class="hd"><span class="badge"><i><img src="' + ico + '" alt=""></i></span>' +
@@ -10739,20 +11079,40 @@ function bindMenu() {
     }).join('');
     deck.querySelectorAll('[data-clade]').forEach(el => {
       el.onclick = () => {
-        const d = MN_CLADE[el.dataset.clade];
+        const cid = el.dataset.clade;
+        const d = getMenuClades()[cid];
         if (!d) return;
         if (!d.open) { AudioFX.play('close'); return; }
         AudioFX.play('select');
-        beginPick();
+        beginPick(cid);
       };
     });
+  }
+  _refreshMenuDeck = renderCladeDeck;
+
+  $('#mnStart').onclick = () => { AudioFX.play('select'); showView('dino'); };
+  $('#mnOpt').onclick = () => { AudioFX.play('select'); showView('set'); };
+  // 「音乐」直接把局内那块音频面板拉出来（同一个面板，不是另做一个）
+  $('#mnMusic').onclick = () => { AudioFX.play('hover'); MusicPlayer.open(); };
+  // 载入键**永远可点**：点进去看槽位，空槽自己会置灰。
+  // 以前按「有没有档」把它整个禁掉，一旦读档判定出岔子，玩家看到的就是个死按钮，
+  // 也看不到「为什么读不了」。
+  $('#mnLoad').onclick = () => { AudioFX.play('select'); showView('slots'); };
+  $('#mnBack').onclick = () => { AudioFX.play('close'); showView('main'); };
+  // 类群卡（v2026.406）：由 MN_CLADE 与 MESO_CLADES 合并渲染。
+  renderCladeDeck();
+  if (window.MESO_BUS && typeof window.MESO_BUS.on === 'function') {
+    window.MESO_BUS.on('clade:register', () => { try { renderCladeDeck(); } catch (_) {} });
   }
 
   // 载入键不再按「有没有档」禁用；只在 title 里提示有几个槽有货
   const n = saveSlots().filter(x => x && !x.bad).length;
   $('#mnLoad').title = n ? ('有 ' + n + ' 个存档') : '还没有存档';
+  callDirector('onMenu', { view: 'main', clade: S.clade });
+  emitBus('menu:open', { view: 'main', clade: S.clade });
 }
-function beginPick() {
+function beginPick(cladeId) {
+  activateClade(cladeId || S.clade || 'thero');
   AudioFX.play('select');   // 开场这一下必须有声：玩家据此判断音效是开的
   S.phase = 'pick';
   S.cands = findCands();
@@ -10762,6 +11122,9 @@ function beginPick() {
   ph.textContent = '请选择一块金色陆地';
   document.body.appendChild(ph);
   requestDraw();
+  emitBus('pick:begin', {
+    clade: S.clade, cands: S.cands.slice(), ma: S.ma, tier: S.tier, diet: S.diet
+  });
   // 预热地区卡（v2026.178）：首次 openCard ~15ms（8 个 SVG 的样式计算 + 8 张图标解码 +
   // 卡片多层背景），第二次起 2.4ms。手机上这 15ms 就是点地面时那一下顿挫。
   // 放在选地之后、延 300ms 跑，避开「点开始」那一下；`visibility:hidden` 包住，用户看不见。
@@ -10798,6 +11161,30 @@ function beginPick() {
 const SAVE_V = 2;   // v2：新闻库整换，旧档不迁移，启动时清理
 const SAVE_SLOTS = 3;
 const saveKey = i => 'meso_save_' + i;
+function storeReadSlot(slot) {
+  const i = +slot || 1;
+  if (storageAdapter) {
+    if (typeof storageAdapter.readSlot === 'function') return storageAdapter.readSlot(i);
+    if (typeof storageAdapter.getItem === 'function') return storageAdapter.getItem(saveKey(i));
+  }
+  try { return localStorage.getItem(saveKey(i)); } catch (_) { return null; }
+}
+function storeWriteSlot(slot, str) {
+  const i = +slot || 1;
+  if (storageAdapter) {
+    if (typeof storageAdapter.writeSlot === 'function') { storageAdapter.writeSlot(i, str); return; }
+    if (typeof storageAdapter.setItem === 'function') { storageAdapter.setItem(saveKey(i), str); return; }
+  }
+  localStorage.setItem(saveKey(i), str);
+}
+function storeRemoveSlot(slot) {
+  const i = +slot || 1;
+  if (storageAdapter) {
+    if (typeof storageAdapter.removeSlot === 'function') { storageAdapter.removeSlot(i); return; }
+    if (typeof storageAdapter.removeItem === 'function') { storageAdapter.removeItem(saveKey(i)); return; }
+  }
+  try { localStorage.removeItem(saveKey(i)); } catch (_) {}
+}
 // 单槽时代留下的 `meso_save_v1`：启动时搬进 1 号槽，别让已有进度凭空消失。
 // 一次性迁移，搬完就删旧键；1 号槽已有东西时不动它。
 // 回收上一页经 `#sv=` 带过来的局面（见 `carryAcrossReload`）。
@@ -10814,7 +11201,7 @@ const saveKey = i => 'meso_save_' + i;
       let target = (want > 0 && want <= SAVE_SLOTS) ? want : 0;
       if (!target) {
         for (let i = 1; i <= SAVE_SLOTS; i++) {
-          if (!localStorage.getItem(saveKey(i))) { target = i; break; }
+          if (!storeReadSlot(i)) { target = i; break; }
         }
       }
       // **只在目标槽是空的时候才写**。
@@ -10822,33 +11209,61 @@ const saveKey = i => 'meso_save_' + i;
       // 不能拿「离开时」的局面去盖掉他手动存的那一份。
       // 槽是空的 = 存储没撑过重载（内嵌预览常见），这才是携带要救的场景。
       // 三个槽都满且原来就没档时放弃——宁可这一局不留，也别偷偷盖掉别的档。
-      if (target && !localStorage.getItem(saveKey(target))) {
-        localStorage.setItem(saveKey(target), json);
+      if (target && !storeReadSlot(target)) {
+        storeWriteSlot(target, json);
       }
     }
   } catch (_) {}
   try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
 })();
 
-const SAVE_NODES = TREE.nodes.map(n => n.id);
+let SAVE_NODES = TREE.nodes.map(n => n.id);
 const SAVE_NEWS = NEWS_DB.map(n => n.id);
 const svR1 = v => Math.round(v * 10) / 10;
 const svR2 = v => Math.round(v * 100) / 100;
-const saveFp = () => SAVE_NODES.length + ':' + FR.length + ':' + EV.kill.length;
+function saveNodesFor(cladeId) {
+  const cid = cladeId || S.clade || 'thero';
+  if (cid === S.clade) return SAVE_NODES;
+  const def = window.MESO_CLADES && typeof window.MESO_CLADES.get === 'function'
+    ? window.MESO_CLADES.get(cid) : null;
+  if (def && def.tree && Array.isArray(def.tree.nodes)) return def.tree.nodes.map(n => n.id);
+  return cid === 'thero' ? BASE_TREE.nodes.map(n => n.id) : null;
+}
+function saveKillLenFor(cladeId) {
+  const cid = cladeId || S.clade || 'thero';
+  if (cid === S.clade) return EV.kill.length;
+  const def = window.MESO_CLADES && typeof window.MESO_CLADES.get === 'function'
+    ? window.MESO_CLADES.get(cid) : null;
+  if (def && def.events && Array.isArray(def.events.kill)) return def.events.kill.length;
+  if (def && def.events && Array.isArray(def.events.extraKill)) return BASE_EV.kill.length + def.events.extraKill.length;
+  return BASE_EV.kill.length;
+}
+function saveFp(cladeId) {
+  const cid = cladeId || S.clade || 'thero';
+  const nodes = saveNodesFor(cid);
+  if (!nodes) return '';
+  const base = nodes.length + ':' + FR.length + ':' + saveKillLenFor(cid);
+  return cid === 'thero' ? base : (cid + ':' + base);
+}
 
 // 新闻库整体更换，旧存档一律清理：不做局部迁移，也不留「版本不符」的占位档。
 // 只删本地旧档；静态数据和其它运行时状态不受影响。
 (function purgeOldSaves() {
   try {
-    localStorage.removeItem('meso_save_v1');
+    if (localStorage && typeof localStorage.removeItem === 'function') {
+      localStorage.removeItem('meso_save_v1');
+    }
     for (let i = 1; i <= SAVE_SLOTS; i++) {
-      const raw = localStorage.getItem(saveKey(i));
+      const raw = storeReadSlot(i);
       if (!raw) continue;
       let d = null;
       try { d = JSON.parse(raw); } catch (_) {}
-      if (!d || d.v !== SAVE_V || d.fp !== saveFp() ||
+      const cid = (d && d.clade) || 'thero';
+      const cladeKnown = cid === 'thero' || (window.MESO_CLADES && window.MESO_CLADES.has(cid));
+      const badFp = cladeKnown && d && d.fp !== saveFp(cid);
+      if (!d || d.v !== SAVE_V || badFp ||
           (Array.isArray(d.regs) && d.regs.length === 0)) {
-        localStorage.removeItem(saveKey(i));
+        storeRemoveSlot(i);
         console.warn('[save] 清理旧档：槽 ' + i);
       }
     }
@@ -10876,7 +11291,7 @@ function bitUnpack(str, list) {
 
 function packSave() {
   return {
-    v: SAVE_V, fp: saveFp(),
+    v: SAVE_V, clade: S.clade || 'thero', fp: saveFp(S.clade),
     t: svR2(S.t),
     cam: [svR2(cam.x), svR2(cam.y), svR2(cam.k)],
     ep: svR1(S.ep), acc: svR2(S.epAcc), spent: Math.round(S.spent),
@@ -10940,12 +11355,16 @@ function writeSave(slot, force) {
   if (!canSave(force)) return false;
   try {
     const str = JSON.stringify(packSave());
-    localStorage.setItem(saveKey(i), str);
+    storeWriteSlot(i, str);
     // 回读校验：某些内嵌环境（无源 iframe、临时存储）里 setItem 会“成功”，
     // 但写进去的是内存副本，导航一次就没了。这里至少能抓住“写了但读不回来”。
-    if (localStorage.getItem(saveKey(i)) !== str) throw new Error('写入后读回不一致');
+    if (storeReadSlot(i) !== str) throw new Error('写入后读回不一致');
     toast('已存入<b>存档 ' + i + '</b><small>' + S.ma.toFixed(1) + ' Ma，' +
       S.regions.length + ' 个区，' + Math.round(S.t) + ' 秒</small>', '');
+    emitBus('save:write', {
+      slot: i, clade: S.clade, ma: S.ma, t: S.t,
+      regions: S.regions.length, size: str.length
+    });
     return true;
   } catch (e) {
     toast('存档失败：<b>' + (e && e.message ? e.message : e) + '</b>', 'bad');
@@ -10957,14 +11376,17 @@ function writeSave(slot, force) {
 function readRaw(slot) {
   const i = +slot || 1;
   try {
-    const raw = localStorage.getItem(saveKey(i));
+    const raw = storeReadSlot(i);
     if (!raw) return null;
     return JSON.parse(raw);
   } catch (_) { return null; }
 }
 function readSave(slot) {
   const d = readRaw(slot);
-  if (!d || d.v !== SAVE_V || d.fp !== saveFp()) return null;
+  if (!d || d.v !== SAVE_V) return null;
+  const cid = d.clade || 'thero';
+  if (cid !== 'thero' && !(window.MESO_CLADES && window.MESO_CLADES.has(cid))) return null;
+  if (d.fp !== saveFp(cid)) return null;
   return d;
 }
 const hasSave = slot => !!readSave(slot);
@@ -10972,7 +11394,7 @@ const hasSave = slot => !!readSave(slot);
 function saveMeta(slot) {
   const d = readSave(slot);
   if (!d) return null;
-  return { ma: maAt(d.t), t: d.t, n: (d.regs || []).length, sec: Math.round(d.t) };
+  return { ma: maAt(d.t), t: d.t, n: (d.regs || []).length, sec: Math.round(d.t), clade: d.clade || 'thero' };
 }
 // 槽位状态：null = 空；{bad} = 有档但读不了；其余是摘要
 function slotInfo(slot) {
@@ -10994,8 +11416,10 @@ const slotLabel = (x, i, long) => {
 
 // 读档：**不能 Object.assign(S, d)**。必须按开局那套重走一遍，重点是让所有
 // 跟着 AX_GEN / fi 的缓存一起失效，否则会出现「数字对、面板错」。
-function applySave(d) {
+function applySave(d, slot) {
   if (!d) return false;
+  // 0) 类群：先切回该存档对应的类群与节点表，再解位图（缺省 clade 默认回退 'thero'）
+  activateClade(d.clade || 'thero', { preserveOwned: true });
   // 1) 身体：先置集合，再 bumpAx 让 axSum/myEco/tempBand 全部作废
   S.owned = new Set(bitUnpack(d.own, SAVE_NODES));
   S.mutGot = new Set(bitUnpack(d.mut, SAVE_NODES));
@@ -11120,6 +11544,9 @@ function applySave(d) {
   paintHUD();
   requestDraw();
   if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(loop); }
+  emitBus('save:load', {
+    slot: slot || null, clade: S.clade, ma: S.ma, t: S.t, regions: S.regions.length
+  });
   return true;
 }
 
@@ -11127,7 +11554,7 @@ function loadSave(slot) {
   const d = readSave(slot);
   if (!d) { toast('没有可用的存档<small>可能是数据版本变了</small>', 'bad'); return false; }
   try {
-    applySave(d);
+    applySave(d, +slot || 1);
     toast('已载入<small>' + S.ma.toFixed(1) + ' Ma，' + S.regions.length + ' 个区</small>', '');
     return true;
   } catch (e) {
@@ -11141,13 +11568,13 @@ window.__save = {
   write: writeSave, load: loadSave, has: hasSave,
   meta: saveMeta, slots: saveSlots,
   clear(slot) {
-    try { localStorage.removeItem(saveKey(+slot || 1)); } catch (_) {}
+    try { storeRemoveSlot(+slot || 1); } catch (_) {}
   },
   clearAll() {
-    try { for (let i = 1; i <= SAVE_SLOTS; i++) localStorage.removeItem(saveKey(i)); } catch (_) {}
+    try { for (let i = 1; i <= SAVE_SLOTS; i++) storeRemoveSlot(i); } catch (_) {}
   },
   size(slot) {
-    try { return (localStorage.getItem(saveKey(+slot || 1)) || '').length; } catch (_) { return 0; }
+    try { return (storeReadSlot(+slot || 1) || '').length; } catch (_) { return 0; }
   },
 };
 
@@ -11167,6 +11594,13 @@ function startAt(rid) {
     '你的物种在此繁衍生息。</small>', '');
   paintHUD();
   requestDraw();
+  callDirector('onGameStart', {
+    clade: S.clade, rid, ma: S.ma, period: periodName(S.ma), epoch: epochName(S.ma)
+  });
+  emitBus('game:start', {
+    clade: S.clade, rid, region: r ? { id: r.i, biome: r.b, area: r.a } : null,
+    ma: S.ma, tier: S.tier, diet: S.diet
+  });
   running = true; lastT = performance.now();
   requestAnimationFrame(loop);
 }
@@ -11220,6 +11654,9 @@ async function boot() {
   bindMenu();
   S.phase = 'intro';
   paintHUD();
+  emitBus('game:init', {
+    version: window.MESO_API.getVersion(), clade: S.clade, phase: S.phase, ma: S.ma
+  });
   // 调试/截图：?auto=1 直接进选地，?auto=2 直接开局，?auto=2&ma=200 跳到某个年代
   const q = new URLSearchParams(location.search);
   S.dbg = !!q.get('auto');
@@ -11279,6 +11716,213 @@ async function boot() {
     if (q.get('node') && S.phase === 'play') { openEvo(); selectNode(q.get('node')); }
   }
 }
+window.MESO_API = {
+  getVersion() {
+    return { app: '0.1.0', api: '1.0.0', save: SAVE_V, geo: GEO_V };
+  },
+  getState() {
+    return {
+      phase: S.phase,
+      clade: S.clade,
+      t: S.t,
+      ma: S.ma,
+      fi: S.fi,
+      period: periodName(S.ma),
+      epoch: epochName(S.ma),
+      ep: S.ep,
+      epRate: S.epRate,
+      spent: S.spent,
+      know: S.know,
+      knowAll: S.knowAll,
+      knowRate: S.knowRate,
+      tier: S.tier,
+      tierId: tierId(),
+      mass: massOf(),
+      diet: S.diet,
+      dietMix: S.dietMix ? Object.assign({}, S.dietMix) : null,
+      owned: [...S.owned],
+      mutGot: [...S.mutGot],
+      regions: S.regions.map(r => ({ id: r.id, N: r.N, B: r.B, share: r.share, born: r.born })),
+      branches: S.branches.map(b => ({ id: b.id, name: b.name, region: b.region, tier: b.tier, diet: b.diet, mass: b.mass, at: b.at })),
+      totalN: totalN(),
+      areaHeld: areaHeld(),
+      fracHeld: fracHeld(),
+      realFrac: realFrac(),
+      fitness: fitness(),
+      crisis: S.crisis ? { id: S.crisis.id, name: S.crisis.name, mode: S.crisisMode, phase: S._phase } : null,
+      extinctions: S.extinctions.slice(),
+      civEra: civEra(),
+      civSeen: [...S.civSeen],
+      deflected: !!S.deflected,
+      prevented: !!S.prevented,
+      ascended: !!S.ascended,
+      endangered: !!S.endangered,
+      speed: S.speed,
+      paused: !!S.paused,
+      pauseBy: S.pauseBy,
+      family: familyOf(),
+      difficulty: Object.assign({}, DIFF_MODS),
+    };
+  },
+  getActiveClade() {
+    const def = (window.MESO_CLADES && typeof window.MESO_CLADES.get === 'function')
+      ? window.MESO_CLADES.get(S.clade) : ACTIVE_CLADE_DEF;
+    return {
+      id: S.clade,
+      def: def || null,
+      seedTier: SEED_TIER,
+      seedNodes: SEED_NODES.slice(),
+      seedDiet: SEED_DIET,
+    };
+  },
+  getSavePayload() {
+    return packSave();
+  },
+  exportSaveJson(slot) {
+    if (slot == null) {
+      if (S.phase !== 'play' || !S.regions.length) return null;
+      return JSON.stringify(packSave());
+    }
+    const raw = storeReadSlot(+slot || 1);
+    return typeof raw === 'string' && raw.length ? raw : null;
+  },
+  importSaveJson(slot, jsonStr) {
+    const i = +slot || 1;
+    let d = null;
+    try {
+      d = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+    } catch (e) {
+      return { ok: false, error: 'invalid_json' };
+    }
+    if (!d || typeof d !== 'object' || d.v !== SAVE_V) {
+      return { ok: false, error: 'unsupported_version' };
+    }
+    if (!Array.isArray(d.regs) || !d.regs.length) {
+      return { ok: false, error: 'empty_regions' };
+    }
+    const cid = d.clade || 'thero';
+    if (cid !== 'thero' && !(window.MESO_CLADES && window.MESO_CLADES.has(cid))) {
+      return { ok: false, error: 'unknown_clade' };
+    }
+    if (d.fp !== saveFp(cid)) {
+      return { ok: false, error: 'fingerprint_mismatch' };
+    }
+    try {
+      const str = JSON.stringify(d);
+      storeWriteSlot(i, str);
+      emitBus('save:write', {
+        slot: i, clade: cid, imported: true,
+        ma: maAt(d.t), t: d.t, regions: d.regs.length, size: str.length
+      });
+      return { ok: true, slot: i, clade: cid, ma: maAt(d.t), regions: d.regs.length };
+    } catch (e) {
+      return { ok: false, error: (e && e.message) ? String(e.message) : 'write_failed' };
+    }
+  },
+  registerI18n(adapter) {
+    i18nAdapter = adapter || null;
+    emitBus('i18n:register', { adapter: i18nAdapter });
+    return i18nAdapter;
+  },
+  getI18n() {
+    return i18nAdapter;
+  },
+  t(key, fallback, params) {
+    if (i18nAdapter && typeof i18nAdapter.t === 'function') {
+      try {
+        const res = i18nAdapter.t(key, fallback, params);
+        if (res != null) return res;
+      } catch (_) {}
+    }
+    return fallback !== undefined ? fallback : key;
+  },
+  setDifficultyModifiers(mods) {
+    if (mods == null) {
+      DIFF_MODS.epRateMul = 1;
+      DIFF_MODS.crisisSeverityMul = 1;
+      DIFF_MODS.mvpMul = 1;
+    } else if (typeof mods === 'object') {
+      if (typeof mods.epRateMul === 'number' && isFinite(mods.epRateMul)) {
+        DIFF_MODS.epRateMul = clamp(mods.epRateMul, 0.05, 10);
+      }
+      if (typeof mods.crisisSeverityMul === 'number' && isFinite(mods.crisisSeverityMul)) {
+        DIFF_MODS.crisisSeverityMul = clamp(mods.crisisSeverityMul, 0, 5);
+      }
+      if (typeof mods.mvpMul === 'number' && isFinite(mods.mvpMul)) {
+        DIFF_MODS.mvpMul = clamp(mods.mvpMul, 0, 5);
+      }
+    }
+    const snap = Object.assign({}, DIFF_MODS);
+    emitBus('difficulty:change', snap);
+    return snap;
+  },
+  getDifficultyModifiers() {
+    return Object.assign({}, DIFF_MODS);
+  },
+  registerAudioDirector(director) {
+    audioDirector = director || null;
+    if (audioDirector && typeof audioDirector.attach === 'function') {
+      try {
+        audioDirector.attach({
+          music: MusicPlayer, sfx: AudioFX, bus: window.MESO_BUS, api: window.MESO_API
+        });
+      } catch (e) { console.error('[MESO_AUDIO_DIRECTOR] attach', e); }
+    }
+    return audioDirector;
+  },
+  getAudio() {
+    return { music: MusicPlayer, sfx: AudioFX };
+  },
+  registerExtraEvPics(map) {
+    if (!map || typeof map !== 'object') return EV_PIC;
+    for (const k of Object.keys(map)) {
+      if (map[k]) EV_PIC[k] = map[k];
+    }
+    return EV_PIC;
+  },
+  registerExtraNodeBgs(ids) {
+    if (Array.isArray(ids)) {
+      for (const id of ids) {
+        if (typeof id === 'string' && id) NODE_BG[id] = 'n_' + id;
+      }
+    } else if (ids && typeof ids === 'object') {
+      for (const k of Object.keys(ids)) {
+        if (ids[k]) NODE_BG[k] = ids[k];
+      }
+    }
+    if (evoOpen) { try { renderTree(); } catch (_) {} }
+    return NODE_BG;
+  },
+  registerStorageAdapter(adapter) {
+    storageAdapter = adapter || null;
+    emitBus('storage:register', { adapter: storageAdapter });
+    try {
+      const btn = $('#mnLoad');
+      if (btn) {
+        const n = saveSlots().filter(x => x && !x.bad).length;
+        btn.title = n ? ('有 ' + n + ' 个存档') : '还没有存档';
+      }
+    } catch (_) {}
+    return storageAdapter;
+  },
+  getTree() {
+    return { nodes: TREE.nodes.slice(), byId: NODES, ladder: LADDER.slice(), ladderAx: LADDER_AX.slice(), tierOf: TIER_OF };
+  },
+  getEvents() {
+    return { segs: EV.segs.slice(), kill: EV.kill.slice(), rand: EV.rand.slice(), civ: CIV_EV.slice() };
+  },
+  getSaveMeta: saveMeta,
+  getSaveSlots: saveSlots,
+  writeSlot: writeSave,
+  loadSlot: loadSave,
+  toast,
+  holdFor,
+  releaseFrom,
+  refreshMenu() {
+    if (typeof _refreshMenuDeck === 'function') _refreshMenuDeck();
+  },
+};
+
 boot().catch(e => {
   console.error(e);
   document.body.insertAdjacentHTML('beforeend',
@@ -11968,10 +12612,19 @@ window.__jump = ma => {
   // 和 advance() 里换帧走同一条路：几何是异步的，不先要几何就会画出"只有海"的一帧
   // （调试时踩过：跳到 206 Ma 一片空白，误以为是渲染坏了）。
   if (fi !== S.fi) {
+    const prevFi = S.fi;
     S.fi = fi;
     ensureGeo(fi).then(() => { paintBase(); requestDraw(); }).catch(() => {});
     settleFrame(fi);
     prefetchLand(fi);
+    callDirector('onEra', {
+      fi, prevFi, ma: S.ma, period: periodName(S.ma), epoch: epochName(S.ma),
+      civEra: civEra(), inCrisis: !!S.crisis
+    });
+    emitBus('frame:advance', {
+      fi, prevFi, ma: S.ma, t: S.t, period: periodName(S.ma), epoch: epochName(S.ma),
+      clade: S.clade, regions: S.regions.length, totalN: totalN(), ep: S.ep, fracHeld: fracHeld()
+    });
   }
   paintHUD(); requestDraw();
 };

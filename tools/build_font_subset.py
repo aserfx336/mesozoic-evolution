@@ -27,11 +27,26 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, 'game', 'index.html')
-SRC = [os.path.join(ROOT, 'game', 'game.js')] + [
-    os.path.join(ROOT, 'game', 'data', f)
-    for f in sorted(os.listdir(os.path.join(ROOT, 'game', 'data')))
-    if f.endswith('.js')
-]
+
+
+def collect_sources():
+    out = [os.path.join(ROOT, 'game', 'game.js')]
+    for rel in (
+        os.path.join('game', 'data'),
+        os.path.join('game', 'core'),
+        os.path.join('game', 'modules'),
+        os.path.join('game', 'data', 'clades'),
+    ):
+        d = os.path.join(ROOT, rel)
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.js'):
+                out.append(os.path.join(d, f))
+    return out
+
+
+SRC = collect_sources()
 
 # 界面会用到、但文案统计里不一定出现的基础字符
 EXTRA = ''.join(chr(c) for c in range(0x20, 0x7F))

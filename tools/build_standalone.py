@@ -82,11 +82,66 @@ def main():
     ), 1)
     assert '__B64[name]' in game, '单文件注入失败'
 
-    # 4) 换掉四个 <script src>
-    html = re.sub(r'<script src="data/[a-z]+\.js"></script>\s*', '', html)
-    html = html.replace('<script src="game.js"></script>',
-                        '<script>' + data_js + '</script>\n<script>' + maps_js +
-                        '</script>\n\n<script>' + game + '</script>')
+    # 4) 自动内联 <link rel="stylesheet" href="modules/*.css"> 到 <head>
+    css_re = re.compile(
+        r'<link\s+[^>]*rel=["\']stylesheet["\'][^>]*href=["\'](modules/[^"\']+\.css)["\'][^>]*/?>'
+        r'|<link\s+[^>]*href=["\'](modules/[^"\']+\.css)["\'][^>]*rel=["\']stylesheet["\'][^>]*/?>',
+        re.I,
+    )
+    inlined_css = []
+
+    def _inline_css(m):
+        rel = m.group(1) or m.group(2)
+        p = os.path.join(PLAY, *rel.split('/'))
+        assert os.path.exists(p), '缺少样式文件 %s' % rel
+        inlined_css.append(rel)
+        return '<style>\n' + read(p).strip() + '\n</style>'
+
+    html = css_re.sub(_inline_css, html)
+    if inlined_css:
+        print('  内联模块样式 %d 个：%s' % (len(inlined_css), '、'.join(inlined_css)))
+
+    # 5) 换掉 data/*.js、core/*.js、data/clades/*.js、modules/*.js 与 game.js
+    game_tag = '<script src="game.js"></script>'
+    assert html.count(game_tag) == 1, 'game.js 注入点不唯一，单文件会打坏'
+    before, after = html.split(game_tag, 1)
+
+    before = re.sub(r'<script src="data/[a-z]+\.js"></script>\s*', '', before)
+
+    mod_re = re.compile(r'<script src="((?:core|modules|data/clades)/[^"]+\.js)"></script>\s*')
+    pre_mods = []
+    post_mods = []
+
+    def _collect_pre_mod(m):
+        rel = m.group(1)
+        p = os.path.join(PLAY, *rel.split('/'))
+        assert os.path.exists(p), '缺少模块脚本 %s' % rel
+        pre_mods.append((rel, read(p).strip()))
+        return ''
+
+    def _inline_post_mod(m):
+        rel = m.group(1)
+        p = os.path.join(PLAY, *rel.split('/'))
+        assert os.path.exists(p), '缺少模块脚本 %s' % rel
+        post_mods.append(rel)
+        return '<script>\n' + read(p).strip() + '\n</script>\n'
+
+    before = mod_re.sub(_collect_pre_mod, before)
+    after = mod_re.sub(_inline_post_mod, after)
+
+    pre_tags = ''.join('<script>\n' + src + '\n</script>\n' for _, src in pre_mods)
+    if pre_mods or post_mods:
+        names = [rel for rel, _ in pre_mods] + post_mods
+        print('  内联模块脚本 %d 个：%s' % (len(names), '、'.join(names)))
+
+    html = (
+        before
+        + '<script>' + data_js + '</script>\n'
+        + '<script>' + maps_js + '</script>\n'
+        + pre_tags
+        + '\n<script>' + game + '</script>'
+        + after
+    )
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as fh:
