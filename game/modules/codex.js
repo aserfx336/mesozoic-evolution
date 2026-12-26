@@ -12,7 +12,10 @@
   var CLADE_NAMES = {
     thero: '兽脚亚目',
     ornith: '鸟臀目',
-    sauro: '蜥脚形类'
+    sauro: '蜥脚形类',
+    pseudo: '假鳄类',
+    ptero: '翼龙目',
+    mammal: '哺乳形类'
   };
 
   var ENDING_CATALOG = [

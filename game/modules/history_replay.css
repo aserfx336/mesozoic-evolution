@@ -230,9 +230,33 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 210px;
+  max-height: 176px;
   overflow-y: auto;
-  padding-right: 3px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 230, 190, 0.32) rgba(6, 16, 19, 0.5);
+}
+
+.meso-hr-diff-list::-webkit-scrollbar,
+.sheet.endgame::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.meso-hr-diff-list::-webkit-scrollbar-track,
+.sheet.endgame::-webkit-scrollbar-track {
+  background: rgba(5, 13, 16, 0.65);
+}
+
+.meso-hr-diff-list::-webkit-scrollbar-thumb,
+.sheet.endgame::-webkit-scrollbar-thumb {
+  background: rgba(120, 230, 190, 0.28);
+  border-radius: 3px;
+}
+
+.meso-hr-diff-list::-webkit-scrollbar-thumb:hover,
+.sheet.endgame::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 230, 190, 0.48);
 }
 
 .meso-hr-diff-item {

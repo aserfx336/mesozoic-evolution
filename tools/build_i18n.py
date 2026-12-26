@@ -29,6 +29,19 @@ NODES_PATH = os.path.join(ROOT, 'data', 'nodes_v103.json')
 OUT_PATH = os.path.join(ROOT, 'game', 'data', 'i18n_data.js')
 
 REQUIRED_CRISES = ('ete', 'toae', 'jkle', 'oae2', 'kpg')
+REQUIRED_CLADES = ('thero', 'ornith', 'sauro', 'pseudo', 'ptero', 'mammal')
+REQUIRED_GENE_SLOTS = ('metabolism', 'dispersal', 'mutation', 'resistance', 'survival')
+REQUIRED_GENES = (
+    'burst_rad', 'steady_cat', 'ash_ember',
+    'land_pioneer', 'island_raft', 'refuge_path',
+    'pheno_plast', 'atavism_refund', 'tier_leap',
+    'arid_tol', 'polar_warm', 'extremophile',
+    'clade_split', 'dormant_buffer', 'shock_damp',
+)
+REQUIRED_SCENARIOS = (
+    'standard', 'carnian_flood', 'archipelago',
+    'angiosperm_rev', 'snowball_earth', 'no_impact',
+)
 FORBIDDEN_CHAR = '\u00b7'
 PLACEHOLDER_RE = re.compile(r'\{([a-zA-Z0-9_]+)\}')
 
@@ -123,6 +136,52 @@ def validate_locales(zh_data, en_data, nodes_data):
                 errors.append('%s: missing/empty crises["%s"].title' % (loc_name, cid))
             if not isinstance(entry.get('summary'), str) or not entry['summary'].strip():
                 errors.append('%s: missing/empty crises["%s"].summary' % (loc_name, cid))
+
+    # Verify all 6 clades, 5 genetic code slots, 15 genes, 6 scenarios, and historyReplay core keys
+    for loc_name, loc_data in (('zh-CN', zh_data), ('en-US', en_data)):
+        clades = loc_data.get('clades', {}) if isinstance(loc_data, dict) else {}
+        for cid in REQUIRED_CLADES:
+            entry = clades.get(cid)
+            if not isinstance(entry, dict):
+                errors.append('%s: missing clade entry "%s"' % (loc_name, cid))
+                continue
+            for field in ('name', 'latin', 'intro', 'reps'):
+                if not isinstance(entry.get(field), str) or not entry[field].strip():
+                    errors.append('%s: missing/empty clades["%s"].%s' % (loc_name, cid, field))
+
+        genes = loc_data.get('genes', {}) if isinstance(loc_data, dict) else {}
+        slots = genes.get('slot', {}) if isinstance(genes, dict) else {}
+        for sid in REQUIRED_GENE_SLOTS:
+            entry = slots.get(sid)
+            if not isinstance(entry, dict):
+                errors.append('%s: missing genes.slot["%s"]' % (loc_name, sid))
+                continue
+            for field in ('name', 'role', 'desc'):
+                if not isinstance(entry.get(field), str) or not entry[field].strip():
+                    errors.append('%s: missing/empty genes.slot["%s"].%s' % (loc_name, sid, field))
+        for gid in REQUIRED_GENES:
+            entry = genes.get(gid)
+            if not isinstance(entry, dict):
+                errors.append('%s: missing genes["%s"]' % (loc_name, gid))
+                continue
+            for field in ('name', 'desc', 'unlockHint'):
+                if not isinstance(entry.get(field), str) or not entry[field].strip():
+                    errors.append('%s: missing/empty genes["%s"].%s' % (loc_name, gid, field))
+
+        scens = loc_data.get('scenarios', {}) if isinstance(loc_data, dict) else {}
+        for scid in REQUIRED_SCENARIOS:
+            entry = scens.get(scid)
+            if not isinstance(entry, dict):
+                errors.append('%s: missing scenarios["%s"]' % (loc_name, scid))
+                continue
+            for field in ('name', 'subtitle', 'difficultyTag', 'summary'):
+                if not isinstance(entry.get(field), str) or not entry[field].strip():
+                    errors.append('%s: missing/empty scenarios["%s"].%s' % (loc_name, scid, field))
+
+        hr = loc_data.get('historyReplay', {}) if isinstance(loc_data, dict) else {}
+        for field in ('diffHeadline', 'diffSummary', 'secDiff', 'secReplay', 'btnPlay', 'btnPause'):
+            if not isinstance(hr.get(field), str) or not hr[field].strip():
+                errors.append('%s: missing/empty historyReplay.%s' % (loc_name, field))
 
     stats = {
         'zh_keys': len(zh_keys),

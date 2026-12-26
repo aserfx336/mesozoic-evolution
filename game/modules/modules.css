@@ -707,8 +707,10 @@
     gap: 5px;
   }
 
-  body.view-dino:has(#intro[style*="display: flex"]) .meso-mod-dock {
-    top: 64px;
+  body.view-dino:has(#intro[style*="display: flex"]) .meso-mod-dock,
+  body.view-prep:has(#intro[style*="display: flex"]) .meso-mod-dock,
+  body.view-scen:has(#intro[style*="display: flex"]) .meso-mod-dock {
+    top: 60px;
   }
 
   .meso-mod-dock-btn {

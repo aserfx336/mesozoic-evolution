@@ -108,7 +108,7 @@ def main():
 
     before = re.sub(r'<script src="data/[a-z]+\.js"></script>\s*', '', before)
 
-    mod_re = re.compile(r'<script src="((?:core|modules|data/clades)/[^"]+\.js|data/i18n_data\.js)"></script>\s*')
+    mod_re = re.compile(r'<script src="((?:core|modules|data/clades)/[^"]+\.js|data/(?:i18n_data|scenarios_data)\.js)"></script>\s*')
     pre_mods = []
     post_mods = []
 
@@ -142,6 +142,11 @@ def main():
         + '\n<script>' + game + '</script>'
         + after
     )
+
+    leftover_scripts = re.findall(r'<script\s+[^>]*src=["\']([^"\']+)["\']', html, re.I)
+    assert not leftover_scripts, '单文件仍残留未内联脚本：%s' % leftover_scripts
+    leftover_css = re.findall(r'<link\s+[^>]*rel=["\']stylesheet["\'][^>]*href=["\']([^"\']+)["\']', html, re.I)
+    assert not leftover_css, '单文件仍残留未内联样式：%s' % leftover_css
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as fh:
