@@ -7,6 +7,8 @@
   "menu": {
     "title": "Mesozoic Evolution",
     "chooseClade": "Choose a Clade",
+    "prepTitle": "Genetic Code Loadout",
+    "scenarios": "Challenge Scenarios",
     "loadSaveTitle": "Load Save",
     "settingsTitle": "Settings",
     "start": "Start Game",
@@ -43,6 +45,392 @@
       "latin": "SAUROPODA",
       "intro": "A saurischian clade characterized by extreme neck elongation and highly pneumatic vertebrae. Predominantly quadrupedal giant herbivores dominating high-browsing niches.",
       "reps": "Diplodocus, Brachiosaurus, Mamenchisaurus, Argentinosaurus."
+    },
+    "pseudo": {
+      "name": "Pseudosuchia",
+      "latin": "PSEUDOSUCHIA",
+      "intro": "One of the two main archosaur branches, marked by crurotarsal ankles and dorsal osteoderms. Dominated Late Triassic land and waterways via upright rauisuchians, armored aetosaurs, ambush crocodylomorphs, and flipper-bearing marine thalattosuchians.",
+      "reps": "Postosuchus, Desmatosuchus, Sarcosuchus, Metriorhynchus."
+    },
+    "ptero": {
+      "name": "Pterosauria",
+      "latin": "PTEROSAURIA",
+      "intro": "The first vertebrates to conquer powered flight, stretching an elastic wing membrane from an elongated fourth digit over hollow pneumatic bones. Evolving from 100-gram Triassic gliders into nocturnal anurognathids, filter-feeding ctenochasmatids, oceanic soarers, and 300-kg terrestrial stalkers.",
+      "reps": "Rhamphorhynchus, Anurognathus, Pteranodon, Quetzalcoatlus."
+    },
+    "mammal": {
+      "name": "Mammaliaformes",
+      "latin": "MAMMALIAFORMES",
+      "intro": "The enduring Mesozoic synapsid clade defined by a single lower temporal fenestra, heterodont diphyodont teeth, a muscular diaphragm, and jaw-to-ear ossicle evolution. Thriving across 160 million years in the dinosaurs' shadow through nocturnal, burrowing, gliding, and diverse niches.",
+      "reps": "Morganucodon, Castorocauda, Volaticotherium, Repenomamus, Eomaia."
+    }
+  },
+  "genes": {
+    "ui": {
+      "title": "Ancestral Genetic Code",
+      "switchScenario": "Switch Scenario",
+      "clearAll": "Clear All Genes",
+      "clearSlot": "Leave Slot Empty",
+      "backToClades": "← Back to Clades",
+      "startPick": "Choose Starting Region →",
+      "equipped": "Equipped",
+      "clickEquip": "Click to Equip",
+      "locked": "Locked",
+      "difficulty": "Ecological Difficulty",
+      "activeModifiers": "Active Run Modifiers",
+      "unequipped": "Empty (Click to Equip)",
+      "sandboxActive": "Sandbox Unlock-All Active"
+    },
+    "slot": {
+      "metabolism": {
+        "name": "Metabolism Slot",
+        "role": "EP Economy",
+        "desc": "Modifies starting EP reserves, global EP generation rate, and post-extinction ember refunds."
+      },
+      "dispersal": {
+        "name": "Dispersal Slot",
+        "role": "Geographic Migration",
+        "desc": "Alters cross-region expansion costs, landbridge range, small-body overseas rafting, and crisis refuge flow."
+      },
+      "mutation": {
+        "name": "Mutation Slot",
+        "role": "Evolution Tree Rules",
+        "desc": "Boosts natural beneficial mutations, enables node-swap or downsizing EP refunds, or widens mass tier jumps."
+      },
+      "resistance": {
+        "name": "Resistance Slot",
+        "role": "Climate Specialization",
+        "desc": "Reduces desert aridity penalties, extends polar cold tolerance, or raises the global habitat fitness floor."
+      },
+      "survival": {
+        "name": "Survival Slot",
+        "role": "Lineages & Resilience",
+        "desc": "Accelerates adaptive cladogenesis, lowers minimum viable population thresholds, or dampens direct crisis shock."
+      }
+    },
+    "burst_rad": {
+      "name": "Burst Radiation",
+      "desc": "Begin the run with +18 bonus EP to claim early key traits, while reducing global EP generation rate by 8%.",
+      "unlockHint": "Unlocked by default"
+    },
+    "steady_cat": {
+      "name": "Steady Catalysis",
+      "desc": "Increases global EP generation rate to 1.12x throughout the run, steadily fueling late-game traits and civilization paths.",
+      "unlockHint": "Complete 1 run or unlock 2 achievements"
+    },
+    "ash_ember": {
+      "name": "Ash & Ember",
+      "desc": "Grants +12 bonus EP each time you survive a mass extinction crisis, and refunds half on non-fatal local extirpations.",
+      "unlockHint": "Survive any 1 mass extinction crisis"
+    },
+    "land_pioneer": {
+      "name": "Landbridge Pioneer",
+      "desc": "Reduces cross-region expansion EP cost to 0.75x and extends maximum terrestrial dispersal distance to 1.35x.",
+      "unlockHint": "Unlocked by default"
+    },
+    "island_raft": {
+      "name": "Island Rafting",
+      "desc": "Allows species up to 25 kg to cross open seas on drifting logs and currents to colonize isolated islands and new continents.",
+      "unlockHint": "Complete 1 run or unlock 3 achievements"
+    },
+    "refuge_path": {
+      "name": "Refuge Pathfinding",
+      "desc": "Reduces expansion EP cost during mass extinctions to 0.55x and doubles natural dispersal flow into refugia.",
+      "unlockHint": "Survive 2 mass extinction crises in total"
+    },
+    "pheno_plast": {
+      "name": "Phenotypic Plasticity",
+      "desc": "Increases natural positive mutation probability to 1.50x and raises the per-run natural mutation cap.",
+      "unlockHint": "Unlocked by default"
+    },
+    "atavism_refund": {
+      "name": "Atavism Refund",
+      "desc": "Refunds 50% of spent EP when replacing exclusive traits or downsizing body mass tiers for emergency crisis survival.",
+      "unlockHint": "Complete 1 run or unlock 4 achievements"
+    },
+    "tier_leap": {
+      "name": "Mass Tier Leap",
+      "desc": "Allows jumping up to 2 body mass tiers per step and reduces EP costs of all mass tier nodes to 0.85x.",
+      "unlockHint": "Reach 500 kg body mass in a run or unlock 5 achievements"
+    },
+    "arid_tol": {
+      "name": "Arid Tolerance",
+      "desc": "Reduces vegetation aridity penalties in deserts and subtropical rain shadows by 25%, stabilizing dryland populations.",
+      "unlockHint": "Unlocked by default"
+    },
+    "polar_warm": {
+      "name": "Polar Thermostasis",
+      "desc": "Extends the cold-end thermal comfort tolerance by 3.0 C, boosting survival in polar winters and Snowball Earth.",
+      "unlockHint": "Unlock 2 evolution achievements"
+    },
+    "extremophile": {
+      "name": "Extremophile",
+      "desc": "Raises all non-zero habitat and thermal fitness floors by +0.10, dramatically reducing ecological dead zones.",
+      "unlockHint": "Survive 3 mass extinction crises in total"
+    },
+    "clade_split": {
+      "name": "Adaptive Cladogenesis",
+      "desc": "Shortens lineage divergence cooldown to 0.70x and grants +3% EP rate per surviving cousin branch (up to 5).",
+      "unlockHint": "Unlocked by default"
+    },
+    "dormant_buffer": {
+      "name": "Dormant Buffer",
+      "desc": "Lowers regional and global minimum viable population thresholds to 0.60x, giving endangered lineages breathing room.",
+      "unlockHint": "Unlock 3 evolution achievements"
+    },
+    "shock_damp": {
+      "name": "Crisis Shock Damper",
+      "desc": "Reduces direct environmental shock from volcanic ash, toxins, UV radiation, and wildfires by 15% (0.85x).",
+      "unlockHint": "Survive the K-Pg extinction or unlock 5 achievements"
+    }
+  },
+  "scenarios": {
+    "pickerTitle": "Select Evolutionary Scenario & World Rules",
+    "pickerSub": "Choose the standard campaign or 5 official high-replay rule variants before picking your clade and 5-slot Genetic Code.",
+    "backToMenu": "← Back to Main Menu",
+    "selectAndContinue": "Select Scenario & Continue →",
+    "selectedAndContinue": "Selected / Click to Choose Clade →",
+    "footHint": "Click any scenario card to activate it and proceed to the clade matrix",
+    "standard": {
+      "name": "Standard Mesozoic",
+      "subtitle": "228-66 Ma Full Epic Evolution",
+      "difficultyTag": "Standard",
+      "summary": "Experience the full 162 million years of Triassic, Jurassic, and Cretaceous continental drift, competition, and 5 mass extinctions with any Genetic Code loadout."
+    },
+    "carnian_flood": {
+      "name": "Carnian Pluvial Deluge",
+      "subtitle": "Megamonsoon & Wetland Plagues",
+      "difficultyTag": "Challenge",
+      "summary": "Millions of years of megamonsoons reshape continental hydrology: expanded rainforests and wetlands fuel EP gains while unleashing fierce disease pressure and heavier geological crises."
+    },
+    "archipelago": {
+      "name": "Archipelago Dwarfs & Giants",
+      "subtitle": "High-Sea-Level Island Rule",
+      "difficultyTag": "Hard",
+      "summary": "Extreme sea levels fragment Pangaea into island chains. Sea barriers intensify, megafauna over 500 kg face insular carrying-capacity penalties, and small taxa under 25 kg flourish."
+    },
+    "angiosperm_rev": {
+      "name": "Angiosperm Dental Revolution",
+      "subtitle": "Early Cretaceous Flora Turnover",
+      "difficultyTag": "Challenge",
+      "summary": "From 125 Ma onward, flowering plants sweep the globe and displace archaic gymnosperms. Herbivores must evolve advanced dental batteries or broad diets or suffer steep foraging losses."
+    },
+    "snowball_earth": {
+      "name": "Snowball Mesozoic",
+      "subtitle": "Premature Super-Icehouse World",
+      "difficultyTag": "Extreme",
+      "summary": "Volcanic aerosols and dimmed solar flux slash global temperatures by 6 C across the entire Mesozoic. Expanding high-latitude ice sheets reward insulated, endothermic, cold-hardy lineages."
+    },
+    "no_impact": {
+      "name": "No-Impact Parallel Cretaceous",
+      "subtitle": "The Chicxulub Near-Miss",
+      "difficultyTag": "Variant",
+      "summary": "The 10-km asteroid misses Earth in deep space. Without the K-Pg reset, Mesozoic clades clash under stricter minimum viable population floors for pure ecological dominance and civilization."
+    }
+  },
+  "historyReplay": {
+    "diffHeadline": "You Rewrote {n} Chapters of Earth History",
+    "diffSummary": "{major} Major Rewrites / {notable} Notable Divergences",
+    "diffEmptyShort": "Evolutionary trajectory remained close to the fossil baseline",
+    "diffEmptyBody": "This run stayed close to the real fossil baseline. Try surviving longer, altering body-size strategies, or crossing into the Cenozoic.",
+    "diffTitlePre": "You Rewrote",
+    "diffTitlePost": "Chapters of Earth History",
+    "secDiff": "Paleontological Counterfactuals",
+    "secReplay": "Paleogeographic Territory Timelapse (228 → 66 Ma)",
+    "btnPlay": "▶ Play",
+    "btnPause": "❚❚ Pause",
+    "lblMa": "Age",
+    "lblRegs": "Regions",
+    "lblPop": "Population",
+    "lblForm": "Taxon & Form",
+    "legPop": "Population (log10 N)",
+    "legReg": "Occupied Regions",
+    "legCris": "Mass Extinction",
+    "peakLbl": "Peak {pop} / {regs} Regions",
+    "tab": {
+      "all": "Full Report",
+      "diff": "History Diff",
+      "replay": "Map Replay"
+    },
+    "tag": {
+      "major": "Major Rewrite",
+      "notable": "Notable Shift"
+    },
+    "rank": {
+      "0": "Fallen Lineage",
+      "1": "Fossil Fragment",
+      "2": "Stratigraphic Trace",
+      "3": "Era Survivor",
+      "4": "Evolutionary Apex",
+      "5": "Epoch Rewriter"
+    },
+    "pillar": {
+      "survival": "Survival Span",
+      "territory": "Territory",
+      "mastery": "History Impact",
+      "excellence": "Crisis Feats"
+    },
+    "rules": {
+      "theroAvianKpg": {
+        "hl": "Parallel Feathered Theropods Claim Cenozoic Skies",
+        "det": "In real history only crown birds survived 66 Ma; your {fam} ({mass}) carried an independent flying lineage across {regs} regions into the Cenozoic."
+      },
+      "theroKpg": {
+        "hl": "Non-Avian Theropods Cross K-Pg Into the Cenozoic",
+        "det": "Real-world end-Cretaceous extinction wiped out all non-avian theropods; your {fam} persisted past 66 Ma at {mass}, extending the dinosaur dynasty."
+      },
+      "ornithKpg": {
+        "hl": "Ornithischian Dinosaurs Escape End-Cretaceous Extinction",
+        "det": "Ceratopsians, hadrosaurs, and ankylosaurs all vanished at 66 Ma in real history; your {fam} crossed the boundary holding {regs} regions."
+      },
+      "sauroKpg": {
+        "hl": "Sauropod Giants Endure Beyond 66 Ma",
+        "det": "The last real titanosaurs ended at the K-Pg boundary; your {fam} (final mass {mass}) survived into the Paleogene."
+      },
+      "dinoMegaKpg": {
+        "hl": "Ton-Class Dinosaurs Defy the K-Pg Size Filter",
+        "det": "Virtually no terrestrial tetrapod over 25 kg survived the real K-Pg impact; your {fam} endured at {mass} past 66 Ma."
+      },
+      "dinoMegaCold": {
+        "hl": "Giant Dinosaurs Weather Extreme Icehouse Cooling",
+        "det": "Peaking at {mass}, your {fam} crossed polar winters or extreme cooling, overturning the greenhouse-only paradigm for giant archosaurs."
+      },
+      "sauroDwarf": {
+        "hl": "Insular Dwarfism Reverses the Sauropod Giant Fate",
+        "det": "Unlike real insular dwarfs Europasaurus and Magyarosaurus, your sauropod lineage downsized to {mass} and turned low-energy miniaturization into survival."
+      },
+      "ornithStego": {
+        "hl": "Stegosaur Armor Lineage Outlasts Early Cretaceous Decline (+{myr} Myr)",
+        "det": "Real stegosaurs faded around 125 Ma; your plated ornithischians endured until {ma} Ma, extending their reign by {myr} million years."
+      },
+      "ornithHerb": {
+        "hl": "Armored & Dental-Battery Ornithischians Rule Cretaceous Forests",
+        "det": "{fam} held {regs} regions by {ma} Ma with advanced chewing batteries or heavy dermal armor, reshaping terrestrial herbivory."
+      },
+      "pseudoAeto": {
+        "hl": "Aetosaurs Survive the End-Triassic Extinction (+{myr} Myr)",
+        "det": "Real armored herbivorous aetosaurs vanished at 201.4 Ma; your {fam} survived the volcanic winter until {ma} Ma (+{myr} Myr)."
+      },
+      "pseudoRaui": {
+        "hl": "Rauisuchian Apex Predators Cross the 201 Ma Boundary (+{myr} Myr)",
+        "det": "Real rauisuchians died out at the End-Triassic before dinosaurs claimed land dominance; your {fam} persisted past CAMP volcanism to {ma} Ma."
+      },
+      "pseudoPhyto": {
+        "hl": "Phytosaur Lineage Survives Beyond the Triassic Boundary (+{myr} Myr)",
+        "det": "Real phytosaurs ended at 201 Ma; your {fam} endured until {ma} Ma as major riparian apex predators."
+      },
+      "pseudoEte": {
+        "hl": "Pseudosuchians Defy End-Triassic Purge (+{myr} Myr)",
+        "det": "The 201.4 Ma extinction eliminated most terrestrial pseudosuchians; your {fam} thrived beyond the crisis to {ma} Ma."
+      },
+      "pseudoMarine": {
+        "hl": "Marine Thalattosuchians Break the 130 Ma Extinction Deadline (+{myr} Myr)",
+        "det": "Real marine crocs vanished around 130 Ma in the Early Cretaceous; your pelagic pseudosuchians endured until {ma} Ma (+{myr} Myr)."
+      },
+      "pseudoSupremacy": {
+        "hl": "Crocodylomorph Archosaurs Hold Continental Scale Territory",
+        "det": "Rather than retreating to tropical riverbanks like modern crocs, your pseudosuchians reached a peak of {peak} regions alongside Cretaceous dinosaurs."
+      },
+      "pteroKpg": {
+        "hl": "Pterosaurs Survive K-Pg Into the Cenozoic",
+        "det": "Every real pterosaur family perished at 66 Ma; your {fam} (final mass {mass}) weathered impact winter to keep membranous wings aloft."
+      },
+      "pteroMega": {
+        "hl": "Giant Pterosaurs Claim Dual Soaring & Terrestrial Stalking Niches",
+        "det": "Reaching {mass}, your {fam} dominated both transoceanic soaring and quadrupedal terrestrial stalking over smaller vertebrates."
+      },
+      "pteroAvian": {
+        "hl": "Small Pterosaurs Resist Cretaceous Avian Displacement",
+        "det": "Late Cretaceous birds displaced nearly all real pterosaurs under 20 kg; your {fam} still held aerial niches at {ma} Ma at {mass}."
+      },
+      "mammalMega": {
+        "hl": "Mammaliaforms Achieve Early Mesozoic Gigantism",
+        "det": "The largest real Mesozoic mammal Repenomamus barely exceeded 10 kg; your {fam} reached {mass} by {ma} Ma, rewriting synapsid scaling."
+      },
+      "mammalRepeno": {
+        "hl": "Mesozoic Mammals Break the 10-kg Repenomamus Ceiling",
+        "det": "Beneath giant archosaurs, your {fam} surpassed {mass} by {ma} Ma, shattering the shrew-sized Mesozoic mammal stereotype."
+      },
+      "mammalTakeover": {
+        "hl": "Mammaliaforms Seize Cenozoic Continents at the K-Pg Boundary",
+        "det": "After 160 million years beneath archosaurs, your {fam} reached 66 Ma holding {regs} regions ({frac} effective territory), accelerating the Age of Mammals."
+      },
+      "mammalSurvive": {
+        "hl": "Synapsids Complete a 160-Myr Vigil Into the Cenozoic"
+      },
+      "mammalTritylo": {
+        "hl": "Tritylodontid Cynodonts Outlast Early Cretaceous Extinction (+{myr} Myr)",
+        "det": "Real non-mammalian tritylodontids vanished after the Early Cretaceous; your archaic synapsids persisted until {ma} Ma (+{myr} Myr)."
+      },
+      "mammalAnat": {
+        "hl": "Three-Ossicle Hearing & Endothermy Unlock All-Latitude Survival",
+        "det": "{fam} completed the middle-ear and endothermy chain, sustaining resilient populations across multiple geologic periods."
+      },
+      "civAwaken": {
+        "hl": "Sapient Civilization Emerges 66 Million Years Before Humanity",
+        "det": "Your {clade} lineage ({fam}) achieved cumulative culture and settlement with {know} knowledge, rewriting Earth's cognitive timeline."
+      },
+      "civAscend": {
+        "hl": "Mesozoic Ascension Leaves an Endless Coda Among the Stars",
+        "det": "Before the 66 Ma impact arrived, your civilization launched its archival matrices beyond the atmosphere and quietly vanished from the fossil record."
+      },
+      "civPrevent": {
+        "hl": "Deep-Space Interception Diverts the Chicxulub Impactor",
+        "det": "Staged deep-space impactor arrays pushed the 10-km asteroid off Earth's path so the 66 Ma impact never struck the surface."
+      },
+      "civDeflect": {
+        "hl": "Planetary Defense Deflects the Extinction Asteroid",
+        "det": "Through planetary orbital deflection and mutual aid networks, your civilization avoided a direct shelf strike and weathered the aftermath."
+      },
+      "radiation": {
+        "hl": "Multi-Lineage Adaptive Radiation Shapes Mesozoic Biotas ({n} Cousins)",
+        "det": "Evolution did not walk alone: by {ma} Ma, {n} diverged cousin lineages coexisted across regions in a flourishing evolutionary crown."
+      },
+      "polar": {
+        "hl": "Polar & High-Latitude Forest Colonization Expands Thermal Frontiers",
+        "det": "Your species reached high-latitude cold zones or paleo-Antarctica ({places}), sustaining stable populations through polar darkness."
+      },
+      "oceanDispersal": {
+        "hl": "Trans-Oceanic Dispersal Bridges Post-Pangaean Continents",
+        "det": "After Pangaea rifted apart, your species crossed the Tethys or Atlantic barriers to connect {n} major paleocontinents including {list}."
+      },
+      "allCrises": {
+        "hl": "Unbroken Passage Through Every Mesozoic Mass Extinction",
+        "det": "From End-Triassic volcanism and Toarcian anoxia to Late Jurassic cooling and the end-Cretaceous test, this lineage cleared {n} global filters."
+      },
+      "scenSnowWin": {
+        "hl": "Snowball Earth Clear: Legend of the Icehouse Mesozoic"
+      },
+      "scenSnowTry": {
+        "hl": "Carving Cold Refugia Inside a Premature Icehouse World"
+      },
+      "scenSnow": {
+        "det": "Real Mesozoic Earth was a warm greenhouse; this run endured severe global cooling until {ma} Ma, redefining cold survival limits."
+      },
+      "scenNoImpact": {
+        "hl": "No-Impact Parallel Timeline: Unbroken Cretaceous Dynasty",
+        "det": "In a parallel Cretaceous spared from Chicxulub, your {fam} reached 66 Ma holding {frac} effective global territory."
+      },
+      "scenPluvial": {
+        "hl": "Carnian Pluvial Deluge Reshapes Early Humid Succession",
+        "det": "Amid millions of years of megamonsoons and expanding wetlands, your lineage seized the humid window and endured to {ma} Ma."
+      },
+      "scenIsland": {
+        "hl": "Archipelago World: Insular Isolation Reshapes Body Scale",
+        "det": "High seas fractured the continents into islands; your {fam} (final mass {mass}) forged a distinct path under island-rule pressures."
+      },
+      "scenAngio": {
+        "hl": "Dietary Breakthrough Across the Angiosperm Revolution",
+        "det": "As ancient gymnosperms retreated before flowering plants, your lineage adapted its feeding apparatus and persisted to {ma} Ma."
+      },
+      "scenOther": {
+        "hl": "Challenge Scenario Rewrites the Mesozoic Trajectory",
+        "det": "Under the custom rules of '{scen}', your {fam} weathered crises and reached {ma} Ma."
+      },
+      "earlyAnomaly": {
+        "hl": "{myr} Myr of Atypical Fossil Record Etched Into Strata",
+        "det": "Though cut short before 66 Ma, {fam} cleared {surv} crisis filters and peaked at {peak} regions, leaving a unique stratigraphic divergence."
+      }
     }
   },
   "hud": {
@@ -436,6 +824,7 @@
     "deflected": "After the Aftermath",
     "civ": "A Spark of Civilization...?",
     "survivedKpg": "Survived the K-Pg Extinction",
+    "noKpg": "Parallel Cretaceous Era",
     "reached66Ma": "Reached 66 Ma",
     "extinctKpg": "Fallen Beneath the K-Pg Dust",
     "extinct": "Your Species Went Extinct",
