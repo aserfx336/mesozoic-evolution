@@ -313,12 +313,16 @@ async function openTab(browser, width, height, mobile) {
   });
 
   async function navigate(url) {
-    // Navigate via about:blank first when reloading the exact same URL so
-    // Page.loadEventFired and JS globals are guaranteed to belong to the fresh load.
+    // Navigate to about:blank and await its loadEventFired first when reloading
+    // the exact same URL, so a stale load event cannot resolve the fresh load early.
     const curHref = await session.evalJs('location.href').catch(() => '');
     if (curHref === url) {
+      const blankLoaded = new Promise((resolve) => {
+        session.once('Page.loadEventFired', () => resolve());
+      });
       await session.send('Page.navigate', { url: 'about:blank' });
-      await sleep(100);
+      await Promise.race([blankLoaded, sleep(5000)]);
+      await session.waitFor('location.href === "about:blank"', 5000, 'about:blank reset');
     }
     const loaded = new Promise((resolve) => {
       session.once('Page.loadEventFired', () => resolve());
@@ -326,9 +330,13 @@ async function openTab(browser, width, height, mobile) {
     await session.send('Page.navigate', { url });
     await Promise.race([loaded, sleep(15000)]);
     await session.waitFor(
-      'Boolean(window.MESO_API && window.MESO_CLADES && window.MESO_MODULES && window.MESO_API.getState().phase === "intro")',
+      'document.readyState === "complete" && Boolean(' +
+      'window.MESO_API && window.MESO_CLADES && window.MESO_MODULES && ' +
+      'window.MESO_STORAGE && window.MESO_I18N && window.MESO_ART_MANIFEST && ' +
+      'window.MESO_AUDIO_DIRECTOR && window.MESO_DIFFICULTY && window.MESO_CODEX && ' +
+      'window.MESO_TUTORIAL && window.MESO_API.getState().phase === "intro")',
       20000,
-      'game boot to intro phase'
+      'document complete, all Wave 2 modules loaded, and game booted to intro phase'
     );
     await sleep(200);
   }
