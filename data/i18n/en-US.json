@@ -1,0 +1,914 @@
+{
+  "app": {
+    "title": "Mesozoic Evolution",
+    "subtitle": "MESOZOIC EVOLUTION",
+    "pageTitle": "Mesozoic — 160 Million Years of a Species"
+  },
+  "menu": {
+    "title": "Mesozoic Evolution",
+    "chooseClade": "Choose a Clade",
+    "loadSaveTitle": "Load Save",
+    "settingsTitle": "Settings",
+    "start": "Start Game",
+    "load": "Load Game",
+    "loadTooltip": "Load a local save slot",
+    "settings": "Settings",
+    "music": "Music",
+    "back": "Back",
+    "backArrow": "← Back",
+    "next": "Next",
+    "cladeOpen": "Available",
+    "cladeLocked": "Coming Soon",
+    "cladeIntroLabel": "Overview",
+    "cladeRepsLabel": "Representative Taxa",
+    "pickHint": "Select a golden landmass to begin",
+    "noSavesYet": "No saves yet",
+    "savesCount": "{count} saves available"
+  },
+  "clades": {
+    "thero": {
+      "name": "Theropoda",
+      "latin": "THEROPODA",
+      "intro": "A saurischian clade encompassing all birds and their non-avian dinosaur ancestors. Obligate bipeds, predominantly carnivorous, with diverse omnivorous and herbivorous offshoots.",
+      "reps": "Allosaurus, Tyrannosaurus, Therizinosaurus, Yixianornis."
+    },
+    "ornith": {
+      "name": "Ornithischia",
+      "latin": "ORNITHISCHIA",
+      "intro": "One of the two major dinosaur orders, defined by a tetraradiate bird-hipped pelvis. Varied limb postures and almost exclusively herbivorous.",
+      "reps": "Stegosaurus, Triceratops, Hadrosaurids."
+    },
+    "sauro": {
+      "name": "Sauropoda",
+      "latin": "SAUROPODA",
+      "intro": "A saurischian clade characterized by extreme neck elongation and highly pneumatic vertebrae. Predominantly quadrupedal giant herbivores dominating high-browsing niches.",
+      "reps": "Diplodocus, Brachiosaurus, Mamenchisaurus, Argentinosaurus."
+    }
+  },
+  "hud": {
+    "settingsTooltip": "In-Game Settings",
+    "pauseTooltip": "Pause Simulation (Space)",
+    "speedLabel": "Simulation Speed",
+    "speed4": "4x Speed",
+    "speed2": "2x Speed",
+    "speed1": "1x Speed (Default)",
+    "speed05": "0.5x Speed (Slow)",
+    "newsTooltip": "Run Chronicle (Does Not Pause)",
+    "musicTooltip": "Music & Volume",
+    "timelineTooltip": "Event Timeline",
+    "timelineAria": "Progress to Next Crisis and Active Crisis",
+    "evolve": "Evolve",
+    "backToMap": "Back to Map",
+    "noCrisis": "No Active Crisis",
+    "finalStretch": "Final Stretch",
+    "nextCrisisIn": "{name} in {time}",
+    "crisisLeft": "{name} {time} left",
+    "disasterProgress": "Hazards {cur}/{total}",
+    "ep": "Evolution Points",
+    "knowledge": "Knowledge",
+    "population": "Population"
+  },
+  "fitness": {
+    "thriving": "Thriving",
+    "stable": "Stable",
+    "struggling": "Struggling",
+    "declining": "Declining",
+    "extinct": "Extinct"
+  },
+  "periods": {
+    "triassic": "Triassic",
+    "jurassic": "Jurassic",
+    "cretaceous": "Cretaceous"
+  },
+  "epochs": {
+    "carnian": "Carnian",
+    "norian": "Norian",
+    "rhaetian": "Rhaetian",
+    "earlyJurassic": "Early Jurassic",
+    "middleJurassic": "Middle Jurassic",
+    "lateJurassic": "Late Jurassic",
+    "earlyCretaceous": "Early Cretaceous",
+    "lateCretaceous": "Late Cretaceous"
+  },
+  "biomes": {
+    "tropicalRainforest": "Tropical Rainforest",
+    "tropicalMonsoon": "Tropical Monsoon Forest",
+    "tropicalDry": "Tropical Dry Forest",
+    "evergreenBroadleaf": "Evergreen Broadleaf Forest",
+    "warmTemperateMixed": "Warm Temperate Mixed Forest",
+    "coolTemperateConifer": "Cool Temperate Conifer Forest",
+    "polarConifer": "Polar Conifer Forest",
+    "coldTemperateHumid": "Cold Temperate Humid Forest",
+    "temperateForest": "Temperate Forest",
+    "mediterraneanScrub": "Mediterranean Scrub",
+    "semiAridWoodland": "Semi-Arid Woodland",
+    "savanna": "Savanna",
+    "aridDesert": "Arid Desert",
+    "coldDesert": "Cold Desert",
+    "desert": "Desert"
+  },
+  "diets": {
+    "carn": "Carnivore",
+    "herb": "Herbivore",
+    "herbShort": "Herbivore",
+    "pisc": "Piscivore",
+    "insect": "Insectivore",
+    "omni": "Omnivore",
+    "width": "Dietary Breadth"
+  },
+  "regionCard": {
+    "meanTemp": "Mean Temp",
+    "precip": "Precip",
+    "tempFit": "Thermal Fit",
+    "vegetation": "Vegetation",
+    "refugia": "Refugia",
+    "minPop": "Min Viable Pop",
+    "notHere": "Not Present",
+    "noCompetitors": "No Competitors",
+    "retreat": "Retreat",
+    "expand": "Expand",
+    "fullEcology": "Full Ecology",
+    "toxins": "Toxins",
+    "ash": "Ash & Dust",
+    "uv": "UV",
+    "fire": "Wildfire",
+    "impactOnYou": "Impact on You"
+  },
+  "eco": {
+    "areaAndOwner": "Area & Territory",
+    "climate": "Climate",
+    "environment": "Environment",
+    "glidingTrim": "Gliding Pitch Balance",
+    "disease": "Disease & Parasites",
+    "seasonAndRefugia": "Seasonality & Refugia",
+    "vegetationStructure": "Vegetation Structure",
+    "community": "Ecological Community",
+    "bodyMassSpectrum": "Body-Mass Spectrum",
+    "neighbors": "Adjacent Regions",
+    "lineage": "Tectonic Lineage",
+    "dataSource": "Data Source",
+    "hazardModel": "Hazard Calculation",
+    "mitigation": "Mitigation Factors",
+    "baseArea": "Base Area",
+    "landShare": "of Global Land",
+    "minViable": "Min Viable Pop",
+    "density": "Density",
+    "remnant": "Remnant",
+    "baseTemp": "Base Mean Temp",
+    "annualPrecip": "Annual Precip",
+    "aridityIndex": "Aridity Index",
+    "dryMonths": "Dry Season",
+    "comfortBand": "Thermal Band",
+    "noHazards": "No active environmental hazards in this region.",
+    "carryingCapacity": "Carrying Capacity",
+    "infectionPressure": "Infection Pressure",
+    "resistance": "Resistance",
+    "endemicDisease": "Endemic Load",
+    "riskAvoidance": "Risk Avoidance",
+    "nicheMatch": "Niche Match",
+    "habitatRealization": "Habitat Realization",
+    "predationPressure": "Predation Pressure",
+    "yourPrey": "Your Prey",
+    "competitor": "Competitor",
+    "predator": "Predator",
+    "neutral": "Neutral",
+    "reachable": "Reachable",
+    "occupied": "Occupied",
+    "axisMass": "Body Mass (log)",
+    "axisPop": "Population (log)"
+  },
+  "evo": {
+    "tabOverview": "Species Overview",
+    "tabHead": "Head",
+    "tabTorso": "Torso",
+    "tabLimbs": "Limbs",
+    "tabSurvival": "Survival",
+    "tabCiv": "Civilization",
+    "colHead": "Head",
+    "colTorso": "Torso",
+    "colLimbs": "Limbs",
+    "colSurvival": "Survival",
+    "colCiv": "Civilization",
+    "bodyMass": "Body Mass",
+    "diet": "Diet",
+    "ep": "Evolution Points",
+    "territory": "Territory",
+    "branches": "Lineages",
+    "carryingMultiplier": "Carrying Capacity Multiplier",
+    "buy": "Evolve",
+    "sell": "Devolve",
+    "owned": "Owned",
+    "requires": "Requires",
+    "exclusive": "Exclusive With",
+    "effects": "Effects"
+  },
+  "settings": {
+    "title": "Settings",
+    "resume": "Resume",
+    "save": "Save",
+    "returnHome": "Main Menu",
+    "chooseSlot": "Choose Save Slot",
+    "confirmHomeTitle": "Return to Main Menu?",
+    "stayInGame": "Keep Playing",
+    "saveAndQuit": "Save & Return",
+    "discardAndQuit": "Discard & Return",
+    "overwrite": "Overwrite",
+    "cancel": "Cancel",
+    "closeEsc": "Close (Esc)",
+    "language": "Language",
+    "langZh": "简体中文",
+    "langEn": "English"
+  },
+  "audio": {
+    "title": "Audio",
+    "ost": "OST",
+    "seekTooltip": "Click to seek",
+    "prevTooltip": "Previous Track",
+    "playTooltip": "Play / Pause",
+    "nextTooltip": "Next Track",
+    "modeTooltip": "Playback Mode: Loop All / Shuffle",
+    "modeLoopAll": "Loop All",
+    "modeShuffle": "Shuffle",
+    "modeRepeatOne": "Repeat One",
+    "music": "Music",
+    "musicToggleTooltip": "Music On / Off",
+    "musicVolumeAria": "Music Volume",
+    "sfx": "SFX",
+    "sfxToggleTooltip": "SFX On / Off",
+    "sfxVolumeAria": "SFX Volume",
+    "fps": "FPS",
+    "fpsTooltip": "Performance HUD (step / frame / draw)",
+    "on": "On",
+    "off": "Off"
+  },
+  "news": {
+    "title": "Run Chronicle",
+    "count": "{count} entries"
+  },
+  "save": {
+    "slotLabel": "Save Slot {slot}",
+    "empty": "Empty",
+    "versionMismatch": "Version Mismatch",
+    "slotEmpty": "Save Slot {slot}: Empty",
+    "slotBad": "Save Slot {slot}: Version Mismatch",
+    "slotFilled": "Save Slot {slot}: {ma} Ma, {regions} Regions",
+    "overwriteConfirm": "Overwrite Save Slot {slot}?",
+    "export": "Export Save",
+    "import": "Import Save",
+    "exportSuccess": "Save exported successfully",
+    "importSuccess": "Save imported successfully",
+    "importFailed": "Failed to import save",
+    "checksumFailed": "Save checksum verification failed",
+    "invalidFormat": "Invalid save file format",
+    "corrupted": "Save file is corrupted or modified",
+    "noValidSave": "No valid save available",
+    "saveFailed": "Save failed"
+  },
+  "difficulty": {
+    "title": "Difficulty",
+    "epRate": "EP Gain Rate",
+    "crisisSeverity": "Crisis Severity",
+    "mvpThreshold": "Min Viable Pop Threshold",
+    "presets": {
+      "explore": {
+        "name": "Explore Ecology",
+        "desc": "Faster EP gain with milder extinction pressure and lower population floors, ideal for observing ecosystems and lineages."
+      },
+      "standard": {
+        "name": "Realistic Evolution",
+        "desc": "Default calibrated balance capturing Mesozoic competition, resource limits, and mass extinction filtering."
+      },
+      "extinction": {
+        "name": "Harsh Extinction",
+        "desc": "Slower EP growth, deadlier crises, and stricter minimum viable population thresholds for extreme survival play."
+      },
+      "custom": {
+        "name": "Custom Sandbox",
+        "desc": "Fine-tune EP gain rate, crisis severity, and minimum viable population multipliers freely."
+      }
+    }
+  },
+  "tutorial": {
+    "title": "Onboarding Guide",
+    "skip": "Skip",
+    "next": "Next",
+    "restart": "Restart",
+    "done": "Finish",
+    "stepProgress": "Step {cur} / {total}",
+    "steps": {
+      "pick": {
+        "title": "Select a Golden Landmass",
+        "desc": "Click any highlighted golden landmass on Pangaea to establish your starting habitat."
+      },
+      "inspect": {
+        "title": "Inspect a Region Card",
+        "desc": "Click any map region to inspect its temperature, thermal fit, vegetation cover, and competitor pressure."
+      },
+      "evolve": {
+        "title": "Evolve Your First Trait",
+        "desc": "Open the Evolution tree in the bottom-left and spend EP to unlock your first anatomical or behavioral trait."
+      },
+      "expand": {
+        "title": "Expand to a Neighboring Region",
+        "desc": "Select an adjacent reachable region and click Expand to grow your range and boost EP generation."
+      },
+      "survive": {
+        "title": "Weather Mass Extinctions",
+        "desc": "Adjust simulation speed at the top bar and prepare body mass, refugia, or diet traits before mass extinction windows strike."
+      }
+    }
+  },
+  "codex": {
+    "title": "Evolution Codex",
+    "achievementsTab": "Achievements",
+    "endingsTab": "Endings",
+    "statsTab": "Statistics",
+    "runsCompleted": "Runs Completed",
+    "peakPopulation": "Peak Population",
+    "longestSurvival": "Longest Survival",
+    "maxRegions": "Max Regions Held",
+    "cladesPlayed": "Clades Played",
+    "achievementUnlocked": "Achievement Unlocked",
+    "resetProgress": "Reset Records",
+    "unlocked": "Unlocked",
+    "locked": "Locked",
+    "achievements": {
+      "firstEvolve": {
+        "title": "First Adaptation",
+        "desc": "Unlock your first trait in the evolution tree."
+      },
+      "firstExpand": {
+        "title": "Across the Frontier",
+        "desc": "Successfully expand your species into a new landmass."
+      },
+      "poweredFlight": {
+        "title": "Into the Sky",
+        "desc": "Evolve Powered Flight and conquer Mesozoic skies."
+      },
+      "triassicSurvivor": {
+        "title": "Triassic Survivor",
+        "desc": "Survive the End-Triassic Mass Extinction."
+      },
+      "cretaceousSurvivor": {
+        "title": "Cretaceous Survivor",
+        "desc": "Endure the K-Pg asteroid impact and reach 66 Ma."
+      },
+      "kpgSilence": {
+        "title": "Silence at the Zenith",
+        "desc": "Witness the close of an era during the K-Pg impact."
+      },
+      "starAscension": {
+        "title": "Ascension to the Stars",
+        "desc": "Reach The Endless Coda ending and launch the biocomputational matrices into space."
+      },
+      "ornithShield": {
+        "title": "Shield of Ornithischia",
+        "desc": "Complete a full evolutionary run as Ornithischia."
+      },
+      "titanShadow": {
+        "title": "Shadow of the Titans",
+        "desc": "Complete a full evolutionary run as Sauropoda."
+      },
+      "threeClades": {
+        "title": "Grand Mesozoic Triad",
+        "desc": "Complete at least one run each with Theropoda, Ornithischia, and Sauropoda."
+      }
+    }
+  },
+  "crises": {
+    "ete": {
+      "title": "End-Triassic Mass Extinction",
+      "summary": "Pangaean rifting triggers pulsed Central Atlantic Magmatic Province eruptions, driving greenhouse warming, marine anoxia, and acid rain."
+    },
+    "toae": {
+      "title": "Toarcian Oceanic Anoxic Event",
+      "summary": "Rapid global warming disrupts the carbon cycle, bringing extreme heat, sea-level rise, and toxic metal stress."
+    },
+    "jkle": {
+      "title": "Jurassic-Cretaceous Climate Shift",
+      "summary": "Marked global sea-level fall and cooling reshape continental coastlines and terrestrial vegetation belts."
+    },
+    "oae2": {
+      "title": "Cenomanian-Turonian Extinction",
+      "summary": "Peak Cretaceous CO2 brings super-greenhouse heat, widespread oceanic anoxia, and maximum continental flooding."
+    },
+    "kpg": {
+      "title": "K-Pg Asteroid Impact",
+      "summary": "A 10-kilometer asteroid strikes shallow coastal seas, unleashing shockwaves, global wildfires, impact winter, and acid rain."
+    }
+  },
+  "crisisChoices": {
+    "refuge": "Retreat to Refugia",
+    "shed": "Abandon Fringe Territory",
+    "hold": "Endure the Crisis"
+  },
+  "segments": {
+    "lateTriassicPangea": "Late Triassic Pangaea",
+    "earlyJurassicRecovery": "Early Jurassic Recovery",
+    "earlyMiddleJurassic": "Early-Middle Jurassic",
+    "yanliaoMorrison": "Yanliao Biota to Morrison Formation",
+    "lateJurassic": "Late Jurassic",
+    "earlyCretaceousBase": "Basal Early Cretaceous",
+    "wealden": "Wealden Group Deposition",
+    "aptianSalt": "Aptian Evaporite Basins",
+    "albianAngiosperm": "Albian Angiosperm Radiation",
+    "cenomanianGreenhouse": "Cenomanian Greenhouse Maximum",
+    "cenomanianTuronianAnox": "Cenomanian-Turonian Anoxia",
+    "lateCretaceous": "Late Cretaceous",
+    "maastrichtian": "Maastrichtian"
+  },
+  "endings": {
+    "ascended": "The Endless Coda",
+    "prevented": "The Asteroid Never Came",
+    "deflected": "After the Aftermath",
+    "civ": "A Spark of Civilization...?",
+    "survivedKpg": "Survived the K-Pg Extinction",
+    "reached66Ma": "Reached 66 Ma",
+    "extinctKpg": "Fallen Beneath the K-Pg Dust",
+    "extinct": "Your Species Went Extinct",
+    "stars": "Stars",
+    "survival": "Survival",
+    "effectiveTerritory": "Effective Territory",
+    "rawTerritory": "Raw Area",
+    "playAgain": "Play Again",
+    "inspectMap": "Inspect Map"
+  },
+  "nodes": {
+    "三指手": {
+      "name": "Tridactyl Hand",
+      "summary": "Elongates the three central manual digits while reducing the outer two."
+    },
+    "上颌窗": {
+      "name": "Maxillary Fenestra",
+      "summary": "Opens a small pneumatic fenestra behind the naris and below the antorbital fenestra, lightening the skull with minimal loss of strength."
+    },
+    "僵直尾": {
+      "name": "Stiffened Tail",
+      "summary": "Interlocking caudal zygapophyses restrict tail sway while strengthening caudofemoralis propulsion."
+    },
+    "加长颈": {
+      "name": "Elongated Neck",
+      "summary": "Elongated cervical vertebrae extend the feeding reach of the head."
+    },
+    "半水生": {
+      "name": "Semi-Aquatic Lifestyle",
+      "summary": "Inhabits shorelines and waterways, reducing competition with fully terrestrial fauna."
+    },
+    "方颧骨接触": {
+      "name": "Quadratojugal Contact",
+      "summary": "Extensive ossified contact between quadrate and quadratojugal resists heavy bite loads at the cost of narrower gape."
+    },
+    "气囊扩张": {
+      "name": "Air-Sac Expansion",
+      "summary": "Expanded pulmonary air sacs lighten the body and increase oxygen intake per breath."
+    },
+    "皮肤色素": {
+      "name": "Integumentary Pigmentation",
+      "summary": "Melanosomes produce varied skin patterns for camouflage or visual display."
+    },
+    "三趾承重": {
+      "name": "Tridactyl Pes",
+      "summary": "Weight-bearing on digits II through IV improves cursorial efficiency and agility."
+    },
+    "迁徙": {
+      "name": "Seasonal Migration",
+      "summary": "Tracks shifting rainfall and thermal belts to buffer seasonal resource swings and sustain large populations."
+    },
+    "锯齿齿": {
+      "name": "Serrated Teeth",
+      "summary": "Ancestral bladed teeth lined with serrated cutting margins."
+    },
+    "颌力强化": {
+      "name": "Reinforced Jaws",
+      "summary": "Thickened mandibular and maxillary bones increase bite force."
+    },
+    "储水组织": {
+      "name": "Water-Storing Tissue",
+      "summary": "Specialized water-retaining tissue improves tolerance of hot, arid climates."
+    },
+    "前肢退化": {
+      "name": "Forelimb Reduction",
+      "summary": "Drastically reduces and fuses forelimb elements, rendering the arms nearly vestigial."
+    },
+    "加长小腿": {
+      "name": "Elongated Tibia",
+      "summary": "Lengthens the lower leg so the tibia exceeds the femur, favoring rapid running."
+    },
+    "加长尾": {
+      "name": "Elongated Tail",
+      "summary": "Extends the caudal series to increase the lever arm and thrust of the caudofemoralis muscle."
+    },
+    "无齿喙": {
+      "name": "Edentulous Beak",
+      "summary": "Replaces teeth with a keratinous rhamphotheca, broadening dietary flexibility."
+    },
+    "深切齿": {
+      "name": "Blade-Like Slicing Teeth",
+      "summary": "Laterally compressed recurved blades with fine serrations slice and tear flesh efficiently."
+    },
+    "短尾": {
+      "name": "Shortened Tail",
+      "summary": "Reduces caudal vertebrae and shifts the center of mass forward, trading caudofemoral thrust for higher stride frequency."
+    },
+    "碎骨齿": {
+      "name": "Bone-Crushing Teeth",
+      "summary": "Massive, thickened incrassate teeth capable of crushing solid prey bone."
+    },
+    "第二趾巨镰爪": {
+      "name": "Enlarged Sickle Claw",
+      "summary": "Transforms digit II into a hyperextensible sickle claw for pinning and subduing prey."
+    },
+    "细尖弯齿": {
+      "name": "Slender Recurved Teeth",
+      "summary": "Fine, needle-like recurved teeth suited for seizing insects and small prey."
+    },
+    "绒羽": {
+      "name": "Protofeathers",
+      "summary": "Branching filamentous down insulates the body and widens thermal tolerance."
+    },
+    "密列齿": {
+      "name": "Closely Packed Teeth",
+      "summary": "Numerous densely packed teeth with modest serrations, favoring grip over deep slicing."
+    },
+    "圆锥齿": {
+      "name": "Conical Piscivorous Teeth",
+      "summary": "Conical, fluted teeth specialized for piercing slippery fish rather than slicing flesh."
+    },
+    "长骨气腔化": {
+      "name": "Postcranial Pneumaticity",
+      "summary": "Air sacs invade long bones, hollowing the femur and tibia into strut-braced tubes."
+    },
+    "不对称尾羽": {
+      "name": "Asymmetrical Tail Feathers",
+      "summary": "Develops asymmetrical pennaceous vanes along the flanks of the tail."
+    },
+    "前肢延长": {
+      "name": "Elongated Forelimbs",
+      "summary": "Lengthens the arms to extend grasping and striking reach."
+    },
+    "加长指头": {
+      "name": "Elongated Manual Digits",
+      "summary": "Elongates phalanges and metacarpals for hooking branches and prey."
+    },
+    "散热调节": {
+      "name": "Air-Sac Thermoregulation",
+      "summary": "Enhances evaporative heat dumping through the air-sac system in hot climates."
+    },
+    "求偶展示": {
+      "name": "Courtship Display",
+      "summary": "Performs stereotyped postures and visual displays to attract mates."
+    },
+    "深颌短脸": {
+      "name": "Deep-Snouted Skull",
+      "summary": "Short, deep facial profile concentrates bite force at the expense of visual field."
+    },
+    "狭长颅": {
+      "name": "Longirostrine Skull",
+      "summary": "Elongated, narrow skull specialized for quick strikes, slicing, and fishing."
+    },
+    "短高颅": {
+      "name": "Short Tall Skull",
+      "summary": "Compact, high-vaulted skull with enlarged orbits for keen vision."
+    },
+    "长尾饰羽": {
+      "name": "Ornamental Tail Plumes",
+      "summary": "Grows elongated display plumes on the tail for balance and mate attraction."
+    },
+    "长腿": {
+      "name": "Cursorial Long Legs",
+      "summary": "Greatly elongates the hindlimbs for peak running speed and stride length."
+    },
+    "食性拓宽": {
+      "name": "Dietary Broadening",
+      "summary": "Expands the food spectrum, buffering populations against shortages of any single food source."
+    },
+    "轻度小型化": {
+      "name": "Light Miniaturization",
+      "summary": "Sets body mass to ~50 kg, opening diverse small-to-medium coelurosaurian lineages."
+    },
+    "中型化": {
+      "name": "Medium Body Size",
+      "summary": "Increases body mass to ~300 kg, competing in mid-sized predator and omnivore niches."
+    },
+    "前肢强化": {
+      "name": "Muscular Forelimbs",
+      "summary": "Builds powerful forelimb musculature for stronger grasping and slashing."
+    },
+    "半翼": {
+      "name": "Protowings",
+      "summary": "Grows a row of short pennaceous feathers along the forelimb."
+    },
+    "头骨加固": {
+      "name": "Reinforced Cranium",
+      "summary": "Thickened cranial walls and fused sutures withstand extreme mechanical stress."
+    },
+    "尾综骨": {
+      "name": "Pygostyle",
+      "summary": "Fuses distal tail vertebrae into a compact plate that reduces weight and anchors tail feathers."
+    },
+    "巨型前爪": {
+      "name": "Enlarged Manual Claws",
+      "summary": "Greatly enlarges manual unguals for raking vegetation, digging, or grappling."
+    },
+    "洞穴栖息": {
+      "name": "Cavern Sheltering",
+      "summary": "Retreats into caves, rock crevices, or tree hollows to evade predators and disasters."
+    },
+    "皮内成骨": {
+      "name": "Osteoderms",
+      "summary": "Develops dermal bony plates and keratinous bosses across the neck and flanks."
+    },
+    "实心鼻骨": {
+      "name": "Fused Solid Nasals",
+      "summary": "Thickened nasals filled with trabecular bone resist massive biting stresses."
+    },
+    "虹彩羽色": {
+      "name": "Iridescent Plumage",
+      "summary": "Precisely ordered melanosomes create structural feather iridescence for sexual display."
+    },
+    "轻化颅骨": {
+      "name": "Pneumatized Light Skull",
+      "summary": "Expands cranial pneumatic sinuses to dramatically lighten the skull."
+    },
+    "半吨化": {
+      "name": "Half-Ton Size",
+      "summary": "Increases body mass to ~500 kg, balancing cursorial speed with physical bulk."
+    },
+    "大型化": {
+      "name": "Large Body Size",
+      "summary": "Increases body mass to ~1.5 t, dominating most small and mid-sized terrestrial vertebrates."
+    },
+    "半月腕骨": {
+      "name": "Semilunate Carpal",
+      "summary": "Fuses distal carpals into a pulley-like crescent block enabling wide folding and extension of the wrist."
+    },
+    "小头": {
+      "name": "Reduced Skull",
+      "summary": "Reduces overall head size for nimbler running and faster turning."
+    },
+    "巢域守卫": {
+      "name": "Nest Guarding",
+      "summary": "Patrols around nesting grounds to defend eggs and hatchlings."
+    },
+    "巨型头骨": {
+      "name": "Massive Skull",
+      "summary": "Enlarges the entire cranium to deliver overwhelming bite force."
+    },
+    "树栖": {
+      "name": "Arboreal Lifestyle",
+      "summary": "Lives in the forest canopy, reducing competition with ground-dwelling species."
+    },
+    "背脊": {
+      "name": "Elongated Neural Spines",
+      "summary": "Lengthens dorsal neural spines to anchor heavy epaxial musculature and aid thermal exchange."
+    },
+    "膜翼": {
+      "name": "Membranous Wings",
+      "summary": "Develops a styliform wrist element supporting a patagium membrane between the digits for gliding."
+    },
+    "飞羽": {
+      "name": "Pennaceous Flight Feathers",
+      "summary": "Asymmetrical forelimb feather vanes with narrow leading edges generate lift for gliding."
+    },
+    "食虫专精": {
+      "name": "Insectivorous Specialization",
+      "summary": "Narrows the diet to specialize in hunting small terrestrial arthropods."
+    },
+    "小型化 II": {
+      "name": "Miniaturization II",
+      "summary": "Reduces body mass to ~3 kg, improving survival in refugia and mass extinctions."
+    },
+    "后足翼羽": {
+      "name": "Hindlimb Flight Feathers",
+      "summary": "Grows long feathers along the legs to form a secondary aerodynamic wing surface."
+    },
+    "嗅觉增强": {
+      "name": "Enhanced Olfaction",
+      "summary": "Enlarged olfactory bulbs confer an acutely sensitive sense of smell."
+    },
+    "大脑化": {
+      "name": "Encephalization",
+      "summary": "Expands the braincase, doubling relative brain volume."
+    },
+    "孵卵行为": {
+      "name": "Brooding Behavior",
+      "summary": "Sits continuously atop the nest to incubate eggs, foregoing foraging while brooding."
+    },
+    "掘穴": {
+      "name": "Burrowing",
+      "summary": "Excavates permanent burrows for shelter against predators and surface hazards."
+    },
+    "群居": {
+      "name": "Social Living",
+      "summary": "Forms stable social groups that boost reproductive success and collective resilience."
+    },
+    "肠腔扩张": {
+      "name": "Expanded Gut Chamber",
+      "summary": "Lengthens and widens the digestive tract for fermenting tough plant fibers."
+    },
+    "视觉增强": {
+      "name": "Binocular Vision",
+      "summary": "Enlarged eyeballs and wider binocular overlap enable accurate depth perception in complex habitats."
+    },
+    "小型化 III": {
+      "name": "Miniaturization III",
+      "summary": "Reduces body mass to ~0.84 kg, reaching the threshold for powered flight."
+    },
+    "巨型化": {
+      "name": "Gigantism",
+      "summary": "Increases body mass to ~5 t, entering the guild of apex terrestrial predators."
+    },
+    "免疫强化": {
+      "name": "Enhanced Immunity",
+      "summary": "Strengthens immune defenses against endemic parasites and epidemic outbreaks."
+    },
+    "动力飞行": {
+      "name": "Powered Flight",
+      "summary": "Reconstructs the body for flapping flight with a keeled sternum, massive flight muscles, fused furcula, and triosseal canal."
+    },
+    "协同围猎": {
+      "name": "Cooperative Hunting",
+      "summary": "Coordinates group attacks to bring down larger prey."
+    },
+    "尾羽扇": {
+      "name": "Tail Feather Fan",
+      "summary": "Arranges rectrices into an aerodynamic fan for mate display and agile midair turns."
+    },
+    "宽大张口": {
+      "name": "Wide Gape",
+      "summary": "Expands jaw gape to deliver muscle-driven bites onto large-bodied prey."
+    },
+    "昼夜活动": {
+      "name": "Nocturnal Activity",
+      "summary": "Shifts activity into the night, reducing competition with diurnal fauna."
+    },
+    "小型化 I": {
+      "name": "Miniaturization I",
+      "summary": "Targets the ~20 kg mass tier, balancing agile running with modest metabolic demand."
+    },
+    "回声定位": {
+      "name": "Echolocation",
+      "summary": "Modifies the larynx or syrinx to emit acoustic pulses for locating prey in darkness."
+    },
+    "头冠": {
+      "name": "Cranial Crest",
+      "summary": "Grows a bony crest atop the skull for visual display and mate attraction."
+    },
+    "悬垂栖息": {
+      "name": "Inverted Roosting",
+      "summary": "Roosts on cavern ceilings or high branches, using gravity to launch into flight."
+    },
+    "泪骨角": {
+      "name": "Lacrimal Horns",
+      "summary": "Develops paired horns on the lacrimal bones ahead of the orbits for display."
+    },
+    "眶后骨瘤": {
+      "name": "Postorbital Bosses",
+      "summary": "Grows rugose bony bosses along the upper-rear orbital margin for display."
+    },
+    "眶上角": {
+      "name": "Supraorbital Horns",
+      "summary": "Grows prominent frontal horns above the orbits for display and sparring."
+    },
+    "空中捕食": {
+      "name": "Aerial Foraging",
+      "summary": "Hunts and captures prey directly on the wing."
+    },
+    "羽冠": {
+      "name": "Feathered Crest",
+      "summary": "Develops a showy crest of feathers atop the head to attract mates."
+    },
+    "角鼻": {
+      "name": "Nasal Horn",
+      "summary": "Grows a prominent midline horn atop the nasal bones for display."
+    },
+    "骨盆气腔": {
+      "name": "Pelvic Pneumaticity",
+      "summary": "Extends skeletal pneumaticity into the ilium, pubis, and gastralia, reducing weight."
+    },
+    "小型化 V": {
+      "name": "Miniaturization V",
+      "summary": "Reduces body mass to ~15 g, opening tiny avian and micro-insectivore niches."
+    },
+    "小型化 IV": {
+      "name": "Miniaturization IV",
+      "summary": "Reduces body mass to ~120 g, suited for canopy agility and early gliding."
+    },
+    "超巨型化": {
+      "name": "Mega-Gigantism",
+      "summary": "Increases body mass to ~8 t, approaching the upper biomechanical limit of terrestrial theropods."
+    },
+    "同类取食": {
+      "name": "Cannibalism",
+      "summary": "Regularly feeds on conspecifics and carcasses, sharply weakening resistance to contagious disease."
+    },
+    "近身压制": {
+      "name": "Grappling Subjugation",
+      "summary": "Uses body weight and powerful forelimbs to pin and subdue prey at close quarters."
+    },
+    "伏击猎手": {
+      "name": "Ambush Predator",
+      "summary": "Stalks close behind cover before launching a sudden lethal strike."
+    },
+    "短腿": {
+      "name": "Shortened Hindlimbs",
+      "summary": "Shortens the tibia relative to the femur, cutting running torque at the cost of shorter stride."
+    },
+    "奔跑足": {
+      "name": "Arctometatarsalian Foot",
+      "summary": "Pinches the third metatarsal tightly between the second and fourth to channel running impacts efficiently."
+    },
+    "抓握足": {
+      "name": "Grasping Foot",
+      "summary": "Lengthens pedal phalanges and reverses the hallux to grip branches and prey."
+    },
+    "叶状齿": {
+      "name": "Leaf-Shaped Teeth",
+      "summary": "Broadens teeth into leaf-like crowns suited for cropping tough plant fibers."
+    },
+    "追击猎手": {
+      "name": "Pursuit Predator",
+      "summary": "Relies on sustained cursorial speed to run down fleeing prey."
+    },
+    "神经元微型化": {
+      "name": "Neuron Miniaturization",
+      "summary": "Packs denser, smaller neurons through extra cell divisions, requiring prolonged juvenile development."
+    },
+    "工具使用": {
+      "name": "Tool Use",
+      "summary": "Manipulates stones, twigs, and shells as tools using the beak or opposable digits."
+    },
+    "火种保存": {
+      "name": "Fire Keeping",
+      "summary": "Strikes sparks with flint and banks glowing embers beneath insulating ash in dug fire pits."
+    },
+    "社会学习": {
+      "name": "Social Learning",
+      "summary": "Acquires skills by observing conspecifics and transmits them across generations."
+    },
+    "语言": {
+      "name": "Syrinx Language",
+      "summary": "Dual-channel syrinx speech encodes azimuth in phase difference and material texture in harmonic spectra."
+    },
+    "对握三指": {
+      "name": "Opposable Three-Finger Grip",
+      "summary": "Full three-finger opposition paired with Herbst corpuscles achieves extreme tactile dexterity."
+    },
+    "喙部操作": {
+      "name": "Beak Manipulation",
+      "summary": "Refines neck and beak control for carrying and delicate manipulation."
+    },
+    "熟食": {
+      "name": "Cooking",
+      "summary": "Uses fire to denature food proteins, sharply cutting chewing and digestion costs."
+    },
+    "叙事": {
+      "name": "Oral Storytelling",
+      "summary": "Weaves continuous sung speech into structured narratives."
+    },
+    "文化累积": {
+      "name": "Cumulative Culture",
+      "summary": "Establishes durable, ratcheting cultural traditions capable of long-term knowledge transmission."
+    },
+    "艺术与葬仪": {
+      "name": "Art and Funerary Rites",
+      "summary": "Cultivates painting, sculpture, and ritual commemorations for the dead."
+    },
+    "定居": {
+      "name": "Sedentary Settlements",
+      "summary": "Builds permanent nest-house villages with shared hearths and food caches."
+    },
+    "驯化": {
+      "name": "Domestication",
+      "summary": "Breeds wild organisms across generations to select desirable traits."
+    },
+    "冶炼": {
+      "name": "Metallurgy",
+      "summary": "Smelts metallic ores into keener, more durable tools."
+    },
+    "计数与记录": {
+      "name": "Counting and Reed-Pipe Records",
+      "summary": "Uses tuned reed pipes to count and archive knowledge beyond individual memory."
+    },
+    "天象观测": {
+      "name": "Astronomical Observation",
+      "summary": "Maintains celestial observation logs, precise calendars, and refined astronomical instruments."
+    },
+    "行星防御": {
+      "name": "Planetary Defense",
+      "summary": "Launches a kinetic impactor to nudge an incoming asteroid onto a slightly deflected path."
+    },
+    "深空拦截": {
+      "name": "Deep-Space Interception",
+      "summary": "Launches staged waves of over a hundred impactors to divert the asteroid completely past Earth."
+    },
+    "计算体": {
+      "name": "Biocomputational Matrix",
+      "summary": "Engineers living botanical computers translating hormone topology into harmonic overtones and archival membranes."
+    },
+    "飞升": {
+      "name": "Ascension",
+      "summary": "Launches the matrices carrying the entire civilization's memory into space and willingly steps away from civilization."
+    }
+  }
+}
