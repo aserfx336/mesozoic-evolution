@@ -1,0 +1,918 @@
+/* Mesozoic Evolution - Genetic Code & Official Scenarios Styles
+ * Strictly scoped to .meso-gs-* classes matching native moss-green (#78e6be)
+ * and warm-amber (#e0b164) holographic cut-corner UI.
+ */
+
+.meso-gs-wrap {
+  width: 100%;
+  color: var(--ink, #eefaf4);
+  font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
+  box-sizing: border-box;
+}
+
+.meso-gs-wrap *,
+.meso-gs-wrap *::before,
+.meso-gs-wrap *::after {
+  box-sizing: border-box;
+}
+
+.meso-gs-kicker {
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(120, 230, 190, 0.72);
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.meso-gs-rule {
+  position: relative;
+  height: 1px;
+  margin: 9px 0 8px;
+  background: linear-gradient(90deg, rgba(178, 220, 204, 0.48), rgba(178, 220, 204, 0.08) 72%, transparent);
+}
+
+.meso-gs-rule::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: rgba(178, 220, 204, 0.78);
+  transform: rotate(45deg);
+}
+
+/* Shared Buttons */
+.meso-gs-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  padding: 8px 15px;
+  border: 1px solid rgba(120, 230, 190, 0.42);
+  background: linear-gradient(180deg, rgba(16, 36, 36, 0.92), rgba(7, 16, 18, 0.96));
+  color: var(--ink, #eefaf4);
+  cursor: pointer;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.meso-gs-btn:hover {
+  border-color: rgba(120, 230, 190, 0.88);
+  color: #f6fffb;
+}
+
+.meso-gs-btn-sm {
+  font-size: 11px;
+  padding: 5px 10px;
+  letter-spacing: 0.06em;
+}
+
+.meso-gs-btn-ghost {
+  border-color: rgba(167, 196, 184, 0.28);
+  background: rgba(7, 14, 17, 0.72);
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-gs-btn-ghost:hover {
+  border-color: rgba(178, 220, 204, 0.62);
+  color: #eefaf4;
+}
+
+.meso-gs-btn-primary {
+  border-color: rgba(120, 230, 190, 0.85);
+  background: linear-gradient(180deg, rgba(44, 134, 108, 0.92), rgba(18, 72, 60, 0.96));
+  color: #f4fcf7;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(210, 255, 240, 0.34), 0 6px 20px rgba(8, 36, 30, 0.55);
+}
+
+.meso-gs-btn-primary:hover {
+  border-color: #9bf5d4;
+  background: linear-gradient(180deg, rgba(54, 152, 122, 0.95), rgba(22, 86, 70, 0.98));
+}
+
+.meso-gs-start-btn {
+  padding: 10px 26px;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+
+.meso-gs-link-btn {
+  appearance: none;
+  margin-left: 6px;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #78e6be;
+  background: rgba(120, 230, 190, 0.1);
+  border: 1px solid rgba(120, 230, 190, 0.38);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.meso-gs-link-btn:hover {
+  border-color: #78e6be;
+  background: rgba(120, 230, 190, 0.2);
+}
+
+/* Difficulty & Era Badges */
+.meso-gs-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(150, 232, 206, 0.42);
+  background: rgba(12, 30, 28, 0.82);
+  color: #cfe8dd;
+  white-space: nowrap;
+}
+
+.meso-gs-tag-lv2 {
+  border-color: rgba(120, 230, 190, 0.58);
+  color: #78e6be;
+}
+
+.meso-gs-tag-lv3 {
+  border-color: rgba(224, 177, 100, 0.65);
+  background: rgba(42, 30, 14, 0.68);
+  color: #e0b164;
+}
+
+.meso-gs-tag-lv4 {
+  border-color: rgba(240, 128, 112, 0.68);
+  background: rgba(46, 18, 18, 0.72);
+  color: #f49b8c;
+}
+
+.meso-gs-era {
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(167, 196, 184, 0.72);
+}
+
+.meso-gs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font-size: 11.5px;
+  color: var(--dim, #a7c4b8);
+  border: 1px solid rgba(150, 232, 206, 0.3);
+  background: rgba(8, 20, 22, 0.85);
+}
+
+.meso-gs-pill b {
+  color: var(--gold, #e0b164);
+  font-weight: 600;
+}
+
+/* ── Scenario Picker Header & 3x2 Card Grid ── */
+.meso-gs-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border: 1px solid rgba(150, 232, 206, 0.28);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 230, 190, 0.024) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, rgba(13, 30, 30, 0.92), rgba(7, 14, 17, 0.96));
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.meso-gs-hd-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #f2faf5;
+}
+
+.meso-gs-hd-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-gs-scen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.meso-gs-scen-card {
+  display: flex;
+  padding: 1px;
+  cursor: pointer;
+  background: rgba(150, 232, 206, 0.34);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  transition: background 0.16s ease, transform 0.14s ease;
+}
+
+.meso-gs-scen-card:hover {
+  background: rgba(120, 230, 190, 0.85);
+  transform: translateY(-1px);
+}
+
+.meso-gs-scen-card.is-selected {
+  background: linear-gradient(145deg, #e0b164, #78e6be);
+}
+
+.meso-gs-scen-in {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 13px 11px;
+  clip-path: polygon(11.4px 0, 100% 0, 100% calc(100% - 11.4px), calc(100% - 11.4px) 100%, 0 100%, 0 11.4px);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 230, 190, 0.025) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgba(120, 230, 190, 0.025) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, #0c1d1e 0%, #071114 100%);
+}
+
+.meso-gs-scen-card.is-selected .meso-gs-scen-in {
+  background:
+    repeating-linear-gradient(0deg, rgba(224, 177, 100, 0.032) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, #132524 0%, #091517 100%);
+}
+
+.meso-gs-scen-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.meso-gs-medal {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: rgba(167, 196, 184, 0.68);
+}
+
+.meso-gs-medal.is-won {
+  color: var(--gold, #e0b164);
+}
+
+.meso-gs-medal em {
+  font-style: normal;
+  margin-left: 3px;
+  font-size: 10px;
+  color: #78e6be;
+}
+
+.meso-gs-star-on {
+  color: var(--gold, #e0b164);
+  font-size: 11px;
+}
+
+.meso-gs-star-off {
+  color: rgba(167, 196, 184, 0.3);
+  font-size: 11px;
+}
+
+.meso-gs-scen-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f2faf5;
+}
+
+.meso-gs-scen-card.is-selected .meso-gs-scen-head h3 {
+  color: #f6d79c;
+}
+
+.meso-gs-scen-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: #78e6be;
+}
+
+.meso-gs-scen-en {
+  margin-top: 2px;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: rgba(150, 232, 206, 0.45);
+  text-transform: uppercase;
+}
+
+.meso-gs-scen-desc {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.56;
+  color: #cfe3d8;
+}
+
+.meso-gs-rules {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meso-gs-rules li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 11px;
+  line-height: 1.48;
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-gs-rules li::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  background: #e0b164;
+  transform: rotate(45deg);
+}
+
+.meso-gs-scen-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid rgba(150, 232, 206, 0.14);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.meso-gs-scen-cta {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #78e6be;
+}
+
+.meso-gs-scen-card.is-selected .meso-gs-scen-cta {
+  color: #e0b164;
+  font-weight: 600;
+}
+
+.meso-gs-foot-bar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.meso-gs-foot-hint {
+  font-size: 11.5px;
+  color: var(--dim, #a7c4b8);
+}
+
+/* ── Pre-Game Genetic Code Loadout Panel ── */
+.meso-gs-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(150, 232, 206, 0.34);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 230, 190, 0.025) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, rgba(13, 30, 30, 0.94), rgba(7, 14, 17, 0.97));
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.meso-gs-banner-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.meso-gs-banner-main b {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f4fcf7;
+}
+
+.meso-gs-banner-clade .meso-gs-banner-main span {
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(150, 232, 206, 0.56);
+}
+
+.meso-gs-diet-pill {
+  font-style: normal;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border: 1px solid rgba(224, 177, 100, 0.45);
+  background: rgba(224, 177, 100, 0.12);
+  color: #e0b164;
+}
+
+.meso-gs-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: var(--dim, #a7c4b8);
+  border: 1px solid rgba(150, 232, 206, 0.3);
+  background: rgba(7, 15, 18, 0.85);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.meso-gs-toggle:hover {
+  border-color: rgba(120, 230, 190, 0.68);
+  color: #eefaf4;
+}
+
+.meso-gs-toggle.is-on {
+  border-color: rgba(224, 177, 100, 0.78);
+  background: rgba(42, 32, 16, 0.72);
+  color: #f6d79c;
+}
+
+.meso-gs-toggle-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(167, 196, 184, 0.4);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.meso-gs-toggle.is-on .meso-gs-toggle-dot {
+  background: #e0b164;
+  box-shadow: 0 0 8px rgba(224, 177, 100, 0.85);
+}
+
+.meso-gs-sec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.meso-gs-sec-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #78e6be;
+}
+
+.meso-gs-sec-title em {
+  font-style: normal;
+  margin-left: 6px;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(150, 232, 206, 0.45);
+}
+
+.meso-gs-sec-meta {
+  font-size: 11.5px;
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-gs-sec-meta b {
+  color: #e0b164;
+}
+
+/* 5 Gene Slot Cards */
+.meso-gs-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.meso-gs-slot {
+  display: flex;
+  padding: 1px;
+  cursor: pointer;
+  background: rgba(150, 232, 206, 0.28);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.meso-gs-slot:hover {
+  background: rgba(120, 230, 190, 0.72);
+}
+
+.meso-gs-slot.is-filled {
+  background: rgba(120, 230, 190, 0.62);
+}
+
+.meso-gs-slot.is-focus {
+  background: linear-gradient(140deg, #e0b164, #78e6be);
+  transform: translateY(-1px);
+}
+
+.meso-gs-slot-in {
+  flex: 1;
+  min-height: 92px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  clip-path: polygon(8.4px 0, 100% 0, 100% calc(100% - 8.4px), calc(100% - 8.4px) 100%, 0 100%, 0 8.4px);
+  background: linear-gradient(180deg, #0b1c1d 0%, #071114 100%);
+}
+
+.meso-gs-slot.is-focus .meso-gs-slot-in {
+  background: linear-gradient(180deg, #132826 0%, #081517 100%);
+}
+
+.meso-gs-slot-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meso-gs-slot-code {
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 9.5px;
+  color: rgba(120, 230, 190, 0.72);
+}
+
+.meso-gs-slot-nm {
+  font-size: 12px;
+  font-weight: 600;
+  color: #eefaf4;
+}
+
+.meso-gs-slot-role {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgba(167, 196, 184, 0.62);
+}
+
+.meso-gs-slot-x {
+  appearance: none;
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid rgba(224, 177, 100, 0.45);
+  background: rgba(224, 177, 100, 0.1);
+  color: #e0b164;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.meso-gs-slot-x:hover {
+  border-color: #e0b164;
+  background: rgba(224, 177, 100, 0.24);
+}
+
+.meso-gs-slot-gene {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #e0b164;
+}
+
+.meso-gs-slot-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.meso-gs-slot-tags span {
+  font-size: 10px;
+  padding: 1px 5px;
+  border: 1px solid rgba(120, 230, 190, 0.28);
+  background: rgba(120, 230, 190, 0.08);
+  color: #cfe8dd;
+}
+
+.meso-gs-slot-empty {
+  margin-top: auto;
+  font-size: 11px;
+  color: rgba(167, 196, 184, 0.56);
+}
+
+/* Focused Slot 3-Passive Selection Tray */
+.meso-gs-tray {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(150, 232, 206, 0.3);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 230, 190, 0.02) 0 1px, transparent 1px 28px),
+    linear-gradient(180deg, rgba(10, 24, 26, 0.94), rgba(6, 13, 16, 0.97));
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.meso-gs-tray-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.meso-gs-tray-code {
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #78e6be;
+  margin-right: 7px;
+}
+
+.meso-gs-tray-hd b {
+  font-size: 14px;
+  color: #f4fcf7;
+  margin-right: 7px;
+}
+
+.meso-gs-tray-role {
+  font-size: 11px;
+  color: #e0b164;
+  margin-right: 10px;
+}
+
+.meso-gs-tray-desc {
+  font-size: 11.5px;
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-gs-gene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.meso-gs-gene-card {
+  display: flex;
+  padding: 1px;
+  cursor: pointer;
+  background: rgba(150, 232, 206, 0.3);
+  clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  transition: background 0.15s ease;
+}
+
+.meso-gs-gene-card:hover {
+  background: rgba(120, 230, 190, 0.8);
+}
+
+.meso-gs-gene-card.is-selected {
+  background: linear-gradient(145deg, #e0b164, #78e6be);
+}
+
+.meso-gs-gene-card.is-locked {
+  background: rgba(130, 155, 148, 0.24);
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.meso-gs-gene-in {
+  flex: 1;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  clip-path: polygon(8.4px 0, 100% 0, 100% calc(100% - 8.4px), calc(100% - 8.4px) 100%, 0 100%, 0 8.4px);
+  background: linear-gradient(180deg, #0c1d1f 0%, #071013 100%);
+}
+
+.meso-gs-gene-card.is-selected .meso-gs-gene-in {
+  background: linear-gradient(180deg, #162a26 0%, #091616 100%);
+}
+
+.meso-gs-gene-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meso-gs-gene-nm {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f4fcf7;
+}
+
+.meso-gs-gene-card.is-selected .meso-gs-gene-nm {
+  color: #f6d79c;
+}
+
+.meso-gs-gene-en {
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  color: rgba(150, 232, 206, 0.45);
+  text-transform: uppercase;
+}
+
+.meso-gs-gstatus {
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid rgba(120, 230, 190, 0.36);
+  color: #78e6be;
+  white-space: nowrap;
+}
+
+.meso-gs-gstatus.is-on {
+  border-color: rgba(224, 177, 100, 0.78);
+  background: rgba(224, 177, 100, 0.16);
+  color: #e0b164;
+  font-weight: 600;
+}
+
+.meso-gs-gstatus.is-lock {
+  border-color: rgba(167, 196, 184, 0.28);
+  color: rgba(167, 196, 184, 0.65);
+}
+
+.meso-gs-gene-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.meso-gs-gene-tags span {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border: 1px solid rgba(224, 177, 100, 0.34);
+  background: rgba(224, 177, 100, 0.08);
+  color: #f0d095;
+}
+
+.meso-gs-gene-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.54;
+  color: #cfe3d8;
+}
+
+.meso-gs-gene-hint {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid rgba(150, 232, 206, 0.12);
+  font-size: 10.5px;
+  color: rgba(167, 196, 184, 0.72);
+}
+
+.meso-gs-gene-card.is-locked .meso-gs-gene-hint {
+  color: #e0b164;
+}
+
+/* Bottom Difficulty + Modifiers Summary + Actions */
+.meso-gs-bottom {
+  padding: 12px 14px;
+  border: 1px solid rgba(150, 232, 206, 0.28);
+  background: linear-gradient(180deg, rgba(10, 23, 25, 0.94), rgba(6, 12, 15, 0.97));
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.meso-gs-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 12px;
+}
+
+.meso-gs-bottom-lbl {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: #78e6be;
+  margin-bottom: 6px;
+}
+
+.meso-gs-diff-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meso-gs-diff-btn {
+  appearance: none;
+  padding: 5px 11px;
+  font-family: inherit;
+  font-size: 11.5px;
+  color: var(--dim, #a7c4b8);
+  border: 1px solid rgba(150, 232, 206, 0.28);
+  background: rgba(7, 15, 18, 0.8);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.meso-gs-diff-btn:hover {
+  border-color: rgba(120, 230, 190, 0.65);
+  color: #eefaf4;
+}
+
+.meso-gs-diff-btn.is-on {
+  border-color: rgba(224, 177, 100, 0.82);
+  background: rgba(42, 32, 16, 0.78);
+  color: #f6d79c;
+  font-weight: 600;
+}
+
+.meso-gs-mods-wrap {
+  flex: 1 1 280px;
+}
+
+.meso-gs-mod-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.meso-gs-mod-chip {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border: 1px solid rgba(120, 230, 190, 0.34);
+  background: rgba(120, 230, 190, 0.08);
+  color: #dff5eb;
+}
+
+.meso-gs-mod-empty {
+  font-size: 11.5px;
+  color: rgba(167, 196, 184, 0.62);
+}
+
+.meso-gs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(150, 232, 206, 0.16);
+}
+
+.meso-gs-actions [data-gs-back] {
+  margin-right: auto;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 860px) {
+  .meso-gs-scen-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meso-gs-slots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .meso-gs-gene-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .meso-gs-scen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meso-gs-slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meso-gs-banner {
+    padding: 10px 12px;
+  }
+
+  .meso-gs-actions {
+    justify-content: stretch;
+  }
+
+  .meso-gs-actions .meso-gs-btn {
+    flex: 1 1 auto;
+  }
+
+  .meso-gs-actions [data-gs-back] {
+    margin-right: 0;
+  }
+}

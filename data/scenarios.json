@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "defaultId": "standard",
+  "scenarios": [
+    {
+      "id": "standard",
+      "official": false,
+      "order": 0,
+      "name": "标准中生代",
+      "enName": "Standard Mesozoic",
+      "subtitle": "228–66 Ma 全史诗演化",
+      "era": "228–66 Ma",
+      "difficultyTag": "标准",
+      "difficultyLevel": 1,
+      "accent": "cyan",
+      "summary": "完整经历三叠纪、侏罗纪与白垩纪 1.62 亿年板块漂移、生态竞逐与 5 场大灭绝筛选，自由构筑任意祖征基因谱。",
+      "rules": [
+        "标准气候、海平面与植被分布，无额外全局环境偏移",
+        "完整经历 5 场地质大灭绝，最终直面 66 Ma 小行星撞击",
+        "支持全部类群、5 槽祖征基因谱与难度预设组合"
+      ],
+      "modifiers": {}
+    },
+    {
+      "id": "carnian_flood",
+      "official": true,
+      "order": 1,
+      "name": "卡尼期洪积暴雨",
+      "enName": "Carnian Pluvial Deluge",
+      "subtitle": "超级季风与湿地疫潮",
+      "era": "228–66 Ma",
+      "difficultyTag": "挑战",
+      "difficultyLevel": 2,
+      "accent": "cyan",
+      "summary": "持续数百万年的超级季风与洪积暴雨重塑大陆水文：内陆湿润化与雨林扩张带来丰沛进化潜能，但也引爆高烈度疫病与更猛烈的地质灾变。",
+      "rules": [
+        "全球湿度大幅抬升（湿度偏移 +0.35，等效干旱度降低约 18%），森林与水生生境扩张",
+        "慢性病与爆发性疫病压力提升至 1.45×",
+        "进化点获取倍率 1.10×，大灭绝灾变烈度 1.10×"
+      ],
+      "modifiers": {
+        "globalWetOffset": 0.35,
+        "diseaseMul": 1.45,
+        "epRateMul": 1.1,
+        "crisisSeverityMul": 1.1
+      }
+    },
+    {
+      "id": "archipelago",
+      "official": true,
+      "order": 2,
+      "name": "群岛侏儒与巨人",
+      "enName": "Archipelago Dwarfs & Giants",
+      "subtitle": "高海面孤岛演化法则",
+      "era": "228–66 Ma",
+      "difficultyTag": "高难",
+      "difficultyLevel": 3,
+      "accent": "amber",
+      "summary": "极高海平面将泛大陆切割成星罗棋布的岛链。海峡阻隔大幅抬高，重型巨兽受限于孤岛承载力瓶颈，小型物种则在海岸与岛屿迎来繁盛红利。",
+      "rules": [
+        "海峡扩散阻隔强化至 1.65×（推荐选用岛屿筏漂、飞行或远洋分支）",
+        "体重大于 500 kg 的巨兽承载力折减至 0.65×（岛屿侏儒化筛选）",
+        "体重低于 25 kg 的小型物种获得 1.25× 孤岛与海岸承载力加成"
+      ],
+      "modifiers": {
+        "seaBarrierMul": 1.65,
+        "giantMassPenaltyAboveKg": 500,
+        "giantPenaltyMul": 0.65,
+        "smallIslandBonusBelowKg": 25,
+        "smallBonusMul": 1.25
+      }
+    },
+    {
+      "id": "angiosperm_rev",
+      "official": true,
+      "order": 3,
+      "name": "被子植物换牙革命",
+      "enName": "Angiosperm Dental Revolution",
+      "subtitle": "早白垩纪植物大更替",
+      "era": "228–66 Ma",
+      "difficultyTag": "挑战",
+      "difficultyLevel": 2,
+      "accent": "moss",
+      "summary": "自 125 Ma 起被子植物席卷全球、迅速取代旧裸子植物群落。植食支系必须及时完成齿列升级、齿阵演化或拓宽食谱，否则将遭遇严重的取食效率崩塌。",
+      "rules": [
+        "125 Ma 之后，缺少进阶咀嚼／齿阵／广食能力的植食支系取食效率降至 0.72×",
+        "全程进化点获取倍率 1.08×，奖励提前布局白垩纪齿系更替",
+        "对鸟臀目与蜥脚形类的中后期路线规划构成硬核考验"
+      ],
+      "modifiers": {
+        "cretaceousHerbToothReqAfterMa": 125,
+        "epRateMul": 1.08
+      }
+    },
+    {
+      "id": "snowball_earth",
+      "official": true,
+      "order": 4,
+      "name": "永冬地球",
+      "enName": "Snowball Mesozoic",
+      "subtitle": "超级冰室提前降临",
+      "era": "228–66 Ma",
+      "difficultyTag": "极难",
+      "difficultyLevel": 4,
+      "accent": "ice",
+      "summary": "超级火山气溶胶与太阳辐射衰减锁死全球热收支，中生代全期均温骤降 6℃。高纬冰盖迅速推进，唯独毛羽隔热、内温代谢与耐寒支系能抢占冰原生态位。",
+      "rules": [
+        "全时期全球地区气温偏移 −6.0℃，高纬寒冷与冰盖覆盖大幅扩张",
+        "全程进化点获取倍率 1.12×，助你抢先演化隔热、恒温与耐寒性状",
+        "推荐选用极夜恒温或广谱适应被动基因破局"
+      ],
+      "modifiers": {
+        "globalTempOffsetC": -6.0,
+        "epRateMul": 1.12
+      }
+    },
+    {
+      "id": "no_impact",
+      "official": true,
+      "order": 5,
+      "name": "无陨石平行白垩纪",
+      "enName": "No-Impact Parallel Cretaceous",
+      "subtitle": "失之交臂的希克苏鲁伯",
+      "era": "228–66 Ma",
+      "difficultyTag": "变体",
+      "difficultyLevel": 2,
+      "accent": "gold",
+      "summary": "直径十公里的小行星在深空擦肩而过。没有 K-Pg 撞击清盘，各大中生代支系将在更严苛的最小种群淘汰线下展开纯粹的全球生态霸权与文明竞赛。",
+      "rules": [
+        "取消 66 Ma K-Pg 小行星撞击危机（全程 4 场危机，66 Ma 直接按生态霸权结算）",
+        "最小存活种群判定线提高至 1.15×，生态位挤压与种间淘汰更残酷",
+        "常规地质危机烈度调整为 0.90×"
+      ],
+      "modifiers": {
+        "disableKpgImpact": true,
+        "mvpMul": 1.15,
+        "crisisSeverityMul": 0.9
+      }
+    }
+  ]
+}
