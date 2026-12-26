@@ -1,5 +1,13 @@
-# Build output (regenerate with `python tools/build_standalone.py`)
+# Build outputs
 dist/
+desktop/release/
+
+# Node / Electron / Capacitor
+node_modules/
+desktop/node_modules/
+mobile/node_modules/
+mobile/android/
+mobile/ios/
 
 # Python
 __pycache__/
@@ -17,7 +25,7 @@ _bak*/
 *.preboundary
 *.tmp
 
-# Godot (future migration)
+# Godot (Route B optional)
 godot/.godot/
 godot/.import/
 godot/export_presets.cfg

@@ -1,6 +1,6 @@
 // 诊断：整局跑到第几帧停、为什么停（phase / loopErr / 灭绝）
 const fs = require('fs'), vm = require('vm');
-const html = fs.readFileSync(__dirname + '/../中生代01.html', 'utf8');
+const html = fs.readFileSync(__dirname + '/../dist/中生代01.html', 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const noop = () => {}; const rafQ = []; const micro = [];
 function deepEl() {

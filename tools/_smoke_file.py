@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import os
 
 CHROME = r"C:/Program Files/Google/Chrome/Application/chrome.exe"
-PATH = os.path.abspath("中生代01.html").replace("\\", "/")
+PATH = os.path.abspath("dist/中生代01.html").replace("\\", "/")
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=CHROME, headless=True,
                            args=["--no-sandbox", "--disable-gpu", "--mute-audio",

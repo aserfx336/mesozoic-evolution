@@ -2,16 +2,15 @@
 """把 ogg 曲目打包成 game/data/music.js（base64 内嵌）。
 
 为什么要内嵌：交付物是**单文件 HTML**，双击就能玩；音乐不能靠旁边放一堆 ogg。
-曲目来自 `C:/Users/heche/Documents/Trae-CN/temp_20261023_01/game/audio/`
-（同目录的 manifest.json 给出 id / 中文标题 / 时长）。
+曲目默认来自仓库内的 `assets/audio/`（同目录的 manifest.json 给出 id / 中文标题 / 时长）。
 
 用法：
     python tools/pack_music.py             # 按 TRACKS 打包
     python tools/pack_music.py 13 05       # 临时指定曲目
     python tools/pack_music.py --list      # 只看清单，不写文件
 
-**只收列进去的曲目**：每首 1–2 MB，base64 后 ×1.33，全收 14 首会让成品涨 20 MB。
-要加曲目就改 TRACKS 再跑一次。
+**只收列进去的曲目**：每首 1–2 MB，base64 后 ×1.33，全收 15 首会让单文件 HTML 涨 20+ MB。
+桌面版（Electron）/ 移动版（Capacitor）后续可直接读取 `assets/audio/` 下的独立音频文件，不受单文件体积限制。
 
 产物结构：
     window.MUSIC = [{id, title, dur, mime, b64}, ...]
@@ -24,7 +23,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = 'C:/Users/heche/Documents/Trae-CN/temp_20261023_01/game/audio'
+SRC = os.path.join(ROOT, 'assets', 'audio')
 OUT = os.path.join(ROOT, 'game', 'data', 'music.js')
 
 # 已收录的曲目（按播放顺序；随机模式会打乱）

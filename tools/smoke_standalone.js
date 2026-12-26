@@ -3,7 +3,7 @@
 const fs = require('fs');
 const vm = require('vm');
 
-const html = fs.readFileSync(process.argv[2] || '中生代01.html', 'utf8');
+const html = fs.readFileSync(process.argv[2] || 'dist/中生代01.html', 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 if (!scripts.length) { console.error('没找到内联脚本'); process.exit(1); }
 

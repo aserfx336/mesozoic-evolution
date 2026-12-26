@@ -1,7 +1,7 @@
 // 后期负载：跳到 90 Ma、拿满节点、6 区，然后按 rAF 帧推进，量每帧耗时。
 // 用法：node tools/_perf_load.js [frame数] [speed]
 const fs = require('fs'), vm = require('vm');
-const html = fs.readFileSync(process.argv[5] || (__dirname + '/../中生代01.html'), 'utf8');
+const html = fs.readFileSync(process.argv[5] || (__dirname + '/../dist/中生代01.html'), 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const noop = () => {}; const rafQ = []; const micro = [];
 function deepEl() {

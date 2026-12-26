@@ -1,5 +1,5 @@
 const fs=require('fs'), vm=require('vm');
-const html=fs.readFileSync(__dirname+'/../中生代01.html','utf8');
+const html=fs.readFileSync(__dirname+'/../dist/中生代01.html','utf8');
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const noop=()=>{}; const rafQ=[]; const micro=[];
 function deepEl(){const fn=function(){return deepEl();};const t=Object.assign(fn,{});const cache={};

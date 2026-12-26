@@ -1,0 +1,21 @@
+{
+  "name": "mesozoic-evolution",
+  "version": "0.1.0",
+  "private": true,
+  "description": "中生代演化 (Mesozoic Evolution) — Web-first strategy/evolution simulation (Route A: Electron PC + Capacitor Mobile; Route B optional: Godot)",
+  "scripts": {
+    "dev": "python tools/serve_dev.py",
+    "dev:open": "python tools/serve_dev.py --open",
+    "build:parts": "python tools/build_parts.py",
+    "build:data": "python tools/build_play.py",
+    "build:music": "python tools/pack_music.py",
+    "build:standalone": "python tools/build_standalone.py",
+    "check:smoke": "node tools/smoke_standalone.js dist/中生代01.html",
+    "check:font": "python tools/check_font_coverage.py",
+    "check:assets": "python tools/check_inline_assets.py game/index.html",
+    "check": "npm run check:font && npm run check:assets && npm run check:smoke",
+    "desktop:install": "npm --prefix desktop install",
+    "desktop:dev": "npm --prefix desktop run start",
+    "desktop:build": "npm --prefix desktop run dist"
+  }
+}

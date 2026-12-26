@@ -6,7 +6,7 @@ import json, os, sys
 from playwright.sync_api import sync_playwright
 
 CHROME = r"C:/Program Files/Google/Chrome/Application/chrome.exe"
-FILES = sys.argv[1:] or [os.path.abspath("中生代01.html")]
+FILES = sys.argv[1:] or [os.path.abspath("dist/中生代01.html")]
 NODES = json.load(open("data/nodes_v103.json", encoding="utf-8"))["nodes"]
 IDS = [n["id"] for n in NODES]
 

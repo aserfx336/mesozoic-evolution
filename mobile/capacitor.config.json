@@ -1,0 +1,8 @@
+{
+  "appId": "com.mesozoic.evolution",
+  "appName": "中生代演化",
+  "webDir": "../game",
+  "server": {
+    "androidScheme": "https"
+  }
+}
