@@ -262,7 +262,20 @@
     "invalidFormat": "Invalid save file format",
     "corrupted": "Save file is corrupted or modified",
     "noValidSave": "No valid save available",
-    "saveFailed": "Save failed"
+    "saveFailed": "Save failed",
+    "dockLabel": "Saves",
+    "modalTitle": "Save Backup & Transfer",
+    "saveCurrent": "Save Current Run",
+    "close": "Close",
+    "footNote": "Exports checksum-verified JSON backups for cross-device transfer"
+  },
+  "dock": {
+    "codex": "Codex",
+    "difficulty": "Difficulty",
+    "tutorial": "Guide",
+    "storage": "Saves",
+    "langToggle": "中文",
+    "langTitle": "Switch Language (EN / 中文)"
   },
   "difficulty": {
     "title": "Difficulty",

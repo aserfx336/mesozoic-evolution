@@ -690,7 +690,7 @@
         dockBtnEl.className = 'meso-mod-dock-btn';
         dockBtnEl.setAttribute('data-meso-mod', 'codex');
         dockBtnEl.title = tr('codex.openTitle', '打开演化档案与成就图录');
-        dockBtnEl.textContent = tr('codex.dockLabel', '图录');
+        dockBtnEl.textContent = tr('dock.codex', '图录');
         dockBtnEl.addEventListener('click', function () {
           if (modalOpen) closeModal();
           else openModal();
@@ -731,7 +731,7 @@
     el.innerHTML =
       '<div class="meso-mod-ach-toast-ic">★</div>' +
       '<div class="meso-mod-ach-toast-body">' +
-        '<div class="meso-mod-ach-toast-k">' + escapeHtml(tr('codex.toastHeading', '成就解锁')) + '</div>' +
+        '<div class="meso-mod-ach-toast-k">' + escapeHtml(tr('codex.achievementUnlocked', '成就解锁')) + '</div>' +
         '<div class="meso-mod-ach-toast-t">' + escapeHtml(ach.title) + '</div>' +
         '<div class="meso-mod-ach-toast-d">' + escapeHtml(ach.desc) + '</div>' +
       '</div>';
@@ -787,7 +787,7 @@
   function renderModal() {
     if (!hasRealDom() || !backdropEl) return;
     if (dockBtnEl) {
-      dockBtnEl.textContent = tr('codex.dockLabel', '图录');
+      dockBtnEl.textContent = tr('dock.codex', '图录');
       dockBtnEl.classList.toggle('is-active', modalOpen);
     }
     backdropEl.classList.toggle('is-open', modalOpen);
@@ -864,9 +864,9 @@
           '<button type="button" class="meso-mod-close" data-codex-close="1" title="' + escapeHtml(tr('codex.close', '关闭')) + '">×</button>' +
         '</div>' +
         '<div class="meso-mod-tabs">' +
-          tabBtn('achievements', tr('codex.tab.achievements', '成就') + ' (' + prof.unlockedAchievementCount + '/' + prof.totalAchievements + ')') +
-          tabBtn('endings', tr('codex.tab.endings', '结局') + ' (' + prof.unlockedEndingCount + '/' + prof.totalEndings + ')') +
-          tabBtn('overview', tr('codex.tab.overview', '统计档案')) +
+          tabBtn('achievements', tr('codex.achievementsTab', '成就') + ' (' + prof.unlockedAchievementCount + '/' + prof.totalAchievements + ')') +
+          tabBtn('endings', tr('codex.endingsTab', '结局') + ' (' + prof.unlockedEndingCount + '/' + prof.totalEndings + ')') +
+          tabBtn('overview', tr('codex.statsTab', '统计档案')) +
         '</div>' +
         '<div class="meso-mod-body">' + bodyHtml + '</div>' +
         '<div class="meso-mod-foot">' +
@@ -1134,11 +1134,11 @@
     }));
 
     unsubs.push(bus.on('i18n:change', function () {
-      if (dockBtnEl) dockBtnEl.textContent = tr('codex.dockLabel', '图录');
+      if (dockBtnEl) dockBtnEl.textContent = tr('dock.codex', '图录');
       if (modalOpen) renderModal();
     }));
     unsubs.push(bus.on('i18n:register', function () {
-      if (dockBtnEl) dockBtnEl.textContent = tr('codex.dockLabel', '图录');
+      if (dockBtnEl) dockBtnEl.textContent = tr('dock.codex', '图录');
       if (modalOpen) renderModal();
     }));
   }

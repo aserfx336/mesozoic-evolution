@@ -967,6 +967,280 @@
     });
   }
 
+  // ── Self-Mounted Save Backup / Transfer Overlay (Headless Safe) ──
+
+  var modalOpen = false;
+  var backdropEl = null;
+  var dockBtnEl = null;
+  var keyHandler = null;
+  var statusMsg = '';
+  var statusKind = '';
+
+  function hasRealDom() {
+    return typeof document !== 'undefined' &&
+      !!document &&
+      !!document.body &&
+      document.body.nodeType === 1 &&
+      typeof document.createElement === 'function' &&
+      typeof document.body.appendChild === 'function';
+  }
+
+  function tr(key, fallback, vars) {
+    var out = null;
+    try {
+      if (root.MESO_I18N && typeof root.MESO_I18N.t === 'function') {
+        var r1 = root.MESO_I18N.t(key, vars);
+        if (typeof r1 === 'string' && r1 && r1 !== key) out = r1;
+      } else if (root.MESO_API && typeof root.MESO_API.t === 'function') {
+        var r2 = root.MESO_API.t(key, fallback, vars);
+        if (typeof r2 === 'string' && r2 && r2 !== key) out = r2;
+      }
+    } catch (_) {}
+    if (out == null) out = fallback;
+    if (vars && typeof out === 'string') {
+      out = out.replace(/\{([a-zA-Z0-9_]+)\}/g, function (_, k) {
+        return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : '{' + k + '}';
+      });
+    }
+    return out;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function ensureDock() {
+    if (!hasRealDom()) return null;
+    var dock = document.querySelector('.meso-mod-dock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.className = 'meso-mod-dock';
+      dock.setAttribute('role', 'toolbar');
+      dock.setAttribute('aria-label', '扩展功能');
+      document.body.appendChild(dock);
+    }
+    return dock;
+  }
+
+  function updateDockBtn() {
+    if (!dockBtnEl) return;
+    dockBtnEl.textContent = tr('dock.storage', '存档');
+    dockBtnEl.title = tr('save.modalTitle', '存档备份与导入导出');
+    dockBtnEl.classList.toggle('is-active', modalOpen);
+  }
+
+  function mountDom() {
+    if (!hasRealDom()) return;
+    try {
+      if (!backdropEl) {
+        backdropEl = document.createElement('div');
+        backdropEl.className = 'meso-mod-modal-backdrop meso-mod-save-backdrop';
+        backdropEl.setAttribute('role', 'dialog');
+        backdropEl.setAttribute('aria-modal', 'true');
+        backdropEl.setAttribute('aria-hidden', 'true');
+        backdropEl.addEventListener('click', function (ev) {
+          if (ev.target === backdropEl) closeModal();
+        });
+        document.body.appendChild(backdropEl);
+      }
+      var dock = ensureDock();
+      if (dock && !dockBtnEl) {
+        dockBtnEl = document.createElement('button');
+        dockBtnEl.type = 'button';
+        dockBtnEl.className = 'meso-mod-dock-btn';
+        dockBtnEl.setAttribute('data-meso-mod', 'storage');
+        dockBtnEl.addEventListener('click', function () {
+          if (modalOpen) closeModal();
+          else openModal();
+        });
+        dock.appendChild(dockBtnEl);
+      }
+      if (!keyHandler && typeof document.addEventListener === 'function') {
+        keyHandler = function (ev) {
+          if (modalOpen && ev && ev.key === 'Escape') {
+            closeModal();
+          }
+        };
+        document.addEventListener('keydown', keyHandler);
+      }
+      updateDockBtn();
+    } catch (_) {}
+  }
+
+  function describeSlot(slot) {
+    var meta = null;
+    try {
+      if (root.MESO_API && typeof root.MESO_API.getSaveSlots === 'function') {
+        var all = root.MESO_API.getSaveSlots();
+        meta = all && all[slot - 1] ? all[slot - 1] : null;
+      }
+    } catch (_) {}
+    if (!meta) {
+      var raw = readSlot(slot);
+      if (raw) {
+        try {
+          var p = JSON.parse(raw);
+          var chk = validatePayload(p);
+          if (chk.ok) {
+            meta = { clade: p.clade || 'thero', ma: null, t: p.t, n: p.regs.length };
+          } else {
+            meta = { bad: true };
+          }
+        } catch (_) {
+          meta = { bad: true };
+        }
+      }
+    }
+    return meta;
+  }
+
+  function canSaveInGame() {
+    try {
+      if (root.MESO_API && typeof root.MESO_API.getState === 'function') {
+        var st = root.MESO_API.getState();
+        return !!(st && st.phase === 'play' && Array.isArray(st.regions) && st.regions.length > 0);
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function openModal() {
+    modalOpen = true;
+    statusMsg = '';
+    statusKind = '';
+    try {
+      if (root.MESO_API && typeof root.MESO_API.holdFor === 'function') {
+        root.MESO_API.holdFor('storage');
+      }
+    } catch (_) {}
+    if (hasRealDom()) {
+      mountDom();
+      renderModal();
+    }
+    return true;
+  }
+
+  function closeModal() {
+    if (!modalOpen) return false;
+    modalOpen = false;
+    try {
+      if (root.MESO_API && typeof root.MESO_API.releaseFrom === 'function') {
+        root.MESO_API.releaseFrom('storage');
+      }
+    } catch (_) {}
+    if (hasRealDom() && backdropEl) {
+      backdropEl.classList.remove('is-open');
+      backdropEl.setAttribute('aria-hidden', 'true');
+    }
+    updateDockBtn();
+    return true;
+  }
+
+  function renderModal() {
+    updateDockBtn();
+    if (!hasRealDom() || !backdropEl) return;
+    backdropEl.classList.toggle('is-open', modalOpen);
+    backdropEl.setAttribute('aria-hidden', modalOpen ? 'false' : 'true');
+    if (!modalOpen) return;
+
+    var inPlay = canSaveInGame();
+    var rows = [];
+    for (var s = 1; s <= SAVE_SLOTS; s++) {
+      var meta = describeSlot(s);
+      var hasValid = !!(meta && !meta.bad);
+      var summary = !meta
+        ? tr('save.empty', '空')
+        : meta.bad
+          ? tr('save.versionMismatch', '版本不符')
+          : (meta.ma != null ? (meta.ma.toFixed(1) + ' Ma，') : '') + meta.n + ' ' + (tr('save.slotFilled', '{regions}').indexOf('Regions') >= 0 ? 'Regions' : '区') + ' (' + tr('clades.' + (meta.clade || 'thero') + '.name', meta.clade || 'thero') + ')';
+
+      rows.push(
+        '<div class="meso-mod-card' + (hasValid ? ' is-unlocked' : '') + '">' +
+          '<div class="meso-mod-card-top">' +
+            '<b class="meso-mod-card-t">' + escapeHtml(tr('save.slotLabel', '存档 {slot}', { slot: s })) + '</b>' +
+            '<span class="meso-mod-card-st">' + escapeHtml(summary) + '</span>' +
+          '</div>' +
+          '<div class="meso-mod-save-acts">' +
+            (inPlay ? '<button type="button" class="meso-mod-btn meso-mod-btn-primary" data-save-write="' + s + '">' + escapeHtml(tr('save.saveCurrent', '存入当前局')) + '</button>' : '') +
+            '<button type="button" class="meso-mod-btn" data-save-export="' + s + '"' + (hasValid ? '' : ' disabled') + '>' + escapeHtml(tr('save.export', '导出存档')) + '</button>' +
+            '<button type="button" class="meso-mod-btn meso-mod-btn-ghost" data-save-import="' + s + '">' + escapeHtml(tr('save.import', '导入存档')) + '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    var statusHtml = statusMsg
+      ? '<div class="meso-mod-save-status' + (statusKind === 'bad' ? ' is-bad' : ' is-ok') + '">' + escapeHtml(statusMsg) + '</div>'
+      : '';
+
+    backdropEl.innerHTML =
+      '<div class="meso-mod-sheet meso-mod-diff">' +
+        '<div class="meso-mod-hd">' +
+          '<div>' +
+            '<div class="meso-mod-kicker">SAVE BACKUP</div>' +
+            '<h2 class="meso-mod-title">' + escapeHtml(tr('save.modalTitle', '存档备份与导入导出')) + '</h2>' +
+          '</div>' +
+          '<button type="button" class="meso-mod-close" data-save-close="1" title="' + escapeHtml(tr('save.close', '关闭')) + '">×</button>' +
+        '</div>' +
+        '<div class="meso-mod-body">' +
+          statusHtml +
+          '<div class="meso-mod-list">' + rows.join('') + '</div>' +
+        '</div>' +
+        '<div class="meso-mod-foot">' +
+          '<span class="meso-mod-foot-note">' + escapeHtml(tr('save.footNote', '导出带校验和的 JSON 备份文件，支持跨设备恢复')) + '</span>' +
+          '<button type="button" class="meso-mod-btn meso-mod-btn-ghost" data-save-close="1">' + escapeHtml(tr('save.close', '关闭')) + '</button>' +
+        '</div>' +
+      '</div>';
+
+    var closeBtns = backdropEl.querySelectorAll('[data-save-close]');
+    for (var c = 0; c < closeBtns.length; c++) {
+      closeBtns[c].onclick = function () { closeModal(); };
+    }
+    var writeBtns = backdropEl.querySelectorAll('[data-save-write]');
+    for (var w = 0; w < writeBtns.length; w++) {
+      writeBtns[w].onclick = function () {
+        var slot = parseInt(this.getAttribute('data-save-write'), 10);
+        var ok = false;
+        try {
+          if (root.MESO_API && typeof root.MESO_API.writeSlot === 'function') {
+            ok = !!root.MESO_API.writeSlot(slot, true);
+          }
+        } catch (_) {}
+        statusKind = ok ? 'ok' : 'bad';
+        statusMsg = ok ? tr('save.slotLabel', '存档 {slot}', { slot: slot }) + ' ✓' : tr('save.saveFailed', '存档失败');
+        renderModal();
+      };
+    }
+    var expBtns = backdropEl.querySelectorAll('[data-save-export]');
+    for (var e = 0; e < expBtns.length; e++) {
+      expBtns[e].onclick = function () {
+        var slot = parseInt(this.getAttribute('data-save-export'), 10);
+        var res = downloadSlotFile(slot);
+        statusKind = res && res.ok ? 'ok' : 'bad';
+        statusMsg = res && res.ok ? tr('save.exportSuccess', '存档导出成功') : tr('save.noValidSave', '没有可用的存档');
+        renderModal();
+      };
+    }
+    var impBtns = backdropEl.querySelectorAll('[data-save-import]');
+    for (var im = 0; im < impBtns.length; im++) {
+      impBtns[im].onclick = function () {
+        var slot = parseInt(this.getAttribute('data-save-import'), 10);
+        uploadSlotFile(slot).then(function (res) {
+          if (res && res.error === 'cancelled') return;
+          statusKind = res && res.ok ? 'ok' : 'bad';
+          statusMsg = res && res.ok
+            ? tr('save.importSuccess', '存档导入成功')
+            : tr('save.importFailed', '存档导入失败') + (res && res.error ? ' (' + res.error + ')' : '');
+          renderModal();
+        });
+      };
+    }
+  }
+
   // ── MESO_API Storage Adapter Registration ──
 
   var storageAdapter = {
@@ -1013,7 +1287,10 @@
     getBackend: getBackend,
     isReady: function () { return ready; },
     hydrate: hydrate,
-    attachApi: attachApi
+    attachApi: attachApi,
+    openModal: openModal,
+    closeModal: closeModal,
+    isModalOpen: function () { return modalOpen; }
   };
 
   hydrate();
@@ -1025,5 +1302,26 @@
 
   if (!attachApi() && root.MESO_BUS && typeof root.MESO_BUS.on === 'function') {
     root.MESO_BUS.on('game:init', function () { attachApi(); });
+  }
+
+  if (root.MESO_BUS && typeof root.MESO_BUS.on === 'function') {
+    root.MESO_BUS.on('i18n:change', function () {
+      updateDockBtn();
+      if (modalOpen) renderModal();
+    });
+    root.MESO_BUS.on('save:write', function () {
+      if (modalOpen) renderModal();
+    });
+    root.MESO_BUS.on('save:load', function () {
+      if (modalOpen) renderModal();
+    });
+  }
+
+  if (hasRealDom()) {
+    mountDom();
+  } else if (typeof document !== 'undefined' && document && typeof document.addEventListener === 'function') {
+    try {
+      document.addEventListener('DOMContentLoaded', mountDom, { once: true });
+    } catch (_) {}
   }
 })(typeof window !== 'undefined' ? window : globalThis);

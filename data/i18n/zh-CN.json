@@ -262,7 +262,20 @@
     "invalidFormat": "存档格式无效",
     "corrupted": "存档已损坏或被改写",
     "noValidSave": "没有可用的存档",
-    "saveFailed": "存档失败"
+    "saveFailed": "存档失败",
+    "dockLabel": "存档",
+    "modalTitle": "存档备份与导入导出",
+    "saveCurrent": "存入当前局",
+    "close": "关闭",
+    "footNote": "导出带校验和的 JSON 备份文件，支持跨设备恢复"
+  },
+  "dock": {
+    "codex": "图录",
+    "difficulty": "难度",
+    "tutorial": "引导",
+    "storage": "存档",
+    "langToggle": "EN",
+    "langTitle": "切换界面语言（中 / EN）"
   },
   "difficulty": {
     "title": "难度",

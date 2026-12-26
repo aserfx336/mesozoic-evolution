@@ -11,27 +11,27 @@
   var PRESET_DEFS = [
     {
       id: 'explore',
-      nameKey: 'difficulty.preset.explore.name',
-      descKey: 'difficulty.preset.explore.desc',
+      nameKey: 'difficulty.presets.explore.name',
+      descKey: 'difficulty.presets.explore.desc',
       name: '探索生态',
       desc: '更高进化点获取、更温和的灾变与更低灭绝门槛，适合轻松探索演化分支。',
       modifiers: { epRateMul: 1.35, crisisSeverityMul: 0.70, mvpMul: 0.65 }
     },
     {
       id: 'standard',
-      nameKey: 'difficulty.preset.standard.name',
-      descKey: 'difficulty.preset.standard.desc',
+      nameKey: 'difficulty.presets.standard.name',
+      descKey: 'difficulty.presets.standard.desc',
       name: '真实演化',
       desc: '标准中生代生态数值，完整体验物种竞争、板块变迁与大灭绝筛选。',
       modifiers: { epRateMul: 1.0, crisisSeverityMul: 1.0, mvpMul: 1.0 }
     },
     {
       id: 'extinction',
-      nameKey: 'difficulty.preset.extinction.name',
-      descKey: 'difficulty.preset.extinction.desc',
+      nameKey: 'difficulty.presets.extinction.name',
+      descKey: 'difficulty.presets.extinction.desc',
       name: '严苛灭绝',
       desc: '进化点更加紧缺、灾变更为猛烈且最小种群门槛更高，适合深度生存挑战。',
-      modifiers: { epRateMul: 0.85, crisisSeverityMul: 1.30, mvpMul: 1.35 }
+      modifiers: { epRateMul: 0.85, crisisSeverityMul: 1.35, mvpMul: 1.35 }
     }
   ];
 
@@ -214,10 +214,10 @@
       isCustom: isCustom,
       name: def
         ? tr(def.nameKey, def.name)
-        : tr('difficulty.preset.custom.name', '自定义沙盒'),
+        : tr('difficulty.presets.custom.name', '自定义沙盒'),
       desc: def
         ? tr(def.descKey, def.desc)
-        : tr('difficulty.preset.custom.desc', '自由调节进化点获取、灾变烈度与最小种群门槛。'),
+        : tr('difficulty.presets.custom.desc', '自由调节进化点获取、灾变烈度与最小种群门槛。'),
       modifiers: Object.assign({}, state.modifiers)
     };
   }
@@ -284,7 +284,7 @@
         dockBtnEl.className = 'meso-mod-dock-btn';
         dockBtnEl.setAttribute('data-meso-mod', 'difficulty');
         dockBtnEl.title = tr('difficulty.openTitle', '难度与沙盒参数设置');
-        dockBtnEl.textContent = tr('difficulty.dockLabel', '难度');
+        dockBtnEl.textContent = tr('dock.difficulty', '难度');
         dockBtnEl.addEventListener('click', function () {
           if (modalOpen) closeModal();
           else openModal();
@@ -306,7 +306,7 @@
   function updateDockBadge() {
     if (!dockBtnEl) return;
     var active = getActive();
-    dockBtnEl.textContent = tr('difficulty.dockLabel', '难度');
+    dockBtnEl.textContent = tr('dock.difficulty', '难度');
     dockBtnEl.title = tr('difficulty.openTitle', '难度与沙盒参数设置') + '：' + active.name;
     dockBtnEl.classList.toggle('is-active', modalOpen);
   }
@@ -385,9 +385,9 @@
             (active.isCustom ? '<em class="meso-mod-pill-gold">' + escapeHtml(tr('difficulty.customActive', '已启用自定义')) + '</em>' : '') +
           '</div>' +
           '<div class="meso-mod-sliders">' +
-            sliderRow('epRateMul', tr('difficulty.slider.ep', '进化点获取倍率'), 0.25, 3.0, 0.05, mods.epRateMul) +
-            sliderRow('crisisSeverityMul', tr('difficulty.slider.crisis', '大灭绝灾变烈度'), 0.0, 2.5, 0.05, mods.crisisSeverityMul) +
-            sliderRow('mvpMul', tr('difficulty.slider.mvp', '最小存活种群线'), 0.2, 2.5, 0.05, mods.mvpMul) +
+            sliderRow('epRateMul', tr('difficulty.epRate', '进化点获取倍率'), 0.25, 3.0, 0.05, mods.epRateMul) +
+            sliderRow('crisisSeverityMul', tr('difficulty.crisisSeverity', '大灭绝灾变烈度'), 0.0, 2.5, 0.05, mods.crisisSeverityMul) +
+            sliderRow('mvpMul', tr('difficulty.mvpThreshold', '最小存活种群线'), 0.2, 2.5, 0.05, mods.mvpMul) +
           '</div>' +
         '</div>' +
         '<div class="meso-mod-foot">' +

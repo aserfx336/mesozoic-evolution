@@ -209,6 +209,8 @@ const MusicPlayer = (() => {
   function blobUrl(k) {
     if (urls[k]) return urls[k];
     const t = tracks[k];
+    if (!t) return '';
+    if (!t.b64 && t.url) return t.url;
     const bin = atob(t.b64);
     const u = new Uint8Array(bin.length);
     for (let n = 0; n < bin.length; n++) u[n] = bin.charCodeAt(n);
@@ -807,12 +809,9 @@ function rRecover(owned) {
 const MVP_PHI = 0.10;        // 允许掉到参考密度的几成才判死
 const MVP_AREA_MIN = 0.2;    // Mkm²：起算面积，替代旧的 800 绝对地板
 const DENS_BETA = 0.88;      // 档内 trim 用的密度-体重斜率（模型自身拟合值）
-// 11 个体型档的参考密度（只/Mkm²，34 帧 × 全区 × 裸配的中位）。**用表不用幂律**：
-// 模型在 20→50 kg 之间有个断崖（6.4e5 → 4.2e4），300 kg 以上则走平，单条幂律两端
-// 各差 2–3 倍，会把「哪个体型更难活」这个设计变量直接抹掉。重算方法见
-// `tools/_probe_mvpline.js` 导出的 CSV（按档取密度中位）。
-const REF_DENS = [3.54e8, 7.06e7, 1.96e7, 7.65e6, 6.40e5, 4.24e4,
-                  1.23e4, 1.06e4, 8.41e3, 1.34e4, 1.06e4];
+// 11 个体型档的参考密度（只/Mkm²，34 帧 × 全区 × 裸配的中位，按新食性通道重标定）。
+const REF_DENS = [250678704, 49565888, 13270138, 5425983, 438411, 28255,
+                  9349, 7821, 6043, 8380, 6551];
 const MVP_FLOOR_REL = 0.5;   // 地板 = 判死线的一半：「已经低于线、正在往下掉」的那一段
 const MVP_R_CAP = 2.40;      // 繁殖率最多把门槛压到 42%，别让高 r 对残群完全免疫
 // 密度判死总开关（**标定旋钮**，不参与手感）。探针要量「这场危机把 N 压到多低」时
@@ -859,9 +858,8 @@ const COST_EXPAND = [7, 8, 9];
 // 旧值 0.009 是「时间线 1057s→4227s」的错误换算，把基础速率误除 4，导致整局只剩
 // ~66 EP（实测 auto=2 真人无干预跑完全程只有 66 点），开局 300 秒攒不到 5 点，
 // 连一次跨档（17 EP）都凑不齐——玩家还没进化就被 20 kg 三叠纪末退场给卷死（§3.39）。
-const EP_BASE = 0.027;                   // ≈ 设计稿 R0=0.030，恢复基础速率
-const START_EP = 20;                     // 开局送 20 EP：落地就能跨一档或扩一块地，
-                                          // 不用干等 300 秒。对齐设计稿 START=22 的意图
+const EP_BASE = 0.025;                   // 保守标定基础速率，缓和中后期 EP 溢出
+const START_EP = 22;                     // 开局送 22 EP：对齐设计稿 START=22，保持三叠纪开局平稳
 const MUT_P = 0.25;
 const MUT_CAP = 3;
 // 危机期进化**打折**（不是加价）：自然筛选压力下，不适应就死，能适应的演化被
@@ -4266,7 +4264,7 @@ function epParts() {
   const f = fracProd();
   const area = 10 * Math.pow(f, 1.1);
   const mass = massFactor();
-  const build = Math.min(1.8, 0.7 * Math.sqrt(ownedNodeCost() / 100));
+  const build = Math.min(1.35, 0.55 * Math.sqrt(ownedNodeCost() / 100));
   const mult = 1 + area + mass + build;
   const rate = DIFF_MODS.epRateMul === 1 ? EP_BASE * mult : EP_BASE * mult * DIFF_MODS.epRateMul;
   return { f, area, mass, build, mult, rate };

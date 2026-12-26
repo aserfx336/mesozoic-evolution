@@ -42,4 +42,41 @@ if (fs.existsSync(pngPath)) {
   config.linux = Object.assign({}, config.linux, { icon: 'assets/icon.png' });
 }
 
+// When signAndEditExecutable is false (non-elevated Windows without winCodeSign),
+// embed desktop/assets/icon.ico into the built Windows .exe PE icon group using
+// resedit (already bundled with electron-builder) so Windows Explorer displays
+// the real game icon without requiring winCodeSign symlink privileges.
+if (fs.existsSync(icoPath) && !enableWinSign) {
+  config.afterPack = async function embedWindowsIcon(context) {
+    if (!context || context.electronPlatformName !== 'win32') return;
+    const productName = (context.packager && context.packager.appInfo && context.packager.appInfo.productFilename) ||
+      (pkg.build && pkg.build.productName) || 'MesozoicEvolution';
+    const exePath = path.join(context.appOutDir, productName + '.exe');
+    if (!fs.existsSync(exePath)) return;
+    let ResEdit;
+    try {
+      ResEdit = require('resedit');
+    } catch (_) {
+      return;
+    }
+    const exeData = fs.readFileSync(exePath);
+    const exe = ResEdit.NtExecutable.from(exeData, { ignoreCert: true });
+    const res = ResEdit.NtExecutableResource.from(exe);
+    const iconFile = ResEdit.Data.IconFile.from(fs.readFileSync(icoPath));
+    const groups = ResEdit.Resource.IconGroupEntry.fromEntries(res.entries);
+    const iconId = (groups && groups.length && groups[0].id) ? groups[0].id : 1;
+    const lang = (groups && groups.length && groups[0].lang != null) ? groups[0].lang : 1033;
+    ResEdit.Resource.IconGroupEntry.replaceIconsForResource(
+      res.entries,
+      iconId,
+      lang,
+      iconFile.icons.map((item) => item.data)
+    );
+    res.outputResource(exe);
+    const outBuf = Buffer.from(exe.generate());
+    fs.writeFileSync(exePath, outBuf);
+    console.log('  • embedded Windows PE icon from assets/icon.ico into', path.basename(exePath));
+  };
+}
+
 module.exports = config;
