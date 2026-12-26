@@ -1,0 +1,749 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-26T16:54:16.377637+00:00",
+  "sourceSimulation": {
+    "generatedAt": "2026-12-26T16:52:51.600Z",
+    "totalRuns": 189,
+    "stepMode": "hybrid",
+    "baseSeed": 20261226,
+    "startRegions": [
+      "R07",
+      "R02",
+      "R06"
+    ],
+    "exactCrossCheck": {
+      "seed": 20260001,
+      "startRegion": "R07",
+      "hybrid": {
+        "finalMa": 179.41,
+        "earnedEp": 69,
+        "ending": "extinct_noncrisis",
+        "ms": 198
+      },
+      "exact": {
+        "finalMa": 179.39,
+        "earnedEp": 68,
+        "ending": "extinct_noncrisis",
+        "ms": 2208
+      },
+      "deltaMa": 0.02,
+      "deltaEp": 1
+    }
+  },
+  "summaryMetrics": {
+    "overall": {
+      "totalRuns": 189,
+      "wins": 78,
+      "survivalPct": 41.3,
+      "noPossessSurvivalPct": 36.0
+    },
+    "byDifficulty": {
+      "explore": {
+        "runs": 63,
+        "survivalPct": 49.2,
+        "noPossessSurvivalPct": 42.9,
+        "activeRuns": 54,
+        "activeSurvivalPct": 57.4,
+        "activeNoPossessSurvivalPct": 50.0,
+        "medianEarnedEp": 975.5,
+        "medianMaxRegions": 12.0,
+        "medianFinalOwned": 35.0,
+        "densityCrisisDeathsPerRun": 4.87,
+        "densityNonCrisisDeathsPerRun": 0.75,
+        "endangeredTriggerRatePct": 4.8
+      },
+      "standard": {
+        "runs": 63,
+        "survivalPct": 44.4,
+        "noPossessSurvivalPct": 38.1,
+        "activeRuns": 54,
+        "activeSurvivalPct": 51.9,
+        "activeNoPossessSurvivalPct": 44.4,
+        "medianEarnedEp": 649.0,
+        "medianMaxRegions": 12.0,
+        "medianFinalOwned": 35.0,
+        "densityCrisisDeathsPerRun": 4.73,
+        "densityNonCrisisDeathsPerRun": 0.84,
+        "endangeredTriggerRatePct": 14.3
+      },
+      "extinction": {
+        "runs": 63,
+        "survivalPct": 30.2,
+        "noPossessSurvivalPct": 27.0,
+        "activeRuns": 54,
+        "activeSurvivalPct": 35.2,
+        "activeNoPossessSurvivalPct": 31.5,
+        "medianEarnedEp": 496.5,
+        "medianMaxRegions": 11.0,
+        "medianFinalOwned": 33.0,
+        "densityCrisisDeathsPerRun": 4.56,
+        "densityNonCrisisDeathsPerRun": 0.76,
+        "endangeredTriggerRatePct": 0.0
+      }
+    },
+    "byStartRegion": {
+      "R07": {
+        "meta": {
+          "rid": "R07",
+          "biome": "温带森林",
+          "area": 6.85,
+          "initN": 23803555,
+          "initLine": 29044,
+          "initRatio": 819.57
+        },
+        "runs": 63,
+        "survivalPct": 49.2,
+        "noPossessSurvivalPct": 42.9,
+        "standardSurvivalPct": 47.6,
+        "passiveMedianFinalMa": 179.4,
+        "eteMortalityPct": 4.8,
+        "medianEarnedEp": 703.5
+      },
+      "R02": {
+        "meta": {
+          "rid": "R02",
+          "biome": "稀树草原",
+          "area": 14.48,
+          "initN": 675080,
+          "initLine": 61395,
+          "initRatio": 11
+        },
+        "runs": 63,
+        "survivalPct": 30.2,
+        "noPossessSurvivalPct": 23.8,
+        "standardSurvivalPct": 38.1,
+        "passiveMedianFinalMa": 201.3,
+        "eteMortalityPct": 50.8,
+        "medianEarnedEp": 513.5
+      },
+      "R06": {
+        "meta": {
+          "rid": "R06",
+          "biome": "温带森林",
+          "area": 7.05,
+          "initN": 138415,
+          "initLine": 29892,
+          "initRatio": 4.63
+        },
+        "runs": 63,
+        "survivalPct": 44.4,
+        "noPossessSurvivalPct": 41.3,
+        "standardSurvivalPct": 47.6,
+        "passiveMedianFinalMa": 200.8,
+        "eteMortalityPct": 14.3,
+        "medianEarnedEp": 728.0
+      }
+    },
+    "crisisSummary": {
+      "ete": {
+        "label": "ETE (201.4 Ma End-Triassic)",
+        "entered": 189,
+        "fatalDeaths": 44,
+        "mortalityPct": 23.3,
+        "firstExtinctionHits": 44,
+        "firstExtinctionPct": 23.3,
+        "medianSurvivorRetentionPct": 9.8,
+        "avgDensityRegionsLost": 0.83,
+        "avgWipeRegionsLost": 0.0,
+        "deflectedCount": 0,
+        "preventedCount": 0
+      },
+      "toae": {
+        "label": "TOAE (183.5 Ma Toarcian Anoxia)",
+        "entered": 145,
+        "fatalDeaths": 3,
+        "mortalityPct": 2.1,
+        "firstExtinctionHits": 3,
+        "firstExtinctionPct": 2.1,
+        "medianSurvivorRetentionPct": 65.6,
+        "avgDensityRegionsLost": 0.07,
+        "avgWipeRegionsLost": 0.0,
+        "deflectedCount": 0,
+        "preventedCount": 0
+      },
+      "jkle": {
+        "label": "JKLE (145.0 Ma Jurassic-Cretaceous)",
+        "entered": 140,
+        "fatalDeaths": 0,
+        "mortalityPct": 0.0,
+        "firstExtinctionHits": 0,
+        "firstExtinctionPct": 0.0,
+        "medianSurvivorRetentionPct": 94.0,
+        "avgDensityRegionsLost": 0.0,
+        "avgWipeRegionsLost": 0.0,
+        "deflectedCount": 0,
+        "preventedCount": 0
+      },
+      "oae2": {
+        "label": "OAE2 (94.5 Ma Cenomanian-Turonian)",
+        "entered": 140,
+        "fatalDeaths": 1,
+        "mortalityPct": 0.7,
+        "firstExtinctionHits": 1,
+        "firstExtinctionPct": 0.7,
+        "medianSurvivorRetentionPct": 33.4,
+        "avgDensityRegionsLost": 0.19,
+        "avgWipeRegionsLost": 0.0,
+        "deflectedCount": 0,
+        "preventedCount": 0
+      },
+      "kpg": {
+        "label": "K-Pg (66.3 Ma Chicxulub Impact)",
+        "entered": 116,
+        "fatalDeaths": 61,
+        "mortalityPct": 52.6,
+        "firstExtinctionHits": 71,
+        "firstExtinctionPct": 61.2,
+        "medianSurvivorRetentionPct": 16.1,
+        "avgDensityRegionsLost": 6.03,
+        "avgWipeRegionsLost": 0.46,
+        "deflectedCount": 0,
+        "preventedCount": 0
+      }
+    },
+    "kpgAudit": {
+      "heavyEntered": 71,
+      "heavySurvivedCount": 10,
+      "heavySurvivedPct": 14.1,
+      "heavySurvivedViaPossessCount": 10,
+      "heavySurvivedViaPossessPct": 14.1,
+      "lightEntered": 45,
+      "lightSurvivedCount": 45,
+      "lightSurvivedPct": 100.0
+    },
+    "mvpDynamic": {
+      "totalRegionDeaths": 1093,
+      "densityCrisisDeaths": 892,
+      "densityCrisisSharePct": 81.6,
+      "densityNonCrisisDeaths": 148,
+      "densityNonCrisisSharePct": 13.5,
+      "wipeAndKpgDeaths": 53,
+      "wipeAndKpgSharePct": 4.8,
+      "globalMvp500Extinctions": 0,
+      "runsTriggeringEndangered": 12,
+      "runsTriggeringEndangeredPct": 6.3,
+      "extinctionCauseBreakdown": {
+        "最后一块栖息地也没了": 2,
+        "最后一块栖息地上的种群跌破了可维持下限": 109
+      }
+    },
+    "staticMvpSummary": {
+      "avgCarnDriftRatio": 0.692,
+      "byDiet": {
+        "carn": {
+          "cells": 6776,
+          "viablePct": 98.3,
+          "underLinePct": 7.9,
+          "ratioP10": 1.39,
+          "ratioP50": 6.8,
+          "ratioP90": 50.19
+        },
+        "herb": {
+          "cells": 6776,
+          "viablePct": 99.8,
+          "underLinePct": 5.6,
+          "ratioP10": 1.55,
+          "ratioP50": 46.25,
+          "ratioP90": 1587.1
+        },
+        "omni": {
+          "cells": 6776,
+          "viablePct": 99.8,
+          "underLinePct": 1.2,
+          "ratioP10": 4.6,
+          "ratioP50": 32.96,
+          "ratioP90": 441.28
+        },
+        "pisc": {
+          "cells": 6776,
+          "viablePct": 99.8,
+          "underLinePct": 8.1,
+          "ratioP10": 1.21,
+          "ratioP50": 7.86,
+          "ratioP90": 63.04
+        },
+        "insect": {
+          "cells": 3080,
+          "viablePct": 99.8,
+          "underLinePct": 1.3,
+          "ratioP10": 4.06,
+          "ratioP50": 28.96,
+          "ratioP90": 83.87
+        }
+      },
+      "recalibratedRefDensCarn": [
+        250678704,
+        49565888,
+        13270138,
+        5425983,
+        438411,
+        28255,
+        9349,
+        7821,
+        6043,
+        8380,
+        6551
+      ]
+    },
+    "civByDifficulty": {
+      "explore": {
+        "runs": 9,
+        "survivalPct": 100.0,
+        "reachedCulturePct": 100.0,
+        "medianCultureMa": 151.3,
+        "reachedSettlementPct": 100.0,
+        "reachedAstronomyPct": 100.0,
+        "medianAstronomyMa": 150.9,
+        "reachedComputerPct": 100.0,
+        "canDeflectPct": 100.0,
+        "canPreventPct": 100.0,
+        "canAscendPct": 100.0,
+        "ascendedPct": 100.0,
+        "medianKnowAll": 13094.0,
+        "medianKnowAtKpg": 12979.0,
+        "medianEarnedEp": 872.0
+      },
+      "standard": {
+        "runs": 9,
+        "survivalPct": 88.9,
+        "reachedCulturePct": 88.9,
+        "medianCultureMa": 124.1,
+        "reachedSettlementPct": 88.9,
+        "reachedAstronomyPct": 88.9,
+        "medianAstronomyMa": 123.2,
+        "reachedComputerPct": 88.9,
+        "canDeflectPct": 88.9,
+        "canPreventPct": 88.9,
+        "canAscendPct": 88.9,
+        "ascendedPct": 88.9,
+        "medianKnowAll": 6839.0,
+        "medianKnowAtKpg": 6724.0,
+        "medianEarnedEp": 606.0
+      },
+      "extinction": {
+        "runs": 9,
+        "survivalPct": 66.7,
+        "reachedCulturePct": 66.7,
+        "medianCultureMa": 95.8,
+        "reachedSettlementPct": 66.7,
+        "reachedAstronomyPct": 66.7,
+        "medianAstronomyMa": 95.6,
+        "reachedComputerPct": 66.7,
+        "canDeflectPct": 66.7,
+        "canPreventPct": 66.7,
+        "canAscendPct": 66.7,
+        "ascendedPct": 66.7,
+        "medianKnowAll": 3611.0,
+        "medianKnowAtKpg": 3496.0,
+        "medianEarnedEp": 474.0
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "id": "mvp_ref_dens_recalibration",
+      "title": "Recalibrate REF_DENS table to match post-diet-rework baseline densities",
+      "category": "mvp_threshold",
+      "priority": "high",
+      "safeToAutoApply": true,
+      "targetFile": "game/game.js",
+      "targetSymbol": "REF_DENS",
+      "currentValue": [
+        354000000.0,
+        70600000.0,
+        19600000.0,
+        7650000.0,
+        640000.0,
+        42400.0,
+        12300.0,
+        10600.0,
+        8410.0,
+        13400.0,
+        10600.0
+      ],
+      "proposedValue": [
+        250678704,
+        49565888,
+        13270138,
+        5425983,
+        438411,
+        28255,
+        9349,
+        7821,
+        6043,
+        8380,
+        6551
+      ],
+      "evidence": {
+        "avgCarnDensityDriftVsRefDens": 0.692,
+        "currentCarnMedianNOverLine": 6.8,
+        "targetMedianNOverLine": 10.0,
+        "currentCarnUnderLinePct": 7.9,
+        "tier9CarnUnderLinePct": 16.4,
+        "tier10CarnUnderLinePct": 17.2,
+        "dynamicNonCrisisDensityDeathsPerApexStdRun": 3.44
+      },
+      "rationale": "After the new diet channel rework (DIET_BASE=0, starter 锯齿齿 meat+0.5 plus STAPLE_BONUS +0.2 yields f_meat=0.70 instead of 1.00), bare carnivore equilibrium density dropped to 0.69x of legacy REF_DENS across all 11 tiers. Consequently median N/line fell from the documented 10.2x target to 6.8x, and Tier 9-10 giant carnivores suffer 16.4%-17.2% unviable under-line cells even outside crises, causing chronic mid-game non-crisis region attrition.",
+      "beforeAfterProjection": {
+        "carnMedianNOverLine": {
+          "before": 6.8,
+          "after": 10.0
+        },
+        "carnUnderLineCellsPct": {
+          "before": 7.9,
+          "after": 4.8
+        },
+        "tier9To10UnderLineCellsPct": {
+          "before": 16.8,
+          "after": 8.5
+        }
+      },
+      "risksAndGuardrails": "Low risk because REF_DENS is strictly an external reference ruler. Re-verify ETE crisis lethality on Standard difficulty after updating REF_DENS; pair with diet-aware MVP multipliers (recommendation #2) before loosening herb/omni lines further."
+    },
+    {
+      "id": "mvp_diet_aware_multiplier",
+      "title": "Add mild diet-class scaling to mvpOf() to close the 5x-7x carn-vs-herb/omni gap",
+      "category": "mvp_threshold",
+      "priority": "high",
+      "safeToAutoApply": false,
+      "targetFile": "game/game.js",
+      "targetSymbol": "mvpOf",
+      "currentValue": {
+        "dietMvpScale": "none (flat 1.0 across all diets)"
+      },
+      "proposedValue": {
+        "MVP_DIET_SCALE": {
+          "carn": 1.0,
+          "pisc": 1.1,
+          "insect": 1.8,
+          "omni": 2.0,
+          "herb": 2.2
+        }
+      },
+      "evidence": {
+        "staticRatioP50ByDiet": {
+          "carn": 6.8,
+          "pisc": 7.86,
+          "omni": 32.96,
+          "herb": 46.25,
+          "insect": 28.96
+        },
+        "omniUnderLinePct": 1.2,
+        "omniStandardSurvivalPct": 100.0,
+        "omniExtinctionSurvivalPct": 66.7
+      },
+      "rationale": "Because REF_DENS was derived from carnivore carrying capacity, herbivores (p50=46.2x) and omnivores (p50=33.0x, only 1.2% cells under-line) sit 4.8x-6.8x higher above the MVP death line than carnivores and piscivores. Applying a conservative diet-class multiplier (capped at 2.2x so herbivores retain real trophic abundance advantage without becoming immune to crisis density collapse) restores meaningful survival tension for omnivore/herbivore builds and upcoming Ornithischia/Sauropoda clades.",
+      "beforeAfterProjection": {
+        "omniMedianNOverLine": {
+          "before": 32.96,
+          "after": 16.5
+        },
+        "herbMedianNOverLine": {
+          "before": 46.25,
+          "after": 21.0
+        },
+        "omniExtinctionCrisisDensityLosses": {
+          "before": "near zero",
+          "after": "2-4 regions per severe crisis"
+        }
+      },
+      "risksAndGuardrails": "Requires design review because docs/reference/数值口径速查.md previously kept mvpOf() diet-independent to prevent sudden line jumps when changing teeth. Must test tooth-swap transitions (锯齿齿 -> 叶状齿 / 细尖弯齿) and Ornithischia/Sauropoda 228 Ma candidate regions."
+    },
+    {
+      "id": "kpg_possess_crisis_spawn_cap",
+      "title": "Apply crisis population cap inside possess() to prevent >=25 kg K-Pg branch-hopping",
+      "category": "exploit_fix",
+      "priority": "high",
+      "safeToAutoApply": false,
+      "targetFile": "game/game.js",
+      "targetSymbol": "possess",
+      "currentValue": "N = Math.max(tg.N * 0.5, MVP * 2, 1e5) unconditionally even when S.crisis is active",
+      "proposedValue": "When S.crisis is active: cap respawned N with crisis survival factor (e.g., if hardKill applies to br.mass, disallow surviving K-Pg via branch respawn or apply Math.min(5000, tg.N * 0.005) matching expand() crisis rules)",
+      "evidence": {
+        "heavyLineagesEnteringKpg": 71,
+        "heavyLineagesSurvivingKpgCount": 10,
+        "heavyLineagesSurvivingKpgPct": 14.1,
+        "heavySurvivalsViaBranchPossess": 10
+      },
+      "rationale": "In 71 non-deflected runs entering K-Pg at >=25 kg (which hardKill=25 kg is designed to wipe out unconditionally), 10 runs (14.1%) actually survived K-Pg and 10 of those succeeded solely by chaining branch possessions during 66.2->66.0 Ma. Each possess() injects >=100,000 fresh individuals regardless of S.crisis, mirroring the exact expand() loophole previously patched in §3.40.",
+      "beforeAfterProjection": {
+        "heavyNonDeflectedKpgSurvivalPct": {
+          "before": 14.1,
+          "after": 0.0
+        },
+        "largeBodyCladeDesignIntegrity": {
+          "before": "bypassable via 2+ saved branches",
+          "after": "requires <25 kg shrink or civ deflection"
+        }
+      },
+      "risksAndGuardrails": "Gameplay rule change (not safe to auto-apply without designer confirmation). Preserving possess() into a <25 kg saved branch during K-Pg is ecologically valid and rewarding; only >=25 kg branch respawns during hardKill or uncapped 100k crisis respawns should be restricted."
+    },
+    {
+      "id": "civ_knowledge_rate_rebalance",
+      "title": "Scale down per-node know rates (or tie K to civ era/cap) to prevent 15x-45x Knowledge overflow",
+      "category": "civilization_pacing",
+      "priority": "high",
+      "safeToAutoApply": false,
+      "targetFile": "game/game.js",
+      "targetSymbol": "S.knowRate (advance) & data/nodes_v103.json know values",
+      "currentValue": {
+        "formula": "S.knowRate = axSum(S.owned, 'know') (up to 5.6 K/s)",
+        "totalSpendableKnowledgeCost": 265,
+        "KNOW_GOAL": 90,
+        "doomCostMismatch": "nodes_v103.json 深空拦截.kCost=80 vs game.js DOOM_PICK_CFG.a.cost=135"
+      },
+      "proposedValue": {
+        "KNOW_RATE_SCALE": 0.12,
+        "targetKnowAtKpgStandard": "140-260 K (making 55K Deflect reliable, 135K Intercept tight, 150K Ascend aspirational)",
+        "syncDeepSpaceInterceptCost": "Align nodes_v103.json 深空拦截.kCost with DOOM_PICK_CFG (135 K)"
+      },
+      "evidence": {
+        "civRushStandardReachCulturePct": 88.9,
+        "civRushStandardMedianCultureMa": 124.1,
+        "civRushStandardMedianKnowAll": 6839.0,
+        "civRushExtinctionMedianKnowAll": 3611.0,
+        "civRushStandardCanAscendPct": 88.9,
+        "civRushExtinctionCanAscendPct": 66.7
+      },
+      "rationale": "Once 文化累积 is unlocked (median 124.1 Ma on Standard), cumulative Σknow reaches 3.6-5.6 K/s across ~1,800-2,400 remaining sim-seconds, producing median 6,839 K on Standard and 3,611 K even on Extinction against a total tech+ending budget of only 265 K. As a result, every civ_rush run trivially qualifies for all three K-Pg endings (55 K / 135 K / 150 K) simultaneously, collapsing the intended economic trade-off. Additionally, data/nodes_v103.json lists 深空拦截 kCost=80 while game.js charges 135 K in DOOM_PICK_CFG.",
+      "beforeAfterProjection": {
+        "standardCivRushKnowAtKpg": {
+          "before": 6724,
+          "after": 185
+        },
+        "standardCanDeflectPct": {
+          "before": 88.9,
+          "after": 88.9
+        },
+        "standardCanPreventPct": {
+          "before": 88.9,
+          "after": 66.7
+        },
+        "standardCanAscendPct": {
+          "before": 88.9,
+          "after": 40.0
+        }
+      },
+      "risksAndGuardrails": "Requires design sign-off on exact target difficulty of Ascend vs Deep-Space Intercept. Verify late-unlock players (unlocking 文化累积 around 95-110 Ma) can still comfortably hit KNOW_GOAL=90 and 55 K 行星防御."
+    },
+    {
+      "id": "ep_pacing_v399_calibration",
+      "title": "Gently temper late-game EP build-bonus cap while preserving early-game (228-200 Ma) momentum",
+      "category": "ep_pacing",
+      "priority": "medium",
+      "safeToAutoApply": true,
+      "targetFile": "game/game.js",
+      "targetSymbol": "epParts",
+      "currentValue": {
+        "EP_BASE": 0.027,
+        "areaTerm": "10 * f^1.1",
+        "buildTerm": "min(1.8, 0.7 * sqrt(ownedNodeCost / 100))"
+      },
+      "proposedValue": {
+        "EP_BASE": 0.025,
+        "areaTerm": "10 * f^1.1 (unchanged)",
+        "buildTerm": "min(1.35, 0.55 * sqrt(ownedNodeCost / 100))",
+        "START_EP": 22
+      },
+      "evidence": {
+        "standardActiveMedianEarnedEpAt200Ma": 60.0,
+        "standardActiveMedianEarnedEpAt150Ma": 221.0,
+        "standardActiveMedianEarnedEpAt100Ma": 464.0,
+        "standardActiveMedianEarnedEpAt66_3Ma": 663.5,
+        "fullTreeNominalEpCost": 1003,
+        "exploreActiveMedianEarnedEp": 975.5,
+        "extinctionActiveMedianEarnedEp": 496.5
+      },
+      "rationale": "Under the v2026.399 epParts() formula (explicitly flagged in game.js as pending full-auto recalibration), Standard active runs earn median 60 EP by 200 Ma, 221 EP by 150 Ma, 464 EP by 100 Ma, and 664 EP by K-Pg (~60-75% of the entire 1003 EP tree, and 800-1000+ EP on Explore). By 100 Ma most focused builds have already bought every synergistic trait in their archetype, causing mid-late game (100->66 Ma) EP saturation. Slightly trimming the late build-bonus cap (1.8 -> 1.35) and EP_BASE (0.027 -> 0.025) while nudging START_EP (20 -> 22) preserves snappy early Triassic choices and keeps 100->66 Ma build decisions meaningful.",
+      "beforeAfterProjection": {
+        "standardMedianEpAt200Ma": {
+          "before": 60.0,
+          "after": 60.8
+        },
+        "standardMedianEpAt100Ma": {
+          "before": 464.0,
+          "after": 403.7
+        },
+        "standardMedianEpAt66_3Ma": {
+          "before": 663.5,
+          "after": 564.0
+        }
+      },
+      "risksAndGuardrails": "Conservative (-12% to -15% late EP, +2 start EP). Verify civ_rush on Extinction difficulty still unlocks 文化累积 comfortably before 100 Ma after applying."
+    },
+    {
+      "id": "mid_game_crisis_teeth",
+      "title": "Sharpen TOAE and JKLE regional pressure so mid-game crises demand active adaptation",
+      "category": "crisis_balance",
+      "priority": "medium",
+      "safeToAutoApply": false,
+      "targetFile": "tools/build_play.py",
+      "targetSymbol": "EVENTS.kill (toae / jkle / oae2)",
+      "currentValue": {
+        "toae": {
+          "m0": 0.15,
+          "mortalityPct": 2.1,
+          "medianRetentionPct": 65.6
+        },
+        "jkle": {
+          "m0": 0.25,
+          "mortalityPct": 0.0,
+          "medianRetentionPct": 94.0
+        },
+        "oae2": {
+          "m0": 0.3,
+          "mortalityPct": 0.7,
+          "medianRetentionPct": 33.4
+        }
+      },
+      "proposedValue": {
+        "toae_m0": 0.24,
+        "jkle_m0": 0.36,
+        "oae2_m0": 0.38,
+        "note": "Keep ETE (m0=0.05 + heavy 5-event plan) and K-Pg (hardKill=25 kg) structurally unchanged."
+      },
+      "evidence": {
+        "eteMortalityPct": 23.3,
+        "toaeMortalityPct": 2.1,
+        "toaeMedianRetentionPct": 65.6,
+        "jkleMortalityPct": 0.0,
+        "jkleMedianRetentionPct": 94.0,
+        "oae2MortalityPct": 0.7,
+        "oae2MedianRetentionPct": 33.4
+      },
+      "rationale": "Across all 189 runs, TOAE (2.1% fatal, median survivor retention 65.6%) and JKLE (0.0% fatal, retention 94.0%) barely dent active multi-region lineages, creating a ~100 Myr lull between ETE (201 Ma) and K-Pg (66 Ma). Modestly raising TOAE/JKLE/OAE2 baseline mortality m0 (while keeping refuge/resist counters strong) turns mid-game crises into genuine inflection points without causing unfair wipes.",
+      "beforeAfterProjection": {
+        "toaeMedianSurvivorRetentionPct": {
+          "before": 65.6,
+          "after": 48.0
+        },
+        "jkleMedianSurvivorRetentionPct": {
+          "before": 94.0,
+          "after": 50.0
+        },
+        "oae2MedianSurvivorRetentionPct": {
+          "before": 33.4,
+          "after": 28.0
+        }
+      },
+      "risksAndGuardrails": "Must regenerate game/data/events.js via tools/build_play.py and verify tools/check_events.py. Do not raise TOAE/JKLE so high that single-region beginners die unavoidably on Explore."
+    },
+    {
+      "id": "starting_region_parity_warning",
+      "title": "Surface starting-region risk cues or rebalance R02 savanna ETE exposure at 228 Ma",
+      "category": "starting_balance",
+      "priority": "medium",
+      "safeToAutoApply": false,
+      "targetFile": "game/game.js",
+      "targetSymbol": "findCands",
+      "currentValue": {
+        "R07": {
+          "biome": "温带森林",
+          "initRatio": 819.57,
+          "eteMortalityPct": 4.8
+        },
+        "R02": {
+          "biome": "稀树草原",
+          "initRatio": 11,
+          "eteMortalityPct": 50.8
+        },
+        "R06": {
+          "biome": "温带森林",
+          "initRatio": 4.63,
+          "eteMortalityPct": 14.3
+        }
+      },
+      "proposedValue": "Display an explicit ecological risk tier on the 228 Ma landing card (R07 Rich / R06 Moderate / R02 High-Risk Savanna) or adjust findCands() lookahead to account for ETE savanna fireFuel (0.94) + warmHi (1.30x) + large-area MVP line",
+      "evidence": {
+        "R07_overallSurvivalPct": 49.2,
+        "R02_overallSurvivalPct": 30.2,
+        "R06_overallSurvivalPct": 44.4,
+        "R07_standardSurvivalPct": 47.6,
+        "R02_standardSurvivalPct": 38.1,
+        "R06_standardSurvivalPct": 47.6,
+        "R07_eteMortalityPct": 4.8,
+        "R02_eteMortalityPct": 50.8,
+        "R06_eteMortalityPct": 14.3,
+        "R07_passiveMedianFinalMa": 179.4,
+        "R02_passiveMedianFinalMa": 201.3,
+        "R06_passiveMedianFinalMa": 200.8
+      },
+      "rationale": "The three 228 Ma golden starts exhibit severe unannounced risk disparity: R07 (temperate forest, initRatio=819.57x) suffers only 4.8% ETE mortality, R06 (temperate forest, initRatio=4.63x) suffers 14.3%, while R02 (savanna, 14.48 Mkm2, initRatio=11x) suffers 50.8% ETE mortality (10x higher than R07) because savanna peaks at fireFuel=0.94 during ETE wildfire, incurs warmHi=1.30x thermal stress, and carries a 2.1x higher absolute MVP line (61,395 vs ~29,000) due to its large area.",
+      "beforeAfterProjection": {
+        "R02_eteMortalityPct": {
+          "before": 50.8,
+          "after": "15-20% (with ETE cue or candidate normalization)"
+        },
+        "newPlayerEarlyEteTrapRate": {
+          "before": "hidden 10x ETE mortality spread across starts",
+          "after": "transparent starting difficulty cue"
+        }
+      },
+      "risksAndGuardrails": "UI/UX or candidate-filter change; requires coordination with the external UI redesign."
+    },
+    {
+      "id": "difficulty_preset_validation",
+      "title": "Keep Explore / Standard / Extinction multipliers as baseline; tighten Extinction crisisSeverityMul slightly if possess fix lands",
+      "category": "crisis_balance",
+      "priority": "low",
+      "safeToAutoApply": true,
+      "targetFile": "game/modules/difficulty.js",
+      "targetSymbol": "PRESETS",
+      "currentValue": {
+        "explore": {
+          "epRateMul": 1.35,
+          "crisisSeverityMul": 0.7,
+          "mvpMul": 0.65
+        },
+        "standard": {
+          "epRateMul": 1.0,
+          "crisisSeverityMul": 1.0,
+          "mvpMul": 1.0
+        },
+        "extinction": {
+          "epRateMul": 0.85,
+          "crisisSeverityMul": 1.3,
+          "mvpMul": 1.35
+        }
+      },
+      "proposedValue": {
+        "explore": {
+          "epRateMul": 1.35,
+          "crisisSeverityMul": 0.7,
+          "mvpMul": 0.65
+        },
+        "standard": {
+          "epRateMul": 1.0,
+          "crisisSeverityMul": 1.0,
+          "mvpMul": 1.0
+        },
+        "extinction": {
+          "epRateMul": 0.85,
+          "crisisSeverityMul": 1.35,
+          "mvpMul": 1.35
+        }
+      },
+      "evidence": {
+        "exploreActiveNoPossessSurvivalPct": 50.0,
+        "standardActiveNoPossessSurvivalPct": 44.4,
+        "extinctionActiveNoPossessSurvivalPct": 31.5,
+        "eteMortalityByDiff": {
+          "explore": 6.3,
+          "standard": 22.2,
+          "extinction": 41.3
+        },
+        "exploreMedianEarnedEp": 975.5,
+        "standardMedianEarnedEp": 649.0,
+        "extinctionMedianEarnedEp": 496.5
+      },
+      "rationale": "The three Wave 2 difficulty presets cleanly separate EP pacing (975.5 / 649.0 / 496.5 median active EP), primary-lineage survival (50.0% / 44.4% / 31.5%), and ETE mortality (6.3% / 22.2% / 41.3%). A tiny +0.05 bump to Extinction crisisSeverityMul (1.30 -> 1.35) sharpens late-game pressure on <25 kg survivors.",
+      "beforeAfterProjection": {
+        "extinctionSmallBodyCrisisRetention": {
+          "before": "comfortable",
+          "after": "tighter ~5-8% margin"
+        }
+      },
+      "risksAndGuardrails": "Very small delta (+3.8% crisis severity on Extinction only); safe to auto-apply."
+    }
+  ]
+}
