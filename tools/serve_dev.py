@@ -10,11 +10,14 @@ import functools
 import http.server
 import mimetypes
 import os
+import posixpath
 import socketserver
+import urllib.parse
 import webbrowser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME_DIR = os.path.join(ROOT, 'game')
+AUDIO_DIR = os.path.join(ROOT, 'assets', 'audio')
 
 mimetypes.add_type('application/javascript', '.js')
 mimetypes.add_type('application/octet-stream', '.bin')
@@ -25,6 +28,18 @@ mimetypes.add_type('font/woff2', '.woff2')
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        raw = urllib.parse.urlsplit(path).path
+        norm = posixpath.normpath(urllib.parse.unquote(raw))
+        if norm == '/audio' or norm.startswith('/audio/'):
+            rel = norm[len('/audio'):].lstrip('/')
+            base = os.path.abspath(AUDIO_DIR)
+            cand = os.path.abspath(os.path.join(base, *rel.split('/'))) if rel else base
+            if cand == base or cand.startswith(base + os.sep):
+                return cand
+            return os.path.join(base, '__forbidden__')
+        return super().translate_path(path)
+
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
         self.send_header('Pragma', 'no-cache')

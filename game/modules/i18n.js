@@ -517,6 +517,60 @@
     return false;
   }
 
+  var dockBtnEl = null;
+
+  function hasRealDom() {
+    return typeof document !== 'undefined' &&
+      !!document &&
+      !!document.body &&
+      document.body.nodeType === 1 &&
+      typeof document.createElement === 'function' &&
+      typeof document.body.appendChild === 'function';
+  }
+
+  function ensureDock() {
+    if (!hasRealDom()) return null;
+    var dock = document.querySelector('.meso-mod-dock');
+    if (!dock) {
+      dock = document.createElement('div');
+      dock.className = 'meso-mod-dock';
+      dock.setAttribute('role', 'toolbar');
+      dock.setAttribute('aria-label', '扩展功能');
+      document.body.appendChild(dock);
+    }
+    return dock;
+  }
+
+  function updateDockBtn() {
+    if (!dockBtnEl) return;
+    dockBtnEl.textContent = currentLocale === 'en-US' ? '中文' : 'EN';
+    dockBtnEl.title = t('dock.langTitle', currentLocale === 'en-US' ? 'Switch Language (EN / 中文)' : '切换界面语言（中 / EN）');
+    dockBtnEl.classList.toggle('is-active', currentLocale === 'en-US');
+  }
+
+  function mountDom() {
+    if (!hasRealDom() || dockBtnEl) return;
+    try {
+      var dock = ensureDock();
+      if (!dock) return;
+      dockBtnEl = document.createElement('button');
+      dockBtnEl.type = 'button';
+      dockBtnEl.className = 'meso-mod-dock-btn';
+      dockBtnEl.setAttribute('data-meso-mod', 'i18n');
+      dockBtnEl.addEventListener('click', function () {
+        toggleLocale();
+      });
+      dock.appendChild(dockBtnEl);
+      updateDockBtn();
+    } catch (_) {}
+  }
+
+  function toggleLocale() {
+    var next = currentLocale === 'en-US' ? 'zh-CN' : 'en-US';
+    setLocale(next);
+    return currentLocale;
+  }
+
   // ── Registration with MESO_MODULES & MESO_API ──
 
   var api = {
@@ -527,6 +581,7 @@
     translateText: translateText,
     getLocale: getLocale,
     setLocale: setLocale,
+    toggleLocale: toggleLocale,
     getLang: getLocale,
     setLang: setLocale,
     getSupportedLocales: function () { return SUPPORTED.slice(); },
@@ -556,21 +611,28 @@
     root.MESO_MODULES.register('i18n', api);
   }
 
-  if (!attachApi() && root.MESO_BUS && typeof root.MESO_BUS.on === 'function') {
-    root.MESO_BUS.on('game:init', function () {
+  attachApi();
+
+  if (root.MESO_BUS && typeof root.MESO_BUS.on === 'function') {
+    var reapplyIfNonDefault = function () {
       attachApi();
-      if (currentLocale !== DEFAULT_LOCALE && typeof document !== 'undefined') {
+      updateDockBtn();
+      if (currentLocale !== DEFAULT_LOCALE && hasRealDom()) {
         try { applyDom(document); } catch (_) {}
       }
-    });
+    };
+    root.MESO_BUS.on('game:init', reapplyIfNonDefault);
+    root.MESO_BUS.on('menu:open', reapplyIfNonDefault);
+    root.MESO_BUS.on('pick:begin', reapplyIfNonDefault);
+    root.MESO_BUS.on('game:start', reapplyIfNonDefault);
+    root.MESO_BUS.on('i18n:change', function () { updateDockBtn(); });
   }
 
-  // Re-translate dynamic menu views whenever menu switches while in non-default locale.
-  if (root.MESO_BUS && typeof root.MESO_BUS.on === 'function') {
-    root.MESO_BUS.on('menu:open', function () {
-      if (currentLocale !== DEFAULT_LOCALE && typeof document !== 'undefined') {
-        try { applyDom(document); } catch (_) {}
-      }
-    });
+  if (hasRealDom()) {
+    mountDom();
+  } else if (typeof document !== 'undefined' && document && typeof document.addEventListener === 'function') {
+    try {
+      document.addEventListener('DOMContentLoaded', mountDom, { once: true });
+    } catch (_) {}
   }
 })(typeof window !== 'undefined' ? window : globalThis);

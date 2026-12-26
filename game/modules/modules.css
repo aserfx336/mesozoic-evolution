@@ -10,8 +10,10 @@
   top: 64px;
   z-index: 27;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
+  max-width: calc(100vw - 28px);
   pointer-events: auto;
   font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
 }
@@ -668,12 +670,45 @@
   cursor: pointer;
 }
 
+/* Save Backup Modal Helpers */
+.meso-mod-save-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.meso-mod-save-acts .meso-mod-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.meso-mod-save-status {
+  margin-bottom: 10px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  font-size: 12px;
+  border: 1px solid rgba(120, 230, 190, 0.35);
+  background: rgba(120, 230, 190, 0.1);
+  color: #78e6be;
+}
+
+.meso-mod-save-status.is-bad {
+  border-color: rgba(240, 128, 112, 0.48);
+  background: rgba(240, 128, 112, 0.12);
+  color: var(--red, #f08070);
+}
+
 /* Narrow Screen Responsive (390px Mobile Viewport) */
 @media (max-width: 520px) {
   .meso-mod-dock {
     left: 10px;
-    top: 102px;
+    top: 146px;
     gap: 5px;
+  }
+
+  body.view-dino:has(#intro[style*="display: flex"]) .meso-mod-dock {
+    top: 64px;
   }
 
   .meso-mod-dock-btn {

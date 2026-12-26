@@ -10,8 +10,8 @@
     {
       id: 'pick',
       index: 0,
-      titleKey: 'tutorial.step.pick.title',
-      descKey: 'tutorial.step.pick.desc',
+      titleKey: 'tutorial.steps.pick.title',
+      descKey: 'tutorial.steps.pick.desc',
       title: '选定起始陆地',
       desc: '在地图上点击金色候选陆地，决定物种最初的栖息起点。',
       targetSelector: '#c'
@@ -19,8 +19,8 @@
     {
       id: 'inspect',
       index: 1,
-      titleKey: 'tutorial.step.inspect.title',
-      descKey: 'tutorial.step.inspect.desc',
+      titleKey: 'tutorial.steps.inspect.title',
+      descKey: 'tutorial.steps.inspect.desc',
       title: '查看区域生态',
       desc: '点击地图区域，观察区卡中的适温、承载力与捕食压力。',
       targetSelector: '#card'
@@ -28,8 +28,8 @@
     {
       id: 'evolve',
       index: 2,
-      titleKey: 'tutorial.step.evolve.title',
-      descKey: 'tutorial.step.evolve.desc',
+      titleKey: 'tutorial.steps.evolve.title',
+      descKey: 'tutorial.steps.evolve.desc',
       title: '演化首个形态',
       desc: '打开左下角进化面板，花费 EP 购买你的首个演化节点。',
       targetSelector: '#evoBtn'
@@ -37,8 +37,8 @@
     {
       id: 'expand',
       index: 3,
-      titleKey: 'tutorial.step.expand.title',
-      descKey: 'tutorial.step.expand.desc',
+      titleKey: 'tutorial.steps.expand.title',
+      descKey: 'tutorial.steps.expand.desc',
       title: '扩张物种疆域',
       desc: '点击相邻的可达区域，在区卡上扩张种群以分散生存风险。',
       targetSelector: '#card'
@@ -46,8 +46,8 @@
     {
       id: 'survive',
       index: 4,
-      titleKey: 'tutorial.step.survive.title',
-      descKey: 'tutorial.step.survive.desc',
+      titleKey: 'tutorial.steps.survive.title',
+      descKey: 'tutorial.steps.survive.desc',
       title: '调控流速与应对灾变',
       desc: '用顶栏调节时间流速或暂停，准备迎接中生代大灭绝事件。',
       targetSelector: '#spdseg'
@@ -387,7 +387,7 @@
         dockBtnEl.className = 'meso-mod-dock-btn';
         dockBtnEl.setAttribute('data-meso-mod', 'tutorial');
         dockBtnEl.title = tr('tutorial.replayTitle', '重播新手引导');
-        dockBtnEl.textContent = tr('tutorial.dockLabel', '引导');
+        dockBtnEl.textContent = tr('dock.tutorial', '引导');
         dockBtnEl.addEventListener('click', function () {
           if (visible && active) {
             hide();
@@ -438,7 +438,7 @@
   function render() {
     if (!hasRealDom()) return;
     if (dockBtnEl) {
-      dockBtnEl.textContent = tr('tutorial.dockLabel', '引导');
+      dockBtnEl.textContent = tr('dock.tutorial', '引导');
       dockBtnEl.title = tr('tutorial.replayTitle', '重播新手引导');
       dockBtnEl.classList.toggle('is-active', !!(visible && active));
     }
@@ -451,14 +451,14 @@
     var curDef = STEP_DEFS[state.currentIndex] || STEP_DEFS[0];
     var step = formatStep(curDef);
     var isLast = state.currentIndex >= STEP_DEFS.length - 1;
-    var headerTag = tr('tutorial.badge', '引导 {n} / {total}', {
-      n: state.currentIndex + 1,
+    var headerTag = tr('tutorial.stepProgress', '引导 {cur} / {total}', {
+      cur: state.currentIndex + 1,
       total: STEP_DEFS.length
     });
     var nextLabel = isLast
-      ? tr('tutorial.finishBtn', '完成引导')
-      : tr('tutorial.nextBtn', '下一步');
-    var skipLabel = tr('tutorial.skipBtn', '跳过');
+      ? tr('tutorial.done', '完成引导')
+      : tr('tutorial.next', '下一步');
+    var skipLabel = tr('tutorial.skip', '跳过');
 
     var pipsHtml = '';
     for (var i = 0; i < STEP_DEFS.length; i++) {

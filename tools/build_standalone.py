@@ -108,7 +108,7 @@ def main():
 
     before = re.sub(r'<script src="data/[a-z]+\.js"></script>\s*', '', before)
 
-    mod_re = re.compile(r'<script src="((?:core|modules|data/clades)/[^"]+\.js)"></script>\s*')
+    mod_re = re.compile(r'<script src="((?:core|modules|data/clades)/[^"]+\.js|data/i18n_data\.js)"></script>\s*')
     pre_mods = []
     post_mods = []
 
