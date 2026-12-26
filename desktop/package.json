@@ -2,13 +2,15 @@
   "name": "mesozoic-evolution-desktop",
   "version": "0.1.0",
   "private": true,
+  "author": "Mesozoic Evolution Team",
   "description": "Electron desktop shell for Mesozoic Evolution (Route A: PC / Steam)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac"
+    "dist": "electron-builder --config build-config.js",
+    "dist:dir": "electron-builder --config build-config.js --win --dir",
+    "dist:win": "electron-builder --config build-config.js --win",
+    "dist:mac": "electron-builder --config build-config.js --mac"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -23,6 +25,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "steam_stub.js",
       "package.json"
     ],
     "extraResources": [
@@ -32,7 +35,18 @@
         "filter": [
           "**/*",
           "!**/*.miora",
-          "!_tmp*"
+          "!_tmp*",
+          "!**/_tmp*"
+        ]
+      },
+      {
+        "from": "../assets/audio",
+        "to": "audio",
+        "filter": [
+          "**/*",
+          "!**/*.miora",
+          "!_tmp*",
+          "!**/_tmp*"
         ]
       }
     ],
