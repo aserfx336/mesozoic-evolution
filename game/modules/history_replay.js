@@ -44,8 +44,10 @@
   var SCENARIO_LABELS = {
     standard: '标准中生代',
     carnian_pluvial: '卡尼期洪积暴雨',
+    carnian_flood: '卡尼期洪积暴雨',
     island_dwarfs: '群岛侏儒与巨人',
     angiosperm_revolution: '被子植物革命',
+    angiosperm_rev: '被子植物革命',
     snowball_earth: '永冬地球',
     no_impact: '无陨石平行白垩纪'
   };
@@ -360,13 +362,13 @@
     if (s === 'snowball_earth' || s === 'snowball' || s === 'eternal_winter' || s === 'ice_age' || s.indexOf('永冬') >= 0) {
       return 'snowball_earth';
     }
-    if (s === 'carnian_pluvial' || s === 'carnian_deluge' || s === 'pluvial' || s.indexOf('洪积') >= 0) {
+    if (s === 'carnian_pluvial' || s === 'carnian_flood' || s === 'carnian_deluge' || s === 'pluvial' || s.indexOf('洪积') >= 0) {
       return 'carnian_pluvial';
     }
-    if (s === 'island_dwarfs' || s === 'island_world' || s === 'archipelago' || s === 'island_rule' || s.indexOf('群岛') >= 0) {
+    if (s === 'island_dwarfs' || s === 'island_dwarf' || s === 'island_world' || s === 'archipelago' || s === 'island_rule' || s.indexOf('群岛') >= 0) {
       return 'island_dwarfs';
     }
-    if (s === 'angiosperm_revolution' || s === 'angio_rev' || s === 'angiosperm' || s.indexOf('被子植物') >= 0) {
+    if (s === 'angiosperm_revolution' || s === 'angiosperm_rev' || s === 'angio_rev' || s === 'angiosperm' || s.indexOf('被子植物') >= 0) {
       return 'angiosperm_revolution';
     }
     if (s === 'standard') {
@@ -469,9 +471,9 @@
     var finalRegions = Math.max(num(sum.regions, 0), geo.finalRegions);
 
     var crossedKpg = !!(win && (survivedKpg || prevented || deflected || ascended || noKpg || finalMa <= 66.5));
-    var hasFlight = owned.has('动力飞行') || ownedMatches(owned, /膜翼展飞|动力飞行|主动扑翼|长距滑翔|高空滑翔/) ||
+    var hasFlight = owned.has('动力飞行') || ownedMatches(owned, /膜翼展飞|动力飞行|主动扑翼|长距滑翔|高空滑翔|弹射起飞|动态滑翔|短尾翼手龙/) ||
       (Array.isArray(caps.flightNodes) && caps.flightNodes.some(function (id) { return owned.has(id); }));
-    var hasMarine = ownedMatches(owned, /海鳄|远洋鳍肢|尾鳍|尾椎下弯|盐\u817a|流线|地蜥鳄|狭蜥鳄|海生|鳍肢|Thalattosuch|Metriorhynch/i) ||
+    var hasMarine = ownedMatches(owned, /海鳄|远洋鳍肢|化鳍|尾鳍|尾椎下弯|盐\u817a|流线|地蜥鳄|狭蜥鳄|海生|鳍肢|Thalattosuch|Metriorhynch/i) ||
       /海鳄|地蜥鳄|狭蜥鳄|真蜥鳄|Thalattosuch|Metriorhynch|Teleosaur/i.test(allFamText) ||
       (Array.isArray(caps.marineNodes) && caps.marineNodes.some(function (id) { return owned.has(id); }));
     var survivedColdShock = !!(
@@ -761,7 +763,7 @@
           }),
           extraTri >= 35 ? 'major' : 'notable', 'clade'
         );
-      } else if (ownedMatches(owned, /三听骨|中耳脱离|真兽|\u80ce生|夜行瓶颈|\u8188肌|毛发/)) {
+      } else if (ownedMatches(owned, /三听骨|中耳脱离|真兽|\u80ce生|\u80ce盘|夜行瓶颈|\u8188肌|毛发|毛被/)) {
         pushItem(
           'mammal_synapsid_milestone',
           tr('historyReplay.rules.mammalAnat.hl', '精密听骨与恒温代谢确立全纬适应优势'),
@@ -1796,6 +1798,9 @@
     var state = ctx.state || {};
     var diff = evaluateHistoryDiff(summary, history, state);
     var rating = computeFiveStarRating(summary, diff, state);
+    if (summary && typeof summary === 'object') {
+      summary.stars5 = rating.stars;
+    }
 
     upgradeModalStars(ctx.root, rating);
 
