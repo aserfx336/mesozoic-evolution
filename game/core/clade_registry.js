@@ -115,6 +115,24 @@
     return normalized;
   }
 
+  function normalizeCapabilities(raw) {
+    if (!raw || typeof raw !== 'object') return {};
+    var out = {};
+    if (Array.isArray(raw.flightNodes)) {
+      out.flightNodes = raw.flightNodes.filter(function (x) { return typeof x === 'string' && x; });
+    }
+    if (typeof raw.innateOverseasCap === 'number' && !isNaN(raw.innateOverseasCap) && raw.innateOverseasCap >= 0) {
+      out.innateOverseasCap = raw.innateOverseasCap;
+    }
+    if (Array.isArray(raw.nocturnalNodes)) {
+      out.nocturnalNodes = raw.nocturnalNodes.filter(function (x) { return typeof x === 'string' && x; });
+    }
+    if (Array.isArray(raw.marineNodes)) {
+      out.marineNodes = raw.marineNodes.filter(function (x) { return typeof x === 'string' && x; });
+    }
+    return out;
+  }
+
   function normalizeClade(def) {
     if (!def || typeof def !== 'object' || typeof def.id !== 'string' || !def.id.trim()) {
       throw new TypeError('[MESO_CLADES] clade definition requires a non-empty string id');
@@ -141,7 +159,8 @@
       tree: tree,
       routes: def.routes || (def.tree && def.tree.routes) || null,
       events: def.events || null,
-      extraEndings: Array.isArray(def.extraEndings) ? def.extraEndings.slice() : []
+      extraEndings: Array.isArray(def.extraEndings) ? def.extraEndings.slice() : [],
+      capabilities: normalizeCapabilities(def.capabilities)
     };
   }
 

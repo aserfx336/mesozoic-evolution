@@ -1,6 +1,6 @@
-# Mesozoic Evolution - Modular Architecture & Plugin API (`v1.0.0`)
+# Mesozoic Evolution - Modular Architecture & Plugin API (`v1.2.0`)
 
-This document defines the exact runtime contracts exposed by Wave 1 (`game/core/*` and `game/game.js`) so Wave 2 feature modules, clade packs, and future AI providers can be built and tested independently **without editing `game/game.js` or existing UI/CSS in `game/index.html`**.
+This document defines the exact runtime contracts exposed by Wave 1 (`game/core/*`, `game/game.js`, and native pre-game/endgame DOM mounts in `game/index.html`) so Wave 2 feature modules, non-dinosaur clade packs, and future AI providers can be built and tested independently **without editing `game/game.js`**.
 
 ---
 
@@ -76,16 +76,16 @@ All core game events emitted by `game/game.js` through `window.MESO_BUS`:
 | Event | When Emitted | Payload Schema |
 |---|---|---|
 | `game:init` | End of `boot()` after menu bind & initial HUD paint | `{ version, clade, phase, ma }` |
-| `menu:open` | Menu initialized and whenever menu view switches (`main` / `dino` / `slots` / `set`) | `{ view, clade }` |
+| `menu:open` | Menu initialized and whenever menu view switches (`main` / `dino` / `prep` / `scen` / `slots` / `set`) | `{ view, clade }` |
 | `pick:begin` | Player enters landing-region pick mode (`beginPick(cladeId)`) | `{ clade, cands, ma, tier, diet }` |
-| `game:start` | Player chooses starting region (`startAt(rid)`) | `{ clade, rid, region: { id, biome, area } \| null, ma, tier, diet }` |
+| `game:start` | Player chooses starting region (`startAt(rid)`) | `{ clade, rid, region: { id, biome, area } \| null, ma, tier, diet, genes, scenario }` |
 | `frame:advance` | Geological frame changes (`fi !== prevFi`, 34 frames 228 -> 66 Ma, also `__jump`) | `{ fi, prevFi, ma, t, period, epoch, clade, regions, totalN, ep, fracHeld }` |
 | `node:buy` | After node purchase succeeds in `buyNode(id)` | `{ id, node, isTier, price, kCost, replaced, ownedCount, clade, ma }` |
 | `region:expand` | After region expansion succeeds in `expand(rid, cost)` | `{ rid, cost, biome, area, inCrisis, regionsCount, ma, clade }` |
 | `crisis:start` | Mass extinction window begins in `tickEvent()` | `{ id, name, grade, t0, t1, ma, clade }` |
 | `crisis:resolve` | Crisis ends (`endCrisis()`) or K-Pg intercepted (`preventImpact()`) | `{ id, name, mode, deflected, prevented, bonus, survivedCount, ma, clade }` |
 | `civ:milestone` | Civ narrative event fires (`kind: 'event'`), civ era increases (`kind: 'era'`), or K-Pg doom choice resolves (`kind: 'doom'`) | `{ kind, id?, title?, era?, prevEra?, eraInfo?, pick?, nodeId?, civEra?, knowAll, ma, clade }` |
-| `game:finish` | Run concludes (`finish(win, why)`) | `{ win, why, title, stars, maxStars, starSurv, starArea, survivedKpg, surv, fracHeld, realFrac, know, civ, deflected, prevented, ascended, clade, ma, t, owned, mutGot, regions, branches, spent, family }` |
+| `game:finish` | Run concludes (`finish(win, why)`) | `{ win, why, title, stars, maxStars, starSurv, starArea, survivedKpg, noKpg, surv, fracHeld, realFrac, know, civ, deflected, prevented, ascended, clade, genes, scenario, ma, t, owned, mutGot, regions, branches, spent, family }` |
 | `save:write` | Save written to a slot (`writeSave` or `importSaveJson`) | `{ slot, clade, ma, t, regions, size, imported? }` |
 | `save:load` | Save applied (`applySave` / `loadSave`) | `{ slot, clade, ma, t, regions }` |
 
@@ -95,6 +95,7 @@ Auxiliary registry/bridge events:
 - `clade:register`: `{ id, clade }`
 - `ai:providerChange`: `{ provider }`
 - `difficulty:change`: `{ epRateMul, crisisSeverityMul, mvpMul }`
+- `run:modifiers`: `{ modifiers, genes, scenario }`
 - `i18n:register`: `{ adapter }`
 - `storage:register`: `{ adapter }`
 
@@ -183,15 +184,31 @@ Auxiliary registry/bridge events:
       title: '...',                 // String or (ctx) => string
       sub: '...'                    // String or (ctx) => string
     }
-  ]
+  ],
+  capabilities: {                   // Optional clade special capabilities (v1.5, default {})
+    flightNodes: ['膜翼展飞'],      // Any owned node unlocks unlimited overseas dispersal (dispCap -> Infinity)
+    innateOverseasCap: 800,         // Minimum dispersal cap floor in km (may also be Infinity)
+    nocturnalNodes: ['夜行瓶颈'],   // Any owned node reduces diurnal predation pressure P by 25%
+    marineNodes: ['远洋鳍肢']       // Any owned node unlocks unlimited overseas dispersal (dispCap -> Infinity)
+  }
 }
 ```
 
+### Clade Capabilities Runtime Behavior (`capabilities`)
+
+`normalizeClade(def)` normalizes `def.capabilities` (defaulting to `{}`):
+
+- `flightNodes?: string[]`: If any listed node ID is in `S.owned`, `dispCap()` returns `Infinity` (identical to theropod `'动力飞行'`).
+- `marineNodes?: string[]`: If any listed node ID is in `S.owned`, `dispCap()` returns `Infinity` (supports marine lineages such as Thalattosuchia crossing ocean barriers).
+- `innateOverseasCap?: number`: Sets a minimum dispersal distance floor (in km, or `Infinity`) in `dispCap()` even before flight/marine nodes are bought.
+- `nocturnalNodes?: string[]`: If any listed node ID is in `S.owned`, predation pressure `P` in `scanSpecies()` is multiplied by `0.75` (-25% diurnal predator avoidance).
+
 ### Menu Unlocking & Save Compatibility
 
-- In `game/game.js`, `MN_CLADE` keeps the 3 default slots in order (`thero`, `ornith`, `sauro`) and overlays any matching entry from `window.MESO_CLADES` (plus appends any brand-new clade ids).
-- When `ornith.js` or `sauro.js` calls `window.MESO_CLADES.register({ id: 'ornith', meta: { ..., open: true }, ... })` (either before or after `boot()`), its menu card unlocks automatically. Clicking it activates that clade's tree, seed tier, seed nodes, seed diet, routes, events, and extra endings, then enters `pick` mode. Selecting `'thero'` restores the built-in theropod tables cleanly.
-- **Saves**: `packSave()` stores `clade: S.clade`. Legacy saves without `clade` default to `'thero'`.
+- In `game/game.js`, `MN_CLADE` keeps the 3 default slots in order (`thero`, `ornith`, `sauro`) and overlays any matching entry from `window.MESO_CLADES` (plus appends any brand-new clade ids such as `pseudo`, `ptero`, `mammal`).
+- `game/index.html` lays out `#mnDeck` in a responsive 3-column x 2-row grid (`max-width: 980px`) on desktop (with vertical scroll on `#intro` if viewport is short) and smooth horizontal snap-scroll on `<=720px` mobile.
+- When a clade pack calls `window.MESO_CLADES.register({ id, meta: { ..., open: true }, ... })` (either before or after `boot()`), its menu card unlocks automatically. Clicking it either opens the registered pre-game loadout panel (`view = 'prep'`) or enters `pick` mode directly if no pre-game panel is registered.
+- **Saves**: `packSave()` stores `clade: S.clade`, `genes: S.genes` (up to 5 IDs), `scen: S.scenario`, compact `hist` (up to 40 snapshots), and optional non-default `rmods`. Legacy saves missing these fields cleanly default to `'thero'`, `[]`, `'standard'`, `[]`, and neutral run modifiers.
   - `'thero'` fingerprint format remains `<nodeCount>:<frameCount>:<killCount>` (100% compatible with existing saves).
   - Non-thero clades use `<cladeId>:<nodeCount>:<frameCount>:<killCount>`.
   - `loadSave()` / `applySave()` automatically activates `d.clade || 'thero'` before unpacking bitsets (`own`, `mut`) against `SAVE_NODES`.
@@ -242,9 +259,9 @@ Exposed by `game/game.js` before `boot()` runs.
 
 | Method | Returns | Description |
 |---|---|---|
-| `getVersion()` | `{ app, api, save, geo }` | Current app, plugin API, save schema (`SAVE_V`), and map geometry (`GEO_V`) versions. |
-| `getState()` | `StateSnapshot` | Read-only snapshot of live state (`phase`, `clade`, `t`, `ma`, `fi`, `period`, `epoch`, `ep`, `epRate`, `spent`, `know`, `knowAll`, `knowRate`, `tier`, `tierId`, `mass`, `diet`, `dietMix`, `owned`, `mutGot`, `regions`, `branches`, `totalN`, `areaHeld`, `fracHeld`, `realFrac`, `fitness`, `crisis`, `extinctions`, `civEra`, `civSeen`, `deflected`, `prevented`, `ascended`, `endangered`, `speed`, `paused`, `pauseBy`, `family`, `difficulty`). |
-| `getActiveClade()` | `{ id, def, seedTier, seedNodes, seedDiet }` | Active clade metadata and starting parameters. |
+| `getVersion()` | `{ app, api, save, geo }` | Current app, plugin API (`'1.2.0'`), save schema (`SAVE_V`), and map geometry (`GEO_V`) versions. |
+| `getState()` | `StateSnapshot` | Read-only snapshot of live state (`phase`, `clade`, `genes`, `scenario`, `t`, `ma`, `fi`, `period`, `epoch`, `ep`, `epRate`, `spent`, `know`, `knowAll`, `knowRate`, `tier`, `tierId`, `mass`, `diet`, `dietMix`, `owned`, `mutGot`, `regions`, `branches`, `totalN`, `areaHeld`, `fracHeld`, `realFrac`, `fitness`, `crisis`, `extinctions`, `civEra`, `civSeen`, `deflected`, `prevented`, `ascended`, `endangered`, `speed`, `paused`, `pauseBy`, `family`, `difficulty`, `runModifiers`). |
+| `getActiveClade()` | `{ id, def, seedTier, seedNodes, seedDiet, capabilities }` | Active clade metadata, starting parameters, and normalized capabilities. |
 | `getTree()` | `{ nodes, byId, ladder, ladderAx, tierOf }` | Active clade's evolution tree nodes and mass ladder. |
 | `getEvents()` | `{ segs, kill, rand, civ }` | Active clade's timeline segments, mass extinctions, random events, and civ events. |
 | `getAudio()` | `{ music, sfx }` | Access to `MusicPlayer` (including `getTracks()`, `idxByTitle()`, `idxById()`, `playByTitle()`, `playById()`, `changeTrack()`, `_state()`) and `AudioFX`. |
@@ -273,6 +290,95 @@ Exposed by `game/game.js` before `boot()` runs.
 | `registerExtraEvPics(map)` | `registerExtraEvPics({ [eventId]: imgKeyOrUrl })` | Merges event illustration entries into `EV_PIC`. Values may be bare `data/img/` keys (resolved via `window.__IMG` in standalone or `data/img/<k>.jpg` in dev) OR explicit `data:` URIs / URLs / paths with extension. |
 | `registerExtraNodeBgs(ids)` | `registerExtraNodeBgs(string[] \| { [nodeId]: imgKeyOrUrl })` | Merges node icon mappings into `NODE_BG` (array elements auto-map `id -> 'n_' + id`; object maps explicit keys or URLs/data URIs). Refreshes the evolution tree immediately if open. |
 
+### Run Modifiers, Genes & Challenge Scenarios (`v1.2` + `v1.5`)
+
+All run modifiers default to 100% vanilla-neutral values. Passing `null` (or `{ reset: true, ... }`) resets all fields to defaults; passing a partial object merges specified fields so Genetic Code and Official Scenario modules can compose cleanly. Setting modifiers invalidates vegetation/habitat/axis caches, refreshes reachability when in play, and emits `'run:modifiers'` (`{ modifiers, genes, scenario }`).
+
+| Method | Signature | Description |
+|---|---|---|
+| `setRunModifiers(mods)` | `setRunModifiers(mods \| null) -> RunModifiers` | Merges/updates run modifier fields (also accepts optional `genes: string[]`, `scenario: string`, `reset: true`). Pass `null` to reset all modifier fields to neutral defaults. |
+| `getRunModifiers()` | `getRunModifiers() -> RunModifiers` | Returns a shallow copy of active run modifiers. |
+| `setGenes(geneIds)` | `setGenes(string[]) -> string[]` | Stores up to 5 active Genetic Code IDs in `S.genes` and emits `'run:modifiers'`. |
+| `getGenes()` | `getGenes() -> string[]` | Returns a copy of `S.genes`. |
+| `setScenario(scenId)` | `setScenario(string) -> string` | Sets `S.scenario` (defaults to `'standard'`) and emits `'run:modifiers'`. |
+| `getScenario()` | `getScenario() -> string` | Returns active `S.scenario`. |
+
+#### Supported Run Modifier Fields
+
+| Field | Default | Bounds | Runtime Wiring |
+|---|---|---|---|
+| `startEpBonus` | `0` | `-200..500` | Added to initial `S.ep` (`START_EP + startEpBonus`) in `startAt(rid)`. |
+| `epRateMul` | `1` | `0.05..10` | Multiplies EP accrual rate in `epParts()` (stacks multiplicatively with difficulty `epRateMul`). |
+| `crisisSurviveEpBonus` | `0` | `0..200` | Added once on crisis survival in `endCrisis()` / `preventImpact()`, plus `Math.round(bonus * 0.5)` burst in `sweepExtinct()` on non-fatal regional wipe. |
+| `expandCostMul` | `1` | `0.1..5` | Multiplies `expandCost(rid)`. |
+| `crisisExpandCostMul` | `1` | `0.1..5` | Additional multiplier on `expandCost(rid)` while `S.crisis` is active. |
+| `dispCapMul` | `1` | `0.1..20` | Scales dispersal distance in `dispCap()`. |
+| `overseasSmallMaxKg` | `0` | `0..1e6` | When `> 0` and `massOf() <= overseasSmallMaxKg`, `dispCap()` returns `Infinity` (small-body island rafting). |
+| `seaBarrierMul` | `1` | `0.1..20` | Divides terrestrial `dispCap()` (higher values strengthen strait barriers). |
+| `crisisDisperseFlowMul` | `1` | `0.1..10` | Multiplies seasonal/refuge migration flow in `autoDisperse(fi)` while `S.crisis` is active. |
+| `mutationRateMul` | `1` | `0..10` | Scales natural positive mutation probability in `mutate(fi)` (and scales `MUT_CAP` up to `2x` when `> 1`). |
+| `refundRatio` | `0` | `0..1` | In `buyNode(id)`, refunds `Math.floor(prevNodeCost * refundRatio)` EP when replacing a series node (`cb.replace`) or downsizing mass tier (`t < prevTier`). |
+| `maxTierStep` | `1` | `1..10` | Max tier jump allowed per mass-tier purchase in `canBuy(id)` (`Math.abs(targetTier - S.tier) <= maxTierStep`). |
+| `tierCostMul` | `1` | `0.1..5` | Multiplies mass-tier purchase cost in `priceOf(id)` and `canBuy(id)`. |
+| `aridPenaltyMul` | `1` | `0..3` | Reduces arid/desert habitat penalty when `< 1` (and intensifies dryness penalty when `> 1`) in `vegFitWith()` / `vegFitRidRaw()`. |
+| `coldShiftC` | `0` | `-20..30` | Extends player cold tolerance lower by `coldShiftC` degrees C in `tempBand()` / `tempFit()`. |
+| `globalTempOffsetC` | `0` | `-30..30` | Shifts effective region temperature across all frames in `Env.tOf()`, crisis climate checks, and map ice overlay (e.g. Snowball Earth scenario). |
+| `habFloorBonus` | `0` | `-0.5..1` | Lifts non-zero `habFit()` and non-zero `tempFit()` floor by `+habFloorBonus`. |
+| `divergeCdMul` | `1` | `0.1..5` | Multiplies speciation cooldown (`180s * divergeCdMul`) in `_tryDivergeCore(dt)`. |
+| `branchEpBonusPerKin` | `0` | `0..1` | Multiplies EP rate by `1 + Math.min(5, S.branches.length) * branchEpBonusPerKin` in `epParts()`. |
+| `mvpMul` | `1` | `0..5` | Stacks multiplicatively with difficulty `mvpMul` on regional `mvpOf()` and global `MVP` extinction thresholds. |
+| `pressDampMul` | `1` | `0..5` | Scales environmental pressure loss (`tox`/`ash`/`uv`/`fire`) for player calls in `Env.pressOf()`. |
+| `globalWetOffset` | `0` | `-1..1` | Shifts global moisture across frames (`+` wetter, e.g. `+0.35` Carnian Pluvial Episode; `-` drier): shifts effective `r.dry`, `vegCoverOf()`, `vegFitRidRaw()`, and `habFitRaw()` aquatic/canopy cover. |
+| `diseaseMul` | `1` | `0..5` | Scales chronic and outbreak disease pressure in `diseaseInfo()`. |
+| `giantMassPenaltyAboveKg` | `0` | `0..1e6` | Mass threshold (kg) above which `giantPenaltyMul` applies to carrying capacity in `cellOf()`. |
+| `giantPenaltyMul` | `1` | `0.05..3` | Carrying capacity multiplier when `mass > giantMassPenaltyAboveKg`. |
+| `smallIslandBonusBelowKg` | `0` | `0..1e6` | Mass threshold (kg) below which `smallBonusMul` applies to carrying capacity in `cellOf()` (full bonus on island/coastal regions, half bonus inland). |
+| `smallBonusMul` | `1` | `0.1..5` | Carrying capacity multiplier when `mass < smallIslandBonusBelowKg`. |
+| `cretaceousHerbToothReqAfterMa` | `0` | `0..230` | When `> 0` and `S.ma <= threshold`, herbivorous runs lacking advanced chewing / dental battery / wide diet receive a `0.72x` forage penalty in `intakeMul()`. |
+| `disableKpgImpact` | `false` | boolean | When `true`, skips the K-Pg asteroid impact crisis and doom choice at 66 Ma so the run finishes cleanly at 66 Ma with dominance scoring (4 crises total). |
+
+### Run History Recorder & Mini-Map Renderer (`v1.2`)
+
+| Method | Signature | Description |
+|---|---|---|
+| `getRunHistory()` | `getRunHistory() -> HistorySnap[]` | Returns cloned geological snapshots recorded on `startAt`, every `frame:advance`, crisis resolve (`endCrisis` / `preventImpact`), and `finish`. Deduplicated by `fi`, capped at 40 entries, persisted in saves (`hist`). |
+| `drawMiniMapFrame(canvas, fi, occupiedRids, opts?)` | `drawMiniMapFrame(canvas, number, string[] \| Set<string>, opts?) -> { ok, fi, ma, usedGeo, occupiedCount }` | Renders frame `fi` (`0..33`) onto `canvas` in equirectangular projection with moss-teal ocean (`#07151a`), pale moss continents (`#1d3632`), epicontinental seas, and glowing cyan/gold highlighted `occupiedRids`. Uses loaded `GEO[fi]`, synchronous inline decode from `window.__MAPS` (standalone), or graceful centroid/bbox fallback with optional async `ensureGeo(fi)` auto-redraw. Headless Node VM safe (never throws on mock canvases). |
+
+`HistorySnap` schema:
+
+```js
+{
+  fi: 0,                  // Frame index 0..33
+  ma: 228.0,              // Rounded geological Ma
+  regs: ['R02', 'R09'],   // Occupied region IDs
+  n: 1250000,             // Total population count
+  ep: 40,                 // Current EP
+  spent: 18,              // Total EP spent
+  tier: 5,                // Current mass tier index
+  mass: 50,               // Current mass (kg)
+  diet: 'carn',           // Current diet tag
+  fam: '宽阔兽脚类（基干）', // Resolved taxonomy display name string
+  crisis: null            // Active or resolved crisis ID (e.g. 'ete', 'kpg') or null
+}
+```
+
+`drawMiniMapFrame` optional `opts`: `{ width?, height?, ocean?, land?, landStroke?, sea?, occFill?, occStroke?, accent?: 'cyan' | 'gold', showLabel?: boolean, autoLoad?: boolean, onReady?: (fi) => void }`.
+
+### Native Pre-Game & Endgame UI Mounts (`v1.2` + `v1.5`)
+
+`game/index.html` provides native moss-green/amber holographic mount containers:
+- `#mnScen` button in `#mnMain` (right after `#mnStart`)
+- `#mnPrep` container inside `.mn` (pre-game 5-slot Genetic Code & loadout screen)
+- `#mnScenView` container inside `.mn` (Official Challenge Scenario picker screen)
+- `#endExtra` container inside `.sheet.endgame` right above `.btns`
+
+| Method | Signature | Description |
+|---|---|---|
+| `registerPreGamePanel(fn)` | `registerPreGamePanel(fn \| null)` | Registers renderer for `view = 'prep'`. When set, clicking any unlocked clade card activates that clade and opens `'prep'` calling `fn({ container, cladeId, scenario, genes, startPick, back })`. When unset (`null`), clicking a clade card calls `beginPick(cladeId)` directly (100% backward compatible). |
+| `registerScenarioPicker(fn)` | `registerScenarioPicker(fn \| null)` | Registers renderer for `view = 'scen'`. Clicking `#mnScen` opens `'scen'` calling `fn({ container, scenario, selectAndContinue, back })`, where `selectAndContinue(scenId)` stores `S.scenario` and advances to `'dino'` (`main -> scen -> dino -> prep -> beginPick`). |
+| `registerEndgameEnhancer(fn)` | `registerEndgameEnhancer(fn) -> unsubscribeFn` | Registers an enhancer invoked inside `finish(win, why)` with `{ root, extraEl, summary, history, state }`. Enhancers mount into `extraEl` (`#endExtra`) and may upgrade `.stars` / summary text to 5-star ratings cleanly. |
+| `openMenuView(view, opts?)` | `openMenuView('main' \| 'dino' \| 'prep' \| 'scen' \| 'slots' \| 'set', opts?)` | Programmatically switches the active intro menu view. |
+
 ### UI & Pause Helpers
 
 | Method | Signature | Description |
@@ -286,15 +392,15 @@ Exposed by `game/game.js` before `boot()` runs.
 
 ## 6. Wave 2 File-Ownership & Isolation Rules
 
-To allow all 8 Wave 2 modules to develop in parallel without merge conflicts or regressions:
+To allow all Wave 2 feature modules and non-dinosaur clade packs to develop in parallel without merge conflicts or regressions:
 
-1. **Do NOT modify `game/game.js`**. All needed hooks are exposed via `MESO_BUS`, `MESO_CLADES`, `MESO_AI`, and `MESO_API`.
-2. **Do NOT modify existing HTML markup or `<style>` CSS in `game/index.html`**. Claude is externally redesigning `game/index.html` UI/CSS. Only integration wires `<link rel="stylesheet" href="modules/modules.css">` and `<script src="...">` tags cleanly at the designated slot.
+1. **Do NOT modify `game/game.js`**. All needed hooks (`MESO_BUS`, `MESO_CLADES` with `capabilities`, `MESO_AI`, `MESO_API.setRunModifiers`, `getRunHistory`, `drawMiniMapFrame`, `registerPreGamePanel`, `registerScenarioPicker`, `registerEndgameEnhancer`) are exposed by Wave 1.
+2. **Do NOT modify unrelated HTML/CSS in `game/index.html`**. Native mount containers (`#mnScen`, `#mnPrep`, `#mnScenView`, `#endExtra`, 6-clade 3x2 `.deck`) are already mounted in `game/index.html`. Only Wave 3 integration wires new `<script src="...">` tags in load order.
 3. **Do NOT modify `dist/中生代01.html` by hand**. Always regenerate via `python tools/build_standalone.py`.
 4. **File ownership per Wave 2 feature**:
    - Module JS files live in `game/modules/<feature>.js` (one file per worker), wrapped in an IIFE, registering on `window.MESO_MODULES.register('<feature>', api)`.
    - Clade data packs live in `game/data/clades/<cladeId>.js`, registering on `window.MESO_CLADES.register(...)`.
-   - Module CSS rules live in `game/modules/modules.css` (or feature-owned CSS merged there), scoped under `.meso-mod-*` classes using existing CSS variables (`--kw`, `--ink`, `--dim`, `--line`, `--gold`, `--green`, `--red`, `--bg`, theme accent `#78e6be`).
+   - Module CSS rules live in `game/modules/modules.css` (or feature-owned CSS merged there), scoped under `.meso-mod-*` classes matching the native moss-green/amber holographic palette (`#070e11`, `#78e6be`, `#e0b164`, cut-corner panels, CSS variables `--kw`, `--ink`, `--dim`, `--line`, `--gold`, `--green`, `--red`, `--bg`).
 5. **Hard project invariants (checked before PR merge)**:
    - **ZERO middle-dot (U+00B7)** characters anywhere in UI strings, data, comments, or docs (use `、`, `；`, `／`, or U+2002 EN SPACE).
    - `python tools/build_standalone.py` succeeds cleanly.
