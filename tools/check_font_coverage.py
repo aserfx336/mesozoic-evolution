@@ -23,11 +23,26 @@ import collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML = os.path.join(ROOT, 'game', 'index.html')
-SRC = [os.path.join(ROOT, 'game', 'game.js')] + [
-    os.path.join(ROOT, 'game', 'data', f)
-    for f in sorted(os.listdir(os.path.join(ROOT, 'game', 'data')))
-    if f.endswith('.js')
-]
+
+
+def collect_sources():
+    out = [os.path.join(ROOT, 'game', 'game.js')]
+    for rel in (
+        os.path.join('game', 'data'),
+        os.path.join('game', 'core'),
+        os.path.join('game', 'modules'),
+        os.path.join('game', 'data', 'clades'),
+    ):
+        d = os.path.join(ROOT, rel)
+        if not os.path.isdir(d):
+            continue
+        for f in sorted(os.listdir(d)):
+            if f.endswith('.js'):
+                out.append(os.path.join(d, f))
+    return out
+
+
+SRC = collect_sources()
 
 
 def inline_font_bytes(family='LXGW WenKai'):
