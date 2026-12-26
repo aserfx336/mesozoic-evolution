@@ -7494,7 +7494,10 @@ function nodePic(k) {
   return (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.png');
 }
 // 非 png 的图（目前只有开场背景）：单文件版走内联 data URI，网页版回落到相对路径。
-const imgUrl = (k, ext) => (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.' + (ext || 'png'));
+const imgUrl = (k, ext) => {
+  if (typeof k === 'string' && (/^data:|^(?:https?:)?\/|\.(?:png|jpg|jpeg|webp|svg)$/i.test(k))) return k;
+  return (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.' + (ext || 'png'));
+};
 
 function nodeEl(nd) {
   const own = S.owned.has(nd.id), cb = canBuy(nd.id);
