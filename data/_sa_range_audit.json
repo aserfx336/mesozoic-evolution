@@ -1,0 +1,2067 @@
+{
+"Abelisaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Achillesaurus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Adamantinasuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Adamantisaurus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Adeopapposaurus": {
+"n": 2,
+"eag": 201.4,
+"lag": 174.7
+},
+"Aeolosaurus": {
+"n": 6,
+"eag": 83.6,
+"lag": 66
+},
+"Aerosteon": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Aerotitan": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Aetobarbakinoides": {
+"n": 1,
+"eag": 237,
+"lag": 205.7
+},
+"Aetosauroides": {
+"n": 6,
+"eag": 237,
+"lag": 205.7
+},
+"Agustinia": {
+"n": 1,
+"eag": 113.2,
+"lag": 100.5
+},
+"Alamitophis": {
+"n": 5,
+"eag": 72.2,
+"lag": 48.07
+},
+"Alamitornis": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Alamitosphenos": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Alemoatherium": {
+"n": 1,
+"eag": 237,
+"lag": 205.7
+},
+"Aleodon": {
+"n": 6,
+"eag": 247,
+"lag": 227.3
+},
+"Alnashetri": {
+"n": 2,
+"eag": 113.2,
+"lag": 110.1
+},
+"Alvarezsaurus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Amabilis": {
+"n": 1,
+"eag": 85.7,
+"lag": 72.2
+},
+"Amanasaurus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Amargasaurus": {
+"n": 2,
+"eag": 125.77,
+"lag": 121.4
+},
+"Amargasuchus": {
+"n": 1,
+"eag": 125.77,
+"lag": 121.4
+},
+"Amargatitanis": {
+"n": 1,
+"eag": 125.77,
+"lag": 121.4
+},
+"Amazonsaurus": {
+"n": 1,
+"eag": 119.57,
+"lag": 106.3
+},
+"Anabisetia": {
+"n": 2,
+"eag": 93.9,
+"lag": 89.8
+},
+"Andesaurus": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Anhanguera": {
+"n": 18,
+"eag": 137.05,
+"lag": 93.9
+},
+"Aniksosaurus": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Antarctosaurus": {
+"n": 8,
+"eag": 89.8,
+"lag": 66
+},
+"Anteavis": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Antusuchus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Aoniraptor": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Aplestosuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Arackar": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Araripedactylus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Araripemys": {
+"n": 8,
+"eag": 119.57,
+"lag": 93.9
+},
+"Araripesuchus": {
+"n": 20,
+"eag": 121.4,
+"lag": 66
+},
+"Aratasaurus": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Archeopelta": {
+"n": 1,
+"eag": 241.464,
+"lag": 237
+},
+"Argentinadraco": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Argentinosaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Argentodites": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Argyrosaurus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Armadillosuchus": {
+"n": 2,
+"eag": 83.6,
+"lag": 66
+},
+"Arrudatitan": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Astigmasaura": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Atacamatitan": {
+"n": 1,
+"eag": 100.5,
+"lag": 66
+},
+"Aucasaurus": {
+"n": 2,
+"eag": 83.6,
+"lag": 72.2
+},
+"Austrocheirus": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Austroposeidon": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Austroraptor": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Austrotriconodon": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Avitabatrachus": {
+"n": 2,
+"eag": 113.2,
+"lag": 110.1
+},
+"Aymberedactylus": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Baalsaurus": {
+"n": 1,
+"eag": 93.9,
+"lag": 85.7
+},
+"Bagualosaurus": {
+"n": 1,
+"eag": 237,
+"lag": 205.7
+},
+"Bajadasaurus": {
+"n": 1,
+"eag": 139.1,
+"lag": 132.6
+},
+"Bakiribu": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Barberenasuchus": {
+"n": 1,
+"eag": 241.464,
+"lag": 237
+},
+"Barbosania": {
+"n": 2,
+"eag": 119.57,
+"lag": 113.2
+},
+"Barcinosuchus": {
+"n": 1,
+"eag": 113.2,
+"lag": 100.5
+},
+"Barreirosuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Barrosasaurus": {
+"n": 2,
+"eag": 93.9,
+"lag": 72.2
+},
+"Baurubatrachus": {
+"n": 2,
+"eag": 83.6,
+"lag": 66
+},
+"Baurusuchus": {
+"n": 5,
+"eag": 83.6,
+"lag": 66
+},
+"Baurutitan": {
+"n": 4,
+"eag": 72.2,
+"lag": 66
+},
+"Berthasaura": {
+"n": 1,
+"eag": 121.4,
+"lag": 72.2
+},
+"Bicentenaria": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Bonapartemys": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Bonapartenykus": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Bonapartesaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Bonatitan": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Bondesius": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Bonitasaura": {
+"n": 2,
+"eag": 85.7,
+"lag": 83.6
+},
+"Botucaraitherium": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Brasileodactylus": {
+"n": 2,
+"eag": 119.57,
+"lag": 113.2
+},
+"Brasiliguana": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Brasilitherium": {
+"n": 3,
+"eag": 227.3,
+"lag": 205.7
+},
+"Brasilodon": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Brasilotitan": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Bravasaurus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Bretesuchus": {
+"n": 1,
+"eag": 59.24,
+"lag": 56
+},
+"Buitreraptor": {
+"n": 3,
+"eag": 113.2,
+"lag": 110.1
+},
+"Buriolestes": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Bustingorrytitan": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Caieiria": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Caipirasuchus": {
+"n": 7,
+"eag": 93.9,
+"lag": 66
+},
+"Caiuajara": {
+"n": 1,
+"eag": 121.4,
+"lag": 72.2
+},
+"Calanguban": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Calvarichelys": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Cambaremys": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Campananeyen": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Campinasuchus": {
+"n": 2,
+"eag": 83.6,
+"lag": 66
+},
+"Campylodoniscus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Candelariodon": {
+"n": 1,
+"eag": 241.464,
+"lag": 237
+},
+"Candidodon": {
+"n": 2,
+"eag": 119.57,
+"lag": 93.9
+},
+"Cargninia": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Carnotaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Casamiquelia": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Cathartesaura": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Cearadactylus": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Cerritosaurus": {
+"n": 1,
+"eag": 237,
+"lag": 205.7
+},
+"Chadititan": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Chakisaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Chaliminia": {
+"n": 2,
+"eag": 227.3,
+"lag": 205.7
+},
+"Chilesaurus": {
+"n": 1,
+"eag": 149.2,
+"lag": 143.1
+},
+"Chiniquodon": {
+"n": 18,
+"eag": 247,
+"lag": 72.2
+},
+"Choconsaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Chromogisaurus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Chubutemys": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Chubutisaurus": {
+"n": 2,
+"eag": 119.57,
+"lag": 110.1
+},
+"Chucarosaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Cienciargentina": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Cladocyclus": {
+"n": 8,
+"eag": 119.57,
+"lag": 93.9
+},
+"Clevosaurus": {
+"n": 36,
+"eag": 237,
+"lag": 184.2
+},
+"Colhuehuapisuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Coloniatherium": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Coloradisaurus": {
+"n": 2,
+"eag": 227.3,
+"lag": 205.7
+},
+"Coloradisuchus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Comahuesuchus": {
+"n": 3,
+"eag": 93.9,
+"lag": 83.6
+},
+"Cratoavis": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Cronopio": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Cynodontosuchus": {
+"n": 2,
+"eag": 85.7,
+"lag": 61.66
+},
+"Dagasuchus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Dasosaurus": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Decuriasuchus": {
+"n": 4,
+"eag": 247,
+"lag": 227.3
+},
+"Diegocanis": {
+"n": 1,
+"eag": 233.6,
+"lag": 227.3
+},
+"Dinilysia": {
+"n": 7,
+"eag": 85.7,
+"lag": 72.2
+},
+"Dinodontosaurus": {
+"n": 22,
+"eag": 241.464,
+"lag": 72.2
+},
+"Diuqin": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Dreadnoughtus": {
+"n": 2,
+"eag": 83.6,
+"lag": 72.2
+},
+"Dromomeron": {
+"n": 14,
+"eag": 237,
+"lag": 201.4
+},
+"Drusilasaura": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Dynamosuchus": {
+"n": 1,
+"eag": 237,
+"lag": 205.7
+},
+"Ecteninion": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Ekrixinatosaurus": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Elaltitan": {
+"n": 1,
+"eag": 89.8,
+"lag": 85.7
+},
+"Elbretornis": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Elemgasem": {
+"n": 1,
+"eag": 93.9,
+"lag": 85.7
+},
+"Emiliasaura": {
+"n": 1,
+"eag": 137.05,
+"lag": 132.6
+},
+"Enantiornis": {
+"n": 4,
+"eag": 93.9,
+"lag": 66
+},
+"Eodromaeus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Eomadtsoia": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Eoraptor": {
+"n": 1,
+"eag": 233.6,
+"lag": 227.3
+},
+"Epachthosaurus": {
+"n": 3,
+"eag": 100.5,
+"lag": 89.8
+},
+"Epoidesuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Exaeretodon": {
+"n": 12,
+"eag": 247,
+"lag": 205.7
+},
+"Fasolasuchus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Faxinalipterus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Ferugliotherium": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Futalognkosaurus": {
+"n": 1,
+"eag": 93.9,
+"lag": 85.7
+},
+"Galgadraco": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Gasparinisaura": {
+"n": 3,
+"eag": 83.6,
+"lag": 72.2
+},
+"Gasparinisuchus": {
+"n": 2,
+"eag": 85.7,
+"lag": 72.2
+},
+"Genyodectes": {
+"n": 1,
+"eag": 113.2,
+"lag": 100.5
+},
+"Giganotosaurus": {
+"n": 4,
+"eag": 113.2,
+"lag": 106.3
+},
+"Gnathovorax": {
+"n": 1,
+"eag": 233.6,
+"lag": 227.3
+},
+"Gomphodontosuchus": {
+"n": 2,
+"eag": 237,
+"lag": 205.7
+},
+"Gondwanasuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Gondwanatherium": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Gondwanatitan": {
+"n": 2,
+"eag": 83.6,
+"lag": 66
+},
+"Gonkoken": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Groebertherium": {
+"n": 5,
+"eag": 72.2,
+"lag": 66
+},
+"Guaibasaurus": {
+"n": 3,
+"eag": 227.3,
+"lag": 205.7
+},
+"Gualicho": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Guemesia": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Gueragama": {
+"n": 1,
+"eag": 121.4,
+"lag": 72.2
+},
+"Hemiprotosuchus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Herrerasaurus": {
+"n": 11,
+"eag": 237,
+"lag": 227.3
+},
+"Huallasaurus": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Huinculsaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Hyperodapedon": {
+"n": 52,
+"eag": 237,
+"lag": 205.7
+},
+"Iaremys": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Ibirania": {
+"n": 3,
+"eag": 85.7,
+"lag": 72.2
+},
+"Ibirasuchus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Ignotosaurus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Ilokelesia": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Inawentu": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Incertovenator": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Ingentia": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Irajatherium": {
+"n": 2,
+"eag": 227.3,
+"lag": 205.7
+},
+"Irritator": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Isasicursor": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Ischigualastia": {
+"n": 2,
+"eag": 233.6,
+"lag": 227.3
+},
+"Itasuchus": {
+"n": 3,
+"eag": 83.6,
+"lag": 66
+},
+"Ixalerpeton": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Jachaleria": {
+"n": 3,
+"eag": 227.3,
+"lag": 205.7
+},
+"Jakapil": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Joaquinraptor": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Kaijutitan": {
+"n": 1,
+"eag": 89.8,
+"lag": 85.7
+},
+"Kaikaifilusaurus": {
+"n": 5,
+"eag": 119.57,
+"lag": 106.3
+},
+"Kank": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Kariridraco": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Katepensaurus": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Kawasphenodon": {
+"n": 2,
+"eag": 72.2,
+"lag": 61.66
+},
+"Kelumapusaura": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Keresdrakon": {
+"n": 1,
+"eag": 121.4,
+"lag": 72.2
+},
+"Koleken": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Kookne": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Kostensuchus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Kurupi": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Labidiosuchus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Lamarqueavis": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Lanceirosphenodon": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Lapampasaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Laplatasaurus": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Laquintasaura": {
+"n": 1,
+"eag": 201.4,
+"lag": 199.5
+},
+"Lavocatisaurus": {
+"n": 1,
+"eag": 121.4,
+"lag": 110.1
+},
+"Lectavis": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Leinkupal": {
+"n": 1,
+"eag": 139.1,
+"lag": 132.6
+},
+"Leonardus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Lessemsaurus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Leyesaurus": {
+"n": 1,
+"eag": 201.4,
+"lag": 174.7
+},
+"Ligabueino": {
+"n": 1,
+"eag": 125.77,
+"lag": 119.57
+},
+"Limaysaurus": {
+"n": 6,
+"eag": 113.2,
+"lag": 93.9
+},
+"Limenavis": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Linderochelys": {
+"n": 1,
+"eag": 89.8,
+"lag": 83.6
+},
+"Llukalkan": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Lomasuchus": {
+"n": 2,
+"eag": 93.9,
+"lag": 85.7
+},
+"Luangwa": {
+"n": 5,
+"eag": 247,
+"lag": 227.3
+},
+"Lucianovenator": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Ludodactylus": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Maaradactylus": {
+"n": 3,
+"eag": 119.57,
+"lag": 113.2
+},
+"Macrocollum": {
+"n": 2,
+"eag": 227.3,
+"lag": 205.7
+},
+"Macrogryphosaurus": {
+"n": 1,
+"eag": 89.8,
+"lag": 85.7
+},
+"Madtsoia": {
+"n": 24,
+"eag": 89.8,
+"lag": 21
+},
+"Maehary": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Magallanodon": {
+"n": 4,
+"eag": 83.6,
+"lag": 66
+},
+"Mahuidacursor": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Maip": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Malarguesaurus": {
+"n": 2,
+"eag": 89.8,
+"lag": 85.7
+},
+"Mapusaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Mariliasuchus": {
+"n": 4,
+"eag": 83.6,
+"lag": 66
+},
+"Martinavis": {
+"n": 6,
+"eag": 83.6,
+"lag": 66
+},
+"Massetognathus": {
+"n": 12,
+"eag": 241.464,
+"lag": 72.2
+},
+"Maxakalisaurus": {
+"n": 3,
+"eag": 83.6,
+"lag": 66
+},
+"Megaraptor": {
+"n": 3,
+"eag": 93.9,
+"lag": 85.7
+},
+"Menadon": {
+"n": 4,
+"eag": 241.464,
+"lag": 227.3
+},
+"Mendozasaurus": {
+"n": 1,
+"eag": 89.8,
+"lag": 85.7
+},
+"Menucocelsior": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Meraxes": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Mesetasaurus": {
+"n": 1,
+"eag": 85.7,
+"lag": 72.2
+},
+"Mesungulatum": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Microsphenodon": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Minicynodon": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Mirischia": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Montealtosuchus": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Morrinhosuchus": {
+"n": 3,
+"eag": 83.6,
+"lag": 66
+},
+"Muyelensaurus": {
+"n": 1,
+"eag": 89.8,
+"lag": 83.6
+},
+"Najash": {
+"n": 3,
+"eag": 113.2,
+"lag": 110.1
+},
+"Narambuenatitan": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Navaornis": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Neoaetosauroides": {
+"n": 6,
+"eag": 227.3,
+"lag": 205.7
+},
+"Neuquenornis": {
+"n": 2,
+"eag": 85.7,
+"lag": 83.6
+},
+"Neuquenraptor": {
+"n": 2,
+"eag": 93.9,
+"lag": 85.7
+},
+"Neuquensaurus": {
+"n": 15,
+"eag": 100.5,
+"lag": 66
+},
+"Neuquensuchus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Nhandumirim": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Niebla": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Ninjatitan": {
+"n": 1,
+"eag": 139.1,
+"lag": 132.6
+},
+"Noasaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Nopcsaspondylus": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Noterpeton": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Notocolossus": {
+"n": 2,
+"eag": 89.8,
+"lag": 83.6
+},
+"Notohypsilophodon": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Notopolytheles": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Notosphenos": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Notosuchus": {
+"n": 6,
+"eag": 85.7,
+"lag": 83.6
+},
+"Nullotitan": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Olkasuchus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Orkoraptor": {
+"n": 2,
+"eag": 83.6,
+"lag": 72.2
+},
+"Orretherium": {
+"n": 2,
+"eag": 83.6,
+"lag": 66
+},
+"Overoraptor": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Overosaurus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Oxalaia": {
+"n": 1,
+"eag": 100.5,
+"lag": 93.9
+},
+"Padillasaurus": {
+"n": 1,
+"eag": 125.77,
+"lag": 121.4
+},
+"Palaeochersis": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Paleoteius": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Pampadromaeus": {
+"n": 3,
+"eag": 237,
+"lag": 205.7
+},
+"Pamparaptor": {
+"n": 1,
+"eag": 93.9,
+"lag": 85.7
+},
+"Panamericansaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Panphagia": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Paraungulatum": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Parvosuchus": {
+"n": 1,
+"eag": 241.464,
+"lag": 227.3
+},
+"Patagomaia": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Patagoniaemys": {
+"n": 19,
+"eag": 72.2,
+"lag": 66
+},
+"Patagoniophis": {
+"n": 3,
+"eag": 72.2,
+"lag": 48.07
+},
+"Patagonykus": {
+"n": 1,
+"eag": 93.9,
+"lag": 85.7
+},
+"Patagopelta": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Patagopteryx": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Patagorhynchus": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Patagotitan": {
+"n": 1,
+"eag": 113.2,
+"lag": 100.5
+},
+"Pehuenchesuchus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Peiropemys": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Peirosaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Pellegrinisaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Pepesuchus": {
+"n": 3,
+"eag": 93.9,
+"lag": 66
+},
+"Petrobrasaurus": {
+"n": 1,
+"eag": 89.8,
+"lag": 83.6
+},
+"Pilmatueia": {
+"n": 1,
+"eag": 137.05,
+"lag": 132.6
+},
+"Pisanosaurus": {
+"n": 1,
+"eag": 233.6,
+"lag": 227.3
+},
+"Pissarrachampsa": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Pitekunsaurus": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Polesinesuchus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Powellvenator": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Prestosuchus": {
+"n": 9,
+"eag": 247,
+"lag": 201.4
+},
+"Pricemys": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Priosphenodon": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Pristiguana": {
+"n": 2,
+"eag": 72.2,
+"lag": 66
+},
+"Probainognathus": {
+"n": 3,
+"eag": 241.464,
+"lag": 72.2
+},
+"Prochelidella": {
+"n": 13,
+"eag": 119.57,
+"lag": 66
+},
+"Proterochampsa": {
+"n": 4,
+"eag": 237,
+"lag": 205.7
+},
+"Prozostrodon": {
+"n": 2,
+"eag": 237,
+"lag": 205.7
+},
+"Pseudhesperosuchus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Pseudochampsa": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Pterodaustro": {
+"n": 2,
+"eag": 121.4,
+"lag": 100.5
+},
+"Puertasaurus": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Pycnonemosaurus": {
+"n": 1,
+"eag": 100.5,
+"lag": 66
+},
+"Quetecsaurus": {
+"n": 1,
+"eag": 93.9,
+"lag": 89.8
+},
+"Quilmesaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Rauisuchus": {
+"n": 6,
+"eag": 237,
+"lag": 205.7
+},
+"Rayososaurus": {
+"n": 1,
+"eag": 113.2,
+"lag": 110.1
+},
+"Reigitherium": {
+"n": 4,
+"eag": 72.2,
+"lag": 66
+},
+"Rhacolepis": {
+"n": 9,
+"eag": 119.57,
+"lag": 100.5
+},
+"Rinconraptor": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Rinconsaurus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Riograndia": {
+"n": 4,
+"eag": 227.3,
+"lag": 205.7
+},
+"Riojasaurus": {
+"n": 2,
+"eag": 227.3,
+"lag": 205.7
+},
+"Riojasuchus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Rionegrophis": {
+"n": 3,
+"eag": 72.2,
+"lag": 66
+},
+"Rocasaurus": {
+"n": 4,
+"eag": 72.2,
+"lag": 66
+},
+"Rougiertherium": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Sacisaurus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Saltasaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Saltenia": {
+"n": 3,
+"eag": 83.6,
+"lag": 72.2
+},
+"Sanjuansaurus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Santacruzgnathus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Santanadactylus": {
+"n": 2,
+"eag": 119.57,
+"lag": 113.2
+},
+"Santanaraptor": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Sarmientosaurus": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Saturnalia": {
+"n": 3,
+"eag": 237,
+"lag": 205.7
+},
+"Saurosuchus": {
+"n": 2,
+"eag": 237,
+"lag": 205.7
+},
+"Schultzsuchus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Secernosaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Sidersaura": {
+"n": 2,
+"eag": 110.1,
+"lag": 106.3
+},
+"Sillosuchus": {
+"n": 1,
+"eag": 237,
+"lag": 227.3
+},
+"Siriusgnathus": {
+"n": 3,
+"eag": 237,
+"lag": 205.7
+},
+"Skorpiovenator": {
+"n": 2,
+"eag": 110.1,
+"lag": 106.3
+},
+"Soroavisaurus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Soturnia": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Spectrovenator": {
+"n": 1,
+"eag": 121.4,
+"lag": 113.2
+},
+"Sphagesaurus": {
+"n": 4,
+"eag": 83.6,
+"lag": 66
+},
+"Sphenotitan": {
+"n": 3,
+"eag": 227.3,
+"lag": 205.7
+},
+"Stahleckeria": {
+"n": 7,
+"eag": 247,
+"lag": 237
+},
+"Staurikosaurus": {
+"n": 2,
+"eag": 237,
+"lag": 205.7
+},
+"Stegouros": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Stratiotosuchus": {
+"n": 2,
+"eag": 83.6,
+"lag": 66
+},
+"Susisuchus": {
+"n": 5,
+"eag": 143.1,
+"lag": 113.2
+},
+"Tachiraptor": {
+"n": 1,
+"eag": 201.4,
+"lag": 199.5
+},
+"Tainrakuasuchus": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Talenkauen": {
+"n": 2,
+"eag": 83.6,
+"lag": 72.2
+},
+"Tametara": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Tapejara": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Tapuiasaurus": {
+"n": 1,
+"eag": 121.4,
+"lag": 113.2
+},
+"Taurovenator": {
+"n": 2,
+"eag": 110.1,
+"lag": 106.3
+},
+"Tessellatia": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Teyumbaita": {
+"n": 3,
+"eag": 227.3,
+"lag": 205.7
+},
+"Thalassodromeus": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Thanos": {
+"n": 1,
+"eag": 85.7,
+"lag": 72.2
+},
+"Therioherpeton": {
+"n": 1,
+"eag": 237,
+"lag": 205.7
+},
+"Thilastikosuchus": {
+"n": 1,
+"eag": 125.77,
+"lag": 113.2
+},
+"Tiamat": {
+"n": 1,
+"eag": 113.2,
+"lag": 93.9
+},
+"Tietasaura": {
+"n": 1,
+"eag": 137.05,
+"lag": 125.77
+},
+"Tijubina": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Titanomachya": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Torukjara": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Tralkasaurus": {
+"n": 1,
+"eag": 110.1,
+"lag": 106.3
+},
+"Trapalcochelys": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Tratayenia": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Traukutitan": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Trialestes": {
+"n": 2,
+"eag": 237,
+"lag": 227.3
+},
+"Trigonosaurus": {
+"n": 4,
+"eag": 72.2,
+"lag": 66
+},
+"Tropeognathus": {
+"n": 2,
+"eag": 119.57,
+"lag": 113.2
+},
+"Trucidocynodon": {
+"n": 2,
+"eag": 237,
+"lag": 205.7
+},
+"Tupandactylus": {
+"n": 3,
+"eag": 119.57,
+"lag": 113.2
+},
+"Tupuxuara": {
+"n": 5,
+"eag": 119.57,
+"lag": 113.2
+},
+"Tyrannotitan": {
+"n": 3,
+"eag": 113.2,
+"lag": 100.5
+},
+"Uberabasuchus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Uberabatitan": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Uberabatrachus": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Udelartitan": {
+"n": 1,
+"eag": 100.5,
+"lag": 83.6
+},
+"Unaysaurus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+},
+"Unenlagia": {
+"n": 2,
+"eag": 93.9,
+"lag": 85.7
+},
+"Unwindia": {
+"n": 1,
+"eag": 119.57,
+"lag": 113.2
+},
+"Uruguaysuchus": {
+"n": 2,
+"eag": 100.5,
+"lag": 83.6
+},
+"Velocisaurus": {
+"n": 2,
+"eag": 85.7,
+"lag": 83.6
+},
+"Venaticosuchus": {
+"n": 1,
+"eag": 233.6,
+"lag": 227.3
+},
+"Vespersaurus": {
+"n": 1,
+"eag": 121.4,
+"lag": 72.2
+},
+"Viavenator": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Vincelestes": {
+"n": 1,
+"eag": 125.77,
+"lag": 119.57
+},
+"Vinctifer": {
+"n": 16,
+"eag": 161.5,
+"lag": 100.5
+},
+"Vitosaura": {
+"n": 1,
+"eag": 83.6,
+"lag": 72.2
+},
+"Wargosuchus": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Willinakaqe": {
+"n": 0,
+"eag": null,
+"lag": null
+},
+"Xenotarsosaurus": {
+"n": 1,
+"eag": 100.5,
+"lag": 89.8
+},
+"Yacarerani": {
+"n": 1,
+"eag": 83.6,
+"lag": 66
+},
+"Yaminuechelys": {
+"n": 41,
+"eag": 83.6,
+"lag": 61.66
+},
+"Yatenavis": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Yeneen": {
+"n": 1,
+"eag": 85.7,
+"lag": 83.6
+},
+"Yeutherium": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Ypupiara": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Yungavolucris": {
+"n": 1,
+"eag": 72.2,
+"lag": 66
+},
+"Zapalasaurus": {
+"n": 1,
+"eag": 125.77,
+"lag": 119.57
+},
+"Zupaysaurus": {
+"n": 1,
+"eag": 227.3,
+"lag": 205.7
+}
+}

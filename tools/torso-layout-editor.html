@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>进化序列 · 布局编辑器</title>
+<style>
+:root{--bg:#061314;--line:rgba(150,232,206,.28);--ink:#cfe8dd;--dim:#7f9c92;--cyan:#78e6be}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050e0f;color:var(--ink);
+  font:13px/1.5 "LXGW WenKai","Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+#bar{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;
+  padding:9px 14px;background:linear-gradient(180deg,#0a2220,#071717);
+  border-bottom:1px solid var(--line)}
+#bar h1{font-size:13.5px;margin:0 14px 0 0;font-weight:500;letter-spacing:.06em}
+#tabs{display:flex;gap:6px}
+#tabs button{padding:5px 14px;border:1px solid rgba(150,232,206,.22);background:#08191a;
+  color:var(--dim);font:12px inherit;cursor:pointer;border-radius:2px}
+#tabs button.on{color:#0b1c1e;background:var(--cyan);border-color:var(--cyan)}
+#bar .hint{color:var(--dim);font-size:11.5px;margin-left:6px}
+#bar .sp{margin-left:auto}
+#bar .act{padding:6px 14px;border:1px solid rgba(150,232,206,.4);background:#0e2a26;
+  color:var(--ink);border-radius:2px;font:12px inherit;cursor:pointer}
+#bar .act:hover{border-color:var(--cyan);color:#dcfff1}
+#wrap{position:absolute;inset:46px 0 0 0;overflow:auto;padding:18px}
+#board{position:relative;transform-origin:0 0;
+  background:
+    repeating-linear-gradient(0deg,rgba(120,230,190,.07) 0 1px,transparent 1px 116px),
+    repeating-linear-gradient(90deg,rgba(120,230,190,.07) 0 1px,transparent 1px 116px),
+    repeating-linear-gradient(0deg,rgba(120,230,190,.025) 0 1px,transparent 1px 8px),
+    repeating-linear-gradient(90deg,rgba(120,230,190,.025) 0 1px,transparent 1px 8px),
+    #061314;
+  box-shadow:0 0 0 1px rgba(150,232,206,.18)}
+.n{position:absolute;width:88px;height:88px;display:grid;place-items:center;
+  font-size:11px;line-height:1.25;text-align:center;color:#18271f;
+  background:linear-gradient(180deg,#fbfaf2,#f0ece0 60%,#e3e0d1);
+  border:1px solid rgba(24,54,46,.34);border-radius:2px;cursor:grab;
+  overflow-wrap:anywhere;padding:4px}
+.n:active{cursor:grabbing}
+.n.sel{outline:2px solid var(--cyan);outline-offset:2px}
+.n .t{position:absolute;left:0;top:-13px;font:9px/1 monospace;color:#78e6be;opacity:.7}
+.guide{position:absolute;pointer-events:none;background:var(--cyan);opacity:.5;z-index:5}
+.guide.v{width:1px;top:0;bottom:0}
+.guide.h{height:1px;left:0;right:0}
+#out{position:fixed;inset:46px 0 0 0;display:none;padding:16px;background:#050e0f;z-index:30}
+#out.on{display:block}
+#out textarea{width:100%;height:calc(100% - 44px);background:#08191a;color:#bfe4cf;
+  border:1px solid var(--line);border-radius:2px;padding:10px;font:12px/1.6 monospace;
+  -webkit-user-select:text;user-select:text}
+#out .row{display:flex;gap:10px;margin-bottom:10px;align-items:center}
+#out button{padding:6px 14px;border:1px solid var(--line);background:#0e2a26;
+  color:var(--ink);border-radius:2px;font:12px inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="bar">
+  <h1>布局编辑器</h1>
+  <div id="tabs"></div>
+  <span class="hint">格子 116×116（方块 88 + 间距 28）。拖动吸附到最近的格子。</span>
+  <span class="sp"></span>
+  <button class="act" id="reset">重置本栏</button>
+  <button class="act" id="export">导出全部</button>
+</div>
+<div id="wrap"><div id="board"></div></div>
+<div id="out">
+  <div class="row">
+    <button id="copy">复制 JSON</button>
+    <button id="back">返回画布</button>
+    <span class="hint">两栏一起导出，发给我我直接替换 GRID_LAYOUT。</span>
+  </div>
+  <textarea id="json" spellcheck="false"></textarea>
+</div>
+
+<script>
+const DATA = {"头部":[{"id":"上颌窗","tier":0,"c":0,"r":1,"prev":[],"prevOne":[]},{"id":"叶状齿","tier":1,"c":5,"r":0,"prev":[],"prevOne":[]},{"id":"圆锥齿","tier":1,"c":4,"r":0,"prev":["上颌窗"],"prevOne":[]},{"id":"大脑化","tier":1,"c":1,"r":7,"prev":["上颌窗"],"prevOne":[]},{"id":"密列齿","tier":1,"c":3,"r":0,"prev":["上颌窗"],"prevOne":[]},{"id":"开颌斩击","tier":1,"c":3,"r":1,"prev":["上颌窗"],"prevOne":[]},{"id":"方颧骨接触","tier":1,"c":3,"r":2,"prev":["上颌窗"],"prevOne":[]},{"id":"泪骨角","tier":1,"c":0,"r":8,"prev":["上颌窗"],"prevOne":[]},{"id":"深切齿","tier":1,"c":1,"r":0,"prev":["上颌窗"],"prevOne":[]},{"id":"狭长颅","tier":1,"c":1,"r":1,"prev":["上颌窗"],"prevOne":[]},{"id":"眶上脊","tier":1,"c":1,"r":8,"prev":["上颌窗"],"prevOne":[]},{"id":"短高颅","tier":1,"c":1,"r":2,"prev":["上颌窗"],"prevOne":[]},{"id":"细尖弯齿","tier":1,"c":2,"r":0,"prev":["上颌窗"],"prevOne":[]},{"id":"视觉增强","tier":1,"c":0,"r":7,"prev":["上颌窗"],"prevOne":[]},{"id":"轻化颅骨","tier":1,"c":0,"r":6,"prev":["上颌窗"],"prevOne":[]},{"id":"锯齿齿","tier":1,"c":0,"r":0,"prev":["上颌窗"],"prevOne":[]},{"id":"颌力强化","tier":1,"c":0,"r":4,"prev":[],"prevOne":[]},{"id":"嗅觉增强","tier":2,"c":2,"r":7,"prev":["大脑化"],"prevOne":[]},{"id":"头冠","tier":2,"c":5,"r":8,"prev":["轻化颅骨"],"prevOne":[]},{"id":"头骨加固","tier":2,"c":1,"r":4,"prev":["颌力强化"],"prevOne":[]},{"id":"小头","tier":2,"c":1,"r":6,"prev":["轻化颅骨"],"prevOne":[]},{"id":"巨型头骨","tier":2,"c":1,"r":5,"prev":["颌力强化"],"prevOne":[]},{"id":"无齿喙","tier":2,"c":6,"r":0,"prev":["轻化颅骨"],"prevOne":[]},{"id":"深颌短脸","tier":2,"c":1,"r":3,"prev":["颌力强化"],"prevOne":[]},{"id":"神经元微型化","tier":2,"c":2,"r":6,"prev":[],"prevOne":["大脑化","小头"]},{"id":"角鼻","tier":2,"c":4,"r":8,"prev":["方颧骨接触"],"prevOne":[]},{"id":"喙部操作","tier":3,"c":6,"r":1,"prev":["无齿喙"],"prevOne":[]},{"id":"实心鼻骨","tier":3,"c":2,"r":4,"prev":["头骨加固"],"prevOne":[]},{"id":"眶上角","tier":3,"c":3,"r":8,"prev":["头骨加固"],"prevOne":[]},{"id":"碎骨齿","tier":3,"c":7,"r":0,"prev":["颌力强化"],"prevOne":["深颌短脸","巨型头骨"]},{"id":"羽冠","tier":3,"c":2,"r":8,"prev":[],"prevOne":[]}],"躯干":[{"id":"僵直尾","tier":0,"c":0,"r":3,"prev":[],"prevOne":[]},{"id":"中型化","tier":1,"c":1,"r":0,"prev":[],"prevOne":[]},{"id":"加长尾","tier":1,"c":1,"r":4,"prev":["僵直尾"],"prevOne":[]},{"id":"加长颈","tier":1,"c":2,"r":4,"prev":[],"prevOne":[]},{"id":"半吨化","tier":1,"c":2,"r":0,"prev":[],"prevOne":[]},{"id":"大型化","tier":1,"c":3,"r":0,"prev":[],"prevOne":[]},{"id":"轻度小型化","tier":1,"c":0,"r":0,"prev":[],"prevOne":[]},{"id":"小型化 III","tier":1,"c":3,"r":1,"prev":[],"prevOne":[]},{"id":"小型化 IV","tier":1,"c":4,"r":1,"prev":[],"prevOne":[]},{"id":"小型化 V","tier":1,"c":5,"r":1,"prev":[],"prevOne":[]},{"id":"巨型化","tier":1,"c":4,"r":0,"prev":[],"prevOne":[]},{"id":"气囊扩张","tier":1,"c":0,"r":5,"prev":[],"prevOne":[]},{"id":"短尾","tier":1,"c":1,"r":3,"prev":["僵直尾"],"prevOne":[]},{"id":"背脊","tier":1,"c":1,"r":2,"prev":["僵直尾"],"prevOne":[]},{"id":"超巨型化","tier":1,"c":5,"r":0,"prev":[],"prevOne":[]},{"id":"小型化 I","tier":1,"c":1,"r":1,"prev":[],"prevOne":[]},{"id":"长骨气腔化","tier":2,"c":1,"r":5,"prev":["气囊扩张"],"prevOne":[]},{"id":"不对称尾羽","tier":3,"c":4,"r":3,"prev":[],"prevOne":[]},{"id":"小型化 II","tier":3,"c":2,"r":1,"prev":[],"prevOne":[]},{"id":"尾综骨","tier":3,"c":2,"r":3,"prev":["短尾"],"prevOne":[]},{"id":"肠腔扩张","tier":3,"c":3,"r":5,"prev":[],"prevOne":[]},{"id":"长尾饰羽","tier":3,"c":5,"r":2,"prev":[],"prevOne":[]},{"id":"骨盆气腔","tier":3,"c":2,"r":5,"prev":["长骨气腔化"],"prevOne":[]},{"id":"尾羽扇","tier":4,"c":5,"r":3,"prev":["不对称尾羽"],"prevOne":[]}],"四肢":[{"id":"三趾承重","tier":0,"c":0,"r":0,"prev":[],"prevOne":[]},{"id":"三指手","tier":1,"c":0,"r":3,"prev":[],"prevOne":[]},{"id":"前肢退化","tier":1,"c":0,"r":4,"prev":[],"prevOne":[]},{"id":"加长小腿","tier":1,"c":1,"r":0,"prev":["三趾承重"],"prevOne":[]},{"id":"奔跑足","tier":1,"c":3,"r":0,"prev":["三趾承重"],"prevOne":[]},{"id":"巨型前爪","tier":1,"c":0,"r":2,"prev":[],"prevOne":[]},{"id":"抓握足","tier":1,"c":3,"r":1,"prev":["三趾承重"],"prevOne":[]},{"id":"短腿","tier":1,"c":1,"r":1,"prev":["三趾承重"],"prevOne":[]},{"id":"第二趾巨镰爪","tier":1,"c":0,"r":1,"prev":["三趾承重"],"prevOne":[]},{"id":"前肢延长","tier":2,"c":1,"r":3,"prev":["三指手"],"prevOne":[]},{"id":"前肢强化","tier":2,"c":0,"r":5,"prev":["三指手"],"prevOne":[]},{"id":"加长指头","tier":2,"c":1,"r":2,"prev":["三指手"],"prevOne":[]},{"id":"半月腕骨","tier":2,"c":1,"r":4,"prev":["三指手"],"prevOne":[]},{"id":"长腿","tier":2,"c":2,"r":0,"prev":["加长小腿"],"prevOne":[]},{"id":"半翼","tier":3,"c":2,"r":4,"prev":[],"prevOne":[]},{"id":"对握三指","tier":3,"c":1,"r":5,"prev":["三指手","半月腕骨"],"prevOne":[]},{"id":"膜翼","tier":3,"c":2,"r":3,"prev":["加长指头","半月腕骨"],"prevOne":[]},{"id":"动力飞行","tier":4,"c":4,"r":3,"prev":["前肢延长"],"prevOne":["飞羽","膜翼"]},{"id":"后足翼羽","tier":4,"c":4,"r":4,"prev":[],"prevOne":["半翼","膜翼"]},{"id":"飞羽","tier":4,"c":3,"r":4,"prev":["半翼","半月腕骨"],"prevOne":[]}],"生存":[{"id":"伏击猎手","tier":1,"c":0,"r":1,"prev":[],"prevOne":[]},{"id":"半水生","tier":1,"c":1,"r":0,"prev":[],"prevOne":[]},{"id":"同类取食","tier":1,"c":4,"r":3,"prev":[],"prevOne":[]},{"id":"巢域守卫","tier":1,"c":0,"r":2,"prev":[],"prevOne":[]},{"id":"掘穴","tier":1,"c":1,"r":3,"prev":[],"prevOne":[]},{"id":"树栖","tier":1,"c":0,"r":0,"prev":[],"prevOne":[]},{"id":"洞穴栖息","tier":1,"c":2,"r":0,"prev":[],"prevOne":[]},{"id":"皮肤色素","tier":1,"c":3,"r":4,"prev":[],"prevOne":[]},{"id":"迁徙","tier":1,"c":2,"r":2,"prev":[],"prevOne":[]},{"id":"食虫专精","tier":1,"c":3,"r":3,"prev":[],"prevOne":[]},{"id":"储水组织","tier":2,"c":4,"r":4,"prev":["皮肤色素"],"prevOne":[]},{"id":"孵卵行为","tier":2,"c":1,"r":2,"prev":["巢域守卫"],"prevOne":[]},{"id":"昼夜活动","tier":2,"c":3,"r":0,"prev":[],"prevOne":[]},{"id":"求偶展示","tier":2,"c":2,"r":5,"prev":[],"prevOne":["皮肤色素"]},{"id":"皮内成骨","tier":2,"c":4,"r":5,"prev":["皮肤色素"],"prevOne":[]},{"id":"绒羽","tier":2,"c":0,"r":4,"prev":[],"prevOne":[]},{"id":"群居","tier":2,"c":3,"r":2,"prev":["巢域守卫"],"prevOne":[]},{"id":"食性拓宽","tier":2,"c":2,"r":3,"prev":[],"prevOne":[]},{"id":"免疫强化","tier":3,"c":4,"r":2,"prev":["群居"],"prevOne":[]},{"id":"协同围猎","tier":3,"c":4,"r":1,"prev":["群居"],"prevOne":[]},{"id":"回声定位","tier":3,"c":3,"r":1,"prev":["昼夜活动"],"prevOne":[]},{"id":"散热调节","tier":3,"c":1,"r":4,"prev":["绒羽"],"prevOne":[]},{"id":"虹彩羽色","tier":3,"c":1,"r":5,"prev":["皮肤色素","绒羽"],"prevOne":[]},{"id":"近身压制","tier":3,"c":2,"r":1,"prev":[],"prevOne":[]},{"id":"追击猎手","tier":3,"c":1,"r":1,"prev":[],"prevOne":[]},{"id":"悬垂栖息","tier":4,"c":4,"r":0,"prev":[],"prevOne":[]},{"id":"空中捕食","tier":5,"c":5,"r":1,"prev":[],"prevOne":[]}],"文明":[{"id":"工具使用","tier":3,"c":0,"r":0,"prev":[],"prevOne":[]},{"id":"社会学习","tier":3,"c":0,"r":2,"prev":[],"prevOne":[]},{"id":"火种保存","tier":4,"c":0,"r":1,"prev":["工具使用"],"prevOne":[]},{"id":"语言","tier":4,"c":1,"r":2,"prev":["社会学习"],"prevOne":[]},{"id":"冶炼","tier":5,"c":1,"r":0,"prev":["火种保存","工具使用"],"prevOne":[]},{"id":"叙事","tier":5,"c":2,"r":2,"prev":["语言","火种保存"],"prevOne":[]},{"id":"熟食","tier":5,"c":1,"r":1,"prev":["火种保存"],"prevOne":[]},{"id":"文化累积","tier":6,"c":3,"r":1,"prev":["叙事","工具使用"],"prevOne":[]},{"id":"艺术与葬仪","tier":6,"c":3,"r":3,"prev":["叙事"],"prevOne":[]},{"id":"定居","tier":7,"c":4,"r":0,"prev":["文化累积","火种保存"],"prevOne":[]},{"id":"计数与记录","tier":7,"c":4,"r":2,"prev":["文化累积"],"prevOne":[]},{"id":"天象观测","tier":8,"c":5,"r":1,"prev":["计数与记录"],"prevOne":[]},{"id":"计算体","tier":8,"c":5,"r":3,"prev":["计数与记录"],"prevOne":[]},{"id":"驯化","tier":8,"c":5,"r":0,"prev":["定居"],"prevOne":[]},{"id":"行星防御","tier":9,"c":6,"r":1,"prev":["天象观测","冶炼"],"prevOne":[]},{"id":"飞升","tier":9,"c":6,"r":3,"prev":["计算体"],"prevOne":[]},{"id":"深空拦截","tier":10,"c":7,"r":1,"prev":["行星防御"],"prevOne":[]}]};
+const W = 88, GX = 28, PAD = 8, HEAD = 20;
+const CW = W + GX, CH = W + GX;
+const NS = 'http://www.w3.org/2000/svg';
+const board = document.getElementById('board');
+const wrap = document.getElementById('wrap');
+
+let cur = Object.keys(DATA)[0];
+let sel = null, drag = null, wire = null;
+
+// 初始位置存档，供「重置本栏」用
+for (const k in DATA) DATA[k].forEach(n => { n.c0 = n.c; n.r0 = n.r; });
+
+function nodes() { return DATA[cur]; }
+function byId(id) { return nodes().find(n => n.id === id); }
+
+function render() {
+  board.innerHTML = '';
+  const ns = nodes();
+  const maxC = Math.max(...ns.map(n => n.c));
+  const maxR = Math.max(...ns.map(n => n.r));
+  const w = PAD + (maxC + 1) * CW + 160;
+  const h = HEAD + (maxR + 1) * CH + 160;
+  board.style.width = w + 'px';
+  board.style.height = h + 'px';
+
+  wire = document.createElementNS(NS, 'svg');
+  wire.setAttribute('width', w);
+  wire.setAttribute('height', h);
+  wire.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+  wire.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:visible';
+  board.appendChild(wire);
+
+  const gv = document.createElement('div'); gv.className = 'guide v'; gv.style.display = 'none';
+  const gh = document.createElement('div'); gh.className = 'guide h'; gh.style.display = 'none';
+  board.append(gv, gh);
+  board._gv = gv; board._gh = gh;
+
+  for (const n of ns) {
+    const el = document.createElement('div');
+    el.className = 'n';
+    el.textContent = n.id;
+    el.style.left = (PAD + n.c * CW) + 'px';
+    el.style.top = (HEAD + n.r * CH) + 'px';
+    const t = document.createElement('span');
+    t.className = 't'; t.textContent = 'T' + String(n.tier).padStart(2, '0');
+    el.appendChild(t);
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      el.setPointerCapture(e.pointerId);
+      document.querySelectorAll('.n').forEach(x => x.classList.toggle('sel', x === el));
+      drag = { n, el, sx: e.clientX, sy: e.clientY, ox: PAD + n.c * CW, oy: HEAD + n.r * CH };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || drag.el !== el) return;
+      const px = drag.ox + (e.clientX - drag.sx);
+      const py = drag.oy + (e.clientY - drag.sy);
+      const c = Math.max(0, Math.round((px - PAD) / CW));
+      const r = Math.max(0, Math.round((py - HEAD) / CH));
+      n.c = c; n.r = r;
+      el.style.left = (PAD + c * CW) + 'px';
+      el.style.top = (HEAD + r * CH) + 'px';
+      const hasC = ns.some(o => o !== n && o.c === c);
+      const hasR = ns.some(o => o !== n && o.r === r);
+      gv.style.display = hasC ? 'block' : 'none';
+      gh.style.display = hasR ? 'block' : 'none';
+      gv.style.left = (PAD + c * CW + W / 2) + 'px';
+      gh.style.top = (HEAD + r * CH + W / 2) + 'px';
+      drawWires();
+    });
+    const stop = () => { drag = null; gv.style.display = gh.style.display = 'none'; };
+    el.addEventListener('pointerup', stop);
+    el.addEventListener('lostpointercapture', stop);
+    board.appendChild(el);
+  }
+  drawWires();
+}
+
+function drawWires() {
+  if (!wire) return;
+  while (wire.firstChild) wire.removeChild(wire.firstChild);
+  const ns = nodes();
+  const parts = [];
+  for (const n of ns) {
+    for (const p of n.prev || []) parts.push([p, n.id, 'p']);
+    for (const p of n.prevOne || []) parts.push([p, n.id, 'o']);
+  }
+  for (const [a, b, k] of parts) {
+    const A = byId(a), B = byId(b);
+    if (!A || !B) continue;
+    const ax = PAD + A.c * CW, ay = HEAD + A.r * CH;
+    const bx = PAD + B.c * CW, by = HEAD + B.r * CH;
+    const x1 = ax + W, y1 = ay + W / 2, x2 = bx, y2 = by + W / 2;
+    const mx = x1 + Math.max(10, (x2 - x1) / 2);
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M' + x1 + ' ' + y1 + ' H' + mx + ' V' + y2 + ' H' + x2);
+    p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', k === 'o' ? 'rgba(224,177,100,.5)' : 'rgba(150,232,206,.42)');
+    p.setAttribute('stroke-width', '1');
+    wire.appendChild(p);
+  }
+}
+
+function tabs() {
+  const box = document.getElementById('tabs');
+  box.innerHTML = '';
+  for (const k of Object.keys(DATA)) {
+    const b = document.createElement('button');
+    b.textContent = k;
+    b.className = k === cur ? 'on' : '';
+    b.onclick = () => { cur = k; tabs(); render(); wrap.scrollTo(0, 0); };
+    box.appendChild(b);
+  }
+}
+
+document.getElementById('reset').onclick = () => {
+  nodes().forEach(n => { n.c = n.c0; n.r = n.r0; });
+  render();
+};
+document.getElementById('export').onclick = () => {
+  const o = {};
+  for (const k in DATA) {
+    o[k] = {};
+    for (const n of DATA[k]) o[k][n.id] = [n.c, n.r];
+  }
+  document.getElementById('json').value = JSON.stringify(o);
+  document.getElementById('out').classList.add('on');
+};
+document.getElementById('back').onclick = () => document.getElementById('out').classList.remove('on');
+document.getElementById('copy').onclick = async () => {
+  const ta = document.getElementById('json');
+  ta.select();
+  try { await navigator.clipboard.writeText(ta.value); } catch (e) { document.execCommand('copy'); }
+  const b = document.getElementById('copy');
+  b.textContent = '已复制';
+  setTimeout(() => b.textContent = '复制 JSON', 1200);
+};
+
+tabs();
+render();
+</script>
+</body>
+</html>

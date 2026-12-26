@@ -1,0 +1,33 @@
+# Build output (regenerate with `python tools/build_standalone.py`)
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Temp / browser automation / backups
+.tmp/
+.tmp*/
+.cdp*/
+_bak*/
+*.bak
+*.bak*
+*.preboundary
+*.tmp
+
+# Godot (future migration)
+godot/.godot/
+godot/.import/
+godot/export_presets.cfg
+godot/*.translation
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

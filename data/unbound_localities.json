@@ -1,0 +1,16351 @@
+[
+{
+"genus": "Araripedactylus",
+"unit": "bt_santana",
+"range": "115–110",
+"width": 5,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Argentinadraco",
+"unit": "bt_portezuelo",
+"range": "90–88",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Bakiribu",
+"unit": "bt_santana",
+"range": "115–110",
+"width": 5,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Cherminotus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Cherminsaurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Chilesaurus",
+"unit": "bt_toqui",
+"range": "148–146",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Toqui",
+"n": 1,
+"lo": 149.2,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Chitracephalus",
+"unit": "bt_bernissart",
+"range": "130–125",
+"width": 5,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Sainte-Barbe Clays",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Pinilla de los Moros",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Chunerpeton",
+"unit": "bt_daohugou_salamander",
+"range": "165–160",
+"width": 5,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "Tiaojishan",
+"n": 4,
+"lo": 161.5,
+"hi": 161.5
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 161.5,
+"hi": 143.1
+},
+{
+"fm": "Jiulongshan",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Cimolopteryx",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 6,
+"n_form": 4,
+"loc": [
+{
+"fm": "Lance",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hell Creek",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Frenchman",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dinosaur Park",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Citipati",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Clevosaurus",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 36,
+"n_form": 9,
+"loc": [
+{
+"fm": "?",
+"n": 17,
+"lo": 201.4,
+"hi": 227.3
+},
+{
+"fm": "McCoy Brook",
+"n": 6,
+"lo": 201.4,
+"hi": 199.5
+},
+{
+"fm": "La Boca",
+"n": 4,
+"lo": 192.9,
+"hi": 184.2
+},
+{
+"fm": "Lufeng",
+"n": 3,
+"lo": 199.5,
+"hi": 199.5
+},
+{
+"fm": "Caturrita",
+"n": 2,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Magnesian Conglomerate",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Grès de Mortinsart",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "Klettgau",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Coloborhynchus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 5,
+"n_form": 3,
+"loc": [
+{
+"fm": "?",
+"n": 3,
+"lo": 100.5,
+"hi": 132.6
+},
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Ifezouane",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Comptonatus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Concavenator",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Conchoraptor",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Concornis",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Conicodontosaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Bayan Mandahu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Corythoraptor",
+"unit": "bt_ganzhou_hekou",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Hekou",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Craspedochelys",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 16,
+"n_form": 11,
+"loc": [
+{
+"fm": "Reuchenette",
+"n": 3,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "?",
+"n": 3,
+"lo": 149.2,
+"hi": 149.2
+},
+{
+"fm": "Marnes à Deltoideum delta",
+"n": 2,
+"lo": 154.8,
+"hi": 152.2
+},
+{
+"fm": "Kimmeridge Clay",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Parnac and Saint-Chamarand",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Horizon à Lafauriana",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Virgulien superieur",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Nerinea limestone",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Cabacos",
+"n": 1,
+"lo": 161.5,
+"hi": 154.8
+},
+{
+"fm": "Moina",
+"n": 1,
+"lo": 132.6,
+"hi": 125.8
+}
+]
+},
+{
+"genus": "Cratoavis",
+"unit": "bt_crato",
+"range": "120–115",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Crato",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Cretagama",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Crusafontia",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 5,
+"n_form": 3,
+"loc": [
+{
+"fm": "El Castellar",
+"n": 3,
+"lo": 125.8,
+"hi": 125.8
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Camarillas",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Cryodrakon",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Cryolophosaurus",
+"unit": "bt_mount_kirkpatrick",
+"range": "194–188",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Hanson",
+"n": 1,
+"lo": 199.5,
+"hi": 184.2
+}
+]
+},
+{
+"genus": "Ctenochasma",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 7,
+"n_form": 3,
+"loc": [
+{
+"fm": "Solnhofen",
+"n": 5,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Calcaires tâchetés",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Purbek Kalk",
+"n": 1,
+"lo": 143.1,
+"hi": 137.1
+}
+]
+},
+{
+"genus": "Ctenomastax",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Cyclurasia",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Cycnorhamphus",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Nusplingen Limestone",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Liegende Bankkalk",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Solnhofen",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Cyrtlatherium",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Dagasuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Darchansaurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Daspletosaurus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 21,
+"n_form": 7,
+"loc": [
+{
+"fm": "Two Medicine",
+"n": 7,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dinosaur Park",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Ojo Alamo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Mesaverde",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Kirtland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Judith River",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Decuriasuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 4,
+"lo": 241.5,
+"hi": 237
+}
+]
+},
+{
+"genus": "Deltatheridium",
+"unit": "bt_ukhaa_tolgod",
+"range": "80–75",
+"width": 5,
+"n_rec": 7,
+"n_form": 3,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dabrazhin",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Deltatheroides",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Lance",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Desertiguana",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Didelphodon",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 96,
+"n_form": 9,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 51,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 29,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Scollard",
+"n": 6,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Horseshoe Canyon",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Frenchman",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Marshalltown",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "St. Mary River",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Fox Hills",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Wapiti",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Dineobellator",
+"unit": "bt_ojo_alamo",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ojo Alamo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Dinevenator",
+"unit": "bt_kirtland",
+"range": "75–73",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Dinodontosaurus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 22,
+"n_form": 2,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 16,
+"lo": 241.5,
+"hi": 237
+},
+{
+"fm": "Chañares",
+"n": 6,
+"lo": 239.5,
+"hi": 237
+}
+]
+},
+{
+"genus": "Diodorus",
+"unit": "bt_timezgadiouine",
+"range": "237–227",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Timezgadiouine",
+"n": 1,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Diuqin",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Djadochtatherium",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Dorygnathus",
+"unit": "bt_holzmaden",
+"range": "183–178",
+"width": 5,
+"n_rec": 37,
+"n_form": 4,
+"loc": [
+{
+"fm": "Posidonia Shale",
+"n": 34,
+"lo": 184.2,
+"hi": 182.9
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 184.2,
+"hi": 182.9
+},
+{
+"fm": "Posidonienschiefer",
+"n": 1,
+"lo": 184.2,
+"hi": 182.9
+},
+{
+"fm": "Marne de Flize",
+"n": 1,
+"lo": 184.2,
+"hi": 182.9
+}
+]
+},
+{
+"genus": "Draconyx",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Drescheratherium",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Dromaeosaurus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 48,
+"n_form": 15,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 15,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 9,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Judith River",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Prince Creek",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ferris",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hell Creek",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 72.2,
+"hi": 89.8
+},
+{
+"fm": "Udurchukan",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Denver",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Nanushuk",
+"n": 1,
+"lo": 110.1,
+"hi": 93.9
+},
+{
+"fm": "Frenchman",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Khodzhakul",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Foremost",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Laramie",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Dryolestes",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 16,
+"n_form": 2,
+"loc": [
+{
+"fm": "Morrison",
+"n": 14,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Alcobaça",
+"n": 2,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Dutuitosaurus",
+"unit": "bt_timezgadiouine",
+"range": "237–227",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Timezgadiouine",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Dynamosuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Ecprepaulax",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Eichstaettisaurus",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "?",
+"n": 2,
+"lo": 113.2,
+"hi": 110.1
+},
+{
+"fm": "Solnhofen",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Eileanchelys",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kilmaluag",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Elosuchus",
+"unit": "bt_kemkem",
+"range": "100–94",
+"width": 6,
+"n_rec": 6,
+"n_form": 4,
+"loc": [
+{
+"fm": "?",
+"n": 3,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Gara Samani",
+"n": 1,
+"lo": 106.3,
+"hi": 93.9
+},
+{
+"fm": "Gara Sbaa",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Echkar",
+"n": 1,
+"lo": 106.3,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Elrhazosaurus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Emausaurus",
+"unit": "bt_posidonia",
+"range": "183–180",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 184.2,
+"hi": 182.9
+}
+]
+},
+{
+"genus": "Emiliasaura",
+"unit": "bt_mulichinco",
+"range": "137–134",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Mulichinco",
+"n": 1,
+"lo": 137.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Enigmosaurus",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 100.5,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Eoalulavis",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Eobaatar",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 12,
+"n_form": 6,
+"loc": [
+{
+"fm": "Camarillas",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Wessex",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Artoles",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Dzunbain",
+"n": 2,
+"lo": 119.6,
+"hi": 110.1
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Blesa",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Eocarcharia",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 2,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Eodelphis",
+"unit": "bt_judith_river",
+"range": "78–75",
+"width": 3,
+"n_rec": 24,
+"n_form": 11,
+"loc": [
+{
+"fm": "Judith River",
+"n": 7,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 6,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Milk River",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "St. Mary River",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dinosaur Park",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Foremost",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Kaiparowits",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Mashike",
+"n": 1,
+"lo": 11.6,
+"hi": 7.2
+},
+{
+"fm": "Hell Creek",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Wapiti",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Eodiscoglossus",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 8,
+"n_form": 6,
+"loc": [
+{
+"fm": "Pui Beds",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "El Castellar",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+},
+{
+"fm": "Tiki",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Eomadtsoia",
+"unit": "bt_lacolonia",
+"range": "73–66",
+"width": 7,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Colonia",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Eophis",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Eopinacosaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Bayan Mandahu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Eoraptor",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 1,
+"lo": 233.6,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Eotyrannus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Eousdryosaurus",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Eoxanta",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Epachthosaurus",
+"unit": "bt_bajo_barreal",
+"range": "96–91",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo Barreal",
+"n": 3,
+"lo": 100.5,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Erdenetesaurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Erketu",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 100.5,
+"hi": 83.6
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Erlikosaurus",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 93.9,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Estesia",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 4,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Euoplocephalus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 18,
+"n_form": 8,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 8,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Judith River",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Two Medicine",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Horseshoe Canyon",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "St. Mary River",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Bearpaw Shale",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Subashi",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Oldman",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Europejara",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Eurysternum",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 12,
+"n_form": 7,
+"loc": [
+{
+"fm": "Solnhofen",
+"n": 4,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Vaca Muerta",
+"n": 2,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 149.2,
+"hi": 149.2
+},
+{
+"fm": "Mörnsheim",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Painten",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Torleite",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Süntel",
+"n": 1,
+"lo": 154.8,
+"hi": 152.2
+}
+]
+},
+{
+"genus": "Flaviagama",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Francemys",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Fujianvenator",
+"unit": "bt_zhenghe",
+"range": "150–148",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Nanyuan",
+"n": 1,
+"lo": 152.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Fulgurotherium",
+"unit": "bt_lightning_ridge",
+"range": "100–95",
+"width": 5,
+"n_rec": 5,
+"n_form": 1,
+"loc": [
+{
+"fm": "Griman Creek",
+"n": 5,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Futalognkosaurus",
+"unit": "bt_portezuelo",
+"range": "90–88",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Portezuelo",
+"n": 1,
+"lo": 93.9,
+"hi": 85.7
+}
+]
+},
+{
+"genus": "Galianemys",
+"unit": "bt_kemkem",
+"range": "100–94",
+"width": 6,
+"n_rec": 5,
+"n_form": 2,
+"loc": [
+{
+"fm": "?",
+"n": 4,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Ifezouane",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Galulatherium",
+"unit": "bt_galula_namba",
+"range": "74–71",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Galula",
+"n": 1,
+"lo": 100.5,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Galveodon",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Camarillas",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Garbina",
+"unit": "bt_walloon",
+"range": "168–160",
+"width": 8,
+"n_rec": 8,
+"n_form": 2,
+"loc": [
+{
+"fm": "Broome Sandstone",
+"n": 7,
+"lo": 137.1,
+"hi": 121.4
+},
+{
+"fm": "Walloon Coal Measures",
+"n": 1,
+"lo": 174.7,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Garudimimus",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 93.9,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Gilmoreteius",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 8,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 6,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Glacialisaurus",
+"unit": "bt_mount_kirkpatrick",
+"range": "194–188",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Hanson",
+"n": 1,
+"lo": 199.5,
+"hi": 184.2
+}
+]
+},
+{
+"genus": "Gladidenagama",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Globaura",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gnathosaurus",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 143.1,
+"hi": 137.1
+},
+{
+"fm": "Solnhofen",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Taynton Limestone",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Gobekko",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gobiapalone",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 100.5,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Gobiderma",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gobileon",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gobinatus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gobiosuchus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gobiotheriodon",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+},
+{
+"fm": "Quilon",
+"n": 1,
+"lo": 23.0,
+"hi": 5.3
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 23.0,
+"hi": 11.6
+}
+]
+},
+{
+"genus": "Gobipteryx",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 8,
+"n_form": 3,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Nemegt",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Gomphodontosuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 2,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Gorgosaurus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 20,
+"n_form": 6,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 13,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Hell Creek",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Judith River",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sedan",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gracilibatrachus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Graciliceratops",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 100.5,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Gryposaurus",
+"unit": "bt_two_medicine",
+"range": "80–74",
+"width": 6,
+"n_rec": 31,
+"n_form": 10,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 11,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Lufeng",
+"n": 8,
+"lo": 199.5,
+"hi": 199.5
+},
+{
+"fm": "Kaiparowits",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Two Medicine",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bearpaw Shale",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Zhenzhuchong",
+"n": 1,
+"lo": 201.4,
+"hi": 174.7
+},
+{
+"fm": "Judith River",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Wapiti",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Javelina",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Guaibasaurus",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 3,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Guemesia",
+"unit": "bt_los_blanquitos",
+"range": "75–70",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Los Blanquitos",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Guimarotodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Guimarotodus",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Gurvansaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gurvelus",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Hahnotherium",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 4,
+"n_form": 2,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 3,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "White Limestone",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Halszkaraptor",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Hamipterus",
+"unit": "bt_hami_shengjinkou",
+"range": "125–115",
+"width": 10,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Shengjinkou",
+"n": 4,
+"lo": 137.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Harenadraco",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Hatzegopteryx",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 4,
+"n_form": 3,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Henkelodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 2,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Herrerasaurus",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 11,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 11,
+"lo": 233.6,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Hesperonyx",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Heterodontosaurus",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 7,
+"n_form": 4,
+"loc": [
+{
+"fm": "Elliot",
+"n": 3,
+"lo": 201.4,
+"hi": 192.9
+},
+{
+"fm": "Clarens",
+"n": 2,
+"lo": 199.5,
+"hi": 192.9
+},
+{
+"fm": "La Boca",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Hoburogekko",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Hodzhakulia",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Hollanda",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Hongkongochelys",
+"unit": "bt_shangshaximiao",
+"range": "161–155",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Shaximiao",
+"n": 1,
+"lo": 168.2,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Hovurlestes",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Hoyalacerta",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Hoyasemys",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Hylaeobatrachus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Sainte-Barbe Clays",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Hyotheridium",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Hypsilophodon",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 10,
+"n_form": 8,
+"loc": [
+{
+"fm": "?",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Wessex",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Vectis",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Artoles",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Villar del Arzobispo",
+"n": 1,
+"lo": 154.8,
+"hi": 143.1
+},
+{
+"fm": "Lower Bauxite",
+"n": 1,
+"lo": 143.1,
+"hi": 137.1
+},
+{
+"fm": "Castrillo de la Reina",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 149.2,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Iaremys",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Iberobatrachus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Iberodon",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Iberomesornis",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Idiochelys",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "?",
+"n": 3,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Painten",
+"n": 2,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Süntel",
+"n": 1,
+"lo": 154.8,
+"hi": 152.2
+}
+]
+},
+{
+"genus": "Igua",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Ikqaumishan",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Imrankhanhero",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Inawentu",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Indosaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Indosuchus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Isasicursor",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Isisaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 7,
+"n_form": 3,
+"loc": [
+{
+"fm": "Lameta",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Vitakri",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Isodontosaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 7,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 7,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Istiodactylus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "Wessex",
+"n": 4,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Vectis",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Yixian",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Ixalerpeton",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Jaculinykus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Jainemys",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Jainosaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Jiutaisaurus",
+"unit": "bt_cn_yanliao_5",
+"range": "100–66",
+"width": 34,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Jucaraseps",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Juravenator",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Painten",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Kallokibotion",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 28,
+"n_form": 9,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 9,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 6,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sînpetru",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Grünbach",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Pui Beds",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Csehbánya",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Kamptobaatar",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Kank",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Katepensaurus",
+"unit": "bt_bajo_barreal",
+"range": "96–91",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo Barreal",
+"n": 1,
+"lo": 100.5,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Kennalestes",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bissekty",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Kermackodon",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 7,
+"n_form": 1,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 7,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Khaan",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Kharakhutulia",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 100.5,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Khereidia",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Khoratosuchus",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khok Kruat",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Khulsanurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Khurendukhosaurus",
+"unit": "bt_hoovor",
+"range": "130–120",
+"width": 10,
+"n_rec": 4,
+"n_form": 3,
+"loc": [
+{
+"fm": "Murtoi",
+"n": 2,
+"lo": 137.1,
+"hi": 132.6
+},
+{
+"fm": "Khuren Dukh",
+"n": 1,
+"lo": 110.1,
+"hi": 100.5
+},
+{
+"fm": "Ilek",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Kielanodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Kielantherium",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Kirgizemys",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 12,
+"n_form": 9,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 3,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Murtoi",
+"n": 2,
+"lo": 137.1,
+"hi": 132.6
+},
+{
+"fm": "Ilek",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+},
+{
+"fm": "Khilok",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+},
+{
+"fm": "Alamyshik",
+"n": 1,
+"lo": 113.2,
+"hi": 106.3
+},
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+},
+{
+"fm": "Khulsangol",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+},
+{
+"fm": "Geoncheonri",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+},
+{
+"fm": "Khuren Dukh",
+"n": 1,
+"lo": 110.1,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Kol",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Kookne",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Kostensuchus",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Koumpiodontosuchus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Krebsotherium",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Kritosaurus",
+"unit": "bt_kirtland",
+"range": "75–73",
+"width": 2,
+"n_rec": 25,
+"n_form": 7,
+"loc": [
+{
+"fm": "Kirtland",
+"n": 9,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Fruitland",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Fruitland/Kirtland",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Aguja",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Milk River",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Javelina",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Judith River",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Krusatodon",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Kilmaluag",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Kryptobaatar",
+"unit": "bt_ukhaa_tolgod",
+"range": "80–75",
+"width": 5,
+"n_rec": 9,
+"n_form": 3,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bayan Mandahu",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Kryptops",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Kuehneodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 7,
+"n_form": 2,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 5,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "Lourinhã",
+"n": 2,
+"lo": 152.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Kunpengornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Kuru",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Laevisuchus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Laganosuchus",
+"unit": "bt_kemkem",
+"range": "100–94",
+"width": 6,
+"n_rec": 4,
+"n_form": 3,
+"loc": [
+{
+"fm": "?",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Echkar",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Grès rouges",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Lamarqueavis",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Lance",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Lametasaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Lamplughsaura",
+"unit": "bt_dharmaram_upper",
+"range": "201–193",
+"width": 8,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dharmaram",
+"n": 4,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Lanceirosphenodon",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Laquintasaura",
+"unit": "bt_laquinta",
+"range": "201–200",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Quinta",
+"n": 1,
+"lo": 201.4,
+"hi": 199.5
+}
+]
+},
+{
+"genus": "Lavocatisaurus",
+"unit": "bt_rayoso",
+"range": "125–115",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Rayoso",
+"n": 1,
+"lo": 121.4,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Leptoceratops",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 8,
+"n_form": 4,
+"loc": [
+{
+"fm": "Scollard",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hell Creek",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "\"Lance\"",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Pinyon Conglomerate",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Leptosaurus",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 6,
+"n_form": 4,
+"loc": [
+{
+"fm": "Painten",
+"n": 2,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 149.2,
+"hi": 149.2
+},
+{
+"fm": "Solnhofen",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Mörnsheim",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Lesothosaurus",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 9,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elliot",
+"n": 9,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Leyesaurus",
+"unit": "bt_canon_colorado",
+"range": "199–190",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 201.4,
+"hi": 174.7
+}
+]
+},
+{
+"genus": "Ligabueino",
+"unit": "bt_la_amarga",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Amarga",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Linderochelys",
+"unit": "bt_banos",
+"range": "150–145",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Plottier",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Linyiornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Lisboasaurus",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Blesa",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Llukalkan",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Lourinhasaurus",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 5,
+"n_form": 2,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 4,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Ludodactylus",
+"unit": "bt_santana",
+"range": "115–110",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Crato",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Lurdusaurus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Lusitanisuchus",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Lusotitan",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Lutemys",
+"unit": "bt_kaiparowits",
+"range": "76–74",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kaiparowits",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Maaradactylus",
+"unit": "bt_romualdo",
+"range": "115–108",
+"width": 7,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Romualdo",
+"n": 3,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Macrocollum",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 2,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Madtsoia",
+"unit": "bt_maevarano",
+"range": "72–66",
+"width": 6,
+"n_rec": 24,
+"n_form": 6,
+"loc": [
+{
+"fm": "Maevarano",
+"n": 14,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 3,
+"lo": 56,
+"hi": 48.1
+},
+{
+"fm": "Sarmiento",
+"n": 3,
+"lo": 29,
+"hi": 37.7
+},
+{
+"fm": "Lameta",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Inbeceten",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+},
+{
+"fm": "Las Flores",
+"n": 1,
+"lo": 57,
+"hi": 56
+}
+]
+},
+{
+"genus": "Maehary",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Maelestes",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Magallanodon",
+"unit": "bt_dorotea",
+"range": "74–72",
+"width": 2,
+"n_rec": 4,
+"n_form": 2,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dorotea",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Magyarosaurus",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 11,
+"n_form": 4,
+"loc": [
+{
+"fm": "Sebeş",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Densuș-Ciula",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Pui Beds",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sînpetru",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Maip",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Majungasaurus",
+"unit": "bt_maevarano",
+"range": "72–66",
+"width": 6,
+"n_rec": 25,
+"n_form": 1,
+"loc": [
+{
+"fm": "Maevarano",
+"n": 25,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Mangasbaatar",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Mantellisaurus",
+"unit": "bt_vectis",
+"range": "130–125",
+"width": 5,
+"n_rec": 17,
+"n_form": 11,
+"loc": [
+{
+"fm": "?",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Wessex",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Arcillas de Morella",
+"n": 3,
+"lo": 121.4,
+"hi": 121.4
+},
+{
+"fm": "Vectis",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Hythe",
+"n": 1,
+"lo": 121.4,
+"hi": 119.6
+},
+{
+"fm": "Calcaires à Spatangues",
+"n": 1,
+"lo": 132.6,
+"hi": 125.8
+},
+{
+"fm": "Weald Clay",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Sainte-Barbe Clays",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Papo Seco",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Lower Bauxite",
+"n": 1,
+"lo": 143.1,
+"hi": 137.1
+}
+]
+},
+{
+"genus": "Marmorerpeton",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 9,
+"n_form": 3,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 6,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Kilmaluag",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Chipping Norton Limestone",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Masiakasaurus",
+"unit": "bt_maevarano",
+"range": "72–66",
+"width": 6,
+"n_rec": 29,
+"n_form": 1,
+"loc": [
+{
+"fm": "Maevarano",
+"n": 29,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Meketibolodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Meketichoffatia",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 3,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Mengciusornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Meyasaurus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 8,
+"n_form": 3,
+"loc": [
+{
+"fm": "Camarillas",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "La Pedrera de Rúbies",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "La Huérguina",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Microsphenodon",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Mimeosaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 8,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bayan Mandahu",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Minicynodon",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Mirarce",
+"unit": "bt_kaiparowits",
+"range": "76–74",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kaiparowits",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Mnyamawamtuka",
+"unit": "bt_galula",
+"range": "100–95",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Galula",
+"n": 1,
+"lo": 121.4,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Moghreberia",
+"unit": "bt_timezgadiouine",
+"range": "237–227",
+"width": 10,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Timezgadiouine",
+"n": 4,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 237,
+"hi": 201.4
+}
+]
+},
+{
+"genus": "Mongolochamops",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Mongolostegus",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Monobaatar",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Montsecosuchus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "La Pedrera de Rúbies",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Morunasius",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Mussaurus",
+"unit": "bt_laguna_colorada",
+"range": "215–205",
+"width": 10,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Laguna Colorada",
+"n": 2,
+"lo": 199.5,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Myrmecodaptria",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Nagatitan",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khok Kruat",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Naimanosaurus",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Nanolestes",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "Qigu",
+"n": 1,
+"lo": 157.9,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Natovenator",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Navajoceratops",
+"unit": "bt_kirtland",
+"range": "75–73",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kirtland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Neimengornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Neobohaiornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Neovenator",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Neuquenraptor",
+"unit": "bt_portezuelo",
+"range": "90–88",
+"width": 2,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Portezuelo",
+"n": 2,
+"lo": 93.9,
+"hi": 85.7
+}
+]
+},
+{
+"genus": "Nhandumirim",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Nigersaurus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 3,
+"lo": 113.2,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Ninjatitan",
+"unit": "bt_bajada_colorada",
+"range": "140–134",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajada Colorada",
+"n": 1,
+"lo": 139.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Norisophis",
+"unit": "bt_kemkem",
+"range": "100–94",
+"width": 6,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Aoufous",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Notopolytheles",
+"unit": "bt_lacolonia",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Colonia",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Notosphenos",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Nullotitan",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Ojoceratops",
+"unit": "bt_ojo_alamo",
+"range": "70–66",
+"width": 4,
+"n_rec": 100,
+"n_form": 9,
+"loc": [
+{
+"fm": "Lance",
+"n": 51,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hell Creek",
+"n": 32,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Frenchman",
+"n": 6,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ojo Alamo",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Laramie",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Scollard",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Denver",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ferris",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hall Lake",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Ondogurvel",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Ophiussasuchus",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Orkoraptor",
+"unit": "bt_cerro_fortaleza",
+"range": "76–70",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cerro Fortaleza",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Ornithopsis",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "?",
+"n": 3,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Wessex",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Portland Stone",
+"n": 1,
+"lo": 145.1,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Orretherium",
+"unit": "bt_dorotea",
+"range": "74–72",
+"width": 2,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Dorotea",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Chorrillo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Orthosuchus",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elliot",
+"n": 3,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Oumtkoutia",
+"unit": "bt_kemkem",
+"range": "100–94",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Aoufous",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Ouranosaurus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 8,
+"n_form": 4,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 4,
+"lo": 113.2,
+"hi": 113.2
+},
+{
+"fm": "Koum",
+"n": 2,
+"lo": 121.4,
+"hi": 100.5
+},
+{
+"fm": "Aïn el Guettar",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+},
+{
+"fm": "Wadi Milk",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Oviraptor",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dabrazhin",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Ovoo",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Oxalaia",
+"unit": "bt_alcantara",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcântara",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Oxiella",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Pachycephalosaurus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 34,
+"n_form": 6,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 19,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 9,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ferris",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Denver",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dinosaur Park",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Scollard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Padillasaurus",
+"unit": "bt_villa_leyva_dino",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Paja",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Pakasuchus",
+"unit": "bt_galula",
+"range": "100–95",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Galula",
+"n": 1,
+"lo": 100.5,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Pakisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 12,
+"n_form": 2,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 11,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Palaeomedusa",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Painten",
+"n": 2,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 149.2,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Palaeoxanta",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Palaeoxonodon",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Paleoteius",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Pamparaptor",
+"unit": "bt_portezuelo",
+"range": "90–88",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Portezuelo",
+"n": 1,
+"lo": 93.9,
+"hi": 85.7
+}
+]
+},
+{
+"genus": "Panoplosaurus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 15,
+"n_form": 7,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Ferris",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Two Medicine",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bearpaw Shale",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Judith River",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Aguja",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Lance",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Parachelys",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Miocene Lower Continental Complex",
+"n": 1,
+"lo": 16.9,
+"hi": 16.0
+},
+{
+"fm": "Solnhofen",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Parachoffatia",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 8,
+"n_form": 5,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 3,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "Ifenthal",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "\"Berching\"",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Dalichai",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Baisun",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Paradorsetisaurus",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Paragravemys",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 1,
+"lo": 100.5,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Parameiva",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Parasuchus",
+"unit": "bt_timezgadiouine",
+"range": "237–227",
+"width": 10,
+"n_rec": 22,
+"n_form": 11,
+"loc": [
+{
+"fm": "Colorado City",
+"n": 5,
+"lo": 237,
+"hi": 205.7
+},
+{
+"fm": "Maleri",
+"n": 3,
+"lo": 237,
+"hi": 205.7
+},
+{
+"fm": "Drawno Beds",
+"n": 2,
+"lo": 233.6,
+"hi": 227.3
+},
+{
+"fm": "Popo Agie",
+"n": 2,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "Hassberge",
+"n": 2,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "Tiki",
+"n": 2,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "Cooper Canyon",
+"n": 2,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Chinle",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Tecovas",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "Timezgadiouine",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 250.8,
+"hi": 248.6
+}
+]
+},
+{
+"genus": "Paravaranus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Parmeosaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Parvicursor",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Parvosuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 241.5,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Patagomaia",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Patagoniophis",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Los Alamitos",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 56,
+"hi": 48.1
+}
+]
+},
+{
+"genus": "Patagorhynchus",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Paulchoffatia",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Pehuenchesuchus",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Pelecanimimus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Peltochelys",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 5,
+"n_form": 3,
+"loc": [
+{
+"fm": "Sainte-Barbe Clays",
+"n": 2,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 143.1,
+"hi": 145.1
+},
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Pentaceratops",
+"unit": "bt_kirtland",
+"range": "75–73",
+"width": 2,
+"n_rec": 14,
+"n_form": 4,
+"loc": [
+{
+"fm": "Fruitland",
+"n": 6,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Kirtland",
+"n": 6,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Williams Fork",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Aguja",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Petrobrasaurus",
+"unit": "bt_plottier",
+"range": "90–85",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Plottier",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Phascolotherium",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 4,
+"n_form": 4,
+"loc": [
+{
+"fm": "Taynton Limestone",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "White Limestone",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Phrynosomimus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 4,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Pilmatueia",
+"unit": "bt_mulichinco",
+"range": "137–134",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Mulichinco",
+"n": 1,
+"lo": 137.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Pinheirodon",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 3,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Pisanosaurus",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 1,
+"lo": 233.6,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Plateosaurus",
+"unit": "bt_trossingen",
+"range": "214–204",
+"width": 10,
+"n_rec": 36,
+"n_form": 16,
+"loc": [
+{
+"fm": "Löwenstein",
+"n": 10,
+"lo": 215.4,
+"hi": 211.2
+},
+{
+"fm": "Trossingen",
+"n": 8,
+"lo": 205.7,
+"hi": 205.7
+},
+{
+"fm": "Klettgau",
+"n": 3,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Marnes irisées supérieures",
+"n": 2,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Ørsted Dal",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Grès à Avicula contorta",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Marnes de Châlins",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Westbury",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Rhätkeuper",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Lunde",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Feuerletten",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Elliot",
+"n": 1,
+"lo": 227.3,
+"hi": 201.4
+},
+{
+"fm": "Grès de Infralias",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+},
+{
+"fm": "Laguna Colorada",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+},
+{
+"fm": "Bamberg",
+"n": 1,
+"lo": 201.4,
+"hi": 199.5
+}
+]
+},
+{
+"genus": "Platychelys",
+"unit": "bt_reuchenette",
+"range": "157–149",
+"width": 8,
+"n_rec": 4,
+"n_form": 4,
+"loc": [
+{
+"fm": "Painten",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Reuchenette",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "Solnhofen",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Plesiochoffatia",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 3,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "Ifenthal",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "\"Berching\"",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Pleurodontagama",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Pleurosaurus",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 12,
+"n_form": 3,
+"loc": [
+{
+"fm": "Solnhofen",
+"n": 5,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "?",
+"n": 4,
+"lo": 149.2,
+"hi": 149.2
+},
+{
+"fm": "Mörnsheim",
+"n": 3,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Polesinesuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Polrussia",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Portopinheirodon",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Portugalophis",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Pradhania",
+"unit": "bt_dharmaram_upper",
+"range": "201–193",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dharmaram",
+"n": 1,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Prestosuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 9,
+"n_form": 2,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 8,
+"lo": 237,
+"hi": 237
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Priscagama",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 7,
+"n_form": 3,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bayan Mandahu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Proalbionbaatar",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Prodenteia",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Prokennalestes",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 3,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Proplatynotia",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Prosaurolophus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 15,
+"n_form": 4,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 8,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Two Medicine",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bearpaw Shale",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Pseudobolodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 4,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Pterodaustro",
+"unit": "bt_lagarcito",
+"range": "105–100",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Lagarcito",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+},
+{
+"fm": "La Cruz",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Pyramicephalosaurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Qaikshaheen",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Quaesitosaurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Rahiolisaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Rahonavis",
+"unit": "bt_maevarano",
+"range": "72–66",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Maevarano",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Rajasaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Rapetosaurus",
+"unit": "bt_maevarano",
+"range": "72–66",
+"width": 6,
+"n_rec": 5,
+"n_form": 1,
+"loc": [
+{
+"fm": "Maevarano",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Ratchasimasaurus",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khok Kruat",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Rauisuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 6,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 6,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Rayososaurus",
+"unit": "bt_lohan_cura",
+"range": "116–110",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Candeleros",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Renatodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Rhoetosaurus",
+"unit": "bt_walloon",
+"range": "168–160",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Walloon Coal Measures",
+"n": 1,
+"lo": 159,
+"hi": 157.9
+}
+]
+},
+{
+"genus": "Rionegrophis",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Chorrillo",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Los Alamitos",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Riparovenator",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Ruehleia",
+"unit": "bt_trossingen",
+"range": "214–204",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Trossingen",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Rugops",
+"unit": "bt_echkar",
+"range": "98–93",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Echkar",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Rukwasuchus",
+"unit": "bt_galula",
+"range": "100–95",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Galula",
+"n": 3,
+"lo": 100.5,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Rukwatitan",
+"unit": "bt_galula",
+"range": "100–95",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Galula",
+"n": 1,
+"lo": 100.5,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Sabresuchus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 7,
+"n_form": 6,
+"loc": [
+{
+"fm": "Sînpetru",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Densuș-Ciula",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Camarillas",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Pui Beds",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Saichangurvel",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Saichania",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 5,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Huiquanpu",
+"n": 2,
+"lo": 100.5,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Sanajeh",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lameta",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Saniwides",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Santacruzgnathus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Santanadactylus",
+"unit": "bt_romualdo",
+"range": "115–108",
+"width": 7,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Romualdo",
+"n": 2,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Sarcosuchus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 17,
+"n_form": 10,
+"loc": [
+{
+"fm": "?",
+"n": 4,
+"lo": 132.6,
+"hi": 121.4
+},
+{
+"fm": "Aïn el Guettar",
+"n": 3,
+"lo": 113.2,
+"hi": 110.1
+},
+{
+"fm": "Continental Intercalaire",
+"n": 2,
+"lo": 143.1,
+"hi": 100.5
+},
+{
+"fm": "Elrhaz",
+"n": 2,
+"lo": 119.6,
+"hi": 113.2
+},
+{
+"fm": "Gara Sbaa",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Tagrezou Sandstone",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+},
+{
+"fm": "Marfim",
+"n": 1,
+"lo": 137.1,
+"hi": 125.8
+},
+{
+"fm": "Ifezouane",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Pojuca",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+},
+{
+"fm": "Upper Clay",
+"n": 1,
+"lo": 106.3,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Saturnalia",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 2,
+"lo": 237,
+"hi": 205.7
+},
+{
+"fm": "Pebbly Arkose",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Saurillodon",
+"unit": "bt_guimarota",
+"range": "155–150",
+"width": 5,
+"n_rec": 7,
+"n_form": 4,
+"loc": [
+{
+"fm": "Morrison",
+"n": 3,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Forest Marble",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Alcobaça",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+},
+{
+"fm": "Ilek",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Saurornithoides",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 8,
+"n_form": 6,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Hell Creek",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Bayan Mandahu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Lance",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Nemegt",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Khodzhakul",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Saurornitholestes",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 100,
+"n_form": 13,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 39,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 27,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Hell Creek",
+"n": 8,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Judith River",
+"n": 6,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Aguja",
+"n": 6,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Two Medicine",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Foremost",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Kirtland",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sînpetru",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Menefee",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Prince Creek",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Udurchukan",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Mesaverde",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Saurosuchus",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 2,
+"lo": 233.6,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Scandensia",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Schoenesmahl",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Painten",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Schultzsuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Scipionyx",
+"unit": "bt_pietraroja",
+"range": "113–110",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Scolosaurus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Selenemys",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Praia da Amoreira-Porto Novo",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Shachemys",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 34,
+"n_form": 14,
+"loc": [
+{
+"fm": "Yalovach",
+"n": 6,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Bostobe",
+"n": 5,
+"lo": 85.7,
+"hi": 72.2
+},
+{
+"fm": "Syuksyuk",
+"n": 4,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Bissekty",
+"n": 3,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "?",
+"n": 3,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Kynyr",
+"n": 3,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Khok Kruat",
+"n": 2,
+"lo": 121.4,
+"hi": 113.2
+},
+{
+"fm": "Xinlong",
+"n": 2,
+"lo": 121.4,
+"hi": 113.2
+},
+{
+"fm": "Dabrazhin",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+},
+{
+"fm": "Palvantash",
+"n": 1,
+"lo": 85.7,
+"hi": 72.2
+},
+{
+"fm": "Aitym",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Uchkuduk",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Grès supérieurs",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+},
+{
+"fm": "Jobu",
+"n": 1,
+"lo": 100.5,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Shamosaurus",
+"unit": "bt_dzunbain",
+"range": "120–110",
+"width": 10,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dzunbain",
+"n": 2,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Shingopana",
+"unit": "bt_galula_namba",
+"range": "74–71",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Galula",
+"n": 1,
+"lo": 100.5,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Shinisauroides",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Shri",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Shuilingornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Shuvuuia",
+"unit": "bt_ukhaa_tolgod",
+"range": "80–75",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Siamodon",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khok Kruat",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Siamraptor",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khok Kruat",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Sichuanchelys",
+"unit": "bt_shaximiao",
+"range": "168–160",
+"width": 8,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Shishugou",
+"n": 4,
+"lo": 161.5,
+"hi": 154.8
+},
+{
+"fm": "Shaximiao",
+"n": 2,
+"lo": 170.9,
+"hi": 154.8
+}
+]
+},
+{
+"genus": "Sidersaura",
+"unit": "bt_huincul",
+"range": "99–94",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Huincul",
+"n": 2,
+"lo": 110.1,
+"hi": 106.3
+}
+]
+},
+{
+"genus": "Similiyanornis",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Simosuchus",
+"unit": "bt_maevarano",
+"range": "72–66",
+"width": 6,
+"n_rec": 21,
+"n_form": 2,
+"loc": [
+{
+"fm": "Maevarano",
+"n": 20,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Kallamedu",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sirindhorna",
+"unit": "bt_khok_kruat",
+"range": "121–112",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khok Kruat",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Sloanbaatar",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Solnhofia",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 11,
+"n_form": 7,
+"loc": [
+{
+"fm": "Solnhofen",
+"n": 4,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Reuchenette",
+"n": 2,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Painten",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Horizon à Lafauriana",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Altmühltal",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+},
+{
+"fm": "Mörnsheim",
+"n": 1,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Soturnia",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Sphenosuchus",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elliot",
+"n": 1,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Spicomellus",
+"unit": "bt_el_mers",
+"range": "168–161",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "El Mers III",
+"n": 1,
+"lo": 168.2,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Spinolestes",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Staurikosaurus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 2,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Stegoceras",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 46,
+"n_form": 8,
+"loc": [
+{
+"fm": "Judith River",
+"n": 15,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "?",
+"n": 13,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dinosaur Park",
+"n": 7,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Fruitland",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Hell Creek",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Kirtland",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Aguja",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Stokesosaurus",
+"unit": "bt_morrison_dino",
+"range": "156–148",
+"width": 8,
+"n_rec": 6,
+"n_form": 1,
+"loc": [
+{
+"fm": "Morrison",
+"n": 6,
+"lo": 149.2,
+"hi": 145.1
+}
+]
+},
+{
+"genus": "Stolokrosuchus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 3,
+"lo": 113.2,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Stomatosuchus",
+"unit": "bt_bahariya_dino",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baharîje",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Struthiosaurus",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 23,
+"n_form": 11,
+"loc": [
+{
+"fm": "Grünbach",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sebeş",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Vitoria",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Coal-Bearing Complex",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sînpetru",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sedano",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sierra Perenchiza",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Marnes Rouges Inférieures",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Stylidens",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Suchomimus",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 2,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Tachiraptor",
+"unit": "bt_laquinta",
+"range": "201–200",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Quinta",
+"n": 1,
+"lo": 201.4,
+"hi": 199.5
+}
+]
+},
+{
+"genus": "Tainrakuasuchus",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Talarurus",
+"unit": "bt_bayan_shire",
+"range": "96–89",
+"width": 7,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baynshire",
+"n": 3,
+"lo": 93.9,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Talenkauen",
+"unit": "bt_los_alamitos",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cerro Fortaleza",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Tameryraptor",
+"unit": "bt_bahariya_dino",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bahariya",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Tapuiasaurus",
+"unit": "bt_quirico",
+"range": "120–115",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quiricó",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Taquetochelys",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 2,
+"lo": 119.6,
+"hi": 113.2
+},
+{
+"fm": "Ksar Metlili",
+"n": 1,
+"lo": 145.1,
+"hi": 141
+}
+]
+},
+{
+"genus": "Tazoudasaurus",
+"unit": "bt_toundoute",
+"range": "183–174",
+"width": 9,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 2,
+"lo": 192.9,
+"hi": 174.7
+}
+]
+},
+{
+"genus": "Tchingisaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Tehuelchesaurus",
+"unit": "bt_canadon_calc",
+"range": "160–150",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cañadón Calcáreo",
+"n": 1,
+"lo": 157.9,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Telmasaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Telmatosaurus",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 23,
+"n_form": 7,
+"loc": [
+{
+"fm": "Sînpetru",
+"n": 10,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Densuș-Ciula",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Pui Beds",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Temujinia",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Teneremys",
+"unit": "bt_elrhaz",
+"range": "115–110",
+"width": 5,
+"n_rec": 5,
+"n_form": 1,
+"loc": [
+{
+"fm": "Elrhaz",
+"n": 5,
+"lo": 113.2,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Terminonaris",
+"unit": "bt_blackleaf",
+"range": "95–90",
+"width": 5,
+"n_rec": 9,
+"n_form": 6,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 3,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Benton Shale",
+"n": 2,
+"lo": 100.5,
+"hi": 89.8
+},
+{
+"fm": "Carlile Shale",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Coleraine",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Favel",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Regensburger Grünsandstein",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Teyumbaita",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 3,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Therioherpeton",
+"unit": "bt_santamaria",
+"range": "233–228",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santa Maria",
+"n": 1,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Thescelosaurus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 55,
+"n_form": 10,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 29,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 10,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Oldman",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dinosaur Park",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Frenchman",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Scollard",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Laramie",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Fruitland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Straight Cliffs",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Thikarisuchus",
+"unit": "bt_blackleaf",
+"range": "95–90",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Blackleaf",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Thilastikosuchus",
+"unit": "bt_quirico",
+"range": "120–115",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quiricó",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Thoracosaurus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 53,
+"n_form": 19,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 14,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hornerstown",
+"n": 8,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 8,
+"lo": 66,
+"hi": 66
+},
+{
+"fm": "Vincentown",
+"n": 4,
+"lo": 59.2,
+"hi": 56
+},
+{
+"fm": "Severn",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Rhems",
+"n": 2,
+"lo": 66,
+"hi": 61.7
+},
+{
+"fm": "Nanjemoy",
+"n": 1,
+"lo": 56,
+"hi": 48.1
+},
+{
+"fm": "Blufftown",
+"n": 1,
+"lo": 85.7,
+"hi": 72.2
+},
+{
+"fm": "Fruitland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Lance",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Mount Laurel",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Williamsburg",
+"n": 1,
+"lo": 57.5,
+"hi": 56
+},
+{
+"fm": "Marnes d'Auzas",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "København Limestone",
+"n": 1,
+"lo": 66,
+"hi": 61.7
+},
+{
+"fm": "Maastrichter Tuffkreide",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Matawan",
+"n": 1,
+"lo": 100.5,
+"hi": 66
+},
+{
+"fm": "Arén",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Møns Klint",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Demopolis",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Thyreosaurus",
+"unit": "bt_el_mers",
+"range": "168–161",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "El Mers III",
+"n": 1,
+"lo": 168.2,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Tietasaura",
+"unit": "bt_marfim",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Marfim",
+"n": 1,
+"lo": 137.1,
+"hi": 125.8
+}
+]
+},
+{
+"genus": "Tijubina",
+"unit": "bt_crato",
+"range": "120–115",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Crato",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Titanosaurus",
+"unit": "bt_lameta",
+"range": "70–66",
+"width": 4,
+"n_rec": 92,
+"n_form": 11,
+"loc": [
+{
+"fm": "Morrison",
+"n": 67,
+"lo": 149.2,
+"hi": 152.2
+},
+{
+"fm": "Grès supérieurs",
+"n": 7,
+"lo": 121.4,
+"hi": 100.5
+},
+{
+"fm": "Lameta",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Maevarano",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dukamaje",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Anacleto",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Weald Clay",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Puerto Yeruá",
+"n": 1,
+"lo": 100.5,
+"hi": 66
+},
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Lubur Sandstone",
+"n": 1,
+"lo": 143.1,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Tombaatar",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Torosaurus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 12,
+"n_form": 8,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Javelina",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "North Horn",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Scollard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Laramie",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Frenchman",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Kirtland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Trapalcochelys",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Traukutitan",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Triceratops",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 100,
+"n_form": 9,
+"loc": [
+{
+"fm": "Lance",
+"n": 51,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hell Creek",
+"n": 32,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Frenchman",
+"n": 6,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ojo Alamo",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Laramie",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Scollard",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Denver",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ferris",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hall Lake",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Troodon",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 100,
+"n_form": 13,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 23,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Oldman",
+"n": 17,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Judith River",
+"n": 12,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Hell Creek",
+"n": 10,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Horseshoe Canyon",
+"n": 10,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Two Medicine",
+"n": 9,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Prince Creek",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ferris",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Udurchukan",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Wapiti",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "St. Mary River",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Kakanaut",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Tuberocephalosaurus",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Tylocephale",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Tyrannosaurus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 85,
+"n_form": 16,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 49,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 12,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Denver",
+"n": 6,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Ferris",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Scollard",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Frenchman",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dinosaur Park",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Laramie",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Hall Lake",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Judith River",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Lomas Coloradas",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Willow Creek",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Harebell",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Fruitland/Kirtland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Kirtland",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Fox Hills",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Udanoceratops",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Ukhaatherium",
+"unit": "bt_ukhaa_tolgod",
+"range": "80–75",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Uktenadactylus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Paw Paw",
+"n": 1,
+"lo": 106.3,
+"hi": 100.5
+},
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Unasuchus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "El Castellar",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Unaysaurus",
+"unit": "bt_caturrita",
+"range": "225–216",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Caturrita",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Unenlagia",
+"unit": "bt_portezuelo",
+"range": "90–88",
+"width": 2,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Portezuelo",
+"n": 2,
+"lo": 93.9,
+"hi": 85.7
+}
+]
+},
+{
+"genus": "Unwindia",
+"unit": "bt_romualdo",
+"range": "115–108",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Romualdo",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Uriash",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Valdotriton",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Vectidromeus",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 143.1,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Vectipelta",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 139.1,
+"hi": 137.1
+}
+]
+},
+{
+"genus": "Vectiraptor",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Vegavis",
+"unit": "bt_vega_bird",
+"range": "68–66",
+"width": 2,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "López de Bertodano",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Velociraptor",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 20,
+"n_form": 7,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 13,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Baruungoyot",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dinosaur Park",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Minhe",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Dabrazhin",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+},
+{
+"fm": "Zouyun",
+"n": 1,
+"lo": 100.5,
+"hi": 66
+},
+{
+"fm": "Bayan Mandahu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Velocisaurus",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Vincelestes",
+"unit": "bt_la_amarga",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Amarga",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Wareolestes",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 5,
+"n_form": 3,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "Kilmaluag",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Wealdenbatrachus",
+"unit": "bt_las_hoyas",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Huérguina",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Wesserpeton",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 2,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Wightia",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Woodeatonia",
+"unit": "bt_forest_marble",
+"range": "168–165",
+"width": 3,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Forest Marble",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+},
+{
+"fm": "White Limestone",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Xenotarsosaurus",
+"unit": "bt_bajo_barreal",
+"range": "96–91",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo Barreal",
+"n": 1,
+"lo": 100.5,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Xihaina",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Yacarerani",
+"unit": "bt_cajones",
+"range": "92–86",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cajones",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Yaminuechelys",
+"unit": "bt_los_alamitos",
+"range": "70–66",
+"width": 4,
+"n_rec": 41,
+"n_form": 8,
+"loc": [
+{
+"fm": "La Colonia",
+"n": 27,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Salamanca",
+"n": 4,
+"lo": 66,
+"hi": 61.7
+},
+{
+"fm": "Anacleto",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dorotea",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Los Alamitos",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Roca",
+"n": 1,
+"lo": 66,
+"hi": 61.7
+},
+{
+"fm": "Loncoche",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Yaverlandia",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Yaverlestes",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 3,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Yeutherium",
+"unit": "bt_dorotea",
+"range": "74–72",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dorotea",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Zalmoxes",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 44,
+"n_form": 9,
+"loc": [
+{
+"fm": "Sebeş",
+"n": 12,
+"lo": 72.2,
+"hi": 72.2
+},
+{
+"fm": "Sînpetru",
+"n": 11,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Densuș-Ciula",
+"n": 8,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Pui Beds",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Grünbach",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Şard",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bozeş",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Zapalasaurus",
+"unit": "bt_la_amarga",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Amarga",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Zapsosaurus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Zaraasuchus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Zby",
+"unit": "bt_lourinha",
+"range": "152–148",
+"width": 4,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Praia da Amoreira-Porto Novo",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+},
+{
+"fm": "Lourinhã",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Zigongosaurus",
+"unit": "bt_cn_sich_3",
+"range": "163–145",
+"width": 18,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Zofialestes",
+"unit": "bt_baruungoyot",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Baruungoyot",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Zosuchus",
+"unit": "bt_djadochta",
+"range": "75–71",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Djadokhta",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Abditosaurus",
+"unit": "bt_tremp",
+"range": "68–66",
+"width": 2,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Conques",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Acrotholus",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Acynodon",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 21,
+"n_form": 14,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Vitoria",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Pui Beds",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sierra Perenchiza",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Aurisina",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Liburnian",
+"n": 1,
+"lo": 72.2,
+"hi": 61.7
+},
+{
+"fm": "Grès à Reptiles",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Saint-Chinian",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Santibañez del Val",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sînpetru",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Argiles rutilantes",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Adamantisaurus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Adelolophus",
+"unit": "bt_wahweap",
+"range": "81–76",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wahweap",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Adinodon",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Antlers",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Ahvaytum",
+"unit": "bt_popo_agie",
+"range": "232–228",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Popo Agie",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Ajnabia",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Albertadromeus",
+"unit": "bt_oldman",
+"range": "79–77",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Oldman",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Albertatherium",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Milk River",
+"n": 4,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Eagle",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Alcione",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Alectrosaurus",
+"unit": "bt_erlian",
+"range": "96–90",
+"width": 6,
+"n_rec": 19,
+"n_form": 8,
+"loc": [
+{
+"fm": "Bissekty",
+"n": 10,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Iren Dabasu",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Khodzhakul",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Dabrazhin",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+},
+{
+"fm": "Dzharakuduk",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Zhirkindek",
+"n": 1,
+"lo": 93.9,
+"hi": 85.7
+},
+{
+"fm": "Yalovach",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Bostobe",
+"n": 1,
+"lo": 85.7,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Alexornis",
+"unit": "bt_bocana_roja",
+"range": "74–72",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Bocana Roja",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Alpkarakush",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 1,
+"lo": 165.3,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Alticonodon",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Ampelognathus",
+"unit": "bt_lewisville",
+"range": "96–94",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Ampelosaurus",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 5,
+"n_form": 5,
+"loc": [
+{
+"fm": "Marnes Rouges Inférieures",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Grès à Reptiles",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Argiles rutilantes",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Amphibetulimus",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Anchistodelphys",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 5,
+"n_form": 2,
+"loc": [
+{
+"fm": "Wahweap",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Straight Cliffs",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Anmolpakhi",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Anthracolestes",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Aocnodromeus",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Apistodon",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 4,
+"n_form": 3,
+"loc": [
+{
+"fm": "Milk River",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Wahweap",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Iron Springs",
+"n": 1,
+"lo": 85.7,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Aplestosuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Archaeornithomimus",
+"unit": "bt_erlian",
+"range": "96–90",
+"width": 6,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Iren Dabasu",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Dabrazhin",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Archetheridium",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Arenysaurus",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Arenysuchus",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Conques",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Armadillosuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Atokasaurus",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Antlers",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Australophis",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Austroposeidon",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Presidente Prudente",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Avimaia",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Balochisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 12,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 12,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Barbaridactylus",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Barbatodon",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 10,
+"n_form": 6,
+"loc": [
+{
+"fm": "Pui Beds",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Densuș-Ciula",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Barreirosuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Barrosasuchus",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Baurubatrachus",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Baurusuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 5,
+"n_form": 2,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 4,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Bicharracosaurus",
+"unit": "bt_canadon_calc",
+"range": "160–150",
+"width": 10,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cañadón Calcáreo",
+"n": 2,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Bobolestes",
+"unit": "bt_khodzhakul",
+"range": "100–94",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Bocaconodon",
+"unit": "bt_la_boca",
+"range": "193–184",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Boca",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+}
+]
+},
+{
+"genus": "Bonapartenykus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Bonatitan",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Brachyuranochampsa",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Washakie",
+"n": 1,
+"lo": 45.9,
+"hi": 39.7
+}
+]
+},
+{
+"genus": "Brasiliguana",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Bravoceratops",
+"unit": "bt_javelina",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Javelina",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Caieiria",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Caipirasuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 7,
+"n_form": 2,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 6,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Santo Anastácio",
+"n": 1,
+"lo": 93.9,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Caiuajara",
+"unit": "bt_caiua",
+"range": "125–113",
+"width": 12,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Goio-Erê",
+"n": 1,
+"lo": 121.4,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Caletodraco",
+"unit": "bt_caletodraco",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Saint Jouin",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Calvarius",
+"unit": "bt_talarn",
+"range": "68–66",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Talarn",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Campinasuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Cariocecus",
+"unit": "bt_papo_seco",
+"range": "126–121",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Papo Seco",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Changchunerpeton",
+"unit": "bt_nenjiang",
+"range": "84–72",
+"width": 12,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Changetisaurus",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Changmachelys",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Changmaornis",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Chenanisaurus",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Cnephasaurus",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Cnodontosaurus",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Straight Cliffs",
+"n": 2,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Naturita",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Coahuilasaurus",
+"unit": "bt_cerro_pueblo",
+"range": "74–72",
+"width": 2,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cerro del Pueblo",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Coloradosphenodon",
+"unit": "bt_loscolorados",
+"range": "226–213",
+"width": 13,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Los Colorados",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Coringasuchus",
+"unit": "bt_alcantara",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcântara",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Cryptarcus",
+"unit": "bt_dinosaur_park",
+"range": "77–74",
+"width": 3,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Cryptobicuspidon",
+"unit": "bt_quirico",
+"range": "125–113",
+"width": 12,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quiricó",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Daemonosaurus",
+"unit": "bt_chinle_apachean",
+"range": "208–202",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chinle",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+}
+]
+},
+{
+"genus": "Deltadectes",
+"unit": "bt_zbaszynek",
+"range": "208–201",
+"width": 7,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Klettgau",
+"n": 2,
+"lo": 205.7,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Deltasuchus",
+"unit": "bt_lewisville",
+"range": "96–94",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Dgkhansaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Diabloceratops",
+"unit": "bt_wahweap",
+"range": "81–76",
+"width": 5,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wahweap",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Dongoconodon",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Dongyangopelta",
+"unit": "bt_jinhua",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chaochuan",
+"n": 1,
+"lo": 113.2,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Doolysaurus",
+"unit": "bt_ilseongsan",
+"range": "113–94",
+"width": 19,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ilseongsan",
+"n": 1,
+"lo": 113.2,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Dunhuangia",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Dynamoterror",
+"unit": "bt_menefee",
+"range": "78–75",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Menefee",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Effigia",
+"unit": "bt_chinle_apachean",
+"range": "208–202",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Chinle",
+"n": 1,
+"lo": 205.7,
+"hi": 201.4
+}
+]
+},
+{
+"genus": "Egoria",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Elkanemys",
+"unit": "bt_portezuelo",
+"range": "90–88",
+"width": 2,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Candeleros",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+},
+{
+"fm": "Portezuelo",
+"n": 1,
+"lo": 93.9,
+"hi": 85.7
+}
+]
+},
+{
+"genus": "Endotherium",
+"unit": "bt_shahai",
+"range": "121–100",
+"width": 21,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Fuxin",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Eoalphadon",
+"unit": "bt_wahweap",
+"range": "81–76",
+"width": 5,
+"n_rec": 10,
+"n_form": 2,
+"loc": [
+{
+"fm": "Naturita",
+"n": 8,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "Wahweap",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Eodortoka",
+"unit": "bt_morella",
+"range": "130–125",
+"width": 5,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Arcillas de Morella",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Eozhelestes",
+"unit": "bt_khodzhakul",
+"range": "100–94",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Erectopus",
+"unit": "bt_papo_seco",
+"range": "126–121",
+"width": 5,
+"n_rec": 8,
+"n_form": 4,
+"loc": [
+{
+"fm": "Baharîje",
+"n": 3,
+"lo": 100.5,
+"hi": 93.9
+},
+{
+"fm": "?",
+"n": 3,
+"lo": 113.2,
+"hi": 110.1
+},
+{
+"fm": "La Penthiève Beds",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+},
+{
+"fm": "Papo Seco",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Erliansaurus",
+"unit": "bt_erlian",
+"range": "96–90",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Iren Dabasu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Falcarius",
+"unit": "bt_cedar_yellowcat",
+"range": "139–133",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cedar Mountain",
+"n": 2,
+"lo": 137.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Feitianius",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Ferenceratops",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 9,
+"n_form": 5,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sînpetru",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Jibou",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Râul Mare",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Ferganasaurus",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 1,
+"lo": 165.3,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Ferganobatrachus",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 6,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 6,
+"lo": 165.3,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Ferganocephale",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 3,
+"lo": 165.3,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Ferganodon",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 2,
+"lo": 165.3,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Foskeia",
+"unit": "bt_castrillo",
+"range": "126–120",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Castrillo de la Reina",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Foxemys",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 9,
+"n_form": 8,
+"loc": [
+{
+"fm": "Grès à Reptiles",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Csehbánya",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Marnes Rouges Inférieures",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Argiles rutilantes",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Marnes d'Auzas",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Marnes de Lestaillats",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Fukuipteryx",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Fukuiraptor",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+},
+{
+"fm": "Sebayashi",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Fukuisaurus",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Fukuititan",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Fukuivenator",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Fumodelphodon",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Straight Cliffs",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Fylax",
+"unit": "bt_figuerola",
+"range": "67–66",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Figuerola",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Galgadraco",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Marília",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Gansus",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+},
+{
+"fm": "Jiufotang",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Garudapterus",
+"unit": "bt_sao_khua",
+"range": "129–121",
+"width": 8,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Garumbatitan",
+"unit": "bt_morella",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Arcillas de Morella",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Gehennachelys",
+"unit": "bt_lewisville",
+"range": "96–94",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Geminiraptor",
+"unit": "bt_cedar_yellowcat",
+"range": "139–133",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cedar Mountain",
+"n": 1,
+"lo": 137.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Gettyia",
+"unit": "bt_two_medicine",
+"range": "80–74",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Two Medicine",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gigantoraptor",
+"unit": "bt_erlian",
+"range": "96–90",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Iren Dabasu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gilchristosuchus",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Gilmoreosaurus",
+"unit": "bt_erlian",
+"range": "96–90",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Iren Dabasu",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Gondwanasuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Gongshuilong",
+"unit": "bt_ganzhou_hekou",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lianhe",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Gryphoceratops",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Gspsaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 7,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 7,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Hainina",
+"unit": "bt_tremp",
+"range": "68–66",
+"width": 2,
+"n_rec": 12,
+"n_form": 7,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 2,
+"lo": 59.2,
+"hi": 56
+},
+{
+"fm": "Jibou",
+"n": 2,
+"lo": 59.2,
+"hi": 56
+},
+{
+"fm": "Conglomérat de Cernay",
+"n": 2,
+"lo": 59.2,
+"hi": 56
+},
+{
+"fm": "Hainin",
+"n": 2,
+"lo": 66,
+"hi": 61.7
+},
+{
+"fm": "Sables de Bracheux",
+"n": 1,
+"lo": 59.2,
+"hi": 56
+},
+{
+"fm": "Tremp",
+"n": 1,
+"lo": 66,
+"hi": 61.7
+}
+]
+},
+{
+"genus": "Hatzegobatrachus",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Pui Beds",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Heishanlestes",
+"unit": "bt_shahai",
+"range": "121–100",
+"width": 21,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Shahai",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Heishanobaatar",
+"unit": "bt_shahai",
+"range": "121–100",
+"width": 21,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Shahai",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+},
+{
+"fm": "Fuxin",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Hintighernia",
+"unit": "bt_cambridge_greensand",
+"range": "100–94",
+"width": 6,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Holoclemensia",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Antlers",
+"n": 5,
+"lo": 113.2,
+"hi": 110.1
+},
+{
+"fm": "Paluxy",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Hoodootherium",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Straight Cliffs",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Horezmia",
+"unit": "bt_khodzhakul",
+"range": "100–94",
+"width": 6,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 3,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Huasteconodon",
+"unit": "bt_la_boca",
+"range": "193–184",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Boca",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+}
+]
+},
+{
+"genus": "Huayracursor",
+"unit": "bt_santo_domingo",
+"range": "232–228",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Santo Domingo",
+"n": 1,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Hudiesaurus",
+"unit": "bt_kalazha",
+"range": "145–139",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kalazha",
+"n": 1,
+"lo": 152.2,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Hutegotherium",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Hypnovenator",
+"unit": "bt_ohyamashimo",
+"range": "112–106",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ohyamashimo",
+"n": 1,
+"lo": 113.2,
+"hi": 106.3
+}
+]
+},
+{
+"genus": "Iberoccitanemys",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 8,
+"n_form": 6,
+"loc": [
+{
+"fm": "Villalba de la Sierra",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Vegas de Matute",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Vitoria",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sedano",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Marnes d'Auzas",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Torme",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Iberospinus",
+"unit": "bt_papo_seco",
+"range": "126–121",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Papo Seco",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Igai",
+"unit": "bt_quseir",
+"range": "84–72",
+"width": 12,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quseir",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Iguanacolossus",
+"unit": "bt_cedar_yellowcat",
+"range": "139–133",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cedar Mountain",
+"n": 2,
+"lo": 139.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Inbecetenanura",
+"unit": "bt_inbeceten",
+"range": "89–84",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Inbeceten",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Induszalim",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Infernogallus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Infernolestes",
+"unit": "bt_lakota",
+"range": "139–133",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lakota",
+"n": 1,
+"lo": 139.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Invictarx",
+"unit": "bt_menefee",
+"range": "78–75",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Menefee",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Istiorachis",
+"unit": "bt_wessex",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wessex",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Itapeuasaurus",
+"unit": "bt_alcantara",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Alcântara",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Itasuchus",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Presidente Prudente",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Itatodon",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Iugomortiferum",
+"unit": "bt_wahweap",
+"range": "81–76",
+"width": 5,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wahweap",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Iyuku",
+"unit": "bt_kirkwood_za",
+"range": "137–132",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kirkwood",
+"n": 1,
+"lo": 137.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Jimemys",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Jingiella",
+"unit": "bt_dongxing",
+"range": "155–149",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Dongxing",
+"n": 1,
+"lo": 154.8,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Jinyunpelta",
+"unit": "bt_jinhua",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Liangtoutang",
+"n": 1,
+"lo": 113.2,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Jiuquanornis",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Kansaignathus",
+"unit": "bt_yalovach",
+"range": "86–84",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Yalovach",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Kelumapusaura",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Kermackia",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Antlers",
+"n": 4,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Khanazeem",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Khargachelys",
+"unit": "bt_quseir",
+"range": "84–72",
+"width": 12,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quseir",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Khetranisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Kielanobaatar",
+"unit": "bt_shahai",
+"range": "121–100",
+"width": 21,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Shahai",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Kinesuchus",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Kokartus",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Koshisaurus",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Kryptohadros",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Kulbeckia",
+"unit": "bt_yalovach",
+"range": "86–84",
+"width": 2,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "Bissekty",
+"n": 3,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Aitym",
+"n": 2,
+"lo": 93.9,
+"hi": 85.7
+},
+{
+"fm": "Yalovach",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Kuruleufenia",
+"unit": "bt_chorrillo",
+"range": "72–68",
+"width": 4,
+"n_rec": 6,
+"n_form": 4,
+"loc": [
+{
+"fm": "Allen",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Los Alamitos",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Dorotea",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Chorrillo",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Kurupi",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Marília",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Labidiosuchus",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Labocania",
+"unit": "bt_bocana_roja",
+"range": "74–72",
+"width": 2,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "La Bocana Roja",
+"n": 1,
+"lo": 85.7,
+"hi": 72.2
+},
+{
+"fm": "Cerro del Pueblo",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Lamarquesaurus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Lamiasaura",
+"unit": "bt_lance",
+"range": "69–66",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lance",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Lapampasaurus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Leptorhynchos",
+"unit": "bt_two_medicine",
+"range": "80–74",
+"width": 6,
+"n_rec": 10,
+"n_form": 4,
+"loc": [
+{
+"fm": "Dinosaur Park",
+"n": 5,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Aguja",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Frenchman",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Two Medicine",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Liaobaatar",
+"unit": "bt_shahai",
+"range": "121–100",
+"width": 21,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Fuxin",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Lirainosaurus",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 10,
+"n_form": 6,
+"loc": [
+{
+"fm": "Sierra Perenchiza",
+"n": 4,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Vitoria",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sedano",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Grès à Reptiles",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Marnes Rouges Inférieures",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Lisowicia",
+"unit": "bt_zbaszynek",
+"range": "208–201",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Zbaszynek Beds/Wielichowo Beds",
+"n": 1,
+"lo": 227.3,
+"hi": 201.4
+}
+]
+},
+{
+"genus": "Lohuecotitan",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Lomalatachelys",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Lucianovenator",
+"unit": "bt_quebrada_barro",
+"range": "227–208",
+"width": 19,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quebrada del Barro",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Lycorhinus",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 5,
+"n_form": 3,
+"loc": [
+{
+"fm": "Elliot",
+"n": 3,
+"lo": 201.4,
+"hi": 192.9
+},
+{
+"fm": "Clarens",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Lythronax",
+"unit": "bt_wahweap",
+"range": "81–76",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wahweap",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Machairoceratops",
+"unit": "bt_wahweap",
+"range": "81–76",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Wahweap",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Magnuviator",
+"unit": "bt_two_medicine",
+"range": "80–74",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Two Medicine",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Mansourasaurus",
+"unit": "bt_quseir",
+"range": "84–72",
+"width": 12,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quseir",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Mariliabatrachus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Marisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 5,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Mbiresaurus",
+"unit": "bt_pebbly_arkose",
+"range": "220–210",
+"width": 10,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Pebbly Arkose",
+"n": 4,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Megacauda",
+"unit": "bt_haifanggou",
+"range": "166–160",
+"width": 6,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Meiconodon",
+"unit": "bt_shahai",
+"range": "121–100",
+"width": 21,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Fuxin",
+"n": 2,
+"lo": 121.4,
+"hi": 100.5
+},
+{
+"fm": "Shahai",
+"n": 1,
+"lo": 121.4,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Menefeeceratops",
+"unit": "bt_menefee",
+"range": "78–75",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Menefee",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Menucocelsior",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Microsuchus",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Mierasaurus",
+"unit": "bt_cedar_yellowcat",
+"range": "139–133",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cedar Mountain",
+"n": 1,
+"lo": 139.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Minqaria",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Mochlodon",
+"unit": "bt_austro_hungarian",
+"range": "86–80",
+"width": 6,
+"n_rec": 4,
+"n_form": 4,
+"loc": [
+{
+"fm": "Grünbach",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sînpetru",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Jibou",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Csehbánya",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Monocnemodon",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Straight Cliffs",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Morelladon",
+"unit": "bt_morella",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Arcillas de Morella",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Musankwa",
+"unit": "bt_pebbly_arkose",
+"range": "220–210",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Pebbly Arkose",
+"n": 1,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Musturzabalsuchus",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 6,
+"n_form": 5,
+"loc": [
+{
+"fm": "Vitoria",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sedano",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sierra Perenchiza",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Argiles rutilantes",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Nanotyrannus",
+"unit": "bt_hellcreek_dino",
+"range": "68–66",
+"width": 2,
+"n_rec": 6,
+"n_form": 2,
+"loc": [
+{
+"fm": "Hell Creek",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Lance",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Neimongosaurus",
+"unit": "bt_erlian",
+"range": "96–90",
+"width": 6,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Iren Dabasu",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Bostobe",
+"n": 1,
+"lo": 85.7,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Neokotus",
+"unit": "bt_quirico",
+"range": "125–113",
+"width": 12,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quiricó",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Nevadadromeus",
+"unit": "bt_willow_tank",
+"range": "100–96",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Willow Tank",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Newtonsaurus",
+"unit": "bt_lilstock",
+"range": "208–201",
+"width": 7,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Nicksaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Nidophis",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Densuș-Ciula",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Nipponopterus",
+"unit": "bt_osoushinai",
+"range": "94–90",
+"width": 4,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Norellraptor",
+"unit": "bt_jiufotang",
+"range": "120–118",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Notochampsa",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "Clarens",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+},
+{
+"fm": "Forest Sandstone",
+"n": 1,
+"lo": 201.4,
+"hi": 192.9
+},
+{
+"fm": "Elliot",
+"n": 1,
+"lo": 201.4,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Nqwebasaurus",
+"unit": "bt_kirkwood_za",
+"range": "137–132",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kirkwood",
+"n": 1,
+"lo": 143.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Obelignathus",
+"unit": "bt_argiles_reptiles",
+"range": "77–70",
+"width": 7,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Grès à Reptiles",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Ogresuchus",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Olindalacerta",
+"unit": "bt_crato",
+"range": "120–115",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Crato",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Ornatops",
+"unit": "bt_menefee",
+"range": "78–75",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Menefee",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Ornithostoma",
+"unit": "bt_cambridge_greensand",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "West Melbury Marly Chalk",
+"n": 1,
+"lo": 106.3,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Oxlestes",
+"unit": "bt_khodzhakul",
+"range": "100–94",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Pabwehshi",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 5,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Pachagnathus",
+"unit": "bt_quebrada_barro",
+"range": "227–208",
+"width": 19,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quebrada del Barro",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Pachycentrata",
+"unit": "bt_inbeceten",
+"range": "89–84",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Inbeceten",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Pachyvaranus",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 9,
+"n_form": 2,
+"loc": [
+{
+"fm": "?",
+"n": 8,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Paleochelco",
+"unit": "bt_bajo_carpa",
+"range": "88–83",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Bajo de la Carpa",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Paludohadros",
+"unit": "bt_wealden_dino",
+"range": "135–128",
+"width": 7,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Panamericansaurus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Pandoravenator",
+"unit": "bt_canadon_calc",
+"range": "160–150",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Cañadón Calcáreo",
+"n": 1,
+"lo": 157.9,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Paradiscoglossus",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Lance",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Paralatonia",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 9,
+"n_form": 4,
+"loc": [
+{
+"fm": "Pui Beds",
+"n": 5,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Densuș-Ciula",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Şard",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Paralitherizinosaurus",
+"unit": "bt_osoushinai",
+"range": "94–90",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Osoushinai",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Paranthodon",
+"unit": "bt_kirkwood_za",
+"range": "137–132",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kirkwood",
+"n": 1,
+"lo": 143.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Pararhabdodon",
+"unit": "bt_talarn",
+"range": "68–66",
+"width": 2,
+"n_rec": 7,
+"n_form": 3,
+"loc": [
+{
+"fm": "Conques",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Talarn",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Pashtosaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Passumys",
+"unit": "bt_lakota",
+"range": "139–133",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lakota",
+"n": 1,
+"lo": 139.1,
+"hi": 132.6
+}
+]
+},
+{
+"genus": "Paulodon",
+"unit": "bt_camarillas",
+"range": "130–125",
+"width": 5,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Pedeticosaurus",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Clarens",
+"n": 1,
+"lo": 199.5,
+"hi": 192.9
+}
+]
+},
+{
+"genus": "Peipehsuchus",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 2,
+"lo": 165.3,
+"hi": 161.5
+},
+{
+"fm": "Tzeliuching",
+"n": 1,
+"lo": 143.1,
+"hi": 100.5
+}
+]
+},
+{
+"genus": "Peiropemys",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Peirosaurus",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Pellegrinisaurus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Penemabuya",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Petrustitan",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Sînpetru",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Phosphatodraco",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Phosphatotitan",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Picopsis",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 7,
+"n_form": 2,
+"loc": [
+{
+"fm": "Milk River",
+"n": 4,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Wahweap",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Piksi",
+"unit": "bt_two_medicine",
+"range": "80–74",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Two Medicine",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Pleurochayah",
+"unit": "bt_lewisville",
+"range": "96–94",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Polacanthus",
+"unit": "bt_morella",
+"range": "130–125",
+"width": 5,
+"n_rec": 16,
+"n_form": 10,
+"loc": [
+{
+"fm": "Wessex",
+"n": 7,
+"lo": 125.8,
+"hi": 137.1
+},
+{
+"fm": "Vectis",
+"n": 1,
+"lo": 125.8,
+"hi": 119.6
+},
+{
+"fm": "Pinilla de los Moros",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+},
+{
+"fm": "Ferruginous Sands",
+"n": 1,
+"lo": 106.3,
+"hi": 100.5
+},
+{
+"fm": "Arcillas de Morella",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+},
+{
+"fm": "Piedrahita de Muñó",
+"n": 1,
+"lo": 125.8,
+"hi": 113.2
+},
+{
+"fm": "Golmayo",
+"n": 1,
+"lo": 132.6,
+"hi": 121.4
+},
+{
+"fm": "Wadhurst Clay",
+"n": 1,
+"lo": 137.1,
+"hi": 132.6
+},
+{
+"fm": "Tunbridge Wells Sand",
+"n": 1,
+"lo": 137.1,
+"hi": 132.6
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 139.1,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Polysternon",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 18,
+"n_form": 4,
+"loc": [
+{
+"fm": "?",
+"n": 13,
+"lo": 72.2,
+"hi": 72.2
+},
+{
+"fm": "La Posa",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Conques",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sierra Perenchiza",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Portellsaurus",
+"unit": "bt_mirambell",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Mirambel",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Potamotelses",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Milk River",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Pricemys",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Primisuchus",
+"unit": "bt_maleri_upper",
+"range": "220–208",
+"width": 12,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Pristiguana",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Takli",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Promastodonsaurus",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 1,
+"lo": 237,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Prosiren",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 6,
+"n_form": 3,
+"loc": [
+{
+"fm": "Paluxy",
+"n": 3,
+"lo": 113.2,
+"hi": 100.5
+},
+{
+"fm": "Antlers",
+"n": 2,
+"lo": 119.6,
+"hi": 110.1
+},
+{
+"fm": "Twin Mountains",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Protathlitis",
+"unit": "bt_morella",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Arcillas de Morella",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Protohadros",
+"unit": "bt_lewisville",
+"range": "96–94",
+"width": 2,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 4,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Proxestops",
+"unit": "bt_aguja",
+"range": "83–72",
+"width": 11,
+"n_rec": 20,
+"n_form": 8,
+"loc": [
+{
+"fm": "Fort Union",
+"n": 5,
+"lo": 60.9,
+"hi": 63.4
+},
+{
+"fm": "Willwood",
+"n": 4,
+"lo": 56,
+"hi": 51.1
+},
+{
+"fm": "Nacimiento",
+"n": 3,
+"lo": 63.4,
+"hi": 63.4
+},
+{
+"fm": "Aguja",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "North Horn",
+"n": 2,
+"lo": 63.4,
+"hi": 63.4
+},
+{
+"fm": "Wasatch",
+"n": 2,
+"lo": 56,
+"hi": 51.1
+},
+{
+"fm": "\"Fort Union\" (= Lebo)",
+"n": 1,
+"lo": 63.4,
+"hi": 60.9
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 63.4,
+"hi": 60.9
+}
+]
+},
+{
+"genus": "Pseudotherium",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Pyroraptor",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 3,
+"n_form": 3,
+"loc": [
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "?",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Vitoria",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Qiliania",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Quilmesaurus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Qunkasaura",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Rewasaurus",
+"unit": "bt_tiki",
+"range": "228–216",
+"width": 12,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Rhabdodon",
+"unit": "bt_villalba",
+"range": "72–66",
+"width": 6,
+"n_rec": 37,
+"n_form": 16,
+"loc": [
+{
+"fm": "?",
+"n": 12,
+"lo": 72.2,
+"hi": 72.2
+},
+{
+"fm": "Marnes Rouges Inférieures",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Grès à Reptiles",
+"n": 4,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Vitoria",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Grünbach",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Grès de Labarre",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Figuerola",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sedano",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Vegas de Matute",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sierra Perenchiza",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Sebeş",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Villalba de la Sierra",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Sînpetru",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Argiles rutilantes",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Argiles et Grès à Reptiles",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Saint-Chinian",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Rhomaleopakhus",
+"unit": "bt_kalazha",
+"range": "145–139",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kalazha",
+"n": 1,
+"lo": 152.2,
+"hi": 143.1
+}
+]
+},
+{
+"genus": "Riojavenatrix",
+"unit": "bt_enciso",
+"range": "125–121",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 121.4,
+"hi": 119.6
+}
+]
+},
+{
+"genus": "Rionegrochelys",
+"unit": "bt_plottier",
+"range": "90–85",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Plottier",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Rocasaurus",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 4,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Rubeosaurus",
+"unit": "bt_two_medicine",
+"range": "80–74",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Two Medicine",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Saraikimasoom",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 12,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 12,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Saraikisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sasayamagnomus",
+"unit": "bt_ohyamashimo",
+"range": "112–106",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ohyamashimo",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Sasayamamylos",
+"unit": "bt_ohyamashimo",
+"range": "112–106",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ohyamashimo",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Scalaridelphys",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Straight Cliffs",
+"n": 2,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Scolomastax",
+"unit": "bt_lewisville",
+"range": "96–94",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lewisville",
+"n": 1,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Secernosaurus",
+"unit": "bt_lago_colhue",
+"range": "75–66",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Lago Colhué Huapi",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sheikhdzheilia",
+"unit": "bt_khodzhakul",
+"range": "100–94",
+"width": 6,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Khodzhakul",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Sierraceratops",
+"unit": "bt_hall_lake",
+"range": "74–72",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Hall Lake",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Simonettoia",
+"unit": "bt_forni",
+"range": "216–210",
+"width": 6,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Simurghia",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sinocephale",
+"unit": "bt_ulansuhai",
+"range": "94–90",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ulansuhai",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Smok",
+"unit": "bt_zbaszynek",
+"range": "208–201",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Zbaszynek Beds/Wielichowo Beds",
+"n": 1,
+"lo": 227.3,
+"hi": 201.4
+}
+]
+},
+{
+"genus": "Solemys",
+"unit": "bt_la_posa",
+"range": "72–66",
+"width": 6,
+"n_rec": 21,
+"n_form": 12,
+"loc": [
+{
+"fm": "?",
+"n": 7,
+"lo": 72.2,
+"hi": 72.2
+},
+{
+"fm": "Vitoria",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Sierra Perenchiza",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Grès à Reptiles",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+},
+{
+"fm": "Allueva",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Vegas de Matute",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Grey Garumnian",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Argiles rutilantes",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Marnes de Lestaillats",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Marnes Rouges de Roquelongue",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "La Posa",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+},
+{
+"fm": "Sobrepeña",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Spalacotheroides",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Antlers",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Spathagnathus",
+"unit": "bt_solnhofen_lagerstaette",
+"range": "152–149",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "?",
+"n": 1,
+"lo": 152.2,
+"hi": 149.2
+}
+]
+},
+{
+"genus": "Sphagesaurus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 4,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 4,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sphenotitan",
+"unit": "bt_quebrada_barro",
+"range": "227–208",
+"width": 19,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quebrada del Barro",
+"n": 3,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Spinops",
+"unit": "bt_oldman",
+"range": "79–77",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Oldman",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Stangerochampsa",
+"unit": "bt_horseshoe_canyon",
+"range": "73–68",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Horseshoe Canyon",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Stratiotosuchus",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 2,
+"lo": 83.6,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sulaimanisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 6,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 6,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Sulaimanisuchus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Symmetrolestes",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Synorerpeton",
+"unit": "bt_tremp",
+"range": "68–66",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Tadzhikosuchus",
+"unit": "bt_yalovach",
+"range": "86–84",
+"width": 2,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Yalovach",
+"n": 1,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Bissekty",
+"n": 1,
+"lo": 93.9,
+"hi": 89.8
+}
+]
+},
+{
+"genus": "Tagaria",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Tamarro",
+"unit": "bt_talarn",
+"range": "68–66",
+"width": 2,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Talarn",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Tambatitanis",
+"unit": "bt_ohyamashimo",
+"range": "112–106",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ohyamashimo",
+"n": 1,
+"lo": 113.2,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Tashkumyrodon",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 2,
+"lo": 165.3,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Tashtykia",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 1,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Taytalura",
+"unit": "bt_ischigualasto",
+"range": "231–225",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Ischigualasto",
+"n": 1,
+"lo": 237,
+"hi": 227.3
+}
+]
+},
+{
+"genus": "Tethydraco",
+"unit": "bt_ouled_abdoun",
+"range": "70–66",
+"width": 4,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Couche III",
+"n": 2,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Tetrapodophis",
+"unit": "bt_crato",
+"range": "120–115",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Crato",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Thanatosdrakon",
+"unit": "bt_plottier",
+"range": "90–85",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Plottier",
+"n": 1,
+"lo": 89.8,
+"hi": 83.6
+}
+]
+},
+{
+"genus": "Tiamat",
+"unit": "bt_acu",
+"range": "113–100",
+"width": 13,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Açu",
+"n": 1,
+"lo": 113.2,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Titanochampsa",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Marília",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Toxocheloides",
+"unit": "bt_balabansai",
+"range": "166–162",
+"width": 4,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Balabansai",
+"n": 1,
+"lo": 165.3,
+"hi": 161.5
+}
+]
+},
+{
+"genus": "Transylvanosaurus",
+"unit": "bt_hateg",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Pui Beds",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Tritylodontoides",
+"unit": "bt_clarens",
+"range": "200–190",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Clarens",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+}
+]
+},
+{
+"genus": "Tromerosaurus",
+"unit": "bt_oldman",
+"range": "79–77",
+"width": 2,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Tuebingosaurus",
+"unit": "bt_trossingen",
+"range": "214–204",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Löwenstein",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Tyrannomimus",
+"unit": "bt_kitadani",
+"range": "127–121",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kitadani",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Uberabasuchus",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Uberabatrachus",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Unquillosaurus",
+"unit": "bt_los_blanquitos",
+"range": "75–70",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Los Blanquitos",
+"n": 1,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Urupia",
+"unit": "bt_itat",
+"range": "168–165",
+"width": 3,
+"n_rec": 2,
+"n_form": 1,
+"loc": [
+{
+"fm": "Itat",
+"n": 2,
+"lo": 168.2,
+"hi": 165.3
+}
+]
+},
+{
+"genus": "Utahgenys",
+"unit": "bt_straight_cliffs",
+"range": "94–90",
+"width": 4,
+"n_rec": 4,
+"n_form": 2,
+"loc": [
+{
+"fm": "Straight Cliffs",
+"n": 2,
+"lo": 93.9,
+"hi": 89.8
+},
+{
+"fm": "Naturita",
+"n": 2,
+"lo": 100.5,
+"hi": 93.9
+}
+]
+},
+{
+"genus": "Utetitan",
+"unit": "bt_javelina",
+"range": "72–66",
+"width": 6,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Vallibonavenatrix",
+"unit": "bt_morella",
+"range": "130–125",
+"width": 5,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Arcillas de Morella",
+"n": 1,
+"lo": 125.8,
+"hi": 121.4
+}
+]
+},
+{
+"genus": "Victoriaconodon",
+"unit": "bt_la_boca",
+"range": "193–184",
+"width": 9,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "La Boca",
+"n": 1,
+"lo": 192.9,
+"hi": 184.2
+}
+]
+},
+{
+"genus": "Viridomys",
+"unit": "bt_milk_river",
+"range": "84–83",
+"width": 1,
+"n_rec": 3,
+"n_form": 2,
+"loc": [
+{
+"fm": "Milk River",
+"n": 2,
+"lo": 85.7,
+"hi": 83.6
+},
+{
+"fm": "Black Peaks",
+"n": 1,
+"lo": 63.4,
+"hi": 60.9
+}
+]
+},
+{
+"genus": "Vitakridrinda",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 8,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 8,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Vitakrisaurus",
+"unit": "bt_vitakri",
+"range": "70–66",
+"width": 4,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Vitakri",
+"n": 3,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Wahasuchus",
+"unit": "bt_quseir",
+"range": "84–72",
+"width": 12,
+"n_rec": 3,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quseir",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Waluchelys",
+"unit": "bt_quebrada_barro",
+"range": "227–208",
+"width": 19,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quebrada del Barro",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Wannchampsus",
+"unit": "bt_antlers",
+"range": "119–110",
+"width": 9,
+"n_rec": 2,
+"n_form": 2,
+"loc": [
+{
+"fm": "Twin Mountains",
+"n": 1,
+"lo": 119.6,
+"hi": 113.2
+},
+{
+"fm": "Antlers",
+"n": 1,
+"lo": 119.6,
+"hi": 110.1
+}
+]
+},
+{
+"genus": "Willinakaqe",
+"unit": "bt_allen",
+"range": "73–66",
+"width": 7,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Allen",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Xenodontolacerta",
+"unit": "bt_ganzhou_hekou",
+"range": "72–66",
+"width": 6,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Xenovenator",
+"unit": "bt_cerro_pueblo",
+"range": "74–72",
+"width": 2,
+"n_rec": 5,
+"n_form": 2,
+"loc": [
+{
+"fm": "Kirtland",
+"n": 3,
+"lo": 83.6,
+"hi": 72.2
+},
+{
+"fm": "Cerro del Pueblo",
+"n": 2,
+"lo": 83.6,
+"hi": 72.2
+}
+]
+},
+{
+"genus": "Yamatosaurus",
+"unit": "bt_kitaama",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Kita-ama",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Yelaphomte",
+"unit": "bt_quebrada_barro",
+"range": "227–208",
+"width": 19,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Quebrada del Barro",
+"n": 1,
+"lo": 227.3,
+"hi": 205.7
+}
+]
+},
+{
+"genus": "Ypupiara",
+"unit": "bt_marilia",
+"range": "72–66",
+"width": 6,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Serra da Galga",
+"n": 1,
+"lo": 72.2,
+"hi": 66
+}
+]
+},
+{
+"genus": "Yuezhuornis",
+"unit": "bt_nanyuan",
+"range": "155–145",
+"width": 10,
+"n_rec": 0,
+"n_form": 0,
+"loc": []
+},
+{
+"genus": "Yumenornis",
+"unit": "bt_xiagou",
+"range": "121–113",
+"width": 8,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Xiagou",
+"n": 1,
+"lo": 121.4,
+"hi": 113.2
+}
+]
+},
+{
+"genus": "Yuraramirim",
+"unit": "bt_adamantina",
+"range": "90–80",
+"width": 10,
+"n_rec": 1,
+"n_form": 1,
+"loc": [
+{
+"fm": "Adamantina",
+"n": 1,
+"lo": 83.6,
+"hi": 66
+}
+]
+}
+]

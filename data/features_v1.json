@@ -1,0 +1,538 @@
+{
+ "_note": "受限盆地与短期事件。不进气候模型，只在运行时叠加。见 docs/DESIGN-v2.123-盆地与事件.md",
+ "_version": 1,
+ "basins": [
+  {
+   "id": "solnhofen",
+   "name": "索伦霍芬潟湖",
+   "kind": "lagoon",
+   "block": "cent",
+   "lat_off": 0.0,
+   "area_km2": 6000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 35,
+     "o2": 1.0,
+     "lith": "海相灰岩",
+     "biome": null
+    },
+    "restricted": {
+     "sal": 42,
+     "o2": 0.25,
+     "lith": "纹层灰岩",
+     "biome": "潟湖"
+    },
+    "closed": {
+     "sal": 90,
+     "o2": 0.1,
+     "lith": "蒸发岩",
+     "biome": "盐坪"
+    }
+   },
+   "produces": [
+    "纹层灰岩",
+    "沥青质泥灰岩"
+   ],
+   "fossil": [
+    "始祖鸟",
+    "美颌龙",
+    "翼手龙",
+    "海百合"
+   ],
+   "evidence": "礁后潟湖，超盐、底水缺氧；围岩是干旱碳酸盐台地"
+  },
+  {
+   "id": "kimmeridge",
+   "name": "基默里奇泥岩盆",
+   "kind": "anoxic_shelf",
+   "block": "cent",
+   "lat_off": 1.5,
+   "area_km2": 40000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    55,
+    20,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 35,
+     "o2": 0.8,
+     "lith": "泥岩",
+     "biome": null
+    },
+    "restricted": {
+     "sal": 36,
+     "o2": 0.2,
+     "lith": "沥青质泥岩",
+     "biome": null
+    },
+    "closed": {
+     "sal": 45,
+     "o2": 0.1,
+     "lith": "油页岩",
+     "biome": null
+    }
+   },
+   "produces": [
+    "烃源岩",
+    "油页岩"
+   ],
+   "fossil": [
+    "菊石",
+    "鱼龙",
+    "浮游有孔虫"
+   ],
+   "evidence": "Kimmeridge Clay 是全欧洲最好的烃源岩，缺氧底水、有机质保存"
+  },
+  {
+   "id": "purbeck",
+   "name": "珀贝克潟湖",
+   "kind": "lagoon",
+   "block": "cent",
+   "lat_off": -0.5,
+   "area_km2": 8000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 35,
+     "o2": 1.0,
+     "lith": "海相灰岩",
+     "biome": null
+    },
+    "restricted": {
+     "sal": 28,
+     "o2": 0.6,
+     "lith": "淡水灰岩",
+     "biome": "湖沼"
+    },
+    "closed": {
+     "sal": 60,
+     "o2": 0.2,
+     "lith": "石膏",
+     "biome": "盐坪"
+    }
+   },
+   "produces": [
+    "石膏",
+    "建筑石灰岩"
+   ],
+   "fossil": [
+    "淡水鱼",
+    "昆虫",
+    "植物"
+   ],
+   "evidence": "Purbeck 层序里既有淡水灰岩也有石膏，说明连通时开时闭"
+  },
+  {
+   "id": "louann",
+   "name": "墨西哥湾 Louann 盐盆",
+   "kind": "evaporite",
+   "block": "appl",
+   "lat_off": -3.0,
+   "area_km2": 200000,
+   "gate": [
+    30,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 35,
+     "o2": 0.9,
+     "lith": "海相页岩",
+     "biome": null
+    },
+    "restricted": {
+     "sal": 45,
+     "o2": 0.6,
+     "lith": "石膏",
+     "biome": "盐坪"
+    },
+    "closed": {
+     "sal": 120,
+     "o2": 0.5,
+     "lith": "石盐",
+     "biome": "盐坪"
+    }
+   },
+   "produces": [
+    "石盐",
+    "钾盐"
+   ],
+   "fossil": [],
+   "evidence": "201 Ma 墨西哥湾还是窄的裂谷海湾，蒸发岩厚数千米"
+  },
+  {
+   "id": "loeme",
+   "name": "安哥拉 Loeme 盐盆",
+   "kind": "evaporite",
+   "block": "congo",
+   "lat_off": 8.0,
+   "area_km2": 90000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 35,
+     "o2": 0.9,
+     "lith": "海相页岩",
+     "biome": null
+    },
+    "restricted": {
+     "sal": 48,
+     "o2": 0.5,
+     "lith": "石膏",
+     "biome": "盐坪"
+    },
+    "closed": {
+     "sal": 110,
+     "o2": 0.4,
+     "lith": "石盐",
+     "biome": "盐坪"
+    }
+   },
+   "produces": [
+    "石盐"
+   ],
+   "fossil": [],
+   "evidence": "阿普特期南大西洋两侧的共轭盐盆，沉积时两侧相距不到 150 km"
+  },
+  {
+   "id": "sichuan",
+   "name": "四川内陆湖盆",
+   "kind": "lake",
+   "block": "sich",
+   "lat_off": 0.0,
+   "area_km2": 150000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 0,
+     "o2": 1.0,
+     "lith": "河相砂岩",
+     "biome": "湖沼"
+    },
+    "restricted": {
+     "sal": 2,
+     "o2": 0.8,
+     "lith": "湖相泥岩",
+     "biome": "湖沼"
+    },
+    "closed": {
+     "sal": 5,
+     "o2": 0.6,
+     "lith": "泥灰岩",
+     "biome": "湖沼"
+    }
+   },
+   "produces": [
+    "淡水灰岩",
+    "天然气"
+   ],
+   "fossil": [
+    "蜀龙",
+    "自贡龙",
+    "鱼"
+   ],
+   "evidence": "自贡大山铺是内陆湖盆，与海无关；盆地自己的水位由河流与蒸发平衡定"
+  },
+  {
+   "id": "junggar",
+   "name": "准噶尔湖盆",
+   "kind": "lake",
+   "block": "jung",
+   "lat_off": 0.0,
+   "area_km2": 130000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 0,
+     "o2": 1.0,
+     "lith": "河相砂岩",
+     "biome": "湖沼"
+    },
+    "restricted": {
+     "sal": 1,
+     "o2": 0.9,
+     "lith": "湖相泥岩",
+     "biome": "湖沼"
+    },
+    "closed": {
+     "sal": 3,
+     "o2": 0.7,
+     "lith": "碳质泥岩",
+     "biome": "湖沼"
+    }
+   },
+   "produces": [
+    "煤",
+    "石油"
+   ],
+   "fossil": [
+    "真蕨",
+    "茨康叶",
+    "恐龙足迹"
+   ],
+   "evidence": "西山窑煤系，中侏罗世大型内陆湖盆，离海 2 000 km 以上"
+  },
+  {
+   "id": "tarim",
+   "name": "塔里木内流盆地",
+   "kind": "evaporite",
+   "block": "tar_s",
+   "lat_off": 0.0,
+   "area_km2": 300000,
+   "gate": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "states": {
+    "open": {
+     "sal": 0,
+     "o2": 1.0,
+     "lith": "河相砂岩",
+     "biome": "荒漠"
+    },
+    "restricted": {
+     "sal": 3,
+     "o2": 0.9,
+     "lith": "膏泥岩",
+     "biome": "荒漠"
+    },
+    "closed": {
+     "sal": 25,
+     "o2": 0.8,
+     "lith": "石膏",
+     "biome": "盐坪"
+    }
+   },
+   "produces": [
+    "石膏",
+    "钾盐"
+   ],
+   "fossil": [],
+   "evidence": "内流盆地，没有出海口；蒸发岩由盆地自己的水量平衡决定"
+  }
+ ],
+ "events": [
+  {
+   "id": "cpe",
+   "name": "卡尼期洪泛期",
+   "t0": 234,
+   "t1": 232,
+   "region": {
+    "terranes": [
+     "laur_e",
+     "cimm"
+    ],
+    "lat": [
+     10,
+     45
+    ]
+   },
+   "delta": {
+    "P_mul": 1.6,
+    "dry": -2,
+    "T": 0.5
+   },
+   "facies": {
+    "peat": 2.0,
+    "redbed": 0.3
+   },
+   "evidence": "Carnian Pluvial Episode：特提斯北缘在红层背景里出现一段煤与硅质碎屑",
+   "status": "adopted"
+  },
+  {
+   "id": "toarcian",
+   "name": "托阿尔期缺氧事件",
+   "t0": 183.5,
+   "t1": 182.5,
+   "region": {
+    "global": true
+   },
+   "delta": {
+    "P_mul": 1.15,
+    "o2": 0.4,
+    "T": 1.0
+   },
+   "facies": {
+    "peat": 1.4,
+    "black_shale": 2.5
+   },
+   "evidence": "T-OAE：全球黑色页岩，碳同位素负漂，底水缺氧",
+   "status": "adopted"
+  },
+  {
+   "id": "aptian_salt",
+   "name": "阿普特期盐盆期",
+   "t0": 125,
+   "t1": 112,
+   "region": {
+    "blocks": [
+     "serg",
+     "congo",
+     "guin",
+     "magh"
+    ],
+    "lat": [
+     -35,
+     25
+    ]
+   },
+   "delta": {
+    "P_mul": 0.7,
+    "dry": 2
+   },
+   "facies": {
+    "evaporite": 2.0
+   },
+   "evidence": "南大西洋两侧共轭盐盆，巴西 Sergipe-Alagoas 与加蓬同层",
+   "status": "adopted"
+  },
+  {
+   "id": "oae2",
+   "name": "森诺曼–土伦缺氧事件",
+   "t0": 94.5,
+   "t1": 93.5,
+   "region": {
+    "global": true
+   },
+   "delta": {
+    "P_mul": 1.1,
+    "o2": 0.5,
+    "T": 1.5
+   },
+   "facies": {
+    "black_shale": 2.0
+   },
+   "evidence": "OAE2：全球富有机质页岩，海平面高位",
+   "status": "adopted"
+  },
+  {
+   "id": "greenhouse_peak",
+   "name": "中白垩温室峰",
+   "t0": 100,
+   "t1": 90,
+   "region": {
+    "global": true
+   },
+   "delta": {
+    "T": 2.0,
+    "dry": 0.5
+   },
+   "facies": {},
+   "evidence": "Cretaceous Thermal Maximum：高纬无冰、海水温度比今天高 8–10 K",
+   "status": "adopted"
+  },
+  {
+   "id": "kimmeridgian_arid",
+   "name": "启莫里期干旱带（候选，未采用）",
+   "t0": 155,
+   "t1": 148,
+   "region": {
+    "terranes": [
+     "laur_e"
+    ],
+    "lat": [
+     25,
+     45
+    ]
+   },
+   "delta": {
+    "P_mul": 0.7,
+    "dry": 2
+   },
+   "facies": {
+    "evaporite": 1.8,
+    "redbed": 1.3
+   },
+   "evidence": "晚侏罗特提斯北缘的蒸发岩与红层（Purbeck 石膏、Solnhofen 超盐）。采用它会改动 21 条记录里的索伦霍芬，必须先在全区域验证",
+   "status": "candidate"
+  }
+ ]
+}

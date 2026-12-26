@@ -1,0 +1,597 @@
+{
+ "_doc": "区域气候逐点核对：ref → 地图坐标 → 最近一格，比 T/P 区间。",
+ "rows": [
+  {
+   "id": "clm_tendaguru",
+   "zh": "坦达古鲁（坦桑尼亚，晚侏罗）",
+   "ma": 152,
+   "lon": 17.3,
+   "lat": -36.8,
+   "deg": 4.0,
+   "cell_lon": 13.4,
+   "cell_lat": -34.4,
+   "block": "tanz",
+   "how": "block",
+   "T": 23.3,
+   "T_cell": 24.0,
+   "P": 859,
+   "wantT": [
+    24,
+    30
+   ],
+   "wantP": [
+    500,
+    1000
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_morrison",
+   "zh": "莫里森（美国西部，晚侏罗）",
+   "ma": 152,
+   "lon": -47.7,
+   "lat": 36.5,
+   "deg": 4.1,
+   "cell_lon": -49.4,
+   "cell_lat": 32.6,
+   "block": "wint_s",
+   "how": "block",
+   "T": 23.4,
+   "T_cell": 24.5,
+   "P": 474,
+   "wantT": [
+    20,
+    28
+   ],
+   "wantP": [
+    300,
+    700
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_jehol",
+   "zh": "热河（辽西，早白垩）",
+   "ma": 120,
+   "lon": 133.3,
+   "lat": 52.2,
+   "deg": 3.9,
+   "cell_lon": 127.0,
+   "cell_lat": 52.0,
+   "block": "yanliao",
+   "how": "block",
+   "T": 17.5,
+   "T_cell": 17.6,
+   "P": 1429,
+   "wantT": [
+    10,
+    18
+   ],
+   "wantP": [
+    700,
+    1300
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_solnhofen",
+   "zh": "索伦霍芬（德国，晚侏罗）",
+   "ma": 152,
+   "lon": 26.5,
+   "lat": 34.8,
+   "deg": 1.0,
+   "cell_lon": 26.5,
+   "cell_lat": 33.8,
+   "block": "cent",
+   "how": "block",
+   "T": 23.9,
+   "T_cell": 24.2,
+   "P": 830,
+   "wantT": [
+    20,
+    26
+   ],
+   "wantP": [
+    600,
+    1100
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_wealden",
+   "zh": "威尔登（英国，早白垩）",
+   "ma": 135,
+   "lon": 15.9,
+   "lat": 37.1,
+   "deg": 6.2,
+   "cell_lon": 23.4,
+   "cell_lat": 35.8,
+   "block": "cent",
+   "how": "block",
+   "T": 21.0,
+   "T_cell": 21.4,
+   "P": 886,
+   "wantT": [
+    20,
+    26
+   ],
+   "wantP": [
+    800,
+    1400
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_kemkem",
+   "zh": "凯姆凯姆（摩洛哥，晚白垩）",
+   "ma": 100,
+   "lon": -4.4,
+   "lat": 19.8,
+   "deg": 2.8,
+   "cell_lon": -2.5,
+   "cell_lat": 22.0,
+   "block": "magh",
+   "how": "block",
+   "T": 30.4,
+   "T_cell": 30.1,
+   "P": 623,
+   "wantT": [
+    26,
+    32
+   ],
+   "wantP": [
+    300,
+    700
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_prince_creek",
+   "zh": "普林斯克里克（阿拉斯加，晚白垩）",
+   "ma": 66,
+   "deg": 18.8,
+   "block": "wint_n",
+   "how": "block-far",
+   "ok": null,
+   "cls": "far"
+  },
+  {
+   "id": "clm_james_ross",
+   "zh": "詹姆斯罗斯岛（南极半岛，晚白垩）",
+   "ma": 66,
+   "lon": -59.9,
+   "lat": -60.1,
+   "deg": 1.8,
+   "cell_lon": -62.4,
+   "cell_lat": -61.4,
+   "block": "pen",
+   "how": "block",
+   "T": 12.4,
+   "T_cell": 11.9,
+   "P": 1191,
+   "wantT": [
+    5,
+    12
+   ],
+   "wantP": [
+    500,
+    1000
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_eromanga_air",
+   "zh": "埃罗曼加（澳中，早白垩）",
+   "ma": 120,
+   "lon": 120.5,
+   "lat": -58.1,
+   "deg": 4.3,
+   "cell_lon": 128.6,
+   "cell_lat": -58.0,
+   "block": "eaus",
+   "how": "block",
+   "T": 15.4,
+   "T_cell": 15.5,
+   "P": 1120,
+   "wantT": [
+    12,
+    20
+   ],
+   "wantP": [
+    500,
+    1000
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_ordos_arid",
+   "zh": "鄂尔多斯（中侏罗，干旱）",
+   "ma": 168,
+   "lon": 125.1,
+   "lat": 49.1,
+   "deg": 1.0,
+   "cell_lon": 126.4,
+   "cell_lat": 49.6,
+   "block": "ordos",
+   "how": "block",
+   "T": 18.6,
+   "T_cell": 18.4,
+   "P": 1047,
+   "wantT": [
+    20,
+    28
+   ],
+   "wantP": [
+    150,
+    450
+   ],
+   "okT": true,
+   "okP": false,
+   "ok": false
+  },
+  {
+   "id": "clm_russian_boreal",
+   "zh": "俄罗斯台地（晚侏罗，北方海）",
+   "ma": null,
+   "ok": null,
+   "cls": "marine"
+  },
+  {
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "ma": 120,
+   "lon": 8.0,
+   "lat": 8.9,
+   "deg": 8.3,
+   "cell_lon": 0.7,
+   "cell_lat": 4.9,
+   "block": "sahw",
+   "how": "block",
+   "T": 28.6,
+   "T_cell": 28.9,
+   "P": 1842,
+   "wantT": [
+    26,
+    34
+   ],
+   "wantP": [
+    100,
+    400
+   ],
+   "okT": true,
+   "okP": false,
+   "ok": false
+  },
+  {
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "ma": 100,
+   "lon": 5.4,
+   "lat": 9.2,
+   "deg": 6.2,
+   "cell_lon": 0.0,
+   "cell_lat": 6.1,
+   "block": "sahw",
+   "how": "block",
+   "T": 31.7,
+   "T_cell": 31.8,
+   "P": 1996,
+   "wantT": [
+    26,
+    34
+   ],
+   "wantP": [
+    100,
+    400
+   ],
+   "okT": true,
+   "okP": false,
+   "ok": false
+  },
+  {
+   "id": "clm_india_cret",
+   "zh": "印度（晚白垩，热带季风）",
+   "ma": 66,
+   "lon": 54.7,
+   "lat": -22.1,
+   "deg": 4.6,
+   "cell_lon": 51.8,
+   "cell_lat": -18.5,
+   "block": "dec",
+   "how": "block",
+   "T": 25.4,
+   "T_cell": 26.2,
+   "P": 705,
+   "wantT": [
+    26,
+    30
+   ],
+   "wantP": [
+    250,
+    700
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_antarctic_forest_limit",
+   "zh": "南极圈内的森林界线",
+   "ma": 100,
+   "lon": 133.8,
+   "lat": -78.3,
+   "deg": 12.4,
+   "cell_lon": 59.9,
+   "cell_lat": -81.4,
+   "block": "eant",
+   "how": "block",
+   "T": 4.8,
+   "T_cell": 3.7,
+   "P": 722,
+   "wantT": [
+    0,
+    8
+   ],
+   "wantP": [
+    300,
+    800
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_antarctic_forest_limit",
+   "zh": "南极圈内的森林界线",
+   "ma": 85,
+   "lon": 149.8,
+   "lat": -79.3,
+   "deg": 11.3,
+   "cell_lon": 64.7,
+   "cell_lat": -85.1,
+   "block": "eant",
+   "how": "block",
+   "T": 4.7,
+   "T_cell": 3.2,
+   "P": 632,
+   "wantT": [
+    0,
+    8
+   ],
+   "wantP": [
+    300,
+    800
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_antarctic_forest_limit",
+   "zh": "南极圈内的森林界线",
+   "ma": 66,
+   "lon": 156.8,
+   "lat": -79.3,
+   "deg": 11.4,
+   "cell_lon": 66.6,
+   "cell_lat": -86.2,
+   "block": "eant",
+   "how": "block",
+   "T": 5.9,
+   "T_cell": 4.4,
+   "P": 594,
+   "wantT": [
+    0,
+    8
+   ],
+   "wantP": [
+    300,
+    800
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_patagonia_apt",
+   "zh": "巴塔哥尼亚（早白垩，温带）",
+   "ma": 120,
+   "lon": -34.0,
+   "lat": -49.0,
+   "deg": 2.8,
+   "cell_lon": -37.6,
+   "cell_lat": -47.6,
+   "block": "pata",
+   "how": "block",
+   "T": 18.7,
+   "T_cell": 19.2,
+   "P": 1162,
+   "wantT": [
+    8,
+    20
+   ],
+   "wantP": [
+    500,
+    1000
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_bahariya",
+   "zh": "巴哈里亚（埃及，晚白垩）",
+   "ma": null,
+   "ok": null,
+   "cls": "marine"
+  },
+  {
+   "id": "clm_transantarctic_jur",
+   "zh": "横贯南极（早侏罗，凉温带）",
+   "ma": 201,
+   "lon": 21.6,
+   "lat": -67.8,
+   "deg": 11.4,
+   "cell_lon": 8.9,
+   "cell_lat": -58.0,
+   "block": "trams",
+   "how": "block",
+   "T": 7.7,
+   "T_cell": 12.2,
+   "P": 1097,
+   "wantT": [
+    4,
+    12
+   ],
+   "wantP": [
+    500,
+    1000
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_transantarctic_jur",
+   "zh": "横贯南极（早侏罗，凉温带）",
+   "ma": 183,
+   "lon": 18.5,
+   "lat": -66.0,
+   "deg": 10.5,
+   "cell_lon": 7.8,
+   "cell_lat": -56.8,
+   "block": "trams",
+   "how": "block",
+   "T": 8.8,
+   "T_cell": 13.2,
+   "P": 1121,
+   "wantT": [
+    4,
+    12
+   ],
+   "wantP": [
+    500,
+    1000
+   ],
+   "okT": true,
+   "okP": true,
+   "ok": true
+  },
+  {
+   "id": "clm_sverdrup",
+   "zh": "斯维尔德鲁普盆地（加拿大北极，白垩）",
+   "ma": 120,
+   "deg": 27.4,
+   "block": "cord",
+   "how": "block-far",
+   "ok": null,
+   "cls": "far"
+  },
+  {
+   "id": "clm_sverdrup",
+   "zh": "斯维尔德鲁普盆地（加拿大北极，白垩）",
+   "ma": 100,
+   "deg": 27.0,
+   "block": "cord",
+   "how": "block-far",
+   "ok": null,
+   "cls": "far"
+  }
+ ],
+ "bad": [
+  {
+   "id": "clm_ordos_arid",
+   "zh": "鄂尔多斯（中侏罗，干旱）",
+   "ma": 168,
+   "lon": 125.1,
+   "lat": 49.1,
+   "deg": 1.0,
+   "cell_lon": 126.4,
+   "cell_lat": 49.6,
+   "block": "ordos",
+   "how": "block",
+   "T": 18.6,
+   "T_cell": 18.4,
+   "P": 1047,
+   "wantT": [
+    20,
+    28
+   ],
+   "wantP": [
+    150,
+    450
+   ],
+   "okT": true,
+   "okP": false,
+   "ok": false
+  },
+  {
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "ma": 120,
+   "lon": 8.0,
+   "lat": 8.9,
+   "deg": 8.3,
+   "cell_lon": 0.7,
+   "cell_lat": 4.9,
+   "block": "sahw",
+   "how": "block",
+   "T": 28.6,
+   "T_cell": 28.9,
+   "P": 1842,
+   "wantT": [
+    26,
+    34
+   ],
+   "wantP": [
+    100,
+    400
+   ],
+   "okT": true,
+   "okP": false,
+   "ok": false
+  },
+  {
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "ma": 100,
+   "lon": 5.4,
+   "lat": 9.2,
+   "deg": 6.2,
+   "cell_lon": 0.0,
+   "cell_lat": 6.1,
+   "block": "sahw",
+   "how": "block",
+   "T": 31.7,
+   "T_cell": 31.8,
+   "P": 1996,
+   "wantT": [
+    26,
+    34
+   ],
+   "wantP": [
+    100,
+    400
+   ],
+   "okT": true,
+   "okP": false,
+   "ok": false
+  }
+ ]
+}

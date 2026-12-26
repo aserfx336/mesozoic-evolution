@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>类群选择 · 卡片方案</title>
+<style>
+:root{
+  --mono:ui-monospace,Consolas,"Courier New",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --mint:#9fe3c8; --mint-hi:#cfe8dd; --line:rgba(190,204,200,.30);
+  --i-thero:url("data:image/png;base64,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");
+  --i-ornith:url("data:image/png;base64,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");
+  --i-sauropod:url("data:image/png;base64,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");
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#07100f;font-family:"Zalando Sans","LXGW WenKai","Microsoft YaHei",sans-serif;color:#c6d8d0}
+.page{width:1080px;padding:26px 30px 34px;background:
+  radial-gradient(90% 70% at 50% 0%,rgba(30,70,58,.55),transparent 70%),
+  linear-gradient(180deg,#0a1716 0%,#07100f 60%,#050b0b 100%)}
+.kicker{font:500 9px var(--mono);letter-spacing:.44em;text-indent:.44em;color:rgba(150,232,206,.5);text-align:center}
+h1.title{margin:8px 0 4px;text-align:center;font-family:var(--serif);font-weight:700;font-size:34px;
+  letter-spacing:.22em;text-indent:.22em;color:#f4fcf7;text-shadow:0 0 30px rgba(120,230,190,.3)}
+.sub{text-align:center;font:500 9.5px var(--mono);letter-spacing:.3em;color:rgba(150,232,206,.45);margin-bottom:26px}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.card{position:relative;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  background:var(--line);padding:1px;transition:.18s}
+.card .in{clip-path:polygon(11.4px 0,100% 0,100% calc(100% - 11.4px),calc(100% - 11.4px) 100%,0 100%,0 11.4px);
+  background:
+    repeating-linear-gradient(0deg,rgba(120,230,190,.028) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(120,230,190,.028) 0 1px,transparent 1px 28px),
+    linear-gradient(180deg,#0c1c1c 0%,#081415 100%);
+  padding:16px 16px 14px;display:flex;flex-direction:column;min-height:392px}
+.card.on{background:rgba(178,220,204,.55)}
+.card.lock .in{background:
+    repeating-linear-gradient(0deg,rgba(120,230,190,.02) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(120,230,190,.02) 0 1px,transparent 1px 28px),
+    linear-gradient(180deg,#0a1717 0%,#061011 100%)}
+.card.lock{background:rgba(150,175,168,.22)}
+
+/* 头：图标徽章 + 名称 + 拉丁名 */
+.hd{display:flex;align-items:center;gap:11px}
+.badge{width:46px;height:46px;flex:0 0 auto;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  background:linear-gradient(180deg,rgba(178,220,204,.42),rgba(178,220,204,.16));padding:1px}
+.badge > i{display:block;width:100%;height:100%;clip-path:polygon(7.4px 0,100% 0,100% calc(100% - 7.4px),calc(100% - 7.4px) 100%,0 100%,0 7.4px);
+  background:#0c1e1d;position:relative}
+.badge > i::after{content:"";position:absolute;inset:8px;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.nm b{display:block;font-size:19px;font-weight:700;letter-spacing:.14em;color:#f2faf5;line-height:1.1}
+.nm span{display:block;font:500 9px var(--mono);letter-spacing:.28em;color:rgba(150,232,206,.5);margin-top:4px}
+.rule{margin:12px 0 0;height:1px;background:linear-gradient(90deg,rgba(178,220,204,.5),rgba(178,220,204,.08) 70%,transparent);position:relative}
+.rule::before{content:"";position:absolute;left:0;top:-2px;width:5px;height:5px;background:rgba(178,220,204,.75);transform:rotate(45deg)}
+
+/* 主视觉：大脚印水印 */
+.hero{position:relative;height:118px;margin:12px 0 4px;background:
+    radial-gradient(70% 90% at 50% 55%,rgba(120,230,190,.10),transparent 72%),
+    linear-gradient(180deg,rgba(8,20,20,.0),rgba(8,22,21,.55));
+  border-top:1px solid rgba(178,220,204,.10);border-bottom:1px solid rgba(178,220,204,.10)}
+.hero::after{content:"";position:absolute;left:50%;top:50%;width:104px;height:104px;transform:translate(-50%,-50%);
+  background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;opacity:.82}
+.tag{position:absolute;right:8px;top:8px;font:500 8.5px var(--mono);letter-spacing:.18em;padding:3px 7px 3px 9px;
+  color:#cfe8dd;border:1px solid rgba(178,220,204,.45);background:rgba(12,30,28,.7)}
+.tag.lock{color:rgba(170,190,183,.75);border-color:rgba(150,175,168,.3);background:rgba(10,20,20,.7)}
+
+/* 特征行 */
+.feat{display:flex;flex-direction:column;margin-top:6px}
+.row{display:flex;align-items:baseline;gap:10px;padding:7px 1px;border-bottom:1px solid rgba(178,220,204,.09);font-size:12px}
+.row:last-child{border-bottom:0}
+.row i{font-style:normal;font:500 9.5px var(--mono);letter-spacing:.14em;color:rgba(150,200,182,.62);flex:0 0 40px}
+.row b{font-weight:500;color:#dcebe4;letter-spacing:.02em}
+
+/* 底部括号按钮（同游戏里 mbtn 的八边形描边 + 文末留白） */
+.act{margin-top:auto;padding-top:12px}
+.btn{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;width:100%;height:38px;
+  font-size:13px;letter-spacing:.24em;text-indent:.24em;color:#eaf6f0;cursor:pointer;background:none;border:0;font-family:inherit}
+.btn::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+  background:linear-gradient(180deg,rgba(178,220,204,.55),rgba(178,220,204,.28))}
+.btn::after{content:"";position:absolute;inset:1px;z-index:-1;clip-path:polygon(6.5px 0,calc(100% - 6.5px) 0,100% 6.5px,100% calc(100% - 6.5px),calc(100% - 6.5px) 100%,6.5px 100%,0 calc(100% - 6.5px),0 6.5px);
+  background:
+    radial-gradient(80% 140% at 50% 0%,rgba(120,230,190,.16),transparent 70%),
+    linear-gradient(180deg,#16282a,#0e1c1d)}
+.btn.primary::after{background:
+    radial-gradient(80% 140% at 50% 0%,rgba(120,230,190,.26),transparent 70%),
+    linear-gradient(180deg,#1a3a34,#102622)}
+.btn.off{color:rgba(170,190,183,.55);cursor:default}
+.btn.off::before{background:rgba(150,175,168,.24)}
+.btn.off::after{background:linear-gradient(180deg,#101b1b,#0a1414)}
+
+/* 悬浮 */
+.card.on:hover{background:rgba(178,220,204,.85)}
+.card.on:hover .in{background:
+    repeating-linear-gradient(0deg,rgba(120,230,190,.04) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,rgba(120,230,190,.04) 0 1px,transparent 1px 28px),
+    linear-gradient(180deg,#0e2220 0%,#0a1919 100%)}
+
+/* 底部备注 */
+.note{margin-top:22px;font:500 10px var(--mono);letter-spacing:.06em;color:#6f8b80;text-align:center}
+
+/* 窄屏示意 */
+.narrow{margin-top:30px;display:flex;gap:22px;align-items:flex-start}
+.phone{width:360px;flex:0 0 auto;border:1px solid rgba(178,220,204,.2);padding:14px 0 12px;background:#07110f;overflow:hidden}
+.phone .hd0{font:500 8.5px var(--mono);letter-spacing:.2em;color:#6f8b80;padding:0 14px 10px}
+.deck.n{display:flex;gap:12px;overflow-x:auto;padding:0 14px 4px;scroll-snap-type:x mandatory}
+.deck.n .card{flex:0 0 74%;scroll-snap-align:center;min-height:360px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:5px;height:5px;background:rgba(178,220,204,.25);transform:rotate(45deg)}
+.dots i.on{background:rgba(178,220,204,.85)}
+.narrow .txt{padding-top:6px;font-size:11.5px;color:#7f9b93;line-height:2}
+.narrow .txt b{color:#cfe8dd;font-weight:500}
+</style></head>
+<body>
+<div class="page">
+  <div class="kicker">MESOZOIC EVOLUTION</div>
+  <h1 class="title">选择类群</h1>
+  <div class="sub">THEROPODA · SAUROPODA · ORNITHISCHIA</div>
+
+  <div class="deck">
+    <!-- 兽脚类：已开放 -->
+    <div class="card on">
+      <div class="in" style="--c:#cfe8dd;--m:var(--i-thero)">
+        <div class="hd">
+          <div class="badge"><i></i></div>
+          <div class="nm"><b>兽脚类</b><span>THEROPODA</span></div>
+        </div>
+        <div class="rule"></div>
+        <div class="hero"><span class="tag">已开放</span></div>
+        <div class="feat">
+          <div class="row"><i>食性</i><b>肉食起家 · 可转杂食 / 鱼食</b></div>
+          <div class="row"><i>体型</i><b>20 kg 起步 · 可上 8 t</b></div>
+          <div class="row"><i>时代</i><b>三叠纪晚期 — 现代（鸟类）</b></div>
+          <div class="row"><i>起点</i><b>228 Ma · 腔骨龙形类</b></div>
+        </div>
+        <div class="act"><button class="btn primary">选择此支</button></div>
+      </div>
+    </div>
+
+    <!-- 蜥脚类：未开放 -->
+    <div class="card lock">
+      <div class="in" style="--c:rgba(207,232,221,.5);--m:var(--i-sauropod)">
+        <div class="hd">
+          <div class="badge"><i></i></div>
+          <div class="nm"><b>蜥脚类</b><span>SAUROPODA</span></div>
+        </div>
+        <div class="rule"></div>
+        <div class="hero"><span class="tag lock">暂未开放</span></div>
+        <div class="feat">
+          <div class="row"><i>食性</i><b>纯植食</b></div>
+          <div class="row"><i>体型</i><b>长颈四足 · 陆上最大</b></div>
+          <div class="row"><i>时代</i><b>三叠纪晚期 — 白垩纪末</b></div>
+          <div class="row"><i>代表</i><b>腕龙 · 梁龙 · 阿根廷龙</b></div>
+        </div>
+        <div class="act"><button class="btn off" disabled>暂未开放</button></div>
+      </div>
+    </div>
+
+    <!-- 鸟臀目：未开放 -->
+    <div class="card lock">
+      <div class="in" style="--c:rgba(207,232,221,.5);--m:var(--i-ornith)">
+        <div class="hd">
+          <div class="badge"><i></i></div>
+          <div class="nm"><b>鸟臀目</b><span>ORNITHISCHIA</span></div>
+        </div>
+        <div class="rule"></div>
+        <div class="hero"><span class="tag lock">暂未开放</span></div>
+        <div class="feat">
+          <div class="row"><i>食性</i><b>植食</b></div>
+          <div class="row"><i>体型</i><b>骨盆四射 · 角 / 甲 / 鸭嘴</b></div>
+          <div class="row"><i>时代</i><b>侏罗纪早期 — 白垩纪末</b></div>
+          <div class="row"><i>代表</i><b>角龙 · 鸭嘴龙 · 甲龙 · 剑龙</b></div>
+        </div>
+        <div class="act"><button class="btn off" disabled>暂未开放</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">— 卡片数量不固定：4 张起自动换两行 / 超过 6 张改横向滑动；窄屏 1 张一屏横向 snap —</div>
+
+  <div class="narrow">
+    <div class="phone">
+      <div class="hd0">窄屏（360）：一次露一张，左右滑，底部菱形页码</div>
+      <div class="deck n">
+        <div class="card on"><div class="in" style="--c:#cfe8dd;--m:var(--i-thero)">
+          <div class="hd"><div class="badge"><i></i></div><div class="nm"><b>兽脚类</b><span>THEROPODA</span></div></div>
+          <div class="rule"></div><div class="hero"><span class="tag">已开放</span></div>
+          <div class="feat">
+            <div class="row"><i>食性</i><b>肉食起家 · 可转杂食 / 鱼食</b></div>
+            <div class="row"><i>体型</i><b>20 kg 起步 · 可上 8 t</b></div>
+            <div class="row"><i>时代</i><b>三叠纪晚期 — 现代（鸟类）</b></div>
+            <div class="row"><i>起点</i><b>228 Ma · 腔骨龙形类</b></div>
+          </div>
+          <div class="act"><button class="btn primary">选择此支</button></div>
+        </div></div>
+        <div class="card lock"><div class="in" style="--c:rgba(207,232,221,.5);--m:var(--i-sauropod)">
+          <div class="hd"><div class="badge"><i></i></div><div class="nm"><b>蜥脚类</b><span>SAUROPODA</span></div></div>
+          <div class="rule"></div><div class="hero"><span class="tag lock">暂未开放</span></div>
+          <div class="feat">
+            <div class="row"><i>食性</i><b>纯植食</b></div>
+            <div class="row"><i>体型</i><b>长颈四足 · 陆上最大</b></div>
+          </div>
+          <div class="act"><button class="btn off" disabled>暂未开放</button></div>
+        </div></div>
+        <div class="card lock"><div class="in" style="--c:rgba(207,232,221,.5);--m:var(--i-ornith)">
+          <div class="hd"><div class="badge"><i></i></div><div class="nm"><b>鸟臀目</b><span>ORNITHISCHIA</span></div></div>
+          <div class="rule"></div><div class="hero"><span class="tag lock">暂未开放</span></div>
+          <div class="feat">
+            <div class="row"><i>食性</i><b>植食</b></div>
+            <div class="row"><i>体型</i><b>骨盆四射 · 角 / 甲 / 鸭嘴</b></div>
+          </div>
+          <div class="act"><button class="btn off" disabled>暂未开放</button></div>
+        </div></div>
+      </div>
+      <div class="dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="txt">
+      <b>三种图标</b>（都是 200×200 黑色剪影 + alpha，用 CSS mask 染色）：<br>
+      · 兽脚类 = 复用 <b>tl_mid.png</b>（进度条中菱形那枚脚印），0 新增字节<br>
+      · 鸟臀目 = 新加 <b>clade_ornith.png</b>（三趾圆脚）<br>
+      · 蜥脚类 = 新加 <b>clade_sauropod.png</b>（圆钝趾脚）<br>
+      合计新增约 5 KB PNG，内联 +6.6 KB。
+    </div>
+  </div>
+</div>
+</body></html>

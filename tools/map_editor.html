@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中生代演化 · 离线地图编辑器</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2430; --line:#2d3748;
+  --tx:#e6edf3; --tx2:#9aa7b4; --accent:#4d9fff; --accent2:#2f81f7;
+  --red:#e5534b; --green:#4caf6e; --amber:#d9a520; --cyan:#4dc3c9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);
+  font:13px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+#app{display:flex;height:100vh;flex-direction:column}
+#topbar{display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#topbar h1{font-size:14px;margin:0 8px 0 0;font-weight:600}
+#topbar .grp{display:flex;align-items:center;gap:6px}
+#topbar button,#topbar input,#topbar select{
+  background:var(--panel2);color:var(--tx);border:1px solid var(--line);
+  border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer}
+#topbar button:hover{border-color:var(--accent)}
+#topbar button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+#topbar .sep{width:1px;height:20px;background:var(--line)}
+#topbar .hint{color:var(--tx2);font-size:11px}
+#body{flex:1;display:flex;min-height:0}
+#canvaswrap{flex:1;position:relative;background:#0a0e13;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#status{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);
+  color:var(--tx2);padding:4px 10px;border-radius:6px;font-size:11px;pointer-events:none}
+#sidebar{width:300px;background:var(--panel);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0}
+#sidebar .sec{padding:8px 12px;border-bottom:1px solid var(--line)}
+#sidebar .sec h3{margin:0 0 6px;font-size:11px;color:var(--tx2);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+#reglist{flex:1;overflow-y:auto;padding:8px 12px}
+.regitem{padding:5px 8px;border-radius:6px;cursor:pointer;display:flex;
+  align-items:center;justify-content:space-between;font-size:12px;margin-bottom:2px}
+.regitem:hover{background:var(--panel2)}
+.regitem.sel{background:var(--accent2);color:#fff}
+.regitem .area{color:var(--tx2);font-size:11px;font-variant-numeric:tabular-nums}
+.regitem.sel .area{color:#dfe8ff}
+#props{font-size:12px;color:var(--tx)}
+#props .row{display:flex;justify-content:space-between;padding:2px 0}
+#props .k{color:var(--tx2)}
+#props input{background:var(--panel2);color:var(--tx);border:1px solid var(--line);
+  border-radius:4px;padding:2px 6px;width:70px;font-size:12px}
+.kv{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv label{color:var(--tx2);font-size:11px;display:flex;align-items:center;gap:4px}
+#nbpanel{max-height:160px;overflow-y:auto}
+.nbrow{display:flex;align-items:center;gap:6px;padding:2px 0;font-size:11.5px}
+.nbrow .del{color:var(--red);cursor:pointer;font-weight:bold}
+.nbrow input{width:56px;background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:4px;padding:1px 4px;font-size:11px}
+#toast{position:fixed;top:52px;right:12px;background:var(--panel2);border:1px solid var(--accent);
+  color:var(--tx);padding:8px 14px;border-radius:8px;font-size:12px;display:none;z-index:50}
+.modebar{display:flex;gap:6px}
+.modebar button{flex:1}
+.note{color:var(--tx2);font-size:11px;padding:4px 0}
+#editobjbar{display:flex;gap:6px}
+#editobjbar button{flex:1;padding:5px 8px}
+.obj-warn{color:var(--amber);font-size:11px;padding:2px 0}
+
+/* ---- 底部时间轴 ---- */
+#timeline{height:86px;background:var(--panel);border-top:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:0;flex:none}
+#tl-head{display:flex;align-items:center;gap:10px;padding:5px 12px 0;
+  font-size:11px;color:var(--tx2);flex:none;height:26px}
+#tl-head .era{font-weight:600;color:var(--tx)}
+#tl-head button{background:var(--panel2);color:var(--tx);border:1px solid var(--line);
+  border-radius:5px;padding:2px 8px;font-size:11px;cursor:pointer}
+#tl-head button:hover{border-color:var(--accent)}
+#tl-viewport{flex:1;position:relative;overflow:hidden;margin:2px 12px 2px;border-radius:6px}
+#tl-track{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:stretch}
+.tcell{border-left:1px solid var(--line);cursor:pointer;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:var(--panel2);color:var(--tx2);overflow:hidden;white-space:nowrap}
+.tcell:hover{background:#243042}
+.tcell.cur{background:var(--accent2);color:#fff}
+.tcell .ma{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.tcell .era{font-size:9px;opacity:.8;line-height:1.1}
+/* 年代分段底色（压在三叠/侏罗/白垩分界之上） */
+.tcell.a-tri{background:rgba(61,122,82,.28)}
+.tcell.a-jur{background:rgba(77,143,114,.28)}
+.tcell.a-cret{background:rgba(63,111,143,.28)}
+.tcell.cur.a-tri,.tcell.cur.a-jur,.tcell.cur.a-cret{background:var(--accent2)}
+#tl-ruler{flex:none;height:14px;position:relative;margin:0 12px 2px;color:var(--tx2);font-size:9px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <h1>🗺️ 离线地图编辑器</h1>
+    <div class="grp">
+      <button id="btnLoad">📂 加载地图</button>
+      <button id="btnSave">💾 导出全部切片</button>
+      <button id="btnAuto">⚡ 自动读导出文件</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <label class="hint">编辑对象</label>
+      <div id="editobjbar">
+        <button id="objCoast" class="on" title="只编辑海岸线（顶点少、清爽）；区边线只读">海岸线</button>
+        <button id="objRegion" title="编辑区边线/分界线（顶点很多）">区边线</button>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <label class="kv"><input type="checkbox" id="chkCoast" checked> 海岸线</label>
+      <label class="kv"><input type="checkbox" id="chkRegion" checked> 区环</label>
+      <label class="kv"><input type="checkbox" id="chkBoundary" checked> 区划线</label>
+    </div>
+    <div class="sep"></div>
+    <div class="modebar" id="modebar">
+      <button data-mode="select" class="on">选择</button>
+      <button data-mode="box">框选</button>
+      <button data-mode="addpt">加顶点</button>
+      <button data-mode="delpt">删顶点</button>
+      <button data-mode="drag">拖顶点</button>
+    </div>
+    <div class="sep"></div>
+    <div class="grp">
+      <label class="hint">区归属</label>
+      <select id="selAssign" title="把选中的环归属到这个区"></select>
+      <button id="btnAssign" title="把当前选中的环/顶点所在环归给上方选定的区">设定归属</button>
+    </div>
+    <div class="grp">
+      <button id="btnZoomOut" title="缩小">－</button>
+      <button id="btnZoomIn" title="放大">＋</button>
+      <button id="btnFit" title="回到全图">⤢ 全图</button>
+    </div>
+    <span class="hint" id="frameinfo">未加载</span>
+  </div>
+  <div id="body">
+    <div id="canvaswrap">
+      <canvas id="cv"></canvas>
+      <div id="status">就绪</div>
+    </div>
+    <div id="sidebar">
+      <div class="sec">
+        <h3>模式说明</h3>
+        <div class="note">
+          选择：点击区/环选中，<b>按住拖动平移地图</b><br>
+          <b>框选</b>：拖出矩形批量选中顶点，再切「拖顶点」整组移动或「删顶点」批量删<br>
+          加顶点：在海岸线/区划线上点击插入顶点<br>
+          删顶点：点顶点删除（框选后按 Delete 批量删）<br>
+          拖顶点：拖动顶点改变形状（框选后整组拖）<br>
+          滚轮缩放（可缩小）· 拖背景平移 · 编辑后区面积自动重算<br>
+          默认只编辑<b>海岸线</b>；<b>区划线</b>是各区公用线，端点落在海岸线上。<br>
+          每个区 = 海岸线 + 区划线围成的一个或多个<b>封闭图形</b>。<br>
+          顶部勾选可独立显示/隐藏：海岸线 / 区环 / 区划线。<br>
+          底部时间轴：点击/拖动切换时间切片，每个切片可独立编辑
+        </div>
+        <div class="kv" style="margin-top:6px">
+          <button id="btnClearSel">清除选择</button>
+          <button id="btnDelSel">删除选中顶点</button>
+        </div>
+      </div>
+      <div class="sec" id="propssec" style="display:none">
+        <h3>选中区属性（当前切片）</h3>
+        <div id="props"></div>
+      </div>
+      <div class="sec">
+        <h3>邻接编辑（选中区 ↔ 邻区）</h3>
+        <div class="kv">
+          <label>目标区 <input id="nbTarget" placeholder="如 R08" style="width:64px"></label>
+          <label>距离km <input id="nbGap" value="0" style="width:56px"></label>
+          <button id="btnNbAdd">加邻接</button>
+        </div>
+        <div id="nbpanel" class="note">选中一个区后，这里显示它的邻接表，可增删。</div>
+      </div>
+      <div id="reglist"></div>
+    </div>
+  </div>
+  <div id="timeline">
+    <div id="tl-head">
+      <span id="tl-label">时间轴（Ma）</span>
+      <span class="era" id="tl-era"></span>
+      <span id="tl-dirty"></span>
+      <span style="flex:1"></span>
+      <button id="tl-prev" title="上一个切片">◀</button>
+      <button id="tl-next" title="下一个切片">▶</button>
+      <button id="tl-copy" title="把当前切片的海岸线+区边线复制到下一切片">复制到后一帧</button>
+    </div>
+    <div id="tl-viewport">
+      <div id="tl-track"></div>
+    </div>
+    <div id="tl-ruler"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   离线地图编辑器（§3.42 需求12 · 多时间切片版）
+   数据源：data/map_editor_export.json（由 export_map_for_editor.py 生成，
+   含全部 34 个时间切片）
+   输出：data/map_editor_result.json（由 import_map_from_editor.py 读回）
+   ============================================================ */
+let DATA = null;            // {v, scale, slices:[{fi,ma,anchor,land,regions,nb}, ...]}
+let cur = 0;                // 当前切片下标（在 DATA.slices 里）
+let selRegion = null;       // 选中的区 id
+let selRing = null;         // 选中的环 {type:'land'|'region', idx, ringIdx}
+let mode = 'select';
+let editObj = 'coast';      // 编辑对象：'coast' 海岸线 | 'region' 区边线
+let selected = new Set();   // 框选中的顶点 key "lon,lat"
+let cam = { x: 0.5, y: 0.5, k: 1.0 };
+let dpr = 1, W = 0, H = 0;
+const cv = document.getElementById('cv');
+const cx = cv.getContext('2d');
+let drag = null;            // {kind:'pan'|'vertex'|'bg'|'box'|'group', ...}
+let box = null;             // 框选矩形 {x0,y0,x1,y1}
+let showCoast = true;       // 显示海岸线
+let showRegion = true;      // 显示区边线
+let showBoundary = true;    // 显示分界线图层
+const SIMPLIFY_TOL = 2.0;   // 区边线简化容差（度）
+const COAST_TOL = 1.0;      // 海岸线简化容差（度）
+
+// 年代分段（按 anchor 归属三叠/侏罗/白垩）
+// anchor 与地质年代对应：0=三叠, 1=三叠, ... 见下方 ERA 表
+const ANCHOR_ERA = [0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,6,7,7,7,8,8,8,8,9,9,9,10,10,10];
+// 简化：把 anchor 0-3 视为三叠，4-6 侏罗，7-10 白垩（用于时间轴分段底色）
+function eraOfAnchor(a){
+  if(a<0) return 'x';
+  if(a<=3) return 'tri';
+  if(a<=6) return 'jur';
+  return 'cret';
+}
+function eraShortOfAnchor(a){
+  if(a<0) return '';
+  if(a<=3) return '三叠';
+  if(a<=6) return '侏罗';
+  return '白垩';
+}
+function eraNameOfAnchor(a){
+  if(a<0) return '';
+  if(a<=3) return '三叠纪';
+  if(a<=6) return '侏罗纪';
+  return '白垩纪';
+}
+
+function slice(){ return DATA ? DATA.slices[cur] : null; }
+
+// ---- 投影：等距圆柱，与游戏一致 ----
+function PD(){ return Math.min(W/360, H/175) * cam.k; }
+function sx(lon){ return (lon + 180 - cam.x*360) * PD() + W/2; }
+function sy(lat){ return ((cam.y*180 - 90) - lat) * PD() + H/2; }
+function invX(px){ const lon=((px-W/2)/PD()+cam.x*360)-180; return ((lon+180)%360+360)%360-180; }
+function invY(py){ return (cam.y*180-90) - (py-H/2)/PD(); }
+
+// ---- 球面多边形面积（度坐标）→ Mkm² ----
+function ringAreaKm2(ring){
+  const R = 6371; let s = 0; const n = ring.length/2;
+  for(let i=0;i<n;i++){
+    const lo1=ring[2*i]*Math.PI/180, la1=ring[2*i+1]*Math.PI/180;
+    const lo2=ring[2*((i+1)%n)]*Math.PI/180, la2=ring[2*((i+1)%n)+1]*Math.PI/180;
+    s += (Math.sin(la1)+Math.sin(la2))*0.5*(lo2-lo1);
+  }
+  return Math.abs(s) * R*R / 1e6;
+}
+function regionArea(reg){
+  if(!reg.rings || !reg.rings.length) return 0;
+  let a = ringAreaKm2(reg.rings[0]);
+  for(let i=1;i<reg.rings.length;i++) a -= ringAreaKm2(reg.rings[i]);
+  return Math.max(0, a);
+}
+
+// ---- 工具 ----
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg;
+  t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none', 2400); }
+function ringCenter(ring){
+  let x=0,y=0,n=ring.length/2; if(!n) return [0,0];
+  for(let i=0;i<n;i++){ x+=ring[2*i]; y+=ring[2*i+1]; }
+  return [x/n, y/n];
+}
+
+// ---- 渲染 ----
+const REGION_COLORS = ['#3d7a52','#4d8f72','#6a9d8a','#3f6f8f','#6a7f9d','#8a6a9d',
+  '#9d6a8a','#a06a3f','#8f7a4d','#5a7a4d','#4d6a8f','#7a5a9d','#9d4d6a','#4d8f8f','#8f8f4d'];
+function colorOf(id){ let h=0; for(let i=0;i<id.length;i++) h=(h*31+id.charCodeAt(i))>>>0;
+  return REGION_COLORS[h%REGION_COLORS.length]; }
+
+function draw(){
+  const r = cv.getBoundingClientRect();
+  const w = r.width || cv.clientWidth || 800, h = r.height || cv.clientHeight || 500;
+  if(w < 50 || h < 50) return;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  W = w; H = h;
+  cx.clearRect(0,0,w,h);
+  cx.fillStyle = '#0a2a3a'; cx.fillRect(0,0,w,h);
+
+  // 网格
+  cx.strokeStyle = 'rgba(120,160,180,.06)'; cx.lineWidth = 1;
+  for(let lon=-180;lon<=180;lon+=30){ cx.beginPath(); cx.moveTo(sx(lon),sy(90)); cx.lineTo(sx(lon),sy(-90)); cx.stroke(); }
+  for(let lat=-90;lat<=90;lat+=30){ cx.beginPath(); cx.moveTo(sx(-180),sy(lat)); cx.lineTo(sx(180),sy(lat)); cx.stroke(); }
+
+  const S = slice();
+  if(!S){ cx.fillStyle='#889'; cx.font='14px system-ui'; cx.textAlign='center';
+    cx.fillText('点击「自动读导出文件」或「加载地图」', w/2, h/2); return; }
+
+  // 海岸线填色（陆底）
+  cx.fillStyle = '#6f8a6a';
+  for(const dx of [-360,0,360]){
+    cx.beginPath();
+    for(const ring of S.land) pathRing(cx, ring, dx);
+    cx.fill('nonzero');
+  }
+
+  // 区填色（用简化后的环，受 showRegion 开关控制）
+  const simpRegs = simplifiedRegions(S);
+  if(showRegion){
+    simpRegs.forEach((reg,j)=>{
+      if(!reg.rings || !reg.rings.length) return;
+      const isSel = reg.id===selRegion;
+      for(const dx of [-360,0,360]){
+        cx.beginPath();
+        for(const ring of reg.rings) pathRing(cx, ring, dx);
+        cx.fillStyle = isSel ? '#e6c579' : colorOf(reg.id);
+        cx.globalAlpha = isSel ? 0.95 : 0.55;
+        cx.fill('nonzero'); cx.globalAlpha = 1;
+      }
+    });
+  }
+
+  // 区边界（简化后的环，受 showRegion 开关控制）
+  if(showRegion){
+    simpRegs.forEach((reg)=>{
+      if(!reg.rings) return;
+      for(const dx of [-360,0,360]){
+        cx.beginPath();
+        for(const ring of reg.rings) pathRing(cx, ring, dx);
+        cx.strokeStyle = reg.id===selRegion ? 'rgba(230,197,121,.9)' : 'rgba(10,16,20,.5)';
+        cx.lineWidth = reg.id===selRegion ? 2 : 0.8; cx.stroke();
+      }
+    });
+  }
+
+  // 区划线图层（区与区之间的公用线，端点起始于海岸线）
+  if(showBoundary){
+    const segs = boundarySegments(S);
+    cx.strokeStyle = 'rgba(255,140,60,.85)';
+    cx.lineWidth = 1.8;
+    for(const dx of [-360,0,360]){
+      cx.beginPath();
+      for(const e of segs){
+        // 折线格式 [lon,lat,lon,lat,...]
+        const n = e.length/2;
+        cx.moveTo(sx(e[0]+dx), sy(e[1]));
+        for(let i=1;i<n;i++){
+          cx.lineTo(sx(e[2*i]+dx), sy(e[2*i+1]));
+        }
+      }
+      cx.stroke();
+    }
+  }
+
+  // 海岸线（陆地轮廓，受 showCoast 开关控制）
+  if(showCoast){
+    for(const dx of [-360,0,360]){
+      cx.beginPath();
+      for(const ring of S.land) pathRing(cx, ring, dx);
+      cx.strokeStyle = editObj==='coast' ? 'rgba(180,230,205,.85)' : 'rgba(180,210,195,.5)';
+      cx.lineWidth = editObj==='coast' ? 1.6 : 1.1; cx.stroke();
+    }
+  }
+
+  // 分界线在海岸线上的体现：区边界（分界线）端点落在海岸线附近的标记点
+  if(editObj==='coast'){
+    drawBoundaryMarks(S);
+  }
+
+  // 顶点（编辑模式可见）
+  if(mode==='addpt' || mode==='delpt' || mode==='drag' || mode==='box'){
+    const pts = allVertices();
+    cx.fillStyle = mode==='drag' ? '#ffd76a' : (mode==='addpt' ? '#7fd4ff' : (mode==='box' ? '#c9a7ff' : '#ff8a7a'));
+    for(const p of pts){
+      const x=sx(p[0]), y=sy(p[1]);
+      if(x<-20||x>cv.clientWidth+20||y<-20||y>cv.clientHeight+20) continue;
+      cx.beginPath(); cx.arc(x,y, mode==='drag'?4:3, 0, 7); cx.fill();
+    }
+  }
+  // 框选高亮（选中的顶点 + 矩形框）
+  if(selected.size){
+    for(const k of selected){
+      const [lo,la]=k.split(',').map(Number);
+      const x=sx(lo), y=sy(la);
+      cx.beginPath(); cx.arc(x,y,5,0,7);
+      cx.fillStyle='rgba(255,255,255,.25)'; cx.fill();
+      cx.strokeStyle='#fff'; cx.lineWidth=1.5; cx.stroke();
+    }
+  }
+  if(box){
+    const x0=Math.min(box.x0,box.x1), y0=Math.min(box.y0,box.y1);
+    const w=Math.abs(box.x1-box.x0), h=Math.abs(box.y1-box.y0);
+    cx.strokeStyle='#c9a7ff'; cx.lineWidth=1.2; cx.setLineDash([4,3]);
+    cx.strokeRect(x0,y0,w,h); cx.setLineDash([]);
+    cx.fillStyle='rgba(120,100,200,.08)'; cx.fillRect(x0,y0,w,h);
+  }
+
+  // 选中环高亮
+  if(selRing){
+    const ring = getRing(selRing);
+    if(ring){
+      for(const dx of [-360,0,360]){
+        cx.beginPath(); pathRing(cx, ring, dx);
+        cx.strokeStyle = '#ffd76a'; cx.lineWidth = 3; cx.stroke();
+      }
+    }
+  }
+
+  // 区标签
+  S.regions.forEach(reg=>{
+    if(!reg.rings || !reg.rings.length) return;
+    const c = ringCenter(reg.rings[0]);
+    const x=sx(c[0]), y=sy(c[1]);
+    if(x<-20||x>cv.clientWidth+20||y<-20||y>cv.clientHeight+20) return;
+    if(cam.k < 2.5) return;
+    cx.font = '10px system-ui'; cx.textAlign='center';
+    cx.fillStyle = 'rgba(0,0,0,.6)'; cx.fillText(reg.id, x+1, y+1);
+    cx.fillStyle = '#eef'; cx.fillText(reg.id, x, y);
+  });
+}
+
+function pathRing(c, ring, dx){
+  const n = ring.length/2; if(!n) return;
+  c.moveTo(sx(ring[0]+dx), sy(ring[1]));
+  for(let i=1;i<n;i++) c.lineTo(sx(ring[2*i]+dx), sy(ring[2*i+1]));
+  c.closePath();
+}
+
+// ---- 区边线简化（道格拉斯-普克，球面距离容差）----
+// 输入：ring = [lon0,lat0,lon1,lat1,...]（度，闭合环，首尾可能重复）
+// 输出：简化后的 ring（仍闭合）
+function simplifyRing(ring, tol){
+  const n = ring.length/2;
+  if(n < 4) return ring.slice();
+  // 去掉末尾与首点重复的闭合点
+  let pts = [];
+  for(let i=0;i<n;i++) pts.push([ring[2*i], ring[2*i+1]]);
+  if(pts.length>1 && pts[0][0]===pts[pts.length-1][0] && pts[0][1]===pts[pts.length-1][1]) pts.pop();
+  if(pts.length < 3) return ring.slice();
+  // 球面距离（度坐标近似，用等距圆柱局部近似即可，容差本身是度）
+  const d2seg = (p,a,b)=>{
+    const abx=b[0]-a[0], aby=b[1]-a[1];
+    const L2=abx*abx+aby*aby; if(!L2) return Math.hypot(p[0]-a[0],p[1]-a[1]);
+    let t=((p[0]-a[0])*abx+(p[1]-a[1])*aby)/L2; t=Math.max(0,Math.min(1,t));
+    return Math.hypot(p[0]-(a[0]+abx*t), p[1]-(a[1]+aby*t));
+  };
+  const keep = new Array(pts.length).fill(false);
+  keep[0]=keep[pts.length-1]=true;
+  const stack=[[0,pts.length-1]];
+  while(stack.length){
+    const [i,j]=stack.pop();
+    if(j<=i+1) continue;
+    let maxd=-1, idx=-1;
+    for(let k=i+1;k<j;k++){ const d=d2seg(pts[k],pts[i],pts[j]); if(d>maxd){maxd=d;idx=k;} }
+    if(maxd>tol){ keep[idx]=true; stack.push([i,idx]); stack.push([idx,j]); }
+  }
+  const out=[];
+  for(let i=0;i<pts.length;i++) if(keep[i]) out.push(pts[i][0], pts[i][1]);
+  // 保证闭合
+  if(out.length>=4){
+    if(out[0]!==out[out.length-2] || out[1]!==out[out.length-1]) out.push(out[0], out[1]);
+  }
+  return out;
+}
+// 简化整份数据（区环已在 loadData 时简化，这里直接返回）
+function simplifiedRegions(S){
+  return S ? S.regions : null;
+}
+
+// ---- 区划线 ----
+// 区划线 = 各区的公用线，端点起始于海岸线（Python 端 rebuild_boundaries.py 已算好，
+// 作为独立图层导出到 slices[i].boundaries）。这里直接读取；若无则回退到从区环实时提取。
+// 返回区划线折线数组 [[lon,lat,...], ...]
+function boundarySegments(S){
+  if(!S) return [];
+  if(Array.isArray(S.boundaries) && S.boundaries.length){
+    return S.boundaries;
+  }
+  // 回退：从区环实时提取共享边（旧数据）
+  return boundarySegmentsFromRings(S);
+}
+
+// 从区环实时提取共享边（旧数据回退路径）
+const BOUND_TOL = 0.05;  // 端点匹配容差（度）
+let _boundarySegs = null, _boundarySegsKey = '';
+function boundarySegmentsFromRings(S){
+  if(!S) return [];
+  const key = cur + '|' + S.regions.length;
+  if(_boundarySegsKey!==key){
+    _boundarySegsKey=key;
+    // 收集所有边（容差量化端点）
+    const q = (v)=> Math.round(v / BOUND_TOL);
+    const edges = [];  // {qkey, verts, owner}
+    for(const reg of S.regions){
+      for(const ring of reg.rings){
+        const n=ring.length/2;
+        for(let i=0;i<n-1;i++){
+          const a=[ring[2*i],ring[2*i+1]], b=[ring[2*i+2],ring[2*i+3]];
+          if(a[0]===b[0]&&a[1]===b[1]) continue;
+          const qa=q(a[0])+','+q(a[1]), qb=q(b[0])+','+q(b[1]);
+          const qkey = qa<qb ? qa+'|'+qb : qb+'|'+qa;
+          edges.push({qkey, verts:[a[0],a[1],b[0],b[1]], owner:reg.id});
+        }
+      }
+    }
+    // 按 qkey 分组，找被 ≥2 区共享的边
+    const group = new Map();
+    for(const e of edges){
+      if(!group.has(e.qkey)) group.set(e.qkey, {verts:e.verts, owners:new Set()});
+      group.get(e.qkey).owners.add(e.owner);
+    }
+    _boundarySegs=[];
+    for(const [k,g] of group){
+      if(g.owners.size>=2) _boundarySegs.push(g.verts);
+    }
+  }
+  return _boundarySegs;
+}
+
+// 分界线端点标记：区环顶点里，离海岸线（land 环）很近的那些点，
+// 就是「分界线搭在海岸线上」的位置。在海岸线编辑模式下把它们标出来，
+// 用户拖动海岸线时能看到分界线与岸线的交汇处。
+let _boundaryMarks = null; let _boundaryMarksKey = '';
+function drawBoundaryMarks(S){
+  const key = cur + '|' + S.land.length;
+  if(_boundaryMarksKey !== key || !_boundaryMarks){
+    _boundaryMarksKey = key;
+    const thr = 0.5; // 度，判定「分界线端点贴在海岸线上」的阈值
+    // 海岸线顶点 → 0.5° 粗网格索引（含 ±360 平移），查近邻 O(1)
+    const grid = new Map();
+    const cell=(lo,la)=> (Math.floor(lo*2)+3600)+','+(Math.floor(la*2)+360);
+    const put=(lo,la)=>{ const g=grid.get(cell(lo,la)); if(g) g.push([lo,la]); else grid.set(cell(lo,la),[[lo,la]]); };
+    for(const ring of S.land){
+      for(let i=0;i<ring.length;i+=2){
+        put(ring[i], ring[i+1]);
+        put(ring[i]+360, ring[i+1]);
+        put(ring[i]-360, ring[i+1]);
+      }
+    }
+    const near=(lo,la)=>{
+      const gi=Math.floor(lo*2)+3600, gj=Math.floor(la*2)+360;
+      for(let di=-1;di<=1;di++) for(let dj=-1;dj<=1;dj++){
+        const g=grid.get((gi+di)+','+(gj+dj));
+        if(g) for(const [cl,cla] of g){ if(Math.abs(cl-lo)<thr && Math.abs(cla-la)<thr) return true; }
+      }
+      return false;
+    };
+    _boundaryMarks = [];
+    const seen = new Set();
+    for(const reg of S.regions){
+      for(const ring of (reg.rings||[])){
+        for(let i=0;i<ring.length;i+=2){
+          const lo=ring[i], la=ring[i+1];
+          if(near(lo,la)){
+            const k=vkey(lo,la);
+            if(!seen.has(k)){ seen.add(k); _boundaryMarks.push([lo,la]); }
+          }
+        }
+      }
+    }
+  }
+  cx.fillStyle = '#ff6a4d';
+  for(const [lo,la] of _boundaryMarks){
+    const x=sx(lo), y=sy(la);
+    if(x<-20||x>cv.clientWidth+20||y<-20||y>cv.clientHeight+20) continue;
+    cx.beginPath(); cx.arc(x,y,3,0,7); cx.fill();
+  }
+}
+function vkey(lon,lat){ return lon.toFixed(2)+','+lat.toFixed(2); }
+function allVertices(){
+  const out = []; const S = slice();
+  if(S){
+    const seen = new Set();
+    const add = (ring)=>{ for(let i=0;i<ring.length;i+=2){
+      const key = vkey(ring[i],ring[i+1]);
+      if(!seen.has(key)){ seen.add(key); out.push([ring[i],ring[i+1]]); } } };
+    if(editObj==='coast'){ S.land.forEach(add); }
+    else { S.regions.forEach(r=>r.rings&&r.rings.forEach(add)); }
+  }
+  return out;
+}
+function getRing(ref){
+  const S = slice(); if(!ref || !S) return null;
+  if(ref.type==='land') return S.land[ref.idx];
+  if(ref.type==='region'){ const r=S.regions[ref.idx]; return r && r.rings ? r.rings[ref.ringIdx] : null; }
+  return null;
+}
+// 当前编辑对象下，某 ref 是否可编辑
+function editable(ref){
+  if(!ref) return false;
+  if(editObj==='coast') return ref.type==='land';
+  return ref.type==='region';
+}
+
+// ---- 交互 ----
+function nearVertex(px,py, tol=8){
+  let best=null, bd=tol; const S=slice();
+  const check=(ring, ref)=>{ for(let i=0;i<ring.length;i+=2){
+    const x=sx(ring[i]), y=sy(ring[i+1]);
+    const d=Math.hypot(x-px,y-py);
+    if(d<bd){ bd=d; best={ref, vi:i/2, lon:ring[i], lat:ring[i+1]}; } } };
+  if(S){
+    if(editObj==='coast'){ S.land.forEach((r,i)=>check(r,{type:'land',idx:i})); }
+    else { S.regions.forEach((reg,i)=>{ (reg.rings||[]).forEach((r,ri)=>check(r,{type:'region',idx:i,ringIdx:ri})); }); }
+  }
+  return best;
+}
+function hitRegion(px,py){
+  const S=slice(); if(!S) return null;
+  for(let j=S.regions.length-1;j>=0;j--){
+    const reg=S.regions[j]; if(!reg.rings) continue;
+    for(const ring of reg.rings){ if(pointInRing(px,py,ring)) return reg.id; }
+  }
+  return null;
+}
+function pointInRing(px,py,ring){
+  const lon=invX(px), lat=invY(py);
+  let inside=false; const n=ring.length/2;
+  for(let i=0,j=n-1;i<n;j=i++){
+    const xi=ring[2*i], yi=ring[2*i+1], xj=ring[2*j], yj=ring[2*j+1];
+    if((yi>lat)!==(yj>lat) && lon < (xj-xi)*(lat-yi)/(yj-yi)+xi) inside=!inside;
+  }
+  return inside;
+}
+function hitRing(px,py){
+  const S=slice(); if(!S) return null;
+  for(let i=S.regions.length-1;i>=0;i--){
+    const reg=S.regions[i]; if(!reg.rings) continue;
+    for(let ri=0;ri<reg.rings.length;ri++){
+      if(pointInRing(px,py,reg.rings[ri])) return {type:'region',idx:i,ringIdx:ri};
+    }
+  }
+  for(let i=0;i<S.land.length;i++){
+    if(pointInRing(px,py,S.land[i])) return {type:'land',idx:i};
+  }
+  return null;
+}
+
+cv.addEventListener('mousedown', e=>{
+  const r=cv.getBoundingClientRect();
+  const px=e.clientX-r.left, py=e.clientY-r.top;
+  if(mode==='select'){
+    // 选择模式下：按下先记录，若拖动超过阈值则平移地图；未拖动(点击)才执行选中
+    drag = { kind:'select', px, py, camx:cam.x, camy:cam.y, moved:false };
+  }
+  else if(mode==='box'){
+    // 框选：拖出矩形
+    box = { x0:px, y0:py, x1:px, y1:py };
+    drag = { kind:'box' };
+    draw();
+  }
+  else if(mode==='addpt'){
+    const res = nearestEdge(px,py);
+    if(res){ insertVertex(res.ref, res.seg); toast('已在 ' + describeRing(res.ref) + ' 插入顶点'); refresh(); }
+  }
+  else if(mode==='delpt'){
+    const v=nearVertex(px,py,10);
+    if(v){ deleteVertex(v.ref, v.vi); toast('已删除顶点'); refresh(); }
+  }
+  else if(mode==='drag'){
+    const v=nearVertex(px,py,12);
+    if(v){
+      // 若该顶点在框选集内，则整组移动；否则单点移动
+      if(selected.has(vkey(v.lon,v.lat)) && selected.size>1){
+        drag = { kind:'group', px, py, refs: collectGroup() };
+      } else {
+        selected.clear(); selected.add(vkey(v.lon,v.lat));
+        drag={kind:'vertex', ref:v.ref, vi:v.vi};
+      }
+    }
+    else { drag={kind:'pan', x:px, y:py, camx:cam.x, camy:cam.y}; }
+  }
+});
+cv.addEventListener('mousemove', e=>{
+  const r=cv.getBoundingClientRect();
+  const px=e.clientX-r.left, py=e.clientY-r.top;
+  if(drag && drag.kind==='select'){
+    // 选择模式：超过阈值视为拖动→平移地图
+    if(!drag.moved && Math.hypot(px-drag.px, py-drag.py) > 4) drag.moved = true;
+    if(drag.moved){
+      cam.x = drag.camx - (px-drag.px)/PD()/360;
+      cam.y = drag.camy + (py-drag.py)/PD()/180;
+      draw();
+    }
+  } else if(drag && drag.kind==='pan'){
+    cam.x = drag.camx - (px-drag.x)/PD()/360;
+    cam.y = drag.camy + (py-drag.y)/PD()/180;
+    draw();
+  } else if(drag && drag.kind==='box'){
+    box.x1=px; box.y1=py; draw();
+  } else if(drag && drag.kind==='vertex'){
+    const ring=getRing(drag.ref); if(ring){
+      ring[2*drag.vi] = invX(px); ring[2*drag.vi+1] = invY(py);
+      recalcArea(drag.ref); draw();
+    }
+  } else if(drag && drag.kind==='group'){
+    // 整组移动：以拖拽起点的经纬度为基准，按鼠标位移平移
+    const dlon = invX(px) - invX(drag.px);
+    const dlat = invY(py) - invY(drag.py);
+    moveGroup(dlon, dlat);
+  }
+  const s=document.getElementById('status');
+  s.textContent = 'lon ' + invX(px).toFixed(1) + '°  lat ' + invY(py).toFixed(1) + '°  · 缩放 ' + cam.k.toFixed(2) + 'x'
+    + (selected.size ? ' · 已选 ' + selected.size + ' 顶点' : '');
+});
+cv.addEventListener('mouseup', e=>{
+  if(drag && drag.kind==='select'){
+    const r=cv.getBoundingClientRect();
+    const px=e.clientX-r.left, py=e.clientY-r.top;
+    // 未拖动(点击)才执行选中；拖动了则只是平移，不改变选择
+    if(!drag.moved){
+      const v=nearVertex(px,py,10);
+      if(v){ selRing=v.ref; selRegion = v.ref.type==='region' ? slice().regions[v.ref.idx].id : null; selected.clear(); selected.add(vkey(v.lon,v.lat)); refresh(); }
+      else { const rid=hitRegion(px,py); selRegion = rid; selRing = hitRing(px,py); selected.clear(); refresh(); }
+    }
+  }
+  if(drag && drag.kind==='box' && box){
+    // 完成框选：收集矩形内的顶点
+    const x0=Math.min(box.x0,box.x1), x1=Math.max(box.x0,box.x1);
+    const y0=Math.min(box.y0,box.y1), y1=Math.max(box.y0,box.y1);
+    selected.clear();
+    for(const p of allVertices()){
+      const x=sx(p[0]), y=sy(p[1]);
+      if(x>=x0 && x<=x1 && y>=y0 && y<=y1) selected.add(vkey(p[0],p[1]));
+    }
+    box=null;
+    toast('已框选 ' + selected.size + ' 个顶点（切「拖顶点」可整组移动，「删顶点」可批量删）');
+    refresh();
+  }
+  drag=null; if(box) box=null;
+});
+cv.addEventListener('mouseleave', ()=>{ drag=null; if(box) box=null; });
+
+// 整组平移选中顶点（lon/lat 单位）
+function moveGroup(dlon, dlat){
+  const S=slice(); if(!S) return;
+  const moved = new Set();
+  const seen = new Set();
+  const scan = (ring, ref)=>{
+    for(let i=0;i<ring.length;i+=2){
+      const k=vkey(ring[i],ring[i+1]);
+      if(selected.has(k)){
+        ring[2*i]   = +((ring[2*i]   + dlon + 540) % 360 - 180).toFixed(2);
+        ring[2*i+1] = +(ring[2*i+1] + dlat).toFixed(2);
+        if(ring[2*i+1]>90) ring[2*i+1]=90;
+        if(ring[2*i+1]<-90) ring[2*i+1]=-90;
+        moved.add(vkey(ring[2*i],ring[2*i+1]));
+        if(ref.type==='region') recalcArea(ref);
+      }
+    }
+  };
+  if(editObj==='coast'){ S.land.forEach((r,i)=>scan(r,{type:'land',idx:i})); }
+  else { S.regions.forEach((reg,i)=>{ (reg.rings||[]).forEach((r,ri)=>scan(r,{type:'region',idx:i,ringIdx:ri})); }); }
+  // 更新 selected 集合为移动后的新 key
+  selected.clear(); moved.forEach(k=>selected.add(k));
+  draw();
+}
+
+// 滚轮缩放（可缩小 / 放大）
+cv.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const r=cv.getBoundingClientRect();
+  const px=e.clientX-r.left, py=e.clientY-r.top;
+  const before = cam.k;
+  cam.k = Math.min(30, Math.max(0.25, cam.k * (e.deltaY<0?1.12:0.89)));
+  const k = cam.k/before;
+  const pdb = Math.min(W/360, H/175);
+  cam.x = cam.x - (px-W/2)*(before-cam.k)/(pdb*cam.k*360);
+  cam.y = cam.y + (py-H/2)*(before-cam.k)/(pdb*cam.k*180);
+  draw();
+});
+
+function nearestEdge(px,py){
+  let best=null, bd=12; const S=slice();
+  const check=(ring,ref)=>{ const n=ring.length/2;
+    for(let i=0;i<n;i++){
+      const x1=ring[2*i],y1=ring[2*i+1], x2=ring[2*((i+1)%n)],y2=ring[2*((i+1)%n)+1];
+      const ax=sx(x1),ay=sy(y1),bx=sx(x2),by=sy(y2);
+      const d=distToSeg(px,py,ax,ay,bx,by);
+      if(d<bd){ bd=d; best={ref, seg:i}; }
+    } };
+  if(S){
+    if(editObj==='coast'){ S.land.forEach((r,i)=>check(r,{type:'land',idx:i})); }
+    else { S.regions.forEach((reg,i)=> (reg.rings||[]).forEach((r,ri)=>check(r,{type:'region',idx:i,ringIdx:ri}))); }
+  }
+  return best;
+}
+function distToSeg(px,py,ax,ay,bx,by){
+  const dx=bx-ax,dy=by-ay; const L2=dx*dx+dy*dy; if(!L2) return Math.hypot(px-ax,py-ay);
+  let t=((px-ax)*dx+(py-ay)*dy)/L2; t=Math.max(0,Math.min(1,t));
+  return Math.hypot(px-(ax+dx*t), py-(ay+dy*t));
+}
+function insertVertex(ref, seg){
+  const ring=getRing(ref); if(!ring) return;
+  const n=ring.length/2; if(n<3) return;
+  const i=(seg+1)%n;
+  const lo=(ring[2*seg]+ring[2*i])/2, la=(ring[2*seg+1]+ring[2*i+1])/2;
+  ring.splice(2*i, 0, +lo.toFixed(2), +la.toFixed(2));
+  recalcArea(ref);
+}
+function deleteVertex(ref, vi){
+  const ring=getRing(ref); if(!ring) return;
+  if(ring.length/2<=3){ toast('环至少保留 3 个顶点'); return; }
+  ring.splice(2*vi, 2);
+  recalcArea(ref);
+}
+function describeRing(ref){ return ref.type==='land' ? '海岸线' : ('区 ' + slice().regions[ref.idx].id + ' 边线'); }
+function recalcArea(ref){
+  if(ref && ref.type==='region'){
+    const reg=slice().regions[ref.idx];
+    reg.area = +regionArea(reg).toFixed(3);
+  }
+}
+
+// 收集框选集合对应的可编辑顶点引用（用于整组移动）
+function collectGroup(){
+  const refs = []; const S = slice(); if(!S) return refs;
+  const scan = (ring, ref)=>{
+    for(let i=0;i<ring.length;i+=2){
+      if(selected.has(vkey(ring[i],ring[i+1]))) refs.push({ref, vi:i/2, lon:ring[i], lat:ring[i+1]});
+    }
+  };
+  if(editObj==='coast'){ S.land.forEach((r,i)=>scan(r,{type:'land',idx:i})); }
+  else { S.regions.forEach((reg,i)=>{ (reg.rings||[]).forEach((r,ri)=>scan(r,{type:'region',idx:i,ringIdx:ri})); }); }
+  return refs;
+}
+
+// ---- 侧栏 ----
+function refresh(){
+  draw();
+  const S = slice();
+  const list=document.getElementById('reglist');
+  list.innerHTML='';
+  if(S){
+    S.regions.forEach(reg=>{
+      const el=document.createElement('div');
+      el.className='regitem'+(reg.id===selRegion?' sel':'');
+      el.innerHTML='<span>'+reg.id+'</span><span class="area">'+reg.area.toFixed(1)+'</span>';
+      el.onclick=()=>{ selRegion=reg.id; selRing=null; refresh(); };
+      list.appendChild(el);
+    });
+  }
+  const ps=document.getElementById('propssec');
+  const p=document.getElementById('props');
+  if(selRegion && S){
+    const reg=S.regions.find(r=>r.id===selRegion);
+    if(reg){
+      ps.style.display='block';
+      p.innerHTML='<div class="row"><span class="k">切片</span><span>'+S.ma.toFixed(0)+' Ma（fi '+S.fi+'）</span></div>'+
+        '<div class="row"><span class="k">区号</span><span>'+reg.id+'</span></div>'+
+        '<div class="row"><span class="k">面积</span><span><b>'+reg.area.toFixed(3)+'</b> Mkm²</span></div>'+
+        '<div class="row"><span class="k">环数</span><span>'+reg.rings.length+'</span></div>'+
+        '<div class="row"><span class="k">顶点</span><span>'+reg.rings.reduce((a,r)=>a+r.length/2,0)+'</span></div>'+
+        '<div class="note">编辑边线后面积自动重算。</div>';
+    }
+  } else ps.style.display='none';
+  renderNb();
+  const sel=document.getElementById('selAssign');
+  if(S) sel.innerHTML='<option value="">— 选目标区 —</option>'+S.regions.map(r=>'<option value="'+r.id+'">'+r.id+'</option>').join('');
+  document.getElementById('frameinfo').textContent = S ? ('ma ' + S.ma + ' · ' + S.regions.length + ' 区 · ' + S.land.length + ' 岸线环 · 切片 '+(cur+1)+'/'+DATA.slices.length) : '未加载';
+  renderTimeline();
+}
+
+function renderNb(){
+  const p=document.getElementById('nbpanel'); const S=slice();
+  if(!selRegion || !S){ p.innerHTML='<div class="note">选中一个区后，这里显示它的邻接表，可增删。</div>'; return; }
+  const nb = (S.nb && S.nb[selRegion]) || [];
+  let h='';
+  nb.forEach(([nid,gap],i)=>{
+    h+='<div class="nbrow"><span>'+nid+'</span>'+
+      '<input value="'+gap+'" data-i="'+i+'" data-k="gap">'+
+      '<span>km</span><span class="del" data-i="'+i+'">✕</span></div>';
+  });
+  if(!nb.length) h='<div class="note">（无邻接记录）</div>';
+  p.innerHTML=h;
+  p.querySelectorAll('.del').forEach(el=>{
+    el.onclick=()=>{ const i=+el.dataset.i; S.nb[selRegion].splice(i,1); renderNb(); };
+  });
+  p.querySelectorAll('input[data-k=gap]').forEach(el=>{
+    el.onchange=()=>{ const i=+el.dataset.i; S.nb[selRegion][i][1]=+el.value||0; };
+  });
+}
+
+// ---- 时间轴 ----
+function renderTimeline(){
+  if(!DATA || !DATA.slices.length) return;
+  const viewport = document.getElementById('tl-viewport');
+  const track = document.getElementById('tl-track');
+  const vw = viewport.clientWidth;
+  // 每个切片单元格最小 56px，横向可滚动
+  const cw = Math.max(56, Math.floor(vw / Math.min(DATA.slices.length, 14)));
+  track.style.width = (cw * DATA.slices.length) + 'px';
+  track.innerHTML = '';
+  DATA.slices.forEach((S, i)=>{
+    const cell = document.createElement('div');
+    cell.className = 'tcell' + (i===cur ? ' cur' : '') + ' a-' + eraOfAnchor(S.anchor);
+    cell.style.width = cw + 'px';
+    cell.title = S.ma.toFixed(0) + ' Ma · ' + eraNameOfAnchor(S.anchor) + '（fi '+S.fi+'）';
+    cell.innerHTML = '<span class="ma">'+S.ma.toFixed(0)+'</span>'+
+      '<span class="era">'+eraShortOfAnchor(S.anchor)+'</span>';
+    cell.onclick = ()=>{ setCur(i); };
+    track.appendChild(cell);
+  });
+  // 滚动到当前切片可见
+  const left = cw * cur - vw/2 + cw/2;
+  viewport.scrollLeft = Math.max(0, left);
+  // 头部信息
+  const S = DATA.slices[cur];
+  document.getElementById('tl-era').textContent = '当前：' + S.ma.toFixed(0) + ' Ma · ' + eraNameOfAnchor(S.anchor) + '（fi '+S.fi+'）';
+}
+function setCur(i){
+  if(!DATA) return;
+  i = Math.max(0, Math.min(DATA.slices.length-1, i));
+  if(i===cur){ return; }
+  cur = i; selRegion=null; selRing=null;
+  refresh();
+}
+
+// ---- 加载 / 保存 ----
+async function loadData(obj){
+  DATA = obj;
+  // 兼容旧格式（单帧 {ma,fi,land,regions,nb}）→ 包成单切片
+  if(DATA && !DATA.slices && DATA.land){
+    DATA = { v:2, scale: DATA.scale||50, slices:[{fi:DATA.fi||0, ma:DATA.ma, anchor:-1, land:DATA.land, regions:DATA.regions, nb:DATA.nb||{}}] };
+  }
+  // 海岸线+区环已在 Python 端（rebuild_regions.py）重建并简化，
+  // 这里不再重复简化，直接使用干净数据。
+  cur = 0; selRegion=null; selRing=null; refresh();
+  toast('已加载 ' + DATA.slices.length + ' 个切片（ma '+DATA.slices[0].ma.toFixed(0)+'→'+DATA.slices[DATA.slices.length-1].ma.toFixed(0)+'）');
+}
+async function loadFromFile(file){
+  const txt = await file.text();
+  loadData(JSON.parse(txt));
+}
+document.getElementById('btnLoad').onclick = ()=>{
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='.json';
+  inp.onchange=e=>{ if(e.target.files[0]) loadFromFile(e.target.files[0]); };
+  inp.click();
+};
+document.getElementById('btnAuto').onclick = async ()=>{
+  // 优先尝试服务相对路径（用 serve_editor.py 起服务时走这条）；
+  // 再退回文件相对路径（某些本地静态服务器下可行）。
+  const paths = [
+    '/data/map_editor_export.json',
+    '../data/map_editor_export.json',
+    'data/map_editor_export.json',
+    'map_editor_export.json'
+  ];
+  let lastErr = '';
+  for(const p of paths){
+    try{
+      const r=await fetch(p);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      loadData(await r.json());
+      toast('已自动读取 ' + p);
+      return;
+    }catch(e){ lastErr = p + ': ' + e.message; }
+  }
+  toast('自动读取失败——若直接双击打开本文件（file://），浏览器会拦 fetch。'
+    + '请用「加载地图」选 data/map_editor_export.json，'
+    + '或用 python tools/serve_editor.py 起服务后刷新。');
+};
+document.getElementById('btnSave').onclick = ()=>{
+  if(!DATA){ toast('先加载地图'); return; }
+  const out = { v:2, scale:DATA.scale, slices:DATA.slices };
+  const blob=new Blob([JSON.stringify(out)], {type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='map_editor_result.json'; a.click();
+  URL.revokeObjectURL(a.href);
+  toast('已导出全部 '+DATA.slices.length+' 个切片 → map_editor_result.json');
+};
+
+// 缩放按钮
+document.getElementById('btnZoomIn').onclick = ()=>{ cam.k=Math.min(30, cam.k*1.25); draw(); };
+document.getElementById('btnZoomOut').onclick = ()=>{ cam.k=Math.max(0.25, cam.k/1.25); draw(); };
+document.getElementById('btnFit').onclick = ()=>{ cam={x:0.5,y:0.5,k:1.0}; draw(); };
+
+// 时间轴按钮
+document.getElementById('tl-prev').onclick = ()=>setCur(cur-1);
+document.getElementById('tl-next').onclick = ()=>setCur(cur+1);
+document.getElementById('tl-copy').onclick = ()=>{
+  if(!DATA) return;
+  if(cur >= DATA.slices.length-1){ toast('当前已是最后一帧，无法复制'); return; }
+  const a = DATA.slices[cur], b = DATA.slices[cur+1];
+  b.land = a.land.map(ring=>ring.slice());
+  b.regions = a.regions.map(r=>({ id:r.id, area:r.area, rings:r.rings.map(rg=>rg.slice()) }));
+  if(Array.isArray(a.boundaries)) b.boundaries = a.boundaries.map(ln=>ln.slice());
+  toast('已把切片 '+a.ma.toFixed(0)+' 的海岸线+区边线+区划线复制到 '+b.ma.toFixed(0));
+  refresh();
+};
+
+// 模式切换
+document.getElementById('modebar').querySelectorAll('button').forEach(btn=>{
+  btn.onclick=()=>{
+    document.getElementById('modebar').querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on'); mode=btn.dataset.mode;
+    draw();
+  };
+});
+
+// 编辑对象切换（海岸线 / 区边线）
+function setEditObj(obj){
+  editObj = obj;
+  document.getElementById('objCoast').classList.toggle('on', obj==='coast');
+  document.getElementById('objRegion').classList.toggle('on', obj==='region');
+  selected.clear(); selRing=null; selRegion=null;
+  refresh();
+}
+document.getElementById('objCoast').onclick = ()=>setEditObj('coast');
+document.getElementById('objRegion').onclick = ()=>setEditObj('region');
+
+// 显示/隐藏图层开关
+document.getElementById('chkCoast').onchange = e=>{ showCoast=e.target.checked; draw(); };
+document.getElementById('chkRegion').onchange = e=>{ showRegion=e.target.checked; draw(); };
+document.getElementById('chkBoundary').onchange = e=>{ showBoundary=e.target.checked; draw(); };
+
+// 键盘：Delete/Backspace 批量删除框选顶点（delpt 模式下）
+window.addEventListener('keydown', e=>{
+  if((e.key==='Delete' || e.key==='Backspace') && selected.size){
+    e.preventDefault();
+    batchDelete();
+  }
+  if(e.key==='Escape'){ selected.clear(); box=null; draw(); }
+});
+document.getElementById('btnClearSel').onclick = ()=>{ selected.clear(); draw(); toast('已清除选择'); };
+document.getElementById('btnDelSel').onclick = ()=>{ batchDelete(); };
+
+function batchDelete(){
+  if(!selected.size){ toast('先框选顶点'); return; }
+  const S=slice(); if(!S) return;
+  const toDel = collectGroup();
+  // 按环收集要删的顶点下标，从大到小删避免下标错位
+  const byRing = new Map();
+  for(const item of toDel){
+    const k = item.ref.type + '|' + item.ref.idx + '|' + (item.ref.ringIdx??-1);
+    if(!byRing.has(k)) byRing.set(k, []);
+    byRing.get(k).push(item.vi);
+  }
+  let n=0;
+  for(const [k, vis] of byRing){
+    const [typ, idx, ri] = k.split('|');
+    const ring = typ==='land' ? S.land[+idx] : S.regions[+idx].rings[+ri];
+    // 去重、从大到小删
+    const uniq = [...new Set(vis)].sort((a,b)=>b-a);
+    for(const vi of uniq){
+      if(ring.length/2 <= 3) continue; // 环至少保留3顶点
+      ring.splice(2*vi, 2); n++;
+    }
+  }
+  selected.clear();
+  // 重算受影响区面积
+  S.regions.forEach(r=>{ r.area=+regionArea(r).toFixed(3); });
+  refresh();
+  toast('已删除 ' + n + ' 个顶点');
+}
+
+// 归属设定
+document.getElementById('btnAssign').onclick=()=>{
+  const target=document.getElementById('selAssign').value; const S=slice();
+  if(!target){ toast('先在上方选目标区'); return; }
+  if(!selRing){ toast('先选中一个环（点击地图上的区/海岸线）'); return; }
+  if(selRing.type==='land'){ toast('海岸线环不能直接划归区；请编辑「区边线」而不是海岸线'); return; }
+  const src=S.regions[selRing.idx];
+  const dst=S.regions.find(r=>r.id===target);
+  if(!src || !dst){ toast('区不存在'); return; }
+  if(src.id===target){ toast('该环已经属于这个区'); return; }
+  const ring = src.rings.splice(selRing.ringIdx, 1)[0];
+  dst.rings.push(ring);
+  src.area=+regionArea(src).toFixed(3); dst.area=+regionArea(dst).toFixed(3);
+  selRegion=target; selRing=null; refresh();
+  toast('已把该环从 '+src.id+' 划归 '+target);
+};
+
+// 邻接添加
+document.getElementById('btnNbAdd').onclick=()=>{
+  const S=slice();
+  if(!selRegion){ toast('先选中一个区'); return; }
+  const t=document.getElementById('nbTarget').value.trim();
+  const g=+document.getElementById('nbGap').value||0;
+  if(!t){ toast('填目标区号'); return; }
+  if(!S.nb) S.nb={};
+  if(!S.nb[selRegion]) S.nb[selRegion]=[];
+  const arr=S.nb[selRegion];
+  const ex=arr.find(x=>x[0]===t); if(ex) ex[1]=g; else arr.push([t,g]);
+  renderNb(); toast('邻接 '+selRegion+' ↔ '+t+' 已更新');
+};
+
+window.addEventListener('resize', ()=>{ dpr=Math.min(window.devicePixelRatio||1,2); draw(); renderTimeline(); });
+dpr=Math.min(window.devicePixelRatio||1,2);
+requestAnimationFrame(()=>draw());
+requestAnimationFrame(()=>requestAnimationFrame(()=>draw()));
+
+// 默认自动加载：打开编辑器即进入当前地图（全部切片）
+requestAnimationFrame(()=>{
+  if(!DATA) document.getElementById('btnAuto').click();
+});
+</script>
+</body>
+</html>

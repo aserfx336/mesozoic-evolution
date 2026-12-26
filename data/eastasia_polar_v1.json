@@ -1,0 +1,145 @@
+{
+  "_doc": "东亚三大块（华北 / 华南 / 塔里木）的中生代古纬度约束，从文献直接取数或由已发表极位反算。用途：核对 world_model 里这些块的手调轨迹，以及给刚体重建定参考。每条都带原文数字与出处，可被反驳。",
+  "_grade": {
+    "A": "论文正文直接给出的古纬度数值",
+    "B": "由论文给出的古地磁极位置与采样点坐标反算（paleolat = 90° − 采样点到极的角距）",
+    "C": "由相邻两条 A 级约束按论文给出的漂移速率内插"
+  },
+  "items": [
+    {
+      "id": "ea_ncb_168",
+      "terrane": "nchi",
+      "ma": 168,
+      "lat": 37.5,
+      "sigma": 2.5,
+      "grade": "A",
+      "quote": "在 monster shift 之前，华北克拉通一直处于北纬 35° 到 40° 之间（168–159 Ma），促进了燕辽生物群",
+      "source": "Hou et al. 2024, Nature Communications, doi:10.1038/s41467-024-46466-7；中科院地质地球所新闻稿 2024-06"
+    },
+    {
+      "id": "ea_ncb_159",
+      "terrane": "nchi",
+      "ma": 159,
+      "lat": 37.5,
+      "sigma": 2.5,
+      "grade": "A",
+      "quote": "同上，35–40°N 的区间覆盖 168–159 Ma",
+      "source": "Hou et al. 2024"
+    },
+    {
+      "id": "ea_ncb_155",
+      "terrane": "nchi",
+      "ma": 155,
+      "lat": 37.5,
+      "sigma": 2.5,
+      "grade": "A",
+      "quote": "南移的起点（155 Ma），随后以约 1.5°/Myr 向南",
+      "source": "Hou et al. 2024"
+    },
+    {
+      "id": "ea_ncb_147",
+      "terrane": "nchi",
+      "ma": 147,
+      "lat": 25.5,
+      "sigma": 3.0,
+      "grade": "A",
+      "quote": "155–147 Ma 向南约 12°（约 1.5°/Myr）→ 37.5 − 12 = 25.5",
+      "source": "Hou et al. 2024"
+    },
+    {
+      "id": "ea_ncb_141",
+      "terrane": "nchi",
+      "ma": 141,
+      "lat": 35.5,
+      "sigma": 3.0,
+      "grade": "A",
+      "quote": "147–141 Ma 向北约 10°（约 1.6°/Myr）→ 25.5 + 10 = 35.5；文中另称 135 Ma 回到北纬 40° 左右",
+      "source": "Hou et al. 2024"
+    },
+    {
+      "id": "ea_ncb_135",
+      "terrane": "nchi",
+      "ma": 135,
+      "lat": 40.0,
+      "sigma": 3.0,
+      "grade": "A",
+      "quote": "早白垩世返程式真极移导致华北克拉通返回到北纬 40° 左右（~135 Ma）",
+      "source": "Hou et al. 2024"
+    },
+    {
+      "id": "ea_scb_228",
+      "terrane": "schi",
+      "ma": 228,
+      "lat": 20.0,
+      "sigma": 5.0,
+      "grade": "A",
+      "quote": "晚三叠世华南处于热带—亚热带，约 15–25°N（Huang et al., 2018; Zhao et al., 2020）",
+      "source": "Huang et al. 2018, Earth-Science Reviews 186:8–36, doi:10.1016/j.earscirev.2018.02.004"
+    },
+    {
+      "id": "ea_scb_210",
+      "terrane": "schi",
+      "ma": 210,
+      "lat": 18.0,
+      "sigma": 5.0,
+      "grade": "C",
+      "quote": "秭归盆地自约 15°N 北移至 20°N（晚三叠世）；取 210 Ma 为 15–20 的中值偏南",
+      "source": "Huang et al. 2018（引 Zigui / Nanzhao 盆地重建）"
+    },
+    {
+      "id": "ea_scb_201",
+      "terrane": "schi",
+      "ma": 201,
+      "lat": 20.0,
+      "sigma": 5.0,
+      "grade": "C",
+      "quote": "南诏盆地在晚三叠世位于约 20°N",
+      "source": "Huang et al. 2018"
+    },
+    {
+      "id": "ea_tarim_245",
+      "terrane": "tarim",
+      "ma": 245,
+      "lat": 32.6,
+      "sigma": 6.0,
+      "grade": "B",
+      "quote": "早三叠世极 (69°N, 183°E)，A95=11°；对采样点 (40°N, 80°E) 反算得古纬度 32.6°N",
+      "source": "Li 1990, Acta Geologica Sinica（塔里木 APWP），经 zhihu/geojournals 摘要核对"
+    },
+    {
+      "id": "ea_tarim_150",
+      "terrane": "tarim",
+      "ma": 150,
+      "lat": 21.0,
+      "sigma": 6.0,
+      "grade": "B",
+      "quote": "侏罗/白垩极 (65°N, 214°E)，A95=6°；反算得古纬度 21°N。原文亦称侏罗→白垩南移约 10°",
+      "source": "Li 1990, Acta Geologica Sinica；另见《塔里木盆地中生代古地磁研究》"
+    }
+  ],
+  "_topology": [
+    {
+      "id": "ea_united_220",
+      "claim": "东亚各块约 220 Ma 拼成一体，成为潘吉亚的组成部分",
+      "source": "Huang et al. 2018（结论段）",
+      "use": "228 Ma 之后，东亚各块之间不应用洋盆；相对运动只允许收敛，不允许重新拉开"
+    },
+    {
+      "id": "ea_suture_late_triassic",
+      "claim": "秦岭存在商丹、勉略两条缝合带，最终沿勉略缝合带在晚三叠世拼合",
+      "source": "Meng & Zhang 1999, Geology 27:123–126, doi:10.1130/0091-7613(1999)0272.3.CO;2",
+      "use": "195 Ma 之后华北与华南相对位移应为 0（v2.141 已据此判定六套模型）"
+    },
+    {
+      "id": "ea_ncb_ccw",
+      "claim": "华北自晚三叠世至早白垩世发生显著逆时针旋转；晚三叠世之后又向西移动",
+      "source": "Huang et al. 2018；Qaidam 古地磁一文（GJI 236:1621）转述",
+      "use": "我们目前只建模纬度、不建模方位角。这条约束暂未实现，记为缺口——它影响的是块内岸线的朝向，不是块的位置"
+    }
+  ],
+  "_caveats": [
+    "Hou et al. 2024 的 12° 往返是**真极移（TPW）**，是整个固体地球相对自转轴的转动，不是华北一块的局部运动。要正确实现，必须同时转动所有陆块；只转华北会造出 12° 的假相对运动。因此这次**不改**，只记录。",
+    "塔里木两条是 B 级：由 1990 年的极位反算，与现代 APWP 可能差几度；且反算依赖采样点坐标，我取的是塔里木盆地中心 (40°N, 80°E)。",
+    "华南 210/201 两条是 C 级内插，σ 给到 5° 是因为原文只给区间不给点值。"
+  ]
+}

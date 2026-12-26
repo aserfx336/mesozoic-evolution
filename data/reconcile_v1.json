@@ -1,0 +1,414 @@
+{
+ "_doc": "对账总表：每条不符都有原因与处置。原因分类见 tools/reconcile.py。",
+ "rows": [
+  {
+   "judge": "区域气候",
+   "id": "clm_ordos_arid",
+   "zh": "鄂尔多斯（中侏罗，干旱）",
+   "ma": 168,
+   "want": [
+    150,
+    450
+   ],
+   "got": 1047,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "climate",
+   "note": "中纬内陆偏湿 1.8×（789 vs ≤450）：contFloor/干旱带已调到边界，再压低会把地中海与美国南部一起变沙漠"
+  },
+  {
+   "judge": "产地",
+   "id": "bt_ohio_ammonite",
+   "zh": "西 interior 菊石（美国西部内陆，晚白垩）",
+   "ma": 93,
+   "want": "marine",
+   "got": "land",
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "limit",
+   "note": "西内陆菊石 93 Ma 判成陆：西部内陆海道在 1° 栅格与 PALEOMAP 的 DEM 里那一段没有连成水道，岸线又把那一片涂成陆。要修得靠 0.5° 栅格或一条手绘水道"
+  },
+  {
+   "judge": "块归属",
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "ma": 193,
+   "want": "kaz",
+   "got": "tar_s",
+   "d": 723,
+   "tol": null,
+   "unit": "km",
+   "cause": "limit",
+   "note": "费尔干纳两问都差一点：193 Ma 的块归属——到自己的块 kaz 723 km、到塔里木南 254 km（差 469 > 400），因为它夹在天山与塔里木之间，一个块的代表点装不下 1 500 km 的山系；201 Ma 的生境——**格是对的**（911 mm / 暖温带混交林），但同地体（sibe）只有 2 格，其中 1 格合格，面积份额 32%差 1 个百分点到 33%（=一格）。两格的区分辨不出四分之一。"
+  },
+  {
+   "judge": "岩相",
+   "id": "lf_provence_bauxite",
+   "zh": "普罗旺斯铝土矿（法国，晚白垩）",
+   "ma": 100,
+   "want": [
+    800,
+    4000
+   ],
+   "got": 656,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "limit",
+   "note": "普罗旺斯与索伦霍芬相距 5°，一个要 >1200、一个要 <900：这是「特提斯南岸湿、北岸干」的东西岸差，一维环流做不出来"
+  },
+  {
+   "judge": "海道",
+   "id": "sw_sundance",
+   "zh": "桑丹斯海（Sundance Sea）",
+   "ma": 168,
+   "want": null,
+   "got": null,
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "limit",
+   "note": "桑丹斯海在 M16 里被北美西岸的岸线盖住（1° 栅格）"
+  },
+  {
+   "judge": "造山带",
+   "id": "org_antarctic_peninsula",
+   "zh": "南极半岛岩浆弧",
+   "ma": 168,
+   "want": "land",
+   "got": "sea",
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "limit",
+   "note": "南极半岛 120 Ma 那几帧没有岸线覆盖（PALEOMAP 把南极拆成东南极/极冠/西南极三块，缝正好在半岛）"
+  },
+  {
+   "judge": "区域气候",
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "ma": 120,
+   "want": [
+    100,
+    400
+   ],
+   "got": 1842,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "六套模型都把这个点放在 12°N（我们 12.5），而文献要求「副热带沙漠」。12°N 在我们的环流里是季风区，要它干就得把赤道湿带整条压掉——Rees 2000 不允许"
+  },
+  {
+   "judge": "区域气候",
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "ma": 100,
+   "want": [
+    100,
+    400
+   ],
+   "got": 1996,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "六套模型都把这个点放在 12°N（我们 12.5），而文献要求「副热带沙漠」。12°N 在我们的环流里是季风区，要它干就得把赤道湿带整条压掉——Rees 2000 不允许"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_india",
+   "zh": "印度块",
+   "ma": 228,
+   "want": -35.0,
+   "got": -42.6,
+   "d": -7.6,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "M16 在侏罗纪与实测吻合（1.5–1.7°），但在 228/120/85 三个锚点上偏 7–8°。同一套旋转两头不能同时满足，取侏罗纪（有实测的那一段）"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_india",
+   "zh": "印度块",
+   "ma": 120,
+   "want": -50.0,
+   "got": -41.4,
+   "d": 8.6,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "M16 在侏罗纪与实测吻合（1.5–1.7°），但在 228/120/85 三个锚点上偏 7–8°。同一套旋转两头不能同时满足，取侏罗纪（有实测的那一段）"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_india",
+   "zh": "印度块",
+   "ma": 85,
+   "want": -39.7,
+   "got": -32.7,
+   "d": 7.0,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "M16 在侏罗纪与实测吻合（1.5–1.7°），但在 228/120/85 三个锚点上偏 7–8°。同一套旋转两头不能同时满足，取侏罗纪（有实测的那一段）"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_northchina",
+   "zh": "华北块（中朝克拉通）",
+   "ma": 168,
+   "want": 37.5,
+   "got": 46.6,
+   "d": 9.1,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "M16 不认华北古地磁：168 Ma 给 47.6°，文献（Hou 2024）37.5°，差 10–15°。换模型时把 RIGID 刚体表撤了，这 5 行就从\"过\"变成\"冲突\"——这是换模型的代价，不是新错误（PALEOMAP 同样差 10°，只是当年用 ΔR 硬掰过）"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_northchina",
+   "zh": "华北块（中朝克拉通）",
+   "ma": 152,
+   "want": 33.0,
+   "got": 47.9,
+   "d": 14.9,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "M16 不认华北古地磁：168 Ma 给 47.6°，文献（Hou 2024）37.5°，差 10–15°。换模型时把 RIGID 刚体表撤了，这 5 行就从\"过\"变成\"冲突\"——这是换模型的代价，不是新错误（PALEOMAP 同样差 10°，只是当年用 ΔR 硬掰过）"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_northchina",
+   "zh": "华北块（中朝克拉通）",
+   "ma": 135,
+   "want": 40.0,
+   "got": 47.1,
+   "d": 7.1,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "M16 不认华北古地磁：168 Ma 给 47.6°，文献（Hou 2024）37.5°，差 10–15°。换模型时把 RIGID 刚体表撤了，这 5 行就从\"过\"变成\"冲突\"——这是换模型的代价，不是新错误（PALEOMAP 同样差 10°，只是当年用 ΔR 硬掰过）"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_southchina",
+   "zh": "华南块（扬子 + 华夏）",
+   "ma": 228,
+   "want": 20.0,
+   "got": 42.2,
+   "d": 22.2,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "同上，差 23°（M16 给 47.1°，文献 24.0°）。两块差 12°、一次刚体旋转摊不平，所以按 B 方案撤掉 ΔR"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_southchina",
+   "zh": "华南块（扬子 + 华夏）",
+   "ma": 201,
+   "want": 20.0,
+   "got": 37.7,
+   "d": 17.7,
+   "tol": 5.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "同上，差 23°（M16 给 47.1°，文献 24.0°）。两块差 12°、一次刚体旋转摊不平，所以按 B 方案撤掉 ΔR"
+  },
+  {
+   "judge": "古纬度",
+   "id": "blk_tarim",
+   "zh": "塔里木块",
+   "ma": 152,
+   "want": 21.2,
+   "got": 45.5,
+   "d": 24.3,
+   "tol": 8.0,
+   "unit": "°",
+   "cause": "conflict",
+   "note": "文献 21–30°N，六套模型 40–63°N，差 10–20°。塔里木再往南会离开阿尔金—昆仑缝合带（那两条判据现在是过的），故跟随模型"
+  },
+  {
+   "judge": "岩相",
+   "id": "lf_louann",
+   "zh": "Louann 盐（墨西哥湾，中侏罗）",
+   "ma": 168,
+   "want": [
+    0,
+    400
+   ],
+   "got": 1596,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "同纽瓦克：盐盆在 12–15°N，模型给热带季雨林"
+  },
+  {
+   "judge": "岩相",
+   "id": "lf_newark",
+   "zh": "纽瓦克超群红层（美国东北，晚三叠）",
+   "ma": 228,
+   "want": [
+    200,
+    900
+   ],
+   "got": 1183,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "纽瓦克红层在 10–17°N，六模型一致；一维环流在 15°N 给不出「红层级别的干」，除非压掉赤道湿带"
+  },
+  {
+   "judge": "岩相",
+   "id": "lf_sahara_intercalaire",
+   "zh": "撒哈拉陆相夹层（Continental Intercalaire）",
+   "ma": 135,
+   "want": [
+    0,
+    400
+   ],
+   "got": 1703,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "撒哈拉陆相夹层，同 clm_sahara_cret"
+  },
+  {
+   "judge": "岩相",
+   "id": "lf_sahara_intercalaire",
+   "zh": "撒哈拉陆相夹层（Continental Intercalaire）",
+   "ma": 120,
+   "want": [
+    0,
+    400
+   ],
+   "got": 1842,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "撒哈拉陆相夹层，同 clm_sahara_cret"
+  },
+  {
+   "judge": "岩相",
+   "id": "lf_sahara_intercalaire",
+   "zh": "撒哈拉陆相夹层（Continental Intercalaire）",
+   "ma": 100,
+   "want": [
+    0,
+    400
+   ],
+   "got": 1996,
+   "d": null,
+   "tol": null,
+   "unit": "mm",
+   "cause": "conflict",
+   "note": "撒哈拉陆相夹层，同 clm_sahara_cret"
+  },
+  {
+   "judge": "生物地理",
+   "id": "bg2_lhasa_qiangtang",
+   "zh": "拉萨—羌塘（班公—怒江闭合后）",
+   "ma": 120,
+   "want": "near",
+   "got": null,
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "同上：M16 的拉萨—羌塘在 120/100 Ma 相距 2 000–2 600 km，班公—怒江闭合后不该如此"
+  },
+  {
+   "judge": "生物地理",
+   "id": "bg2_lhasa_qiangtang",
+   "zh": "拉萨—羌塘（班公—怒江闭合后）",
+   "ma": 100,
+   "want": "near",
+   "got": null,
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "同上：M16 的拉萨—羌塘在 120/100 Ma 相距 2 000–2 600 km，班公—怒江闭合后不该如此"
+  },
+  {
+   "judge": "生物地理",
+   "id": "bg2_sibumasu_indochina",
+   "zh": "Sibumasu—印支（中三叠世后合并）",
+   "ma": 228,
+   "want": "near",
+   "got": null,
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "M16 把 Sibumasu 与印支分在相距 2 200–3 300 km 的两个板上，而中三叠世之后它们是一块的。M16 的东南亚拼贴比 PALEOMAP 松散"
+  },
+  {
+   "judge": "生物地理",
+   "id": "bg2_sibumasu_indochina",
+   "zh": "Sibumasu—印支（中三叠世后合并）",
+   "ma": 215,
+   "want": "near",
+   "got": null,
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "M16 把 Sibumasu 与印支分在相距 2 200–3 300 km 的两个板上，而中三叠世之后它们是一块的。M16 的东南亚拼贴比 PALEOMAP 松散"
+  },
+  {
+   "judge": "生物地理",
+   "id": "bg2_sibumasu_indochina",
+   "zh": "Sibumasu—印支（中三叠世后合并）",
+   "ma": 201,
+   "want": "near",
+   "got": null,
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "M16 把 Sibumasu 与印支分在相距 2 200–3 300 km 的两个板上，而中三叠世之后它们是一块的。M16 的东南亚拼贴比 PALEOMAP 松散"
+  },
+  {
+   "judge": "造山带",
+   "id": "org_kopet_dagh",
+   "zh": "科佩特—达格（伊朗北缘）",
+   "ma": 168,
+   "want": "sea",
+   "got": "land",
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "科佩特—达格要求 152 Ma 是浅海：DEM 给 +80 m 陆地、岸线也没盖住，两个产品都说陆"
+  },
+  {
+   "judge": "造山带",
+   "id": "org_kopet_dagh",
+   "zh": "科佩特—达格（伊朗北缘）",
+   "ma": 66,
+   "want": "sea",
+   "got": "land",
+   "d": null,
+   "tol": null,
+   "unit": "",
+   "cause": "conflict",
+   "note": "科佩特—达格要求 152 Ma 是浅海：DEM 给 +80 m 陆地、岸线也没盖住，两个产品都说陆"
+  }
+ ],
+ "count": {
+  "climate": 1,
+  "limit": 5,
+  "conflict": 23
+ }
+}

@@ -1,0 +1,3314 @@
+{
+ "_doc": "生态区试验：按 距离+biome+气候相近 聚连通分量，并按块集合重叠率匹配相邻片。",
+ "params": {
+  "maxkm": 2400.0,
+  "maxdp": 9999.0,
+  "maxdt": 99.0
+ },
+ "frames": [
+  {
+   "ma": 228,
+   "regions": [
+    {
+     "cells": 108,
+     "lat": 13.9,
+     "lon": 67.7,
+     "biome": "热带季雨林",
+     "P": 977,
+     "T": 17.6,
+     "blocks": [
+      "anna",
+      "beic",
+      "cent",
+      "congo",
+      "csib",
+      "dec",
+      "eant",
+      "eaus",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "jiao",
+      "jung",
+      "karoo",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "mong",
+      "ordos",
+      "para",
+      "pata",
+      "pen",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tas",
+      "tet",
+      "trams",
+      "tuh",
+      "vero",
+      "waus",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": 9.6,
+     "lon": -38.1,
+     "biome": "热带季雨林",
+     "P": 1117,
+     "T": 27.2,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": 0.1,
+     "lon": 102.7,
+     "biome": "热带季雨林",
+     "P": 1566,
+     "T": 27.9,
+     "blocks": [
+      "ebur",
+      "wbur"
+     ],
+     "terranes": [
+      "sibu"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 22.0,
+     "lon": -44.0,
+     "biome": "半干旱疏林",
+     "P": 599,
+     "T": 25.0,
+     "blocks": [
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": -3.7,
+     "lon": -2.6,
+     "biome": "半干旱疏林",
+     "P": 617,
+     "T": 26.3,
+     "blocks": [
+      "guin",
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": -16.1,
+     "lon": 6.2,
+     "biome": "干旱荒漠",
+     "P": 182,
+     "T": 25.8,
+     "blocks": [
+      "congo",
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 11.7,
+     "lon": 61.8,
+     "biome": "热带季雨林",
+     "P": 1206,
+     "T": 27.2,
+     "blocks": [
+      "afgh",
+      "iran"
+     ],
+     "terranes": [
+      "cimm"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": -17.4,
+     "lon": -33.0,
+     "biome": "干旱荒漠",
+     "P": 271,
+     "T": 26.1,
+     "blocks": [
+      "amaz",
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 23.8,
+     "lon": 61.8,
+     "biome": "半干旱疏林",
+     "P": 613,
+     "T": 25.2,
+     "blocks": [
+      "afgh",
+      "iran"
+     ],
+     "terranes": [
+      "cimm"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -38.5,
+     "lon": 36.3,
+     "biome": "半干旱疏林",
+     "P": 699,
+     "T": 21.2,
+     "blocks": [
+      "dec"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 27.5,
+     "lon": -43.8,
+     "biome": "干旱荒漠",
+     "P": 330,
+     "T": 24.4,
+     "blocks": [
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 50.2,
+     "lon": 66.5,
+     "biome": "地中海灌丛",
+     "P": 404,
+     "T": 17.3,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 36.7,
+     "lon": 66.5,
+     "biome": "干旱荒漠",
+     "P": 155,
+     "T": 21.8,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 26.1,
+     "lon": 107.2,
+     "biome": "半干旱疏林",
+     "P": 659,
+     "T": 24.7,
+     "blocks": [
+      "khor"
+     ],
+     "terranes": [
+      "indo"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -37.4,
+     "lon": -38.2,
+     "biome": "地中海灌丛",
+     "P": 489,
+     "T": 21.6,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -40.1,
+     "lon": 80.3,
+     "biome": "地中海灌丛",
+     "P": 563,
+     "T": 20.7,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 215,
+   "regions": [
+    {
+     "cells": 106,
+     "lat": 14.4,
+     "lon": 76.1,
+     "biome": "热带季雨林",
+     "P": 1010,
+     "T": 19.5,
+     "blocks": [
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "dec",
+      "eant",
+      "eaus",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "jiao",
+      "jung",
+      "karoo",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "mong",
+      "ordos",
+      "pata",
+      "pen",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tas",
+      "tet",
+      "trams",
+      "tuh",
+      "vero",
+      "waus",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 9,
+     "lat": 25.6,
+     "lon": -41.9,
+     "biome": "地中海灌丛",
+     "P": 600,
+     "T": 25.4,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": -36.9,
+     "lon": -26.6,
+     "biome": "半干旱疏林",
+     "P": 531,
+     "T": 22.5,
+     "blocks": [
+      "congo",
+      "karoo",
+      "para",
+      "pata"
+     ],
+     "terranes": [
+      "gond_c",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": -11.4,
+     "lon": 7.5,
+     "biome": "干旱荒漠",
+     "P": 186,
+     "T": 27.4,
+     "blocks": [
+      "congo",
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 36.1,
+     "lon": 120.3,
+     "biome": "地中海灌丛",
+     "P": 683,
+     "T": 22.8,
+     "blocks": [
+      "khor",
+      "mong",
+      "ordos"
+     ],
+     "terranes": [
+      "amur",
+      "indo",
+      "nchi"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 15.1,
+     "lon": 68.0,
+     "biome": "热带季雨林",
+     "P": 1065,
+     "T": 27.8,
+     "blocks": [
+      "afgh",
+      "iran"
+     ],
+     "terranes": [
+      "cimm"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 6.5,
+     "lon": 0.5,
+     "biome": "半干旱疏林",
+     "P": 570,
+     "T": 27.4,
+     "blocks": [
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -9.9,
+     "lon": -29.1,
+     "biome": "干旱荒漠",
+     "P": 294,
+     "T": 28.0,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 5.5,
+     "lon": -27.6,
+     "biome": "热带季雨林",
+     "P": 1204,
+     "T": 28.7,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 46.9,
+     "lon": 81.1,
+     "biome": "地中海灌丛",
+     "P": 634,
+     "T": 19.4,
+     "blocks": [
+      "kaz",
+      "tar_s"
+     ],
+     "terranes": [
+      "sibe",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 27.2,
+     "lon": 68.0,
+     "biome": "半干旱疏林",
+     "P": 534,
+     "T": 25.5,
+     "blocks": [
+      "afgh",
+      "iran"
+     ],
+     "terranes": [
+      "cimm"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -35.4,
+     "lon": 34.5,
+     "biome": "半干旱疏林",
+     "P": 598,
+     "T": 23.1,
+     "blocks": [
+      "dec"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 13.5,
+     "lon": -49.6,
+     "biome": "热带季雨林",
+     "P": 1388,
+     "T": 28.1,
+     "blocks": [
+      "cord"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 36.3,
+     "lon": 75.1,
+     "biome": "干旱荒漠",
+     "P": 203,
+     "T": 22.9,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 88.0,
+     "lon": 55.0,
+     "biome": "凉温带针叶林",
+     "P": 349,
+     "T": 7.1,
+     "blocks": [
+      "csib"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -40.5,
+     "lon": 75.2,
+     "biome": "地中海灌丛",
+     "P": 571,
+     "T": 21.6,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 201,
+   "regions": [
+    {
+     "cells": 82,
+     "lat": 38.3,
+     "lon": 98.7,
+     "biome": "热带季雨林",
+     "P": 1054,
+     "T": 22.0,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "kaz",
+      "khor",
+      "magh",
+      "mong",
+      "ordos",
+      "sahw",
+      "serg",
+      "sich",
+      "tar_n",
+      "tar_s",
+      "tet",
+      "tuh",
+      "vero",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 26,
+     "lat": -50.6,
+     "lon": 26.9,
+     "biome": "常绿阔叶林",
+     "P": 951,
+     "T": 15.5,
+     "blocks": [
+      "dec",
+      "eant",
+      "eaus",
+      "karoo",
+      "mada",
+      "pata",
+      "pen",
+      "tanz",
+      "tas",
+      "trams",
+      "waus"
+     ],
+     "terranes": [
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w",
+      "indi"
+     ]
+    },
+    {
+     "cells": 7,
+     "lat": 27.4,
+     "lon": -39.4,
+     "biome": "半干旱疏林",
+     "P": 576,
+     "T": 26.1,
+     "blocks": [
+      "amaz",
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "gond_w",
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 7,
+     "lat": -5.8,
+     "lon": 7.0,
+     "biome": "干旱荒漠",
+     "P": 235,
+     "T": 27.5,
+     "blocks": [
+      "congo",
+      "sahe",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": -32.4,
+     "lon": -26.2,
+     "biome": "半干旱疏林",
+     "P": 565,
+     "T": 23.0,
+     "blocks": [
+      "karoo",
+      "para",
+      "pata"
+     ],
+     "terranes": [
+      "gond_c",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 42.0,
+     "lon": 114.9,
+     "biome": "地中海灌丛",
+     "P": 611,
+     "T": 21.9,
+     "blocks": [
+      "gobi",
+      "khor",
+      "mong",
+      "tuh"
+     ],
+     "terranes": [
+      "amur",
+      "indo",
+      "jung"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": 26.5,
+     "lon": 75.0,
+     "biome": "半干旱疏林",
+     "P": 573,
+     "T": 26.6,
+     "blocks": [
+      "afgh",
+      "iran"
+     ],
+     "terranes": [
+      "cimm"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -15.0,
+     "lon": -28.9,
+     "biome": "干旱荒漠",
+     "P": 346,
+     "T": 28.0,
+     "blocks": [
+      "amaz",
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": 20.6,
+     "lon": 3.3,
+     "biome": "半干旱疏林",
+     "P": 660,
+     "T": 27.3,
+     "blocks": [
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 46.7,
+     "lon": -44.9,
+     "biome": "常绿阔叶林",
+     "P": 975,
+     "T": 20.5,
+     "blocks": [
+      "cord",
+      "wint_n"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 13.1,
+     "lon": -26.4,
+     "biome": "热带季雨林",
+     "P": 1188,
+     "T": 29.0,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 26.7,
+     "lon": -42.3,
+     "biome": "干旱荒漠",
+     "P": 346,
+     "T": 26.6,
+     "blocks": [
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 13.7,
+     "lon": -42.3,
+     "biome": "热带旱季林",
+     "P": 855,
+     "T": 29.1,
+     "blocks": [
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 25.1,
+     "lon": 28.8,
+     "biome": "半干旱疏林",
+     "P": 720,
+     "T": 27.0,
+     "blocks": [
+      "cent"
+     ],
+     "terranes": [
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 34.7,
+     "lon": 83.0,
+     "biome": "干旱荒漠",
+     "P": 249,
+     "T": 24.4,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 88.0,
+     "lon": 76.9,
+     "biome": "凉温带针叶林",
+     "P": 365,
+     "T": 8.1,
+     "blocks": [
+      "csib"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -24.1,
+     "lon": 11.9,
+     "biome": "热带旱季林",
+     "P": 743,
+     "T": 26.3,
+     "blocks": [
+      "tanz"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -27.3,
+     "lon": 32.9,
+     "biome": "半干旱疏林",
+     "P": 450,
+     "T": 25.3,
+     "blocks": [
+      "dec"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -41.0,
+     "lon": 70.7,
+     "biome": "地中海灌丛",
+     "P": 621,
+     "T": 20.0,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -79.8,
+     "lon": 87.8,
+     "biome": "极地针叶林",
+     "P": 817,
+     "T": 3.2,
+     "blocks": [
+      "tas"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 183,
+   "regions": [
+    {
+     "cells": 101,
+     "lat": 18.9,
+     "lon": 84.0,
+     "biome": "热带季雨林",
+     "P": 1060,
+     "T": 21.8,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "dec",
+      "eant",
+      "eaus",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "karoo",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "mong",
+      "ordos",
+      "pata",
+      "pen",
+      "sahw",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tas",
+      "tet",
+      "trams",
+      "tuh",
+      "vero",
+      "waus",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "anta",
+      "aus",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 14,
+     "lat": 4.5,
+     "lon": -33.0,
+     "biome": "半干旱疏林",
+     "P": 537,
+     "T": 26.5,
+     "blocks": [
+      "amaz",
+      "appl",
+      "cord",
+      "karoo",
+      "para",
+      "pata",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "gond_c",
+      "gond_w",
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 13,
+     "lat": 36.2,
+     "lon": 101.0,
+     "biome": "地中海灌丛",
+     "P": 663,
+     "T": 25.0,
+     "blocks": [
+      "afgh",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "tar_s",
+      "tuh"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 7,
+     "lat": -4.2,
+     "lon": 7.5,
+     "biome": "干旱荒漠",
+     "P": 247,
+     "T": 28.6,
+     "blocks": [
+      "congo",
+      "sahe",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 42.6,
+     "lon": -42.2,
+     "biome": "常绿阔叶林",
+     "P": 906,
+     "T": 23.1,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 28.1,
+     "lon": 13.5,
+     "biome": "半干旱疏林",
+     "P": 632,
+     "T": 27.3,
+     "blocks": [
+      "cent",
+      "iber",
+      "magh"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -78.3,
+     "lon": 90.6,
+     "biome": "极地针叶林",
+     "P": 840,
+     "T": 3.8,
+     "blocks": [
+      "eaus",
+      "tas"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -27.6,
+     "lon": 28.0,
+     "biome": "半干旱疏林",
+     "P": 572,
+     "T": 26.0,
+     "blocks": [
+      "dec",
+      "mada"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 11.3,
+     "lon": -26.7,
+     "biome": "热带季雨林",
+     "P": 1542,
+     "T": 30.4,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 32.5,
+     "lon": 86.3,
+     "biome": "干旱荒漠",
+     "P": 265,
+     "T": 26.3,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -10.6,
+     "lon": -31.2,
+     "biome": "热带季雨林",
+     "P": 953,
+     "T": 30.2,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -23.6,
+     "lon": -31.2,
+     "biome": "干旱荒漠",
+     "P": 369,
+     "T": 27.3,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -42.0,
+     "lon": 69.6,
+     "biome": "地中海灌丛",
+     "P": 689,
+     "T": 20.2,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 168,
+   "regions": [
+    {
+     "cells": 79,
+     "lat": 40.8,
+     "lon": 102.7,
+     "biome": "常绿阔叶林",
+     "P": 1059,
+     "T": 20.2,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "kaz",
+      "khor",
+      "magh",
+      "mong",
+      "ordos",
+      "sahw",
+      "serg",
+      "sich",
+      "tar_n",
+      "tar_s",
+      "tet",
+      "tuh",
+      "vero",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 27,
+     "lat": -53.5,
+     "lon": 30.2,
+     "biome": "常绿阔叶林",
+     "P": 989,
+     "T": 17.2,
+     "blocks": [
+      "dec",
+      "eant",
+      "eaus",
+      "karoo",
+      "mada",
+      "pata",
+      "pen",
+      "tanz",
+      "tas",
+      "trams",
+      "waus"
+     ],
+     "terranes": [
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w",
+      "indi"
+     ]
+    },
+    {
+     "cells": 11,
+     "lat": 37.4,
+     "lon": 97.1,
+     "biome": "地中海灌丛",
+     "P": 651,
+     "T": 22.0,
+     "blocks": [
+      "afgh",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "tar_s",
+      "tuh"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 10,
+     "lat": 32.6,
+     "lon": -41.0,
+     "biome": "常绿阔叶林",
+     "P": 1021,
+     "T": 22.9,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 7,
+     "lat": -23.2,
+     "lon": -25.1,
+     "biome": "半干旱疏林",
+     "P": 530,
+     "T": 24.3,
+     "blocks": [
+      "amaz",
+      "karoo",
+      "para",
+      "pata"
+     ],
+     "terranes": [
+      "gond_c",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 32.5,
+     "lon": -47.3,
+     "biome": "地中海灌丛",
+     "P": 582,
+     "T": 23.4,
+     "blocks": [
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 25.5,
+     "lon": 10.4,
+     "biome": "半干旱疏林",
+     "P": 572,
+     "T": 25.1,
+     "blocks": [
+      "cent",
+      "iber",
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": -21.1,
+     "lon": 5.4,
+     "biome": "干旱荒漠",
+     "P": 220,
+     "T": 25.6,
+     "blocks": [
+      "congo",
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -27.5,
+     "lon": 22.6,
+     "biome": "半干旱疏林",
+     "P": 558,
+     "T": 24.7,
+     "blocks": [
+      "dec",
+      "tanz"
+     ],
+     "terranes": [
+      "gond_c",
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 31.0,
+     "lon": 84.5,
+     "biome": "干旱荒漠",
+     "P": 270,
+     "T": 23.9,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -13.2,
+     "lon": -31.5,
+     "biome": "热带季雨林",
+     "P": 902,
+     "T": 27.2,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -26.2,
+     "lon": -31.5,
+     "biome": "干旱荒漠",
+     "P": 335,
+     "T": 25.0,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 16.9,
+     "lon": 13.6,
+     "biome": "干旱荒漠",
+     "P": 279,
+     "T": 26.7,
+     "blocks": [
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -0.1,
+     "lon": 13.6,
+     "biome": "半干旱疏林",
+     "P": 431,
+     "T": 28.0,
+     "blocks": [
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -43.0,
+     "lon": 72.8,
+     "biome": "地中海灌丛",
+     "P": 753,
+     "T": 20.5,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 152,
+   "regions": [
+    {
+     "cells": 78,
+     "lat": 41.5,
+     "lon": 99.7,
+     "biome": "热带季雨林",
+     "P": 1083,
+     "T": 20.9,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "kaz",
+      "khor",
+      "magh",
+      "mong",
+      "ordos",
+      "sahw",
+      "serg",
+      "sich",
+      "tar_n",
+      "tar_s",
+      "tet",
+      "tuh",
+      "vero",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 26,
+     "lat": -55.8,
+     "lon": 32.7,
+     "biome": "常绿阔叶林",
+     "P": 1045,
+     "T": 17.4,
+     "blocks": [
+      "dec",
+      "eant",
+      "eaus",
+      "karoo",
+      "mada",
+      "pata",
+      "pen",
+      "tanz",
+      "tas",
+      "trams",
+      "waus"
+     ],
+     "terranes": [
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w",
+      "indi"
+     ]
+    },
+    {
+     "cells": 15,
+     "lat": 0.5,
+     "lon": -36.6,
+     "biome": "地中海灌丛",
+     "P": 626,
+     "T": 24.9,
+     "blocks": [
+      "amaz",
+      "appl",
+      "cord",
+      "karoo",
+      "para",
+      "pata",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "gond_c",
+      "gond_w",
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 12,
+     "lat": 35.8,
+     "lon": 95.4,
+     "biome": "地中海灌丛",
+     "P": 641,
+     "T": 23.4,
+     "blocks": [
+      "afgh",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "tar_s",
+      "tuh"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 24.6,
+     "lon": 8.7,
+     "biome": "半干旱疏林",
+     "P": 585,
+     "T": 26.3,
+     "blocks": [
+      "cent",
+      "iber",
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 46.4,
+     "lon": -46.5,
+     "biome": "常绿阔叶林",
+     "P": 981,
+     "T": 20.4,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": -22.6,
+     "lon": 5.8,
+     "biome": "干旱荒漠",
+     "P": 242,
+     "T": 26.3,
+     "blocks": [
+      "congo",
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -33.5,
+     "lon": 27.6,
+     "biome": "半干旱疏林",
+     "P": 695,
+     "T": 24.1,
+     "blocks": [
+      "dec",
+      "tanz"
+     ],
+     "terranes": [
+      "gond_c",
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 12.6,
+     "lon": -33.0,
+     "biome": "热带季雨林",
+     "P": 1597,
+     "T": 28.3,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 29.9,
+     "lon": 81.6,
+     "biome": "干旱荒漠",
+     "P": 229,
+     "T": 25.1,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -19.2,
+     "lon": -27.1,
+     "biome": "干旱荒漠",
+     "P": 358,
+     "T": 27.4,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 15.9,
+     "lon": 13.2,
+     "biome": "干旱荒漠",
+     "P": 346,
+     "T": 27.9,
+     "blocks": [
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -1.1,
+     "lon": 13.2,
+     "biome": "半干旱疏林",
+     "P": 515,
+     "T": 29.0,
+     "blocks": [
+      "sahe"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -43.0,
+     "lon": 77.9,
+     "biome": "地中海灌丛",
+     "P": 785,
+     "T": 21.5,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 135,
+   "regions": [
+    {
+     "cells": 110,
+     "lat": 14.3,
+     "lon": 79.7,
+     "biome": "常绿阔叶林",
+     "P": 1054,
+     "T": 17.7,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "dec",
+      "eant",
+      "eaus",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "karoo",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "mong",
+      "ordos",
+      "pata",
+      "pen",
+      "sahe",
+      "sahw",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tas",
+      "tet",
+      "trams",
+      "tuh",
+      "vero",
+      "waus",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "anta",
+      "aus",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 13,
+     "lat": 33.0,
+     "lon": 92.8,
+     "biome": "地中海灌丛",
+     "P": 590,
+     "T": 22.1,
+     "blocks": [
+      "afgh",
+      "anna",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "tar_s"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 8,
+     "lat": -24.3,
+     "lon": -17.6,
+     "biome": "半干旱疏林",
+     "P": 581,
+     "T": 23.5,
+     "blocks": [
+      "amaz",
+      "congo",
+      "karoo",
+      "para",
+      "tanz"
+     ],
+     "terranes": [
+      "gond_c",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": 46.6,
+     "lon": -53.8,
+     "biome": "暖温带混交林",
+     "P": 944,
+     "T": 17.8,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 28.6,
+     "lon": -52.6,
+     "biome": "半干旱疏林",
+     "P": 481,
+     "T": 23.4,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 25.6,
+     "lon": 7.0,
+     "biome": "半干旱疏林",
+     "P": 605,
+     "T": 24.2,
+     "blocks": [
+      "cent",
+      "iber",
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -16.1,
+     "lon": 4.7,
+     "biome": "干旱荒漠",
+     "P": 208,
+     "T": 25.9,
+     "blocks": [
+      "congo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 15.2,
+     "lon": -38.0,
+     "biome": "热带季雨林",
+     "P": 1289,
+     "T": 26.3,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 29.7,
+     "lon": 79.5,
+     "biome": "干旱荒漠",
+     "P": 174,
+     "T": 23.2,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -19.9,
+     "lon": -27.8,
+     "biome": "干旱荒漠",
+     "P": 317,
+     "T": 25.5,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -42.1,
+     "lon": 83.3,
+     "biome": "地中海灌丛",
+     "P": 738,
+     "T": 19.4,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 120,
+   "regions": [
+    {
+     "cells": 107,
+     "lat": 13.2,
+     "lon": 78.6,
+     "biome": "常绿阔叶林",
+     "P": 1090,
+     "T": 19.5,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "dec",
+      "eant",
+      "eaus",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "karoo",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "mong",
+      "ordos",
+      "para",
+      "pata",
+      "pen",
+      "sahe",
+      "sahw",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tas",
+      "tet",
+      "trams",
+      "tuh",
+      "vero",
+      "waus",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "anta",
+      "aus",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 15,
+     "lat": 33.6,
+     "lon": 92.1,
+     "biome": "地中海灌丛",
+     "P": 614,
+     "T": 23.5,
+     "blocks": [
+      "afgh",
+      "anna",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "tar_s",
+      "tuh",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 8,
+     "lat": 47.3,
+     "lon": -61.3,
+     "biome": "暖温带混交林",
+     "P": 1053,
+     "T": 19.2,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": 29.5,
+     "lon": -60.0,
+     "biome": "半干旱疏林",
+     "P": 563,
+     "T": 24.8,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": 26.3,
+     "lon": 4.6,
+     "biome": "半干旱疏林",
+     "P": 634,
+     "T": 25.6,
+     "blocks": [
+      "cent",
+      "iber",
+      "magh",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": -12.4,
+     "lon": -31.6,
+     "biome": "半干旱疏林",
+     "P": 658,
+     "T": 27.4,
+     "blocks": [
+      "amaz",
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -22.7,
+     "lon": 6.4,
+     "biome": "干旱荒漠",
+     "P": 242,
+     "T": 25.9,
+     "blocks": [
+      "congo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -37.3,
+     "lon": 39.0,
+     "biome": "半干旱疏林",
+     "P": 727,
+     "T": 22.6,
+     "blocks": [
+      "dec"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 17.6,
+     "lon": -44.3,
+     "biome": "热带季雨林",
+     "P": 1117,
+     "T": 27.5,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 29.8,
+     "lon": 76.7,
+     "biome": "干旱荒漠",
+     "P": 177,
+     "T": 24.8,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -20.4,
+     "lon": -30.1,
+     "biome": "干旱荒漠",
+     "P": 329,
+     "T": 27.0,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -40.1,
+     "lon": -5.1,
+     "biome": "地中海灌丛",
+     "P": 563,
+     "T": 21.7,
+     "blocks": [
+      "karoo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -42.0,
+     "lon": 90.0,
+     "biome": "地中海灌丛",
+     "P": 756,
+     "T": 21.1,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 100,
+   "regions": [
+    {
+     "cells": 61,
+     "lat": 46.1,
+     "lon": 99.3,
+     "biome": "热带季雨林",
+     "P": 1041,
+     "T": 24.2,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "ebur",
+      "eeur",
+      "gobi",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "ordos",
+      "sich",
+      "tar_n",
+      "tar_s",
+      "tet",
+      "tuh",
+      "vero",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 32,
+     "lat": -36.0,
+     "lon": 33.6,
+     "biome": "热带雨林",
+     "P": 1287,
+     "T": 21.3,
+     "blocks": [
+      "dec",
+      "eant",
+      "eaus",
+      "guin",
+      "karoo",
+      "mada",
+      "magh",
+      "sahe",
+      "sahw",
+      "serg",
+      "tanz",
+      "tas",
+      "trams",
+      "waus"
+     ],
+     "terranes": [
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w",
+      "indi"
+     ]
+    },
+    {
+     "cells": 17,
+     "lat": 31.1,
+     "lon": 92.4,
+     "biome": "半干旱疏林",
+     "P": 629,
+     "T": 28.1,
+     "blocks": [
+      "afgh",
+      "anna",
+      "ebur",
+      "gobi",
+      "iran",
+      "kaz",
+      "khor",
+      "sich",
+      "tar_s",
+      "xia",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 9,
+     "lat": 48.9,
+     "lon": -70.1,
+     "biome": "常绿阔叶林",
+     "P": 1112,
+     "T": 23.6,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 7,
+     "lat": 26.6,
+     "lon": 3.4,
+     "biome": "半干旱疏林",
+     "P": 674,
+     "T": 29.1,
+     "blocks": [
+      "cent",
+      "iber",
+      "magh",
+      "sahe",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": -57.0,
+     "lon": -48.9,
+     "biome": "常绿阔叶林",
+     "P": 1138,
+     "T": 14.1,
+     "blocks": [
+      "para",
+      "pata",
+      "pen"
+     ],
+     "terranes": [
+      "anta",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 30.9,
+     "lon": -68.3,
+     "biome": "半干旱疏林",
+     "P": 614,
+     "T": 28.3,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -20.9,
+     "lon": 8.5,
+     "biome": "干旱荒漠",
+     "P": 286,
+     "T": 28.2,
+     "blocks": [
+      "congo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -32.6,
+     "lon": 21.5,
+     "biome": "半干旱疏林",
+     "P": 590,
+     "T": 25.1,
+     "blocks": [
+      "dec",
+      "karoo",
+      "tanz"
+     ],
+     "terranes": [
+      "gond_c",
+      "indi"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 42.5,
+     "lon": 96.4,
+     "biome": "热带旱季林",
+     "P": 669,
+     "T": 25.4,
+     "blocks": [
+      "jung",
+      "mong"
+     ],
+     "terranes": [
+      "amur",
+      "jung"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -1.4,
+     "lon": -34.5,
+     "biome": "热带季雨林",
+     "P": 893,
+     "T": 31.8,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -24.4,
+     "lon": -37.6,
+     "biome": "半干旱疏林",
+     "P": 584,
+     "T": 27.8,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -80.5,
+     "lon": 34.2,
+     "biome": "极地针叶林",
+     "P": 776,
+     "T": 4.0,
+     "blocks": [
+      "eant",
+      "trams"
+     ],
+     "terranes": [
+      "anta"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 20.6,
+     "lon": -52.1,
+     "biome": "热带季雨林",
+     "P": 909,
+     "T": 30.3,
+     "blocks": [
+      "appl"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 28.6,
+     "lon": 73.0,
+     "biome": "干旱荒漠",
+     "P": 180,
+     "T": 28.8,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -20.9,
+     "lon": -34.5,
+     "biome": "干旱荒漠",
+     "P": 360,
+     "T": 29.1,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -34.9,
+     "lon": -42.9,
+     "biome": "热带旱季林",
+     "P": 671,
+     "T": 24.3,
+     "blocks": [
+      "pata"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -43.3,
+     "lon": 97.2,
+     "biome": "地中海灌丛",
+     "P": 851,
+     "T": 20.6,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 85,
+   "regions": [
+    {
+     "cells": 74,
+     "lat": 31.0,
+     "lon": 72.1,
+     "biome": "常绿阔叶林",
+     "P": 1167,
+     "T": 23.4,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "dec",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "sahe",
+      "sahw",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tet",
+      "tuh",
+      "vero",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 28,
+     "lat": 34.8,
+     "lon": 91.8,
+     "biome": "地中海灌丛",
+     "P": 618,
+     "T": 25.0,
+     "blocks": [
+      "afgh",
+      "anna",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "ordos",
+      "sich",
+      "tar_s",
+      "tuh",
+      "xia",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 14,
+     "lat": -60.0,
+     "lon": 100.2,
+     "biome": "暖温带混交林",
+     "P": 1032,
+     "T": 12.3,
+     "blocks": [
+      "eant",
+      "eaus",
+      "karoo",
+      "tas",
+      "trams",
+      "waus"
+     ],
+     "terranes": [
+      "anta",
+      "aus",
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 10,
+     "lat": 49.4,
+     "lon": -77.9,
+     "biome": "常绿阔叶林",
+     "P": 1091,
+     "T": 20.9,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 6,
+     "lat": -56.0,
+     "lon": -53.6,
+     "biome": "常绿阔叶林",
+     "P": 1125,
+     "T": 14.0,
+     "blocks": [
+      "para",
+      "pata",
+      "pen"
+     ],
+     "terranes": [
+      "anta",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 33.0,
+     "lon": -75.3,
+     "biome": "地中海灌丛",
+     "P": 659,
+     "T": 25.5,
+     "blocks": [
+      "appl",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": -16.3,
+     "lon": -42.2,
+     "biome": "半干旱疏林",
+     "P": 683,
+     "T": 27.1,
+     "blocks": [
+      "amaz",
+      "para",
+      "pata"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 25.4,
+     "lon": 1.6,
+     "biome": "半干旱疏林",
+     "P": 529,
+     "T": 27.3,
+     "blocks": [
+      "iber",
+      "magh",
+      "sahe",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -17.5,
+     "lon": 10.7,
+     "biome": "干旱荒漠",
+     "P": 261,
+     "T": 27.3,
+     "blocks": [
+      "congo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -34.6,
+     "lon": 12.0,
+     "biome": "半干旱疏林",
+     "P": 652,
+     "T": 22.8,
+     "blocks": [
+      "karoo",
+      "tanz"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -28.7,
+     "lon": 47.2,
+     "biome": "半干旱疏林",
+     "P": 506,
+     "T": 25.0,
+     "blocks": [
+      "dec"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -83.4,
+     "lon": 35.1,
+     "biome": "极地针叶林",
+     "P": 701,
+     "T": 3.6,
+     "blocks": [
+      "eant",
+      "trams"
+     ],
+     "terranes": [
+      "anta"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 27.5,
+     "lon": 70.4,
+     "biome": "干旱荒漠",
+     "P": 154,
+     "T": 26.9,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 39.3,
+     "lon": 103.0,
+     "biome": "干旱荒漠",
+     "P": 283,
+     "T": 23.9,
+     "blocks": [
+      "mong"
+     ],
+     "terranes": [
+      "amur"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -19.9,
+     "lon": -39.1,
+     "biome": "干旱荒漠",
+     "P": 368,
+     "T": 27.6,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    }
+   ]
+  },
+  {
+   "ma": 66,
+   "regions": [
+    {
+     "cells": 72,
+     "lat": 29.6,
+     "lon": 72.8,
+     "biome": "常绿阔叶林",
+     "P": 1112,
+     "T": 21.4,
+     "blocks": [
+      "afgh",
+      "anna",
+      "beic",
+      "cent",
+      "csib",
+      "dec",
+      "ebur",
+      "eeur",
+      "gobi",
+      "guin",
+      "hida",
+      "iber",
+      "iran",
+      "jiao",
+      "jung",
+      "kaz",
+      "khor",
+      "mada",
+      "magh",
+      "mong",
+      "sahe",
+      "sahw",
+      "serg",
+      "sich",
+      "tanz",
+      "tar_n",
+      "tar_s",
+      "tet",
+      "tuh",
+      "vero",
+      "wbur",
+      "wsib",
+      "xia",
+      "yanliao",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "gond_c",
+      "gond_w",
+      "indi",
+      "indo",
+      "jp",
+      "jung",
+      "laur_e",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 28,
+     "lat": 33.8,
+     "lon": 90.9,
+     "biome": "地中海灌丛",
+     "P": 582,
+     "T": 22.7,
+     "blocks": [
+      "afgh",
+      "anna",
+      "ebur",
+      "gobi",
+      "iran",
+      "jung",
+      "kaz",
+      "khor",
+      "mong",
+      "ordos",
+      "sich",
+      "tar_s",
+      "tuh",
+      "xia",
+      "you"
+     ],
+     "terranes": [
+      "amur",
+      "cimm",
+      "indo",
+      "jung",
+      "nchi",
+      "schi",
+      "sibe",
+      "sibu",
+      "tarim"
+     ]
+    },
+    {
+     "cells": 20,
+     "lat": -62.4,
+     "lon": 60.1,
+     "biome": "常绿阔叶林",
+     "P": 1022,
+     "T": 11.8,
+     "blocks": [
+      "eant",
+      "eaus",
+      "karoo",
+      "pata",
+      "pen",
+      "tas",
+      "trams",
+      "waus"
+     ],
+     "terranes": [
+      "anta",
+      "aus",
+      "gond_c",
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 11,
+     "lat": 49.5,
+     "lon": -84.5,
+     "biome": "暖温带混交林",
+     "P": 1015,
+     "T": 17.9,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 5,
+     "lat": 30.1,
+     "lon": -0.1,
+     "biome": "半干旱疏林",
+     "P": 586,
+     "T": 23.8,
+     "blocks": [
+      "iber",
+      "magh",
+      "sahe",
+      "sahw"
+     ],
+     "terranes": [
+      "gond_c",
+      "laur_e"
+     ]
+    },
+    {
+     "cells": 4,
+     "lat": 33.4,
+     "lon": -83.6,
+     "biome": "地中海灌丛",
+     "P": 602,
+     "T": 22.9,
+     "blocks": [
+      "appl",
+      "cord",
+      "wint_n",
+      "wint_s"
+     ],
+     "terranes": [
+      "laur_w"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -34.3,
+     "lon": -48.0,
+     "biome": "半干旱疏林",
+     "P": 544,
+     "T": 21.9,
+     "blocks": [
+      "para",
+      "pata"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 3,
+     "lat": -14.4,
+     "lon": 12.6,
+     "biome": "干旱荒漠",
+     "P": 231,
+     "T": 26.1,
+     "blocks": [
+      "congo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": 0.8,
+     "lon": -42.9,
+     "biome": "半干旱疏林",
+     "P": 715,
+     "T": 27.8,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -37.1,
+     "lon": 10.5,
+     "biome": "半干旱疏林",
+     "P": 527,
+     "T": 21.0,
+     "blocks": [
+      "karoo"
+     ],
+     "terranes": [
+      "gond_c"
+     ]
+    },
+    {
+     "cells": 2,
+     "lat": -27.2,
+     "lon": 44.4,
+     "biome": "半干旱疏林",
+     "P": 502,
+     "T": 24.1,
+     "blocks": [
+      "dec",
+      "mada"
+     ],
+     "terranes": [
+      "indi"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": 27.7,
+     "lon": 69.6,
+     "biome": "干旱荒漠",
+     "P": 113,
+     "T": 24.5,
+     "blocks": [
+      "kaz"
+     ],
+     "terranes": [
+      "sibe"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -18.7,
+     "lon": -42.9,
+     "biome": "干旱荒漠",
+     "P": 368,
+     "T": 26.1,
+     "blocks": [
+      "amaz"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -15.7,
+     "lon": -46.2,
+     "biome": "热带季雨林",
+     "P": 796,
+     "T": 26.7,
+     "blocks": [
+      "para"
+     ],
+     "terranes": [
+      "gond_w"
+     ]
+    },
+    {
+     "cells": 1,
+     "lat": -43.7,
+     "lon": 103.2,
+     "biome": "地中海灌丛",
+     "P": 810,
+     "T": 18.8,
+     "blocks": [
+      "waus"
+     ],
+     "terranes": [
+      "aus"
+     ]
+    }
+   ]
+  }
+ ]
+}

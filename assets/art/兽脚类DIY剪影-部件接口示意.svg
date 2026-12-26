@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="970" viewBox="0 0 1560 970" font-family="'Microsoft YaHei','LXGW WenKai',sans-serif">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="rgba(120,160,180,.075)" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#0e2624"/>
+      <stop offset="1" stop-color="#061013"/>
+    </radialGradient>
+    <style>
+      .ptlabel{font:500 10px 'Consolas','Microsoft YaHei',monospace}
+      .partname{font:600 13px 'Microsoft YaHei',sans-serif;fill:#eafaf3;letter-spacing:.04em}
+      .partsub{font:400 10.5px 'Microsoft YaHei',sans-serif;fill:#8fa9a0}
+      .extralabel{font:400 10px 'Microsoft YaHei',sans-serif;fill:#9fe0c4}
+      .anchorlabel{font:500 9.5px 'Consolas','Microsoft YaHei',monospace;fill:#e6c07c}
+      .centerlabel{font:500 9.5px 'Consolas','Microsoft YaHei',monospace;fill:#f4b7a8}
+      .dash{fill:none;stroke:#6f8f86;stroke-width:1.25;stroke-dasharray:3 4;opacity:.85}
+      .curve{fill:none;stroke:#bfe2d5;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      .extra{fill:rgba(120,230,190,.12);stroke:#8fd6ad;stroke-width:1.6;stroke-linejoin:round}
+      .ep{fill:#78e6be;stroke:#061013;stroke-width:1.2}
+      .anc{fill:#e0b164;stroke:#061013;stroke-width:1}
+      .cen{fill:none;stroke:#f4b7a8;stroke-width:1.5}
+      .mk{fill:#e0b164;stroke:#061013;stroke-width:1}
+    </style>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1560" height="970" fill="url(#glow)"/>
+  <rect width="1560" height="970" fill="url(#grid)"/>
+  <rect x="10" y="10" width="1540" height="950" fill="none" stroke="rgba(178,220,204,.22)"/>
+
+  <!-- 标题区 -->
+  <text x="44" y="47" font-size="22" font-weight="600" fill="#eafaf3" letter-spacing=".05em">兽脚类 DIY 剪影 · 部件与接口示意</text>
+  <text x="44" y="72" font-size="11" fill="#8fa9a0">v0.1 草案 · 侧视（头朝右）· 端点是重合接口（虚线配对）· 仅结构关系，非成品美术</text>
+  <line x1="44" y1="92" x2="1516" y2="92" stroke="rgba(178,220,204,.18)"/>
+
+  <!-- 图例 -->
+  <g font-size="10.5" fill="#cfe8dd">
+    <circle cx="892" cy="42" r="4.5" class="ep"/>
+    <text x="904" y="46">端点 · 在曲线上 · 焊接</text>
+    <path d="M1092,35 l6,7 l-6,7 l-6,-7 Z" class="anc"/>
+    <text x="1104" y="46" fill="#e6c07c">定位点 / 挂点 · 悬浮 · 挂接</text>
+    <path d="M1322,35 l6,7 l-6,7 l-6,-7 Z" class="cen"/>
+    <text x="1334" y="46" fill="#f4b7a8">中心点 · 整体定位</text>
+    <line x1="892" y1="68" x2="918" y2="68" class="dash"/>
+    <text x="926" y="72" fill="#9fb8ae">虚线 = 配对 / 挂接关系</text>
+  </g>
+
+  <!-- ============ 部件（爆炸图） ============ -->
+
+  <!-- 头部 -->
+  <g>
+    <text text-anchor="end" x="1260" y="206" class="partname">头部</text>
+    <text text-anchor="end" x="1260" y="222" class="partsub">1 条开放曲线 · 两个端点接颈部</text>
+    <path class="curve" d="M1305,200 C1345,152 1430,160 1474,214 C1500,244 1492,276 1460,296 C1418,322 1352,338 1298,332"/>
+    <circle cx="1305" cy="200" r="5" class="ep"/>
+    <circle cx="1298" cy="332" r="5" class="ep"/>
+    <text x="1316" y="195" class="ptlabel" fill="#d6f5ea" text-anchor="start">H1</text>
+    <text text-anchor="end" x="1285" y="338" class="ptlabel" fill="#d6f5ea">H2</text>
+    <!-- crest 挂点与次要部件 -->
+    <path d="M1372,160 l5,6 l-5,6 l-5,-6 Z" class="mk"/>
+    <text text-anchor="end" x="1360" y="172" class="anchorlabel">crest</text>
+    <path class="extra" d="M1442,140 C1440,120 1424,108 1404,110 C1408,124 1412,138 1424,146 C1432,148 1438,146 1442,140 Z"/>
+    <text text-anchor="end" x="1394" y="128" class="extralabel">头冠（次要 · 闭合）</text>
+    <line x1="1372" y1="166" x2="1420" y2="146" class="dash"/>
+  </g>
+
+  <!-- 颈部 -->
+  <g>
+    <text text-anchor="end" x="1238" y="252" class="partname">颈部</text>
+    <text text-anchor="end" x="1238" y="268" class="partsub">2 条孤立开放曲线 · 4 个端点</text>
+    <path class="curve" d="M1290,300 C1248,296 1195,330 1130,420"/>
+    <path class="curve" d="M1274,366 C1234,382 1188,412 1114,476"/>
+    <circle cx="1290" cy="300" r="5" class="ep"/>
+    <circle cx="1274" cy="366" r="5" class="ep"/>
+    <circle cx="1130" cy="420" r="5" class="ep"/>
+    <circle cx="1114" cy="476" r="5" class="ep"/>
+    <text x="1300" y="292" class="ptlabel" fill="#d6f5ea" text-anchor="start">N1</text>
+    <text x="1284" y="381" class="ptlabel" fill="#d6f5ea" text-anchor="start">N2</text>
+    <text text-anchor="end" x="1120" y="416" class="ptlabel" fill="#d6f5ea">N3</text>
+    <text text-anchor="end" x="1103" y="487" class="ptlabel" fill="#d6f5ea">N4</text>
+  </g>
+
+  <!-- 躯干 -->
+  <g>
+    <text text-anchor="end" x="1060" y="354" class="partname">躯干</text>
+    <text text-anchor="end" x="1060" y="370" class="partsub">2 条孤立开放曲线 · 4 端点 · 2 定位点 · 1 中心点</text>
+    <path class="curve" d="M1080,430 C1015,394 870,402 740,445"/>
+    <path class="curve" d="M1070,505 C1000,534 838,535 730,510"/>
+    <circle cx="1080" cy="430" r="5" class="ep"/>
+    <circle cx="1070" cy="505" r="5" class="ep"/>
+    <circle cx="740" cy="445" r="5" class="ep"/>
+    <circle cx="730" cy="510" r="5" class="ep"/>
+    <text x="1090" y="424" class="ptlabel" fill="#d6f5ea" text-anchor="start">B1</text>
+    <text x="1082" y="522" class="ptlabel" fill="#d6f5ea" text-anchor="start">B2</text>
+    <text text-anchor="end" x="731" y="438" class="ptlabel" fill="#d6f5ea">B3</text>
+    <text text-anchor="end" x="720" y="524" class="ptlabel" fill="#d6f5ea">B4</text>
+    <!-- 定位点 / 中心点 -->
+    <path d="M870,499 l6,7 l-6,7 l-6,-7 Z" class="anc"/>
+    <text text-anchor="end" x="859" y="504" class="anchorlabel">hip（接大腿）</text>
+    <path d="M1008,472 l6,7 l-6,7 l-6,-7 Z" class="anc"/>
+    <text text-anchor="end" x="997" y="476" class="anchorlabel">shoulder（接前肢）</text>
+    <path d="M912,453 l6,7 l-6,7 l-6,-7 Z" class="cen"/>
+    <text text-anchor="end" x="901" y="458" class="centerlabel">center</text>
+  </g>
+
+  <!-- 尾巴 -->
+  <g>
+    <text text-anchor="end" x="626" y="396" class="partname">尾巴</text>
+    <text text-anchor="end" x="626" y="412" class="partsub">2 条开放曲线 · 右 2 端接躯干左 2 端 · 左 2 端在尾尖重合</text>
+    <path class="curve" d="M680,452 C610,432 530,468 470,500"/>
+    <path class="curve" d="M670,516 C600,522 520,524 470,500"/>
+    <circle cx="680" cy="452" r="5" class="ep"/>
+    <circle cx="670" cy="516" r="5" class="ep"/>
+    <circle cx="470" cy="500" r="5" class="ep"/>
+    <text x="683" y="444" class="ptlabel" fill="#d6f5ea" text-anchor="start">T1</text>
+    <text x="680" y="533" class="ptlabel" fill="#d6f5ea" text-anchor="start">T2</text>
+    <text text-anchor="end" x="462" y="492" class="ptlabel" fill="#d6f5ea">tip</text>
+    <!-- 尾羽挂点与次要部件 -->
+    <path d="M555,472 l5,6 l-5,6 l-5,-6 Z" class="mk"/>
+    <text text-anchor="end" x="546" y="470" class="anchorlabel">feather</text>
+    <path class="extra" d="M560,596 C544,600 532,618 536,640 C558,634 570,614 560,596 Z"/>
+    <text text-anchor="end" x="524" y="622" class="extralabel">尾羽（次要 · 闭合）</text>
+    <line x1="555" y1="478" x2="552" y2="596" class="dash"/>
+  </g>
+
+  <!-- 大腿+小腿 -->
+  <g>
+    <text text-anchor="end" x="774" y="592" class="partname">大腿+小腿</text>
+    <text text-anchor="end" x="774" y="608" class="partsub">1 条半包围曲线 · 底 2 端接脚部</text>
+    <path class="curve" d="M905,700 C920,640 924,586 872,570 C818,566 798,640 825,700"/>
+    <circle cx="905" cy="700" r="5" class="ep"/>
+    <circle cx="825" cy="700" r="5" class="ep"/>
+    <text x="915" y="713" class="ptlabel" fill="#d6f5ea" text-anchor="start">L1</text>
+    <text text-anchor="end" x="814" y="713" class="ptlabel" fill="#d6f5ea">L2</text>
+    <path d="M885,602 l6,7 l-6,7 l-6,-7 Z" class="anc"/>
+    <text text-anchor="end" x="874" y="607" class="anchorlabel">hip（接躯干）</text>
+  </g>
+
+  <!-- 脚部 -->
+  <g>
+    <text text-anchor="end" x="768" y="838" class="partname">脚部</text>
+    <text text-anchor="end" x="768" y="854" class="partsub">1 条半包围曲线 · 上 2 端接腿底</text>
+    <path class="curve" d="M920,790 C930,842 904,884 862,888 C820,886 790,846 800,790"/>
+    <circle cx="920" cy="790" r="5" class="ep"/>
+    <circle cx="800" cy="790" r="5" class="ep"/>
+    <text x="930" y="783" class="ptlabel" fill="#d6f5ea" text-anchor="start">F1</text>
+    <text text-anchor="end" x="789" y="783" class="ptlabel" fill="#d6f5ea">F2</text>
+    <line x1="960" y1="900" x2="720" y2="900" stroke="rgba(143,214,173,.28)" stroke-width="1"/>
+  </g>
+
+  <!-- 前肢 -->
+  <g>
+    <text x="1066" y="597" class="partname" text-anchor="start">前肢</text>
+    <text x="1066" y="613" class="partsub" text-anchor="start">1 条全封闭曲线</text>
+    <path class="extra" d="M1046,586 C1042,564 1016,556 1004,574 C992,594 998,624 1020,632 C1042,634 1052,610 1046,586 Z"/>
+    <path d="M1032,558 l6,7 l-6,7 l-6,-7 Z" class="anc"/>
+    <text text-anchor="end" x="1020" y="556" class="anchorlabel">shoulder（接躯干）</text>
+  </g>
+
+  <!-- ============ 虚线配对 / 挂接 ============ -->
+  <g>
+    <line x1="1305" y1="200" x2="1290" y2="300" class="dash"/>
+    <line x1="1298" y1="332" x2="1274" y2="366" class="dash"/>
+    <line x1="1130" y1="420" x2="1080" y2="430" class="dash"/>
+    <line x1="1114" y1="476" x2="1070" y2="505" class="dash"/>
+    <line x1="740" y1="445" x2="680" y2="452" class="dash"/>
+    <line x1="730" y1="510" x2="670" y2="516" class="dash"/>
+    <line x1="870" y1="507" x2="885" y2="602" class="dash"/>
+    <line x1="1008" y1="480" x2="1028" y2="558" class="dash"/>
+    <line x1="905" y1="700" x2="920" y2="790" class="dash"/>
+    <line x1="825" y1="700" x2="800" y2="790" class="dash"/>
+  </g>
+
+  <!-- ============ 装配后剪影示例 ============ -->
+  <g>
+    <rect x="1136" y="606" width="384" height="302" fill="rgba(8,22,24,.78)" stroke="rgba(178,220,204,.28)"/>
+    <text x="1156" y="631" class="partname">装配后 · 剪影（示例）</text>
+    <text x="1156" y="647" class="partsub">全部部件焊接 / 同色叠合，只读轮廓</text>
+    <rect x="1156" y="658" width="344" height="232" fill="#e9e3d2"/>
+    <line x1="1156" y1="872" x2="1500" y2="872" stroke="rgba(80,78,62,.28)" stroke-width="1"/>
+    <path fill="#0f1415" d="M1476,742 C1470,726 1446,718 1418,728 C1406,732 1398,738 1386,744 C1356,742 1320,736 1288,746 C1256,724 1210,712 1166,704 C1194,716 1224,730 1248,744 C1266,754 1280,762 1286,772 C1282,790 1286,806 1290,818 C1286,838 1286,856 1288,872 L1360,872 C1352,862 1342,850 1334,838 C1338,826 1338,812 1330,800 C1334,794 1340,792 1348,794 C1368,800 1388,798 1404,790 C1408,804 1412,818 1416,830 C1422,832 1424,826 1422,818 C1416,804 1410,790 1404,778 C1416,770 1428,760 1440,754 C1452,750 1464,748 1476,742 Z"/>
+    <text x="1156" y="906" font-size="9.5" fill="#8fa9a0">示例造型仅演示拼接；实际由节点选中的部件样式替换</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <text x="44" y="924" font-size="10.5" fill="#9fb8ae">端点接口（装配后两点重合）：H1↔N1　H2↔N2 ｜ N3↔B1　N4↔B2 ｜ B3↔T1　B4↔T2 ｜ F1↔L1　F2↔L2 ｜ 尾尖：左 2 端自重合；定位点挂接：L-hip↔B-hip　A-sh↔B-sh ｜ 尾羽 feather↔尾 feather</text>
+  <text x="44" y="944" font-size="10.5" fill="#7f9b93">爆炸图仅为看清部件：虚线表示接口配对（端点对端点，装配时坐标重合；定位点对定位点，挂接不焊接），不是轮廓线。</text>
+</svg>

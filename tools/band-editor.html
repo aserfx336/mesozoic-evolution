@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>标题栏纹路编辑器 · 520 × 46</title>
+<style>
+  :root{
+    --bg:#070e11; --panel:#0b1719; --line:#24413f; --live:#4f8a71;
+    --ink:#c9dcd2; --dim:#6f8b80; --key:#a9e6c6; --warn:#d5644f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--bg);color:var(--ink);
+    font:13px/1.5 "Microsoft YaHei",system-ui,sans-serif;
+    display:flex;flex-direction:column;overflow:hidden}
+  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+  header h1{margin:0;font-size:14px;font-weight:500;letter-spacing:.06em;color:#e8f4ee}
+  .tag{font:500 10px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;
+    color:var(--dim);border:1px solid var(--line);padding:4px 7px}
+  .tag b{color:var(--key);font-weight:600}
+  button{font-family:inherit;font-size:12px;color:var(--ink);cursor:pointer;
+    background:#0f2426;border:1px solid var(--live);border-bottom:2px solid #6f9f8b;
+    padding:5px 11px;letter-spacing:.05em}
+  button:hover{background:#143033}
+  button.dim{border-color:#33594f;border-bottom-color:#3f6a5b;color:#9fb8ad}
+  button.on{background:#1b3529;border-color:var(--key);color:#eafff5}
+  main{flex:1;display:flex;min-height:0}
+  .stage{flex:1;overflow:auto;padding:18px;display:flex;
+    align-items:flex-start;justify-content:flex-start}
+  canvas{display:block;cursor:crosshair;image-rendering:auto;
+    box-shadow:0 0 0 1px var(--line)}
+  aside{width:340px;border-left:1px solid var(--line);background:var(--panel);
+    display:flex;flex-direction:column;min-height:0}
+  aside .hd{padding:10px 14px;border-bottom:1px solid var(--line);
+    font:500 10px/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--dim)}
+  .list{flex:1;overflow:auto;padding:6px 0}
+  .row{display:flex;align-items:center;gap:8px;padding:3px 14px;font:11px/1.6 ui-monospace,monospace;
+    color:#9fb8ad;cursor:pointer}
+  .row:hover{background:#102326}
+  .row .i{width:20px;color:#4d6a62}
+  .row .d{width:6px;height:6px;flex:0 0 auto}
+  .row.m .d{background:var(--key)}
+  .row.b .d{background:#6ea992}
+  .row .p{flex:1;color:#c9dcd2}
+  .row.sel{background:#14312e}
+  .out{padding:10px 14px;border-top:1px solid var(--line)}
+  textarea{width:100%;height:150px;resize:vertical;background:#050d0f;
+    color:var(--key);border:1px solid var(--line);padding:8px;
+    font:11px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}
+  .hint{padding:8px 14px 12px;color:#5d736c;font-size:11px;line-height:1.7}
+  .hint kbd{font:10px ui-monospace;border:1px solid #2b4a45;padding:1px 4px;
+    color:#93ada2;background:#0d1e20}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>标题栏纹路编辑器</h1>
+  <span class="tag">画布 <b>520 × 46</b></span>
+  <span class="tag">当前：<b id="curDir">—</b></span>
+  <span class="tag">坐标 <b id="curXY">—</b></span>
+  <span class="tag">段数 <b id="cnt">0</b></span>
+  <button id="kM" class="on">主干 <span style="opacity:.6">(1)</span></button>
+  <button id="kB" class="dim">枝 <span style="opacity:.6">(2)</span></button>
+  <button id="undo" class="dim">撤销 ⌫</button>
+  <button id="clear" class="dim">清空</button>
+  <button id="demo" class="dim">载入示例</button>
+  <button id="grid" class="on">网格</button>
+  <button id="safe" class="on">文字区</button>
+  <button id="zoom2" class="on">2×</button><button id="zoom3" class="dim">3×</button><button id="zoom4" class="dim">4×</button>
+</header>
+
+<main>
+  <div class="stage"><canvas id="cv"></canvas></div>
+  <aside>
+    <div class="hd">线段（点一行选中，可删除）</div>
+    <div class="list" id="list"></div>
+    <div class="out">
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button id="cp" style="flex:1">复制 SVG path</button>
+        <button id="cpJ" class="dim" style="flex:0 0 auto">JSON</button>
+      </div>
+      <textarea id="code" spellcheck="false" readonly></textarea>
+    </div>
+    <div class="hint">
+      拖动画线：方向自动锁到 12 个允许方向之一（水平 / 垂直 / 2/3 / 13-8），长度随你。<br>
+      起点会吸附到 <b>半个像素网格</b> 与 <b>已有端点</b>。<br>
+      <kbd>Esc</kbd> 取消当前笔画 · <kbd>Backspace</kbd> 撤销 · <kbd>1</kbd>/<kbd>2</kbd> 切主干/枝<br>
+      粉框是文字保护区，线进去会标红。
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const W = 520, H = 46;
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+
+  let zoom = 2, dpr = Math.max(1, window.devicePixelRatio || 1);
+  let showGrid = true, showSafe = true;
+  let kind = 'm';                       // 'm' 主干 / 'b' 枝
+  let segs = [];                        // {x1,y1,x2,y2,k}
+  let drawing = null;                   // 预览中
+  let sel = -1;
+
+  // ── 12 个允许方向 ────────────────────────────────
+  const DIRS = [];
+  const addDir = (dx, dy, name) => {
+    const L = Math.hypot(dx, dy);
+    DIRS.push({ ux: dx / L, uy: dy / L, name, sx: dx, sy: dy });
+  };
+  addDir( 1,  0, '水平 →');
+  addDir(-1,  0, '水平 ←');
+  addDir( 0,  1, '垂直 ↓');
+  addDir( 0, -1, '垂直 ↑');
+  addDir( 3,  2, '2/3 ↘');
+  addDir( 3, -2, '2/3 ↗');
+  addDir(-3,  2, '2/3 ↙');
+  addDir(-3, -2, '2/3 ↖');
+  addDir( 8, 13, '13/8 ↘');
+  addDir( 8,-13, '13/8 ↗');
+  addDir(-8, 13, '13/8 ↙');
+  addDir(-8,-13, '13/8 ↖');
+
+  // ── 画布尺寸 ────────────────────────────────────
+  function resize() {
+    cv.width = Math.round(W * zoom * dpr);
+    cv.height = Math.round(H * zoom * dpr);
+    cv.style.width = (W * zoom) + 'px';
+    cv.style.height = (H * zoom) + 'px';
+    draw();
+  }
+  window.addEventListener('resize', resize);
+
+  // ── 坐标换算 ────────────────────────────────────
+  const toLocal = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / zoom, y: (e.clientY - r.top) / zoom };
+  };
+  const snapHalf = v => Math.round(v * 2) / 2;
+
+  // 吸附：优先端点（6 逻辑像素内），否则半像素网格
+  function snap(p) {
+    // ① 端点（6px 内）
+    let best = null, bd = 10;
+    for (const s of segs) {
+      for (const q of [{x:s.x1,y:s.y1},{x:s.x2,y:s.y2}]) {
+        const d = Math.hypot(q.x - p.x, q.y - p.y);
+        if (d < bd) { bd = d; best = { x: q.x, y: q.y }; }
+      }
+    }
+    if (best) return { ...best, hit: 'end' };
+    // ② 吸附到任意已画线段上（3px 内，投影到线上）——枝可以直接长在主干上
+    let bl = 5, bp = null;
+    for (const s of segs) {
+      const dx = s.x2 - s.x1, dy = s.y2 - s.y1;
+      const L2 = dx*dx + dy*dy;
+      if (L2 < 1e-9) continue;
+      let t = ((p.x - s.x1) * dx + (p.y - s.y1) * dy) / L2;
+      t = Math.max(0, Math.min(1, t));
+      const q = { x: s.x1 + dx * t, y: s.y1 + dy * t };
+      const d = Math.hypot(q.x - p.x, q.y - p.y);
+      if (d < bl) { bl = d; bp = q; }
+    }
+    if (bp) return { x: snapHalf(bp.x), y: snapHalf(bp.y), hit: 'line' };
+    // ③ 半像素网格
+    return { x: snapHalf(Math.max(0, Math.min(W, p.x))),
+             y: snapHalf(Math.max(0, Math.min(H, p.y))), hit: false };
+  }
+
+  // 把终点投影到最近的允许方向上，长度取鼠标的投影
+  function lock(start, mouse) {
+    const dx = mouse.x - start.x, dy = mouse.y - start.y;
+    let best = DIRS[0], bd = -Infinity;
+    for (const d of DIRS) {
+      const dot = dx * d.ux + dy * d.uy;
+      if (dot > bd) { bd = dot; best = d; }
+    }
+    let len = Math.max(0, bd);
+    // 夹在画布内：沿方向求最远可达距离，避免画出边界
+    let maxL = Infinity;
+    if (best.ux > 1e-9)  maxL = Math.min(maxL, (W - start.x) / best.ux);
+    if (best.ux < -1e-9) maxL = Math.min(maxL, (0 - start.x) / best.ux);
+    if (best.uy > 1e-9)  maxL = Math.min(maxL, (H - start.y) / best.uy);
+    if (best.uy < -1e-9) maxL = Math.min(maxL, (0 - start.y) / best.uy);
+    len = Math.min(len, Math.max(0, maxL));
+    // 量化到 0.5，保证导出坐标干净
+    len = Math.round(len * 2) / 2;
+    let ex = start.x + best.ux * len;
+    let ey = start.y + best.uy * len;
+    // 贴到半像素
+    ex = snapHalf(ex); ey = snapHalf(ey);
+    return { x: ex, y: ey, dir: best, len };
+  }
+
+  // ── 绘制 ────────────────────────────────────────
+  function draw() {
+    ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // 底：模拟标题栏渐变
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0b1c1e'); g.addColorStop(0.33, '#17362f'); g.addColorStop(1, '#27524a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // 网格
+    if (showGrid) {
+      ctx.lineWidth = 1 / zoom;
+      for (let x = 0; x <= W; x += 5) {
+        ctx.strokeStyle = x % 50 === 0 ? 'rgba(160,230,200,.18)' : 'rgba(160,230,200,.075)';
+        ctx.beginPath(); ctx.moveTo(x + .5/zoom, 0); ctx.lineTo(x + .5/zoom, H); ctx.stroke();
+      }
+      for (let y = 0; y <= H; y += 5) {
+        ctx.strokeStyle = y % 20 === 0 ? 'rgba(160,230,200,.18)' : 'rgba(160,230,200,.075)';
+        ctx.beginPath(); ctx.moveTo(0, y + .5/zoom); ctx.lineTo(W, y + .5/zoom); ctx.stroke();
+      }
+    }
+
+    // 左侧绿条 + 底边线（真实卡片的样子）
+    ctx.fillStyle = '#4f8a71'; ctx.fillRect(0, 0, 3, H);
+    ctx.fillStyle = 'rgba(143,214,173,.22)'; ctx.fillRect(0, H - .5, W, .5);
+
+    // 文字保护区
+    if (showSafe) {
+      ctx.lineWidth = 1 / zoom;
+      ctx.setLineDash([4 / zoom, 3 / zoom]);
+      ctx.strokeStyle = 'rgba(213,100,79,.55)';
+      ctx.strokeRect(12, 14, 96, 18);      // 标题：left:19 + 5 字 15px + 字距 1.5
+      ctx.strokeRect(445, 14, 65, 18);     // 年代：右对齐 504
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(233,250,243,.55)';
+      ctx.font = '15px KaiTi,STKaiti,serif';
+      ctx.textBaseline = 'middle';
+      try { ctx.letterSpacing = '1.5px'; } catch (_) {}
+      ctx.fillText('不安的预示', 19, 23);
+      try { ctx.letterSpacing = '0px'; } catch (_) {}
+      ctx.font = '11px ui-monospace,monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('199.6 Ma', 504, 23);
+      ctx.textAlign = 'left';
+    }
+
+    // 已画线段
+    ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+    segs.forEach((s, i) => {
+      const hot = i === sel;
+      ctx.lineWidth = (hot ? 3.2 : 2.1);
+      ctx.strokeStyle = s.k === 'm'
+        ? (hot ? '#c8ffe4' : '#eafff5')
+        : (hot ? '#9cf0c8' : '#6ea992');
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+      // 端点
+      ctx.fillStyle = 'rgba(210,255,235,.85)';
+      for (const q of [{x:s.x1,y:s.y1},{x:s.x2,y:s.y2}]) {
+        ctx.fillRect(q.x - 1.1, q.y - 1.1, 2.2, 2.2);
+      }
+    });
+
+    // 预览
+    if (drawing) {
+      const { start, end, dir } = drawing;
+      ctx.strokeStyle = 'rgba(169,230,198,.85)';
+      ctx.lineWidth = 2.1;
+      ctx.setLineDash([5 / zoom, 4 / zoom]);
+      ctx.beginPath(); ctx.moveTo(start.x, start.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(169,230,198,.9)';
+      ctx.fillRect(end.x - 1.6, end.y - 1.6, 3.2, 3.2);
+      // 标签
+      ctx.font = '10px ui-monospace,monospace';
+      ctx.fillStyle = '#bff5da';
+      const tx = Math.min(W - 70, end.x + 6), ty = Math.max(9, Math.min(H - 4, end.y - 6));
+      ctx.fillText(dir.name + '  ' + Math.round(Math.hypot(end.x-start.x, end.y-start.y)), tx, ty);
+    }
+
+    // 边框
+    ctx.lineWidth = 1 / zoom;
+    ctx.strokeStyle = 'rgba(36,65,63,1)';
+    ctx.strokeRect(.5/zoom, .5/zoom, W - 1/zoom, H - 1/zoom);
+  }
+
+  // ── 事件 ────────────────────────────────────────
+  let drag = null;
+
+  cv.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    cv.setPointerCapture(e.pointerId);
+    const p = snap(toLocal(e));
+    drag = { start: p };
+    if (p.hit) {                          // 吸附反馈
+      ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, 0, 0);
+      draw();
+      ctx.strokeStyle = '#eafff5'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 6.284); ctx.stroke();
+    }
+    drawing = { start: p, end: p, dir: DIRS[0] };
+    draw();
+  });
+
+  cv.addEventListener('pointermove', e => {
+    const m = toLocal(e);
+    $('curXY').textContent = m.x.toFixed(1) + ', ' + m.y.toFixed(1);
+    if (!drag) return;
+    const r = lock(drag.start, m);
+    drawing = { start: drag.start, end: { x: r.x, y: r.y }, dir: r.dir };
+    $('curDir').textContent = r.dir.name;
+    draw();
+  });
+
+  cv.addEventListener('pointerup', e => {
+    if (!drag) return;
+    const m = toLocal(e);
+    const r = lock(drag.start, m);
+    const L = Math.hypot(r.x - drag.start.x, r.y - drag.start.y);
+    if (L >= 1) {                       // 太短丢弃
+      segs.push({ x1: drag.start.x, y1: drag.start.y, x2: r.x, y2: r.y, k: kind });
+      sel = segs.length - 1;
+    }
+    drag = null; drawing = null;
+    sync();
+    draw();
+  });
+
+  cv.addEventListener('pointercancel', () => { drag = null; drawing = null; draw(); });
+  cv.addEventListener('contextmenu', e => { e.preventDefault(); drag = null; drawing = null; draw(); });
+
+  // ── 列表 / 输出 ──────────────────────────────────
+  function fmt(v) {
+    const r = Math.round(v * 100) / 100;
+    return (Math.abs(r - Math.round(r)) < 1e-9) ? String(Math.round(r)) : String(r);
+  }
+
+  function toPath(arr) {
+    if (!arr.length) return '';
+    return arr.map(s => `M${fmt(s.x1)} ${fmt(s.y1)} L${fmt(s.x2)} ${fmt(s.y2)}`).join(' ');
+  }
+
+  function sync() {
+    $('cnt').textContent = segs.length;
+    const list = $('list');
+    list.innerHTML = '';
+    segs.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'row ' + s.k + (i === sel ? ' sel' : '');
+      const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+      const ang = (() => {
+        const dx = Math.abs(s.x2 - s.x1), dy = Math.abs(s.y2 - s.y1);
+        if (dx < 1e-9) return 'V';
+        if (dy < 1e-9) return 'H';
+        const r = dy / dx;
+        if (Math.abs(r - 2/3) < 0.02) return '2/3';
+        if (Math.abs(r - 13/8) < 0.03) return '13/8';
+        return r.toFixed(2);
+      })();
+      d.innerHTML = `<span class="i">${String(i + 1).padStart(2, '0')}</span>`
+        + `<span class="d"></span>`
+        + `<span class="p">(${fmt(s.x1)},${fmt(s.y1)}) → (${fmt(s.x2)},${fmt(s.y2)})</span>`
+        + `<span style="color:#5d736c">${ang} · ${Math.round(len)}</span>`;
+      d.onclick = () => { sel = (sel === i ? -1 : i); sync(); draw(); };
+      d.oncontextmenu = ev => { ev.preventDefault(); segs.splice(i, 1); sel = -1; sync(); draw(); };
+      list.appendChild(d);
+    });
+    const main = segs.filter(s => s.k === 'm');
+    const br = segs.filter(s => s.k === 'b');
+    $('code').value =
+      (main.length ? '# 主干\n' + toPath(main) + '\n\n' : '')
+      + (br.length ? '# 枝\n' + toPath(br) + '\n' : '');
+  }
+
+  // ── 按钮 ────────────────────────────────────────
+  $('kM').onclick = () => { kind = 'm'; $('kM').classList.add('on'); $('kM').classList.remove('dim');
+    $('kB').classList.remove('on'); $('kB').classList.add('dim'); draw(); };
+  $('kB').onclick = () => { kind = 'b'; $('kB').classList.add('on'); $('kB').classList.remove('dim');
+    $('kM').classList.remove('on'); $('kM').classList.add('dim'); draw(); };
+  $('undo').onclick = () => { segs.pop(); sel = -1; sync(); draw(); };
+  $('clear').onclick = () => { if (segs.length && !confirm('清空全部线段？')) return;
+    segs = []; sel = -1; sync(); draw(); };
+  $('grid').onclick = e => { showGrid = !showGrid; e.target.classList.toggle('on', showGrid); draw(); };
+  $('safe').onclick = e => { showSafe = !showSafe; e.target.classList.toggle('on', showSafe); draw(); };
+  const setZoom = z => {
+    zoom = z; resize();
+    ['zoom2','zoom3','zoom4'].forEach(id => {
+      const el = $(id);
+      el.classList.toggle('on', id === 'zoom' + z);
+      el.classList.toggle('dim', id !== 'zoom' + z);
+    });
+  };
+  $('zoom2').onclick = () => setZoom(2);
+  $('zoom3').onclick = () => setZoom(3);
+  $('zoom4').onclick = () => setZoom(4);
+
+  $('cp').onclick = async () => {
+    try { await navigator.clipboard.writeText($('code').value); $('cp').textContent = '已复制'; }
+    catch { $('code').select(); document.execCommand('copy'); $('cp').textContent = '已复制'; }
+    setTimeout(() => $('cp').textContent = '复制 SVG path', 1200);
+  };
+  $('cpJ').onclick = async () => {
+    const j = JSON.stringify({ w: W, h: H, segs }, null, 1);
+    try { await navigator.clipboard.writeText(j); $('cpJ').textContent = '✓'; }
+    catch { $('code').value = j; }
+    setTimeout(() => $('cpJ').textContent = 'JSON', 1200);
+  };
+
+  // 载入当前出货版（v9）作为起点
+  $('demo').onclick = () => {
+    const M = [[0,40,96,40],[96,40,138,12],[138,12,156,12],[156,12,180,28],[180,28,188,28],
+               [188,28,200,20],[200,20,216,20],[216,20,228,12],[228,12,246,12],[246,12,267,26],
+               [267,26,319,26],[319,26,331,18],[331,18,355,18],[355,18,376,32],[376,32,384,32],
+               [384,32,405,18],[405,18,429,18],[429,18,437,31],[437,31,443,35],[443,35,520,35]];
+    const B = [[60,40,72,32],[72,32,80,32],[147,12,153,16],[153,16,153,18],
+               [208,20,214,24],[214,24,214,26],[237,12,243,16],[243,16,243,18],
+               [293,26,305,18],[305,18,313,18],[343,18,352,24],[352,24,352,26],
+               [417,18,426,12],[426,12,429,12]];
+    segs = [
+      ...M.map(a => ({ x1:a[0],y1:a[1],x2:a[2],y2:a[3],k:'m' })),
+      ...B.map(a => ({ x1:a[0],y1:a[1],x2:a[2],y2:a[3],k:'b' }))
+    ];
+    sel = -1; sync(); draw();
+  };
+
+  // 键盘
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { drag = null; drawing = null; draw(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); segs.pop(); sel = -1; sync(); draw(); }
+    else if (e.key === '1') $('kM').onclick();
+    else if (e.key === '2') $('kB').onclick();
+    else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); segs.pop(); sync(); draw(); }
+  });
+
+  resize(); sync();
+})();
+</script>
+</body>
+</html>

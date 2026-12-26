@@ -1,0 +1,786 @@
+[
+ {
+  "id": "食虫专精",
+  "cost": 8,
+  "dN": 29.56,
+  "perEP": 3.695,
+  "eff": "r+0.08;width-0.08"
+ },
+ {
+  "id": "加长颈",
+  "cost": 10,
+  "dN": 8.48,
+  "perEP": 0.848,
+  "eff": "loco-0.05;sense+0.17;aqua+0.06"
+ },
+ {
+  "id": "中型化",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=300"
+ },
+ {
+  "id": "半吨化",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=500"
+ },
+ {
+  "id": "大型化",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=1500"
+ },
+ {
+  "id": "小型化 II",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=3;loco+0.02"
+ },
+ {
+  "id": "小型化 III",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=0.84;loco+0.03"
+ },
+ {
+  "id": "巨型化",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=5000"
+ },
+ {
+  "id": "轻度小型化",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=20;loco+0.01"
+ },
+ {
+  "id": "小型化 V",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=0.015;loco+0.01"
+ },
+ {
+  "id": "小型化 IV",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=0.12;loco+0.02"
+ },
+ {
+  "id": "超巨型化",
+  "cost": 5,
+  "dN": 4.15,
+  "perEP": 0.83,
+  "eff": "mass=8000"
+ },
+ {
+  "id": "气囊扩张",
+  "cost": 6,
+  "dN": 4.15,
+  "perEP": 0.691,
+  "eff": "o2+0.15;size-0.05;aqua-0.03;metab-0.03"
+ },
+ {
+  "id": "巨型前爪",
+  "cost": 11,
+  "dN": 6.92,
+  "perEP": 0.629,
+  "eff": "forage+0.13;fossor+0.06;metab+0.04"
+ },
+ {
+  "id": "三指手",
+  "cost": 7,
+  "dN": 4.15,
+  "perEP": 0.593,
+  "eff": "reach+0.12"
+ },
+ {
+  "id": "短尾",
+  "cost": 7,
+  "dN": 4.15,
+  "perEP": 0.593,
+  "eff": "loco+0.04;metab-0.03"
+ },
+ {
+  "id": "绒羽",
+  "cost": 7,
+  "dN": 4.15,
+  "perEP": 0.593,
+  "eff": "temp+0.2"
+ },
+ {
+  "id": "加长指头",
+  "cost": 7,
+  "dN": 4.15,
+  "perEP": 0.593,
+  "eff": "reach+0.20;arbor+0.06;metab+0.02"
+ },
+ {
+  "id": "伏击猎手",
+  "cost": 11,
+  "dN": 6.2,
+  "perEP": 0.564,
+  "eff": "forage+0.14;weapon+0.18;risk+0.02"
+ },
+ {
+  "id": "方颧骨接触",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "showBone+0.06;resist+0.06;metab+0.01"
+ },
+ {
+  "id": "颌力强化",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "jaw+0.29;metab+0.04"
+ },
+ {
+  "id": "加长尾",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "loco+0.05;arbor+0.02;metab+0.04"
+ },
+ {
+  "id": "第二趾巨镰爪",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "weapon+0.40;loco-0.05;arbor+0.02;metab+0.02"
+ },
+ {
+  "id": "头骨加固",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "resist+0.15;metab+0.04"
+ },
+ {
+  "id": "悬垂栖息",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "loco+0.02;risk-0.06;arbor+0.15;metab-0.01"
+ },
+ {
+  "id": "眶上脊",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "showBone+0.12;resist+0.05;metab+0.01"
+ },
+ {
+  "id": "角鼻",
+  "cost": 8,
+  "dN": 4.15,
+  "perEP": 0.518,
+  "eff": "weapon+0.05;showBone+0.15;risk+0.03;metab+0.02"
+ },
+ {
+  "id": "群居",
+  "cost": 12,
+  "dN": 6.12,
+  "perEP": 0.51,
+  "eff": "r+0.02;risk-0.04"
+ },
+ {
+  "id": "三趾承重",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "loco+0.06;resist+0.10"
+ },
+ {
+  "id": "储水组织",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "temp+0.2;risk-0.05"
+ },
+ {
+  "id": "加长小腿",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "loco+0.12;metab+0.05"
+ },
+ {
+  "id": "深切齿",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "weapon+0.18;jaw+0.12;metab+0.01"
+ },
+ {
+  "id": "细尖弯齿",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "forage+0.26;jaw-0.02"
+ },
+ {
+  "id": "长吻锥齿",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "weapon+0.15;jaw+0.05;aqua+0.08"
+ },
+ {
+  "id": "半翼",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "loco-0.05;showFeather+0.08;glide+0.02;arbor+0.04"
+ },
+ {
+  "id": "尾综骨",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "loco+0.02"
+ },
+ {
+  "id": "洞穴栖息",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "risk-0.10;resist+0.05;fossor+0.10;metab-0.02"
+ },
+ {
+  "id": "半月腕骨",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "arbor+0.08"
+ },
+ {
+  "id": "小头",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "loco+0.05;jaw-0.10;metab-0.06"
+ },
+ {
+  "id": "泪骨角",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "showBone+0.10;resist+0.03;metab+0.01"
+ },
+ {
+  "id": "短腿",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "loco+0.02;resist+0.10;metab-0.02"
+ },
+ {
+  "id": "叶状齿",
+  "cost": 9,
+  "dN": 4.15,
+  "perEP": 0.461,
+  "eff": "weapon+0.10;jaw-0.06;forage+0.10"
+ },
+ {
+  "id": "半水生",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "loco-0.05;resist+0.10;aqua+0.35;metab+0.03"
+ },
+ {
+  "id": "长骨气腔化",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "loco+0.05;size-0.05;aqua-0.04;metab-0.04"
+ },
+ {
+  "id": "前肢延长",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "reach+0.40;arbor+0.04;metab+0.06"
+ },
+ {
+  "id": "散热调节",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "temp+0.4;o2+0.05;metab+0.02"
+ },
+ {
+  "id": "求偶展示",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "showBone+0.08;risk+0.02"
+ },
+ {
+  "id": "深颌短脸",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "jaw+0.28;sense-0.05"
+ },
+ {
+  "id": "短高颅",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "sense+0.13;jaw+0.06"
+ },
+ {
+  "id": "食性拓宽",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "width+0.18;r-0.02"
+ },
+ {
+  "id": "前肢强化",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "weapon+0.20;reach+0.10;metab+0.06"
+ },
+ {
+  "id": "皮内成骨",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "resist+0.11;risk-0.04;metab+0.05"
+ },
+ {
+  "id": "轻化颅骨",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "loco+0.04;jaw-0.10;o2+0.10;metab-0.04"
+ },
+ {
+  "id": "巢域守卫",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "r+0.05;risk-0.05"
+ },
+ {
+  "id": "背脊",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "temp+0.2;loco+0.02;aqua+0.05;metab+0.04"
+ },
+ {
+  "id": "大脑化",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "sense+0.28;r+0.03;metab+0.05"
+ },
+ {
+  "id": "视觉增强",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "sense+0.30;noct+0.15;metab+0.02"
+ },
+ {
+  "id": "免疫强化",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "resist+0.12;risk-0.05;metab+0.03"
+ },
+ {
+  "id": "昼夜活动",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "sense+0.14;noct+0.60;forage-0.20"
+ },
+ {
+  "id": "飞行大型化",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "mass=15"
+ },
+ {
+  "id": "骨盆气腔",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "o2+0.08;size-0.05;loco+0.01;metab-0.03"
+ },
+ {
+  "id": "鼻骨隆起",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "showBone+0.12;resist+0.05;metab+0.02"
+ },
+ {
+  "id": "近身压制",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "forage+0.14;weapon+0.10;risk-0.03"
+ },
+ {
+  "id": "奔跑足",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "loco+0.07;resist+0.04"
+ },
+ {
+  "id": "抓握足",
+  "cost": 10,
+  "dN": 4.15,
+  "perEP": 0.415,
+  "eff": "weapon+0.15;arbor+0.04;loco-0.03;metab+0.02"
+ },
+ {
+  "id": "皮肤色素",
+  "cost": 9,
+  "dN": 3.59,
+  "perEP": 0.399,
+  "eff": "showFeather+0.10;resist+0.05"
+ },
+ {
+  "id": "迁徙",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "risk-0.15;r-0.03;metab+0.02"
+ },
+ {
+  "id": "无齿喙",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "width+0.22;jaw-0.30;aqua+0.04;fossor+0.04"
+ },
+ {
+  "id": "长吻多齿",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "weapon+0.16;jaw+0.03;forage+0.16"
+ },
+ {
+  "id": "不对称尾羽",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "wing=glide;glide+0.05;metab+0.02"
+ },
+ {
+  "id": "狭长颅",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "weapon+0.52;jaw-0.05"
+ },
+ {
+  "id": "长腿",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "loco+0.14;metab+0.07"
+ },
+ {
+  "id": "巨型头骨",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "jaw+0.40;metab+0.05"
+ },
+ {
+  "id": "飞羽",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "wing=glide;temp+0.2;glide+0.06;loco-0.03;arbor+0.06;metab+0.04"
+ },
+ {
+  "id": "嗅觉增强",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "sense+0.34;noct+0.30;metab+0.03"
+ },
+ {
+  "id": "四足弹射",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "loco+0.05;glide+0.04"
+ },
+ {
+  "id": "肠腔扩张",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "metab+0.06"
+ },
+ {
+  "id": "回声定位",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "sense+0.21;forage+0.15;noct+0.35;metab+0.02"
+ },
+ {
+  "id": "头冠",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "showBone+0.20;risk+0.04;metab+0.02"
+ },
+ {
+  "id": "羽冠",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "showFeather+0.15;risk+0.02"
+ },
+ {
+  "id": "同类取食",
+  "cost": 11,
+  "dN": 4.15,
+  "perEP": 0.377,
+  "eff": "forage+0.35;risk+0.03"
+ },
+ {
+  "id": "长尾饰羽",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "showFeather+0.22;loco-0.05;metab+0.03"
+ },
+ {
+  "id": "致密实心颅",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "resist+0.10;jaw+0.10;loco-0.05;metab+0.04"
+ },
+ {
+  "id": "协同围猎",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "weapon+0.25;risk-0.05"
+ },
+ {
+  "id": "尾羽扇",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "showFeather+0.22;risk+0.02;glide+0.04;metab+0.02"
+ },
+ {
+  "id": "开颌斩击",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "weapon+0.55;jaw-0.05;risk+0.02"
+ },
+ {
+  "id": "眶上角",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "showBone+0.15;weapon+0.10;risk+0.03;metab+0.02"
+ },
+ {
+  "id": "空中捕食",
+  "cost": 12,
+  "dN": 4.15,
+  "perEP": 0.346,
+  "eff": "risk-0.10"
+ },
+ {
+  "id": "前肢退化",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "reach-0.20;loco+0.03;weapon-0.10;arbor-0.15;fossor-0.10;forage+0.10;metab-0.12"
+ },
+ {
+  "id": "碎骨齿",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "weapon+0.06;jaw+0.11;metab+0.02"
+ },
+ {
+  "id": "虹彩羽色",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "showFeather+0.18;risk+0.02"
+ },
+ {
+  "id": "后足翼羽",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "wing=glide;loco-0.05;risk-0.01;glide+0.06;arbor+0.06;metab+0.03"
+ },
+ {
+  "id": "孵卵行为",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "r+0.08;metab+0.03"
+ },
+ {
+  "id": "掘穴",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "risk-0.14;loco-0.05;fossor+0.35;metab+0.03"
+ },
+ {
+  "id": "对握三指",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "reach+0.15;weapon-0.10;metab+0.03"
+ },
+ {
+  "id": "喙部操作",
+  "cost": 13,
+  "dN": 4.15,
+  "perEP": 0.319,
+  "eff": "reach+0.12;jaw-0.18;sense+0.06"
+ },
+ {
+  "id": "膜翼",
+  "cost": 14,
+  "dN": 4.15,
+  "perEP": 0.296,
+  "eff": "wing=glide;reach-0.10;glide+0.04;arbor+0.04;risk-0.03;metab+0.04"
+ },
+ {
+  "id": "神经元微型化",
+  "cost": 16,
+  "dN": 4.15,
+  "perEP": 0.259,
+  "eff": "sense+0.24;metab+0.07;r-0.04"
+ },
+ {
+  "id": "工具使用",
+  "cost": 16,
+  "dN": 4.15,
+  "perEP": 0.259,
+  "eff": "forage+0.10;know+0.05;metab+0.04"
+ },
+ {
+  "id": "熟食",
+  "cost": 16,
+  "dN": 4.15,
+  "perEP": 0.259,
+  "eff": "metab-0.09;width-0.08;r+0.03"
+ },
+ {
+  "id": "叙事",
+  "cost": 16,
+  "dN": 4.15,
+  "perEP": 0.259,
+  "eff": "know+0.08;r+0.02"
+ },
+ {
+  "id": "定居",
+  "cost": 18,
+  "dN": 4.15,
+  "perEP": 0.23,
+  "eff": "risk-0.05;r+0.05;forage+0.05"
+ },
+ {
+  "id": "动力飞行",
+  "cost": 20,
+  "dN": 4.15,
+  "perEP": 0.207,
+  "eff": "wing=fly;resist+0.05;glide+0.20;loco-0.02;arbor+0.10;metab+0.06"
+ },
+ {
+  "id": "火种保存",
+  "cost": 20,
+  "dN": 4.15,
+  "perEP": 0.207,
+  "eff": "forage+0.12;risk-0.03;metab+0.02"
+ },
+ {
+  "id": "文化累积",
+  "cost": 20,
+  "dN": 4.15,
+  "perEP": 0.207,
+  "eff": "know+0.10;forage+0.06"
+ },
+ {
+  "id": "艺术与葬仪",
+  "cost": 20,
+  "dN": 4.15,
+  "perEP": 0.207,
+  "eff": "know+0.05;r+0.03"
+ },
+ {
+  "id": "社会学习",
+  "cost": 22,
+  "dN": 4.15,
+  "perEP": 0.189,
+  "eff": "r+0.04;know+0.08"
+ },
+ {
+  "id": "驯化",
+  "cost": 22,
+  "dN": 4.15,
+  "perEP": 0.189,
+  "eff": "forage+0.14;r+0.04"
+ },
+ {
+  "id": "冶炼",
+  "cost": 22,
+  "dN": 4.15,
+  "perEP": 0.189,
+  "eff": "weapon+0.10;forage+0.06;metab+0.03"
+ },
+ {
+  "id": "语言",
+  "cost": 24,
+  "dN": 4.15,
+  "perEP": 0.173,
+  "eff": "know+0.10;metab+0.06"
+ },
+ {
+  "id": "追击猎手",
+  "cost": 10,
+  "dN": 0.71,
+  "perEP": 0.071,
+  "eff": "forage+0.14;loco+0.06;risk+0.03"
+ },
+ {
+  "id": "树栖",
+  "cost": 10,
+  "dN": -14.2,
+  "perEP": -1.42,
+  "eff": "sense+0.18;risk-0.10;arbor+0.30;metab+0.02"
+ }
+]

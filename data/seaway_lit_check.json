@@ -1,0 +1,489 @@
+{
+ "_doc": "文献里的陆表海/海道逐点核对：DEM 三值与岸线双判。",
+ "ids": [
+  "oc_mowry",
+  "sw_sundance",
+  "sw_european_chalk",
+  "sw_trans_sahara",
+  "sw_benue",
+  "sw_siberian_ob",
+  "sw_khatanga",
+  "oc_west_siberian",
+  "oc_eromanga",
+  "oc_biscay",
+  "gw_equat_atlantic",
+  "gw_viking",
+  "gw_turgai",
+  "gw_wis",
+  "gw_mozambique",
+  "gw_tasman"
+ ],
+ "rows": [
+  {
+   "id": "oc_biscay",
+   "zh": "比斯开湾",
+   "ma": 120,
+   "lon": 6.5,
+   "lat": 35.7,
+   "dem": 0,
+   "coast_land": false,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    6.465836710417051,
+    35.7016079822256
+   ]
+  },
+  {
+   "id": "oc_biscay",
+   "zh": "比斯开湾",
+   "ma": 100,
+   "lon": -0.3,
+   "lat": 35.5,
+   "dem": 0,
+   "coast_land": false,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    -0.2984399503522752,
+    35.53557504617796
+   ]
+  },
+  {
+   "id": "oc_biscay",
+   "zh": "比斯开湾",
+   "ma": 85,
+   "lon": -2.4,
+   "lat": 38.9,
+   "dem": 0,
+   "coast_land": false,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    -2.4221919923420785,
+    38.904232807090466
+   ]
+  },
+  {
+   "id": "oc_biscay",
+   "zh": "比斯开湾",
+   "ma": 66,
+   "lon": -5.5,
+   "lat": 42.6,
+   "dem": 0,
+   "coast_land": false,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    -5.503839785341455,
+    42.63825393613728
+   ]
+  },
+  {
+   "id": "oc_eromanga",
+   "zh": "埃罗曼加海（澳北内陆海）",
+   "ma": 120,
+   "lon": 120.5,
+   "lat": -58.1,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    120.48513151467887,
+    -58.1441002939158
+   ]
+  },
+  {
+   "id": "oc_eromanga",
+   "zh": "埃罗曼加海（澳北内陆海）",
+   "ma": 100,
+   "lon": 138.0,
+   "lat": -56.2,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    137.99346258425044,
+    -56.18496701625379
+   ]
+  },
+  {
+   "id": "oc_mowry",
+   "zh": "莫里海（Mowry Sea，西部内陆海道北段）",
+   "ma": 100,
+   "lon": -64.3,
+   "lat": 53.7,
+   "dem": 2,
+   "coast_land": true,
+   "cls": "near",
+   "water_deg": 2.8,
+   "water_at": [
+    -62.32636715996277,
+    55.69659339223092
+   ]
+  },
+  {
+   "id": "sw_sundance",
+   "zh": "桑丹斯海（Sundance Sea）",
+   "ma": 168,
+   "lon": -41.8,
+   "lat": 37.9,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    -41.760910700581235,
+    37.919445879254404
+   ]
+  },
+  {
+   "id": "sw_european_chalk",
+   "zh": "欧洲白垩海",
+   "ma": 100,
+   "lon": 12.7,
+   "lat": 41.1,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 1.4,
+   "water_at": [
+    11.744162253801363,
+    42.142898452298624
+   ]
+  },
+  {
+   "id": "sw_european_chalk",
+   "zh": "欧洲白垩海",
+   "ma": 85,
+   "lon": 10.6,
+   "lat": 44.4,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 1.0,
+   "water_at": [
+    10.637164497892115,
+    43.43965034122047
+   ]
+  },
+  {
+   "id": "sw_european_chalk",
+   "zh": "欧洲白垩海",
+   "ma": 66,
+   "lon": 8.8,
+   "lat": 48.0,
+   "dem": 2,
+   "coast_land": true,
+   "cls": "near",
+   "water_deg": 3.0,
+   "water_at": [
+    8.849489160164069,
+    50.963686145025626
+   ]
+  },
+  {
+   "id": "sw_trans_sahara",
+   "zh": "跨撒哈拉海道",
+   "ma": 100,
+   "lon": -0.4,
+   "lat": 7.0,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 1.4,
+   "water_at": [
+    0.6299031691917776,
+    5.970040938520321
+   ]
+  },
+  {
+   "id": "sw_trans_sahara",
+   "zh": "跨撒哈拉海道",
+   "ma": 85,
+   "lon": 0.3,
+   "lat": 10.5,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    0.329999105501912,
+    10.462295325013374
+   ]
+  },
+  {
+   "id": "sw_trans_sahara",
+   "zh": "跨撒哈拉海道",
+   "ma": 66,
+   "lon": 0.7,
+   "lat": 14.5,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    0.737589659733942,
+    14.548680409003564
+   ]
+  },
+  {
+   "id": "sw_benue",
+   "zh": "贝努埃海槽",
+   "ma": 100,
+   "lon": -0.6,
+   "lat": -5.6,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    -0.6109923490520259,
+    -5.6371005685241595
+   ]
+  },
+  {
+   "id": "sw_benue",
+   "zh": "贝努埃海槽",
+   "ma": 85,
+   "lon": 1.0,
+   "lat": -2.1,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    1.0269615447941476,
+    -2.1280418715457485
+   ]
+  },
+  {
+   "id": "sw_siberian_ob",
+   "zh": "鄂毕海（西西伯利亚海南段）",
+   "ma": 152,
+   "lon": 69.1,
+   "lat": 60.0,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    69.08505903849118,
+    60.00487960783427
+   ]
+  },
+  {
+   "id": "sw_siberian_ob",
+   "zh": "鄂毕海（西西伯利亚海南段）",
+   "ma": 135,
+   "lon": 69.9,
+   "lat": 59.7,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    69.9212958887548,
+    59.73980333159655
+   ]
+  },
+  {
+   "id": "sw_siberian_ob",
+   "zh": "鄂毕海（西西伯利亚海南段）",
+   "ma": 120,
+   "lon": 71.9,
+   "lat": 61.9,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    71.94664884502569,
+    61.88931253640115
+   ]
+  },
+  {
+   "id": "sw_siberian_ob",
+   "zh": "鄂毕海（西西伯利亚海南段）",
+   "ma": 100,
+   "lon": 65.3,
+   "lat": 59.6,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    65.29229535034068,
+    59.57510386266834
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 228,
+   "lon": -3.0,
+   "lat": 66.6,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    -2.9537879121467085,
+    66.645634280096
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 215,
+   "lon": 5.7,
+   "lat": 73.8,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    5.652541748300649,
+    73.84231513986273
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 201,
+   "lon": 38.0,
+   "lat": 80.3,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 1.0,
+   "water_at": [
+    37.95783177334184,
+    79.29312292778974
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 183,
+   "lon": 64.8,
+   "lat": 80.8,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    64.83011652046355,
+    80.7523617677713
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 168,
+   "lon": 45.5,
+   "lat": 77.2,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    45.50734876958046,
+    77.24910480076016
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 152,
+   "lon": 52.4,
+   "lat": 77.6,
+   "dem": 0,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 0.0,
+   "water_at": [
+    52.360651693560214,
+    77.6177297490178
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 135,
+   "lon": 60.1,
+   "lat": 77.9,
+   "dem": 2,
+   "coast_land": true,
+   "cls": "near",
+   "water_deg": 2.0,
+   "water_at": [
+    60.06764627703518,
+    79.90795639222117
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 120,
+   "lon": 71.3,
+   "lat": 80.3,
+   "dem": 2,
+   "coast_land": true,
+   "cls": "near",
+   "water_deg": 2.2,
+   "water_at": [
+    70.31017327087619,
+    82.34059408116666
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 100,
+   "lon": 71.4,
+   "lat": 77.9,
+   "dem": 1,
+   "coast_land": true,
+   "cls": "sea",
+   "water_deg": 1.4,
+   "water_at": [
+    72.36190523562504,
+    78.91941294209903
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 85,
+   "lon": 85.2,
+   "lat": 75.8,
+   "dem": 2,
+   "coast_land": true,
+   "cls": "near",
+   "water_deg": 2.0,
+   "water_at": [
+    85.18401015015974,
+    73.75390236591844
+   ]
+  },
+  {
+   "id": "sw_khatanga",
+   "zh": "哈坦加海槽",
+   "ma": 66,
+   "lon": 97.0,
+   "lat": 75.8,
+   "dem": 2,
+   "coast_land": true,
+   "cls": "near",
+   "water_deg": 2.2,
+   "water_at": [
+    95.95833672757908,
+    77.7981158872486
+   ]
+  }
+ ],
+ "bad": []
+}

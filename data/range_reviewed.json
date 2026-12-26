@@ -1,0 +1,6793 @@
+{
+ "plan": [],
+ "reviewed": [
+  {
+   "genus": "Aragosaurus",
+   "unit": "bt_villar_arzobispo",
+   "range": [
+    155,
+    143
+   ],
+   "pbdb": "154.8–143.1(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Aralazhdarcho",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "85.7–72.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Aralosaurus",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "85.7–72.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Baidabatyr",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Batyrosaurus",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "85.7–72.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Bishara",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "85.7–72.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Cryoharamiya",
+   "unit": "bt_teete",
+   "range": [
+    138,
+    125
+   ],
+   "pbdb": "143.1–121.4(1)",
+   "reason": "Batylykh 组年龄本身不确定（贝里阿斯—巴列姆），PBDB 143.1–121.4 是阶粗格"
+  },
+  {
+   "genus": "Dadadon",
+   "unit": "bt_isalo_ii",
+   "range": [
+    241,
+    227
+   ],
+   "pbdb": "241.464–227.3(2)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Edentosuchus",
+   "unit": "bt_jung_tugulu",
+   "range": [
+    130,
+    119
+   ],
+   "pbdb": "199.5–100.5(6)",
+   "reason": "PBDB 老端 199.5 明显是误归（该属只产吐谷鲁群）"
+  },
+  {
+   "genus": "Evgenavis",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Gobiops",
+   "unit": "bt_jung_tugulu",
+   "range": [
+    130,
+    119
+   ],
+   "pbdb": "168.2–100.5(4)",
+   "reason": "PBDB 老端 168.2 可疑（蒙古材料归入存疑）"
+  },
+  {
+   "genus": "Ilekia",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Isalorhynchus",
+   "unit": "bt_isalo_ii",
+   "range": [
+    241,
+    227
+   ],
+   "pbdb": "241.464–227.3(3)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Jaklapallisaurus",
+   "unit": "bt_maleri_upper",
+   "range": [
+    220,
+    208
+   ],
+   "pbdb": "227.3–201.4(2)",
+   "reason": "PBDB 只有诺利阶粗格（227.3–205.7），分不开上/下默莱里"
+  },
+  {
+   "genus": "Jaxartosaurus",
+   "unit": "bt_cn_jung_5",
+   "range": [
+    100.0,
+    66.0
+   ],
+   "pbdb": "100.5–66(2)",
+   "reason": "属级真实跨度就是晚白垩，PBDB 100.5–66 一致"
+  },
+  {
+   "genus": "Kemchugia",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Khorotherium",
+   "unit": "bt_teete",
+   "range": [
+    138,
+    125
+   ],
+   "pbdb": "143.1–121.4(1)",
+   "reason": "同上：Batylykh 组年龄不确定"
+  },
+  {
+   "genus": "Kiyatherium",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(3)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Kiyatriton",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "168.2–113.2(4)",
+   "reason": "PBDB 老端 168.2 可疑"
+  },
+  {
+   "genus": "Kongonaphon",
+   "unit": "bt_isalo_ii",
+   "range": [
+    241,
+    227
+   ],
+   "pbdb": "241.464–227.3(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Kranosaura",
+   "unit": "bt_maleri_upper",
+   "range": [
+    220,
+    208
+   ],
+   "pbdb": "227.3–205.7(1)",
+   "reason": "同上：PBDB 诺利阶粗格分不开上下段"
+  },
+  {
+   "genus": "Kulgeriherpeton",
+   "unit": "bt_teete",
+   "range": [
+    138,
+    125
+   ],
+   "pbdb": "143.1–121.4(1)",
+   "reason": "同上：Batylykh 组年龄不确定"
+  },
+  {
+   "genus": "Kuttycephalus",
+   "unit": "bt_maleri_upper",
+   "range": [
+    220,
+    208
+   ],
+   "pbdb": "227.3–205.7(1)",
+   "reason": "同上：PBDB 诺利阶粗格分不开上下段"
+  },
+  {
+   "genus": "Kyasuchus",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(2)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Losillasaurus",
+   "unit": "bt_villar_arzobispo",
+   "range": [
+    155,
+    143
+   ],
+   "pbdb": "154.8–143.1(3)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Maleriraptor",
+   "unit": "bt_maleri_upper",
+   "range": [
+    220,
+    208
+   ],
+   "pbdb": "227.3–205.7(1)",
+   "reason": "同上：PBDB 诺利阶粗格分不开上下段"
+  },
+  {
+   "genus": "Mambachiton",
+   "unit": "bt_isalo_ii",
+   "range": [
+    241,
+    227
+   ],
+   "pbdb": "241.464–227.3(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Nambalia",
+   "unit": "bt_maleri_upper",
+   "range": [
+    220,
+    208
+   ],
+   "pbdb": "227.3–205.7(1)",
+   "reason": "同上：PBDB 诺利阶粗格分不开上下段"
+  },
+  {
+   "genus": "Nanningosaurus",
+   "unit": "bt_cn_sich_5",
+   "range": [
+    100.0,
+    66.0
+   ],
+   "pbdb": "100.5–66(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Psittacosaurus",
+   "unit": "bt_cn_yanliao_4",
+   "range": [
+    145.0,
+    100.0
+   ],
+   "pbdb": "161.5–66(70)",
+   "reason": "属级真实跨度就是早白垩；PBDB 的 161.5 与 66 两端为异种误归"
+  },
+  {
+   "genus": "Qianjiangsaurus",
+   "unit": "bt_cn_sich_5",
+   "range": [
+    100.0,
+    66.0
+   ],
+   "pbdb": "100.5–66(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Samrukia",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "85.7–72.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Sangarotherium",
+   "unit": "bt_teete",
+   "range": [
+    138,
+    125
+   ],
+   "pbdb": "143.1–121.4(1)",
+   "reason": "同上：Batylykh 组年龄不确定"
+  },
+  {
+   "genus": "Shestakovia",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Sibirotitan",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(4)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Tagarosuchus",
+   "unit": "bt_ilek",
+   "range": [
+    126,
+    113
+   ],
+   "pbdb": "125.77–113.2(3)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Turiasaurus",
+   "unit": "bt_villar_arzobispo",
+   "range": [
+    155,
+    143
+   ],
+   "pbdb": "154.8–143.1(5)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Venkatasuchus",
+   "unit": "bt_dharmaram_lower",
+   "range": [
+    217,
+    206
+   ],
+   "pbdb": "227.3–201.4(1)",
+   "reason": "同上：PBDB 诺利阶粗格分不开上下段"
+  },
+  {
+   "genus": "Zhalmouzia",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "85.7–72.2(1)",
+   "reason": "PBDB 与库里一致，真巧合"
+  },
+  {
+   "genus": "Anatolemys",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "106.3–72.2(8)",
+   "reason": "PBDB 跨度 34 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Dracochelys",
+   "unit": "bt_jung_tugulu",
+   "range": [
+    130,
+    119
+   ],
+   "pbdb": "137.05–100.5(2)",
+   "reason": "PBDB 跨度 37 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Eoscapherpeton",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "100.5–72.2(8)",
+   "reason": "PBDB 跨度 28 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Indosinosuchus",
+   "unit": "bt_phu_kradung",
+   "range": [
+    150,
+    132
+   ],
+   "pbdb": "168.2–137.05(3)",
+   "reason": "PBDB 跨度 31 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Kansajsuchus",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "100.5–72.2(3)",
+   "reason": "PBDB 跨度 28 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Lonchognathosaurus",
+   "unit": "bt_jung_tugulu",
+   "range": [
+    130,
+    119
+   ],
+   "pbdb": "137.05–100.5(1)",
+   "reason": "PBDB 跨度 37 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Noripterus",
+   "unit": "bt_jung_tugulu",
+   "range": [
+    130,
+    119
+   ],
+   "pbdb": "137.05–100.5(8)",
+   "reason": "PBDB 跨度 37 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Siderops",
+   "unit": "bt_evergreen",
+   "range": [
+    193,
+    175
+   ],
+   "pbdb": "201.4–174.7(2)",
+   "reason": "PBDB 跨度 26 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Zholsuchus",
+   "unit": "bt_bostobe",
+   "range": [
+    86,
+    72
+   ],
+   "pbdb": "100.5–72.2(4)",
+   "reason": "PBDB 跨度 28 Myr，属阶粗格不可用，保留原值"
+  },
+  {
+   "genus": "Confuciusornis",
+   "unit": "bt_jehol_bird",
+   "range": [
+    131,
+    120
+   ],
+   "pbdb": "125.77–113.2(19)",
+   "reason": "义县组真实跨度；PBDB 新端 113 含九佛堂归入记录"
+  },
+  {
+   "genus": "Wudingloong",
+   "unit": "",
+   "range": [],
+   "pbdb": "",
+   "reason": "PBDB 201.4–192.9（云南下禄丰组）"
+  },
+  {
+   "genus": "Kuttysuchus",
+   "unit": "",
+   "range": [],
+   "pbdb": "",
+   "reason": "Haldar, Ray & Bandyopadhyay 2025：中—晚诺利，可延至瑞替；诺利阶为 227–208.5"
+  },
+  {
+   "genus": "Mandschurosaurus",
+   "unit": "bt_cn_yanliao_5",
+   "range": [
+    100,
+    66
+   ],
+   "pbdb": "121.4–66(3)",
+   "reason": "PBDB 跨度 55 Myr，阶粗格不可用；属级取晚白垩，保留原值"
+  },
+  {
+   "genus": "Saltopus",
+   "unit": "bt_elgin",
+   "range": [
+    228,
+    216
+   ],
+   "pbdb": "237–205.7(1–2)",
+   "reason": "Lossiemouth 砂岩实测跨度 228–216；PBDB 只有卡尼—诺利阶粗格（31 Myr）不可用，属级区间即为该组跨度"
+  },
+  {
+   "genus": "Scleromochlus",
+   "unit": "bt_elgin",
+   "range": [
+    228,
+    216
+   ],
+   "pbdb": "237–205.7(1–2)",
+   "reason": "Lossiemouth 砂岩实测跨度 228–216；PBDB 只有卡尼—诺利阶粗格（31 Myr）不可用，属级区间即为该组跨度"
+  },
+  {
+   "genus": "Erpetosuchus",
+   "unit": "bt_elgin",
+   "range": [
+    228,
+    216
+   ],
+   "pbdb": "237–205.7(1–2)",
+   "reason": "Lossiemouth 砂岩实测跨度 228–216；PBDB 只有卡尼—诺利阶粗格（31 Myr）不可用，属级区间即为该组跨度"
+  },
+  {
+   "genus": "Leptopleuron",
+   "unit": "bt_elgin",
+   "range": [
+    228,
+    216
+   ],
+   "pbdb": "237–205.7(1–2)",
+   "reason": "Lossiemouth 砂岩实测跨度 228–216；PBDB 只有卡尼—诺利阶粗格（31 Myr）不可用，属级区间即为该组跨度"
+  },
+  {
+   "genus": "Brachyrhinodon",
+   "unit": "bt_elgin",
+   "range": [
+    228,
+    216
+   ],
+   "pbdb": "237–205.7(1–2)",
+   "reason": "Lossiemouth 砂岩实测跨度 228–216；PBDB 只有卡尼—诺利阶粗格（31 Myr）不可用，属级区间即为该组跨度"
+  },
+  {
+   "genus": "Yubaatar",
+   "unit": "bt_ganzhou_hekou",
+   "range": [
+    72,
+    66
+   ],
+   "pbdb": "72.2–66(1–2)",
+   "reason": "赣州河口群 72–66；属级区间即该组跨度（PBDB 粗格与组跨度一致）"
+  },
+  {
+   "genus": "Erythrobaatar",
+   "unit": "bt_ganzhou_hekou",
+   "range": [
+    72,
+    66
+   ],
+   "pbdb": "72.2–66(1–2)",
+   "reason": "赣州河口群 72–66；属级区间即该组跨度（PBDB 粗格与组跨度一致）"
+  },
+  {
+   "genus": "Eurycephalosuchus",
+   "unit": "bt_ganzhou_hekou",
+   "range": [
+    72,
+    66
+   ],
+   "pbdb": "72.2–66(1–2)",
+   "reason": "赣州河口群 72–66；属级区间即该组跨度（PBDB 粗格与组跨度一致）"
+  },
+  {
+   "genus": "Yechilacerta",
+   "unit": "bt_ganzhou_hekou",
+   "range": [
+    72,
+    66
+   ],
+   "pbdb": "72.2–66(1–2)",
+   "reason": "赣州河口群 72–66；属级区间即该组跨度（PBDB 粗格与组跨度一致）"
+  },
+  {
+   "genus": "Achillobator",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Adamisaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Adeopapposaurus",
+   "unit": "bt_canon_colorado",
+   "range": "199–190",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Adratiklit",
+   "unit": "bt_el_mers",
+   "range": "168–161",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aegyptosuchus",
+   "unit": "bt_bahariya_dino",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aenigmadelphys",
+   "unit": "bt_kaiparowits",
+   "range": "76–74",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aepyornithomimus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aetobarbakinoides",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Afromimus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aiolosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Alamosaurus",
+   "unit": "bt_ojo_alamo",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Albertochampsa",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Alemoatherium",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Aleodon",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Alligatorellus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Allodaposuchus",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Almas",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Almasaurus",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Altanteius",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Amargatitanis",
+   "unit": "bt_la_amarga",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Amphitherium",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Amtocephale",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Anatosuchus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Anchiceratops",
+   "unit": "bt_horseshoe_canyon",
+   "range": "73–68",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aniksosaurus",
+   "unit": "bt_bajo_barreal",
+   "range": "96–91",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Ankylosaurus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Anteavis",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Anteophthalmosuchus",
+   "unit": "bt_bernissart",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "改 (130,125)→(130,110)：维塞克斯+贝尔尼萨+西班牙 Escucha 组，旧值只取前两地"
+  },
+  {
+   "genus": "Anteophthalmosuchus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "改 (130,125)→(130,110)：维塞克斯+贝尔尼萨+西班牙 Escucha 组，旧值只取前两地"
+  },
+  {
+   "genus": "Apatorhamphus",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aprisaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Archeopelta",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Ardeadactylus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Ardeosaurus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Arganasuchus",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Argentodites",
+   "unit": "bt_lacolonia",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Arginbaatar",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Arguimus",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Artzosuchus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Asiatherium",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Atacamatitan",
+   "unit": "bt_tolar",
+   "range": "80–70",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Aurorazhdarcho",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Avashishta",
+   "unit": "bt_deccan_intertrappean",
+   "range": "68–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aviatyrannis",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Aymberedactylus",
+   "unit": "bt_santana",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Azendohsaurus",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bagualosaurus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Bahariasaurus",
+   "unit": "bt_echkar",
+   "range": "98–93",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Bainguis",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bajadasaurus",
+   "unit": "bt_bajada_colorada",
+   "range": "140–134",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Balnealacerta",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bambiraptor",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Baminornis",
+   "unit": "bt_zhenghe",
+   "range": "150–148",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Barbosania",
+   "unit": "bt_santana",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Barungoia",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Barunlestes",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bathmochoffatia",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bavarisaurus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bayshinoryctes",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Beelzebufo",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bellairsia",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Berberosaurus",
+   "unit": "bt_toundoute",
+   "range": "183–174",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bernardodon",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bernissartia",
+   "unit": "bt_bernissart",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "改 (130,125)→(130,100)：贝尔尼萨+维塞克斯+美国 Cedar Mountain 组，PBDB 39 条跨欧美"
+  },
+  {
+   "genus": "Bienotheroides",
+   "unit": "bt_shaximiao",
+   "range": "168–160",
+   "pbdb": "",
+   "reason": "改 (168,160)→(168,150)：下沙溪庙+石树沟+蒙古 Shar Teg，旧值排除后两处"
+  },
+  {
+   "genus": "Bistahieversor",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bisticeratops",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bistius",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Bonapartemys",
+   "unit": "bt_bajo_barreal",
+   "range": "96–91",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Borealestes",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Brachytrachelopan",
+   "unit": "bt_canadon_calc",
+   "range": "160–150",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Brasileodactylus",
+   "unit": "bt_romualdo",
+   "range": "115–108",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Brasilitherium",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Breviceratops",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Brighstoneus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Bulganbaatar",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Buriolestes",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Calanguban",
+   "unit": "bt_crato",
+   "range": "120–115",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Calvarichelys",
+   "unit": "bt_lacolonia",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Campedosaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Campylodoniscus",
+   "unit": "bt_bajo_barreal",
+   "range": "96–91",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Campylognathoides",
+   "unit": "bt_holzmaden",
+   "range": "183–178",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Candelariodon",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Carcharodontosaurus",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "改 (100,94)→(100,93)：Kem Kem+巴哈里亚+尼日尔 Echkar（C. iguidensis）"
+  },
+  {
+   "genus": "Carcharodontosaurus",
+   "unit": "bt_kemkem_vertebrate",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "改 (100,94)→(100,93)：Kem Kem+巴哈里亚+尼日尔 Echkar（C. iguidensis）"
+  },
+  {
+   "genus": "Cardiodon",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Cargninia",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "PBDB 只有阶粗格（如 237–205.7、83.6–72.2），该属仅产于本组，维持组跨度"
+  },
+  {
+   "genus": "Carteremys",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Carusia",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Cassissuchus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Caulkicephalus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Cearadactylus",
+   "unit": "bt_romualdo",
+   "range": "115–108",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Ceoptera",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Ceramornis",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Ceratonykus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Ceratosuchops",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "PBDB 与本单元同组但分箱不同（阶界差异），维持该组实测跨度"
+  },
+  {
+   "genus": "Chamaeleognathus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "PBDB 全球区间与库里一致（±2 Myr），单产地真巧合"
+  },
+  {
+   "genus": "Araripedactylus",
+   "unit": "bt_santana",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Argentinadraco",
+   "unit": "bt_portezuelo",
+   "range": "90–88",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Bakiribu",
+   "unit": "bt_santana",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cherminsaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Chilesaurus",
+   "unit": "bt_toqui",
+   "range": "148–146",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Citipati",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Comptonatus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Concavenator",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Conchoraptor",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Concornis",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Corythoraptor",
+   "unit": "bt_ganzhou_hekou",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cratoavis",
+   "unit": "bt_crato",
+   "range": "120–115",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cretagama",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cryodrakon",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cryolophosaurus",
+   "unit": "bt_mount_kirkpatrick",
+   "range": "194–188",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cyclurasia",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Cyrtlatherium",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Dagasuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Darchansaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Decuriasuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Desertiguana",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Dineobellator",
+   "unit": "bt_ojo_alamo",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Dinevenator",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Diodorus",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Diuqin",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Djadochtatherium",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Draconyx",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Drescheratherium",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Dromaeosaurus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Dutuitosaurus",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Dynamosuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ecprepaulax",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eileanchelys",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Elrhazosaurus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Emausaurus",
+   "unit": "bt_posidonia",
+   "range": "183–180",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Emiliasaura",
+   "unit": "bt_mulichinco",
+   "range": "137–134",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Enigmosaurus",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eoalulavis",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eobaatar",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Eocarcharia",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eomadtsoia",
+   "unit": "bt_lacolonia",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eophis",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eoraptor",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eotyrannus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eousdryosaurus",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Epachthosaurus",
+   "unit": "bt_bajo_barreal",
+   "range": "96–91",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Erdenetesaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Erlikosaurus",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Europejara",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Eurysternum",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Flaviagama",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Francemys",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Fujianvenator",
+   "unit": "bt_zhenghe",
+   "range": "150–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Fulgurotherium",
+   "unit": "bt_lightning_ridge",
+   "range": "100–95",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Futalognkosaurus",
+   "unit": "bt_portezuelo",
+   "range": "90–88",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Galulatherium",
+   "unit": "bt_galula_namba",
+   "range": "74–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Garudimimus",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Glacialisaurus",
+   "unit": "bt_mount_kirkpatrick",
+   "range": "194–188",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gladidenagama",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gobekko",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gobiapalone",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gobileon",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gobiosuchus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gomphodontosuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gracilibatrachus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Graciliceratops",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Guaibasaurus",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Guemesia",
+   "unit": "bt_los_blanquitos",
+   "range": "75–70",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Guimarotodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Guimarotodus",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Gurvelus",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Halszkaraptor",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hamipterus",
+   "unit": "bt_hami_shengjinkou",
+   "range": "125–115",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Harenadraco",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Henkelodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Herrerasaurus",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hesperonyx",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hoburogekko",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hollanda",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hongkongochelys",
+   "unit": "bt_shangshaximiao",
+   "range": "161–155",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hovurlestes",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hoyalacerta",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hoyasemys",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Hyotheridium",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Iaremys",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Iberobatrachus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Iberodon",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Iberomesornis",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Igua",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Inawentu",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Indosaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Indosuchus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Isasicursor",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Isodontosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ixalerpeton",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Jaculinykus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Jainemys",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Jainosaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Jiutaisaurus",
+   "unit": "bt_cn_yanliao_5",
+   "range": "100–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Jucaraseps",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Juravenator",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kamptobaatar",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kank",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Katepensaurus",
+   "unit": "bt_bajo_barreal",
+   "range": "96–91",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kermackodon",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Khaan",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kharakhutulia",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Khereidia",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Khoratosuchus",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Khulsanurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kielanodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kielantherium",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kol",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kookne",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kostensuchus",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Koumpiodontosuchus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Krebsotherium",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kryptops",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kunpengornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Kuru",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Laevisuchus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lametasaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lamplughsaura",
+   "unit": "bt_dharmaram_upper",
+   "range": "201–193",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lanceirosphenodon",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Laquintasaura",
+   "unit": "bt_laquinta",
+   "range": "201–200",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lavocatisaurus",
+   "unit": "bt_rayoso",
+   "range": "125–115",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lesothosaurus",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Leyesaurus",
+   "unit": "bt_canon_colorado",
+   "range": "199–190",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ligabueino",
+   "unit": "bt_la_amarga",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Linderochelys",
+   "unit": "bt_banos",
+   "range": "150–145",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Linyiornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Llukalkan",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ludodactylus",
+   "unit": "bt_santana",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lurdusaurus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lusitanisuchus",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lusotitan",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Lutemys",
+   "unit": "bt_kaiparowits",
+   "range": "76–74",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Maaradactylus",
+   "unit": "bt_romualdo",
+   "range": "115–108",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Macrocollum",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Maehary",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Maelestes",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Maip",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Majungasaurus",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mangasbaatar",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Masiakasaurus",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Meketibolodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Meketichoffatia",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mengciusornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Microsphenodon",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Minicynodon",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mirarce",
+   "unit": "bt_kaiparowits",
+   "range": "76–74",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mnyamawamtuka",
+   "unit": "bt_galula",
+   "range": "100–95",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mongolochamops",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mongolostegus",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Monobaatar",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Morunasius",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Mussaurus",
+   "unit": "bt_laguna_colorada",
+   "range": "215–205",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Myrmecodaptria",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Nagatitan",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Naimanosaurus",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Natovenator",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Navajoceratops",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Neimengornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Neobohaiornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Neovenator",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Neuquenraptor",
+   "unit": "bt_portezuelo",
+   "range": "90–88",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Nhandumirim",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Nigersaurus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ninjatitan",
+   "unit": "bt_bajada_colorada",
+   "range": "140–134",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Notopolytheles",
+   "unit": "bt_lacolonia",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Notosphenos",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Nullotitan",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ondogurvel",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ophiussasuchus",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Orkoraptor",
+   "unit": "bt_cerro_fortaleza",
+   "range": "76–70",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Orthosuchus",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Oumtkoutia",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ovoo",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Oxalaia",
+   "unit": "bt_alcantara",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Oxiella",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Padillasaurus",
+   "unit": "bt_villa_leyva_dino",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pakasuchus",
+   "unit": "bt_galula",
+   "range": "100–95",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Palaeoxanta",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Palaeoxonodon",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Paleoteius",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pamparaptor",
+   "unit": "bt_portezuelo",
+   "range": "90–88",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Paradorsetisaurus",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Paragravemys",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Parameiva",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Paravaranus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Parmeosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Parvicursor",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Parvosuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Patagomaia",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Patagorhynchus",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Paulchoffatia",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pehuenchesuchus",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pelecanimimus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Petrobrasaurus",
+   "unit": "bt_plottier",
+   "range": "90–85",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pilmatueia",
+   "unit": "bt_mulichinco",
+   "range": "137–134",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pinheirodon",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pisanosaurus",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Polesinesuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Polrussia",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Portopinheirodon",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Portugalophis",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pradhania",
+   "unit": "bt_dharmaram_upper",
+   "range": "201–193",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Proalbionbaatar",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Prodenteia",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Prokennalestes",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Proplatynotia",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pseudobolodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Pyramicephalosaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Quaesitosaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rahiolisaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rahonavis",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rajasaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rapetosaurus",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ratchasimasaurus",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rauisuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rayososaurus",
+   "unit": "bt_lohan_cura",
+   "range": "116–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Renatodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rhoetosaurus",
+   "unit": "bt_walloon",
+   "range": "168–160",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Riparovenator",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ruehleia",
+   "unit": "bt_trossingen",
+   "range": "214–204",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rugops",
+   "unit": "bt_echkar",
+   "range": "98–93",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rukwasuchus",
+   "unit": "bt_galula",
+   "range": "100–95",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Rukwatitan",
+   "unit": "bt_galula",
+   "range": "100–95",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Sabresuchus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Saichangurvel",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Sanajeh",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Saniwides",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Santacruzgnathus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Santanadactylus",
+   "unit": "bt_romualdo",
+   "range": "115–108",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Saurosuchus",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Scandensia",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Schoenesmahl",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Schultzsuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Scipionyx",
+   "unit": "bt_pietraroja",
+   "range": "113–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Scolosaurus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Shachemys",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Shamosaurus",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Shingopana",
+   "unit": "bt_galula_namba",
+   "range": "74–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Shuilingornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Shuvuuia",
+   "unit": "bt_ukhaa_tolgod",
+   "range": "80–75",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Siamodon",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Siamraptor",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Sidersaura",
+   "unit": "bt_huincul",
+   "range": "99–94",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Similiyanornis",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Sirindhorna",
+   "unit": "bt_khok_kruat",
+   "range": "121–112",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Sloanbaatar",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Soturnia",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Sphenosuchus",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Spicomellus",
+   "unit": "bt_el_mers",
+   "range": "168–161",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Spinolestes",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Staurikosaurus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Stokesosaurus",
+   "unit": "bt_morrison_dino",
+   "range": "156–148",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Stolokrosuchus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Stomatosuchus",
+   "unit": "bt_bahariya_dino",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Struthiosaurus",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Stylidens",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Suchomimus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tachiraptor",
+   "unit": "bt_laquinta",
+   "range": "201–200",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tainrakuasuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Talarurus",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Talenkauen",
+   "unit": "bt_los_alamitos",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tameryraptor",
+   "unit": "bt_bahariya_dino",
+   "range": "100–94",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tapuiasaurus",
+   "unit": "bt_quirico",
+   "range": "120–115",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tazoudasaurus",
+   "unit": "bt_toundoute",
+   "range": "183–174",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tehuelchesaurus",
+   "unit": "bt_canadon_calc",
+   "range": "160–150",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Temujinia",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Teneremys",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Teyumbaita",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Therioherpeton",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Thikarisuchus",
+   "unit": "bt_blackleaf",
+   "range": "95–90",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Thilastikosuchus",
+   "unit": "bt_quirico",
+   "range": "120–115",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Thyreosaurus",
+   "unit": "bt_el_mers",
+   "range": "168–161",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tietasaura",
+   "unit": "bt_marfim",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tijubina",
+   "unit": "bt_crato",
+   "range": "120–115",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tombaatar",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Trapalcochelys",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Traukutitan",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tuberocephalosaurus",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Tylocephale",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Udanoceratops",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Ukhaatherium",
+   "unit": "bt_ukhaa_tolgod",
+   "range": "80–75",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Unaysaurus",
+   "unit": "bt_caturrita",
+   "range": "225–216",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Unenlagia",
+   "unit": "bt_portezuelo",
+   "range": "90–88",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Unwindia",
+   "unit": "bt_romualdo",
+   "range": "115–108",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Uriash",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Valdotriton",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Vectidromeus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Vectipelta",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Vectiraptor",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Vegavis",
+   "unit": "bt_vega_bird",
+   "range": "68–66",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Velocisaurus",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Vincelestes",
+   "unit": "bt_la_amarga",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Wealdenbatrachus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Wesserpeton",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Wightia",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Xenotarsosaurus",
+   "unit": "bt_bajo_barreal",
+   "range": "96–91",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Xihaina",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Yacarerani",
+   "unit": "bt_cajones",
+   "range": "92–86",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Yaminuechelys",
+   "unit": "bt_los_alamitos",
+   "range": "70–66",
+   "pbdb": "",
+   "reason": "多产地：按各地层实测年龄扩展属级区间（见 range_manual 注释）"
+  },
+  {
+   "genus": "Yaverlandia",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Yaverlestes",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Yeutherium",
+   "unit": "bt_dorotea",
+   "range": "74–72",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Zapalasaurus",
+   "unit": "bt_la_amarga",
+   "range": "130–125",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Zapsosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Zaraasuchus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Zigongosaurus",
+   "unit": "bt_cn_sich_3",
+   "range": "163–145",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Zofialestes",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Zosuchus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "",
+   "reason": "单产地：PBDB 只有该组一条/若干条记录且年代为阶粗格，属级区间必然等于组跨度"
+  },
+  {
+   "genus": "Saturnalia",
+   "unit": "bt_santamaria",
+   "range": [
+    233,
+    228
+   ],
+   "pbdb": "237–227.3 或 237–205.7（圣玛丽亚组，1–2 条）",
+   "reason": "PBDB 只有圣玛丽亚组记录，落 Hyperodapedon 组合带（卡尼期 233–228）；区间与单元跨度一致是真巧合，不是照抄——该带就是本属已知全部产出层"
+  },
+  {
+   "genus": "Cherminotus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Chitracephalus",
+   "unit": "bt_bernissart",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Chunerpeton",
+   "unit": "bt_daohugou_salamander",
+   "range": "165–160",
+   "pbdb": "165–160",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Cimolopteryx",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Clevosaurus",
+   "unit": "bt_caturrita",
+   "range": [
+    225,
+    200
+   ],
+   "pbdb": "225–216",
+   "reason": "按多组并集改宽：Caturrita 225–216 + McCoy Brook 201–200 + 禄丰 200"
+  },
+  {
+   "genus": "Coloborhynchus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Conicodontosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Craspedochelys",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Crusafontia",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Ctenochasma",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Ctenomastax",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Cycnorhamphus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Daspletosaurus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Deltatheridium",
+   "unit": "bt_ukhaa_tolgod",
+   "range": "80–75",
+   "pbdb": "80–75",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Deltatheroides",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Didelphodon",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Dorygnathus",
+   "unit": "bt_holzmaden",
+   "range": "183–178",
+   "pbdb": "183–178",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Dryolestes",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Eichstaettisaurus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Elosuchus",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Eodiscoglossus",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Eopinacosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Eoxanta",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Erketu",
+   "unit": "bt_bayan_shire",
+   "range": "96–89",
+   "pbdb": "96–89",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Estesia",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Euoplocephalus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Galianemys",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Galveodon",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Garbina",
+   "unit": "bt_walloon",
+   "range": "168–160",
+   "pbdb": "168–160",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Gilmoreteius",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Globaura",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Gnathosaurus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Gobiderma",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Gobinatus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Gobiotheriodon",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "120–110",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Gobipteryx",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Gorgosaurus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Gryposaurus",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "80–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Gurvansaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Hahnotherium",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Hatzegopteryx",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Heterodontosaurus",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "200–190",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Hodzhakulia",
+   "unit": "bt_dzunbain",
+   "range": "120–110",
+   "pbdb": "120–110",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Hylaeobatrachus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Idiochelys",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Ikqaumishan",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Imrankhanhero",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Isisaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Istiodactylus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Kallokibotion",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Kennalestes",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Khurendukhosaurus",
+   "unit": "bt_hoovor",
+   "range": [
+    137,
+    100
+   ],
+   "pbdb": "130–120",
+   "reason": "按多组并集改宽：蒙古 Murtoi 137–133 + Khuren Dukh 110–100"
+  },
+  {
+   "genus": "Kirgizemys",
+   "unit": "bt_dzunbain",
+   "range": [
+    137,
+    94
+   ],
+   "pbdb": "120–110",
+   "reason": "按多组并集改宽：中亚四组：Murtoi 137–133 + Alamyshik 113–106 + Khuren Dukh 110–100 + Khodzhakul 100–94"
+  },
+  {
+   "genus": "Kritosaurus",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "75–73",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Krusatodon",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Kryptobaatar",
+   "unit": "bt_ukhaa_tolgod",
+   "range": "80–75",
+   "pbdb": "80–75",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Kuehneodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Laganosuchus",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Lamarqueavis",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Leptoceratops",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Leptosaurus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Lisboasaurus",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Lourinhasaurus",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Madtsoia",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Magallanodon",
+   "unit": "bt_dorotea",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Magyarosaurus",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Mantellisaurus",
+   "unit": "bt_vectis",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Marmorerpeton",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Meyasaurus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Mimeosaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Moghreberia",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "237–227",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Montsecosuchus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Nanolestes",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Norisophis",
+   "unit": "bt_kemkem",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Ojoceratops",
+   "unit": "bt_ojo_alamo",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Ornithopsis",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Orretherium",
+   "unit": "bt_dorotea",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Ouranosaurus",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "pbdb": "115–110",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Oviraptor",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Pachycephalosaurus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Pakisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Palaeomedusa",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Panoplosaurus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Parachelys",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Parachoffatia",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Parasuchus",
+   "unit": "bt_timezgadiouine",
+   "range": "237–227",
+   "pbdb": "237–227",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Patagoniophis",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Peltochelys",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Pentaceratops",
+   "unit": "bt_kirtland",
+   "range": "75–73",
+   "pbdb": "75–73",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Phascolotherium",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Phrynosomimus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Plateosaurus",
+   "unit": "bt_trossingen",
+   "range": "214–204",
+   "pbdb": "214–204",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Platychelys",
+   "unit": "bt_reuchenette",
+   "range": "157–149",
+   "pbdb": "157–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Plesiochoffatia",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Pleurodontagama",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Pleurosaurus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Prestosuchus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "233–228",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Priscagama",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Prosaurolophus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Pterodaustro",
+   "unit": "bt_lagarcito",
+   "range": "105–100",
+   "pbdb": "105–100",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Qaikshaheen",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Rionegrophis",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "72–68",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Saichania",
+   "unit": "bt_baruungoyot",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Sarcosuchus",
+   "unit": "bt_elrhaz",
+   "range": [
+    120,
+    94
+   ],
+   "pbdb": "115–110",
+   "reason": "按多组并集改宽：Elrhaz 120–113 + 摩洛哥 Kem Kem 100–94"
+  },
+  {
+   "genus": "Saturnalia",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "pbdb": "233–228",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Saurillodon",
+   "unit": "bt_guimarota",
+   "range": "155–150",
+   "pbdb": "155–150",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Saurornithoides",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Saurornitholestes",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Selenemys",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "152–148",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Shinisauroides",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Shri",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Sichuanchelys",
+   "unit": "bt_shaximiao",
+   "range": "168–160",
+   "pbdb": "168–160",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Simosuchus",
+   "unit": "bt_maevarano",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Solnhofia",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Stegoceras",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Tchingisaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Telmasaurus",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Telmatosaurus",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Thescelosaurus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Thoracosaurus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Titanosaurus",
+   "unit": "bt_lameta",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Torosaurus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Triceratops",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Troodon",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Tyrannosaurus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Uktenadactylus",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Unasuchus",
+   "unit": "bt_las_hoyas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Velociraptor",
+   "unit": "bt_djadochta",
+   "range": "75–71",
+   "pbdb": "75–71",
+   "reason": "PBDB 有跨洲或跨时代的离群记录，判为异物同名或误归，维持原值"
+  },
+  {
+   "genus": "Wareolestes",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Woodeatonia",
+   "unit": "bt_forest_marble",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Zalmoxes",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Zby",
+   "unit": "bt_lourinha",
+   "range": "152–148",
+   "pbdb": "152–148",
+   "reason": "PBDB 记录与库存区间一致（或仅为阶粗格），维持原值"
+  },
+  {
+   "genus": "Abditosaurus",
+   "unit": "bt_tremp",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Acrotholus",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Acynodon",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Adamantisaurus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Adelolophus",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "pbdb": "81–76",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Adinodon",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ahvaytum",
+   "unit": "bt_popo_agie",
+   "range": "232–228",
+   "pbdb": "232–228",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ajnabia",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Albertadromeus",
+   "unit": "bt_oldman",
+   "range": "79–77",
+   "pbdb": "79–77",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Albertatherium",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Alcione",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Alectrosaurus",
+   "unit": "bt_erlian",
+   "range": "96–90",
+   "pbdb": "96–90",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Alexornis",
+   "unit": "bt_bocana_roja",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Alpkarakush",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Alticonodon",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ampelognathus",
+   "unit": "bt_lewisville",
+   "range": "96–94",
+   "pbdb": "96–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ampelosaurus",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Amphibetulimus",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Anchistodelphys",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Anmolpakhi",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Anthracolestes",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Aocnodromeus",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Apistodon",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Aplestosuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Archaeornithomimus",
+   "unit": "bt_erlian",
+   "range": "96–90",
+   "pbdb": "96–90",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Archetheridium",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "120–118",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Arenysaurus",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Arenysuchus",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Armadillosuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Atokasaurus",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Australophis",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Austroposeidon",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Avimaia",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Balochisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Barbaridactylus",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Barbatodon",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Barreirosuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Barrosasuchus",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "88–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Baurubatrachus",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Baurusuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Bicharracosaurus",
+   "unit": "bt_canadon_calc",
+   "range": "160–150",
+   "pbdb": "160–150",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Bobolestes",
+   "unit": "bt_khodzhakul",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Bocaconodon",
+   "unit": "bt_la_boca",
+   "range": "193–184",
+   "pbdb": "193–184",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Bonapartenykus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Bonatitan",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Brachyuranochampsa",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Brasiliguana",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Bravoceratops",
+   "unit": "bt_javelina",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Caieiria",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Caipirasuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Caiuajara",
+   "unit": "bt_caiua",
+   "range": "125–113",
+   "pbdb": "125–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Caletodraco",
+   "unit": "bt_caletodraco",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Calvarius",
+   "unit": "bt_talarn",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Campinasuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Cariocecus",
+   "unit": "bt_papo_seco",
+   "range": "126–121",
+   "pbdb": "126–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Changchunerpeton",
+   "unit": "bt_nenjiang",
+   "range": "84–72",
+   "pbdb": "84–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Changetisaurus",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Changmachelys",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Changmaornis",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Chenanisaurus",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Cnephasaurus",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Cnodontosaurus",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Coahuilasaurus",
+   "unit": "bt_cerro_pueblo",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Coloradosphenodon",
+   "unit": "bt_loscolorados",
+   "range": "226–213",
+   "pbdb": "226–213",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Coringasuchus",
+   "unit": "bt_alcantara",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Cryptarcus",
+   "unit": "bt_dinosaur_park",
+   "range": "77–74",
+   "pbdb": "77–74",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Cryptobicuspidon",
+   "unit": "bt_quirico",
+   "range": "125–113",
+   "pbdb": "125–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Daemonosaurus",
+   "unit": "bt_chinle_apachean",
+   "range": "208–202",
+   "pbdb": "208–202",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Deltadectes",
+   "unit": "bt_zbaszynek",
+   "range": "208–201",
+   "pbdb": "208–201",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Deltasuchus",
+   "unit": "bt_lewisville",
+   "range": "96–94",
+   "pbdb": "96–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Dgkhansaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Diabloceratops",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "pbdb": "81–76",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Dongoconodon",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "120–118",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Dongyangopelta",
+   "unit": "bt_jinhua",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Doolysaurus",
+   "unit": "bt_ilseongsan",
+   "range": "113–94",
+   "pbdb": "113–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Dunhuangia",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Dynamoterror",
+   "unit": "bt_menefee",
+   "range": "78–75",
+   "pbdb": "78–75",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Effigia",
+   "unit": "bt_chinle_apachean",
+   "range": "208–202",
+   "pbdb": "208–202",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Egoria",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Elkanemys",
+   "unit": "bt_portezuelo",
+   "range": "90–88",
+   "pbdb": "90–88",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Endotherium",
+   "unit": "bt_shahai",
+   "range": "121–100",
+   "pbdb": "121–100",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Eoalphadon",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "pbdb": "81–76",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Eodortoka",
+   "unit": "bt_morella",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Eozhelestes",
+   "unit": "bt_khodzhakul",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Erectopus",
+   "unit": "bt_papo_seco",
+   "range": [
+    126,
+    110
+   ],
+   "pbdb": "126–121",
+   "reason": "按多组并集改宽：Papo Seco 126–121 + La Penthiève（模式种产地）113–110"
+  },
+  {
+   "genus": "Erliansaurus",
+   "unit": "bt_erlian",
+   "range": "96–90",
+   "pbdb": "96–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Falcarius",
+   "unit": "bt_cedar_yellowcat",
+   "range": "139–133",
+   "pbdb": "139–133",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Feitianius",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ferenceratops",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Ferganasaurus",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ferganobatrachus",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ferganocephale",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ferganodon",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Foskeia",
+   "unit": "bt_castrillo",
+   "range": "126–120",
+   "pbdb": "126–120",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Foxemys",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Fukuipteryx",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Fukuiraptor",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Fukuisaurus",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Fukuititan",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Fukuivenator",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Fumodelphodon",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Fylax",
+   "unit": "bt_figuerola",
+   "range": "67–66",
+   "pbdb": "67–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Galgadraco",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gansus",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Garudapterus",
+   "unit": "bt_sao_khua",
+   "range": "129–121",
+   "pbdb": "129–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Garumbatitan",
+   "unit": "bt_morella",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gehennachelys",
+   "unit": "bt_lewisville",
+   "range": "96–94",
+   "pbdb": "96–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Geminiraptor",
+   "unit": "bt_cedar_yellowcat",
+   "range": "139–133",
+   "pbdb": "139–133",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gettyia",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "80–74",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gigantoraptor",
+   "unit": "bt_erlian",
+   "range": "96–90",
+   "pbdb": "96–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gilchristosuchus",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gilmoreosaurus",
+   "unit": "bt_erlian",
+   "range": "96–90",
+   "pbdb": "96–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gondwanasuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gongshuilong",
+   "unit": "bt_ganzhou_hekou",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gryphoceratops",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Gspsaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Hainina",
+   "unit": "bt_tremp",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Hatzegobatrachus",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Heishanlestes",
+   "unit": "bt_shahai",
+   "range": "121–100",
+   "pbdb": "121–100",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Heishanobaatar",
+   "unit": "bt_shahai",
+   "range": "121–100",
+   "pbdb": "121–100",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Hintighernia",
+   "unit": "bt_cambridge_greensand",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Holoclemensia",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Hoodootherium",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Horezmia",
+   "unit": "bt_khodzhakul",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Huasteconodon",
+   "unit": "bt_la_boca",
+   "range": "193–184",
+   "pbdb": "193–184",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Huayracursor",
+   "unit": "bt_santo_domingo",
+   "range": "232–228",
+   "pbdb": "232–228",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Hudiesaurus",
+   "unit": "bt_kalazha",
+   "range": "145–139",
+   "pbdb": "145–139",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Hutegotherium",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Hypnovenator",
+   "unit": "bt_ohyamashimo",
+   "range": "112–106",
+   "pbdb": "112–106",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Iberoccitanemys",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Iberospinus",
+   "unit": "bt_papo_seco",
+   "range": "126–121",
+   "pbdb": "126–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Igai",
+   "unit": "bt_quseir",
+   "range": "84–72",
+   "pbdb": "84–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Iguanacolossus",
+   "unit": "bt_cedar_yellowcat",
+   "range": "139–133",
+   "pbdb": "139–133",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Inbecetenanura",
+   "unit": "bt_inbeceten",
+   "range": "89–84",
+   "pbdb": "89–84",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Induszalim",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Infernogallus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Infernolestes",
+   "unit": "bt_lakota",
+   "range": "139–133",
+   "pbdb": "139–133",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Invictarx",
+   "unit": "bt_menefee",
+   "range": "78–75",
+   "pbdb": "78–75",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Istiorachis",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Itapeuasaurus",
+   "unit": "bt_alcantara",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Itasuchus",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Itatodon",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Iugomortiferum",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "pbdb": "81–76",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Iyuku",
+   "unit": "bt_kirkwood_za",
+   "range": "137–132",
+   "pbdb": "137–132",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Jimemys",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Jingiella",
+   "unit": "bt_dongxing",
+   "range": "155–149",
+   "pbdb": "155–149",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Jinyunpelta",
+   "unit": "bt_jinhua",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Jiuquanornis",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kansaignathus",
+   "unit": "bt_yalovach",
+   "range": "86–84",
+   "pbdb": "86–84",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kelumapusaura",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kermackia",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Khanazeem",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Khargachelys",
+   "unit": "bt_quseir",
+   "range": "84–72",
+   "pbdb": "84–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Khetranisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kielanobaatar",
+   "unit": "bt_shahai",
+   "range": "121–100",
+   "pbdb": "121–100",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kinesuchus",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "88–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kokartus",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Koshisaurus",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kryptohadros",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Kulbeckia",
+   "unit": "bt_yalovach",
+   "range": "86–84",
+   "pbdb": "86–84",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Kuruleufenia",
+   "unit": "bt_chorrillo",
+   "range": "72–68",
+   "pbdb": "72–68",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Kurupi",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Labidiosuchus",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Labocania",
+   "unit": "bt_bocana_roja",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Lamarquesaurus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lamiasaura",
+   "unit": "bt_lance",
+   "range": "69–66",
+   "pbdb": "69–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lapampasaurus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Leptorhynchos",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "80–74",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Liaobaatar",
+   "unit": "bt_shahai",
+   "range": "121–100",
+   "pbdb": "121–100",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lirainosaurus",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Lisowicia",
+   "unit": "bt_zbaszynek",
+   "range": "208–201",
+   "pbdb": "208–201",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lohuecotitan",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lomalatachelys",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "88–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lucianovenator",
+   "unit": "bt_quebrada_barro",
+   "range": "227–208",
+   "pbdb": "227–208",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Lycorhinus",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "200–190",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Lythronax",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "pbdb": "81–76",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Machairoceratops",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "pbdb": "81–76",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Magnuviator",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "80–74",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Mansourasaurus",
+   "unit": "bt_quseir",
+   "range": "84–72",
+   "pbdb": "84–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Mariliabatrachus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Marisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Mbiresaurus",
+   "unit": "bt_pebbly_arkose",
+   "range": "220–210",
+   "pbdb": "220–210",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Megacauda",
+   "unit": "bt_haifanggou",
+   "range": "166–160",
+   "pbdb": "166–160",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Meiconodon",
+   "unit": "bt_shahai",
+   "range": "121–100",
+   "pbdb": "121–100",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Menefeeceratops",
+   "unit": "bt_menefee",
+   "range": "78–75",
+   "pbdb": "78–75",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Menucocelsior",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Microsuchus",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "88–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Mierasaurus",
+   "unit": "bt_cedar_yellowcat",
+   "range": "139–133",
+   "pbdb": "139–133",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Minqaria",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Mochlodon",
+   "unit": "bt_austro_hungarian",
+   "range": "86–80",
+   "pbdb": "86–80",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Monocnemodon",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Morelladon",
+   "unit": "bt_morella",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Musankwa",
+   "unit": "bt_pebbly_arkose",
+   "range": "220–210",
+   "pbdb": "220–210",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Musturzabalsuchus",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Nanotyrannus",
+   "unit": "bt_hellcreek_dino",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Neimongosaurus",
+   "unit": "bt_erlian",
+   "range": "96–90",
+   "pbdb": "96–90",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Neokotus",
+   "unit": "bt_quirico",
+   "range": "125–113",
+   "pbdb": "125–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Nevadadromeus",
+   "unit": "bt_willow_tank",
+   "range": "100–96",
+   "pbdb": "100–96",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Newtonsaurus",
+   "unit": "bt_lilstock",
+   "range": "208–201",
+   "pbdb": "208–201",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Nicksaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Nidophis",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Nipponopterus",
+   "unit": "bt_osoushinai",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Norellraptor",
+   "unit": "bt_jiufotang",
+   "range": "120–118",
+   "pbdb": "120–118",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Notochampsa",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "200–190",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Nqwebasaurus",
+   "unit": "bt_kirkwood_za",
+   "range": "137–132",
+   "pbdb": "137–132",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Obelignathus",
+   "unit": "bt_argiles_reptiles",
+   "range": "77–70",
+   "pbdb": "77–70",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ogresuchus",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Olindalacerta",
+   "unit": "bt_crato",
+   "range": "120–115",
+   "pbdb": "120–115",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ornatops",
+   "unit": "bt_menefee",
+   "range": "78–75",
+   "pbdb": "78–75",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ornithostoma",
+   "unit": "bt_cambridge_greensand",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Oxlestes",
+   "unit": "bt_khodzhakul",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pabwehshi",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pachagnathus",
+   "unit": "bt_quebrada_barro",
+   "range": "227–208",
+   "pbdb": "227–208",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pachycentrata",
+   "unit": "bt_inbeceten",
+   "range": "89–84",
+   "pbdb": "89–84",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pachyvaranus",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Paleochelco",
+   "unit": "bt_bajo_carpa",
+   "range": "88–83",
+   "pbdb": "88–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Paludohadros",
+   "unit": "bt_wealden_dino",
+   "range": "135–128",
+   "pbdb": "135–128",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Panamericansaurus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pandoravenator",
+   "unit": "bt_canadon_calc",
+   "range": "160–150",
+   "pbdb": "160–150",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Paradiscoglossus",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Paralatonia",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Paralitherizinosaurus",
+   "unit": "bt_osoushinai",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Paranthodon",
+   "unit": "bt_kirkwood_za",
+   "range": "137–132",
+   "pbdb": "137–132",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pararhabdodon",
+   "unit": "bt_talarn",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Pashtosaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Passumys",
+   "unit": "bt_lakota",
+   "range": "139–133",
+   "pbdb": "139–133",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Paulodon",
+   "unit": "bt_camarillas",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pedeticosaurus",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "200–190",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Peipehsuchus",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Peiropemys",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Peirosaurus",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pellegrinisaurus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Penemabuya",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Petrustitan",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Phosphatodraco",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Phosphatotitan",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Picopsis",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Piksi",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "80–74",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pleurochayah",
+   "unit": "bt_lewisville",
+   "range": "96–94",
+   "pbdb": "96–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Polacanthus",
+   "unit": "bt_morella",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Polysternon",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Portellsaurus",
+   "unit": "bt_mirambell",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Potamotelses",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pricemys",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Primisuchus",
+   "unit": "bt_maleri_upper",
+   "range": "220–208",
+   "pbdb": "220–208",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pristiguana",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Promastodonsaurus",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "231–225",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Prosiren",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Protathlitis",
+   "unit": "bt_morella",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Protohadros",
+   "unit": "bt_lewisville",
+   "range": "96–94",
+   "pbdb": "96–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Proxestops",
+   "unit": "bt_aguja",
+   "range": "83–72",
+   "pbdb": "83–72",
+   "reason": "细格离群记录属异地同名的近缘属（如罗马尼亚 Maastrichtian 的 Zalmoxes、古新世的 Proxestops/Hainina），判为误归，维持原值"
+  },
+  {
+   "genus": "Pseudotherium",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "231–225",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Pyroraptor",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Qiliania",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Quilmesaurus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Qunkasaura",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Rewasaurus",
+   "unit": "bt_tiki",
+   "range": "228–216",
+   "pbdb": "228–216",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Rhabdodon",
+   "unit": "bt_villalba",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Rhomaleopakhus",
+   "unit": "bt_kalazha",
+   "range": "145–139",
+   "pbdb": "145–139",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Riojavenatrix",
+   "unit": "bt_enciso",
+   "range": "125–121",
+   "pbdb": "125–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Rionegrochelys",
+   "unit": "bt_plottier",
+   "range": "90–85",
+   "pbdb": "90–85",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Rocasaurus",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Rubeosaurus",
+   "unit": "bt_two_medicine",
+   "range": "80–74",
+   "pbdb": "80–74",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Saraikimasoom",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Saraikisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sasayamagnomus",
+   "unit": "bt_ohyamashimo",
+   "range": "112–106",
+   "pbdb": "112–106",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sasayamamylos",
+   "unit": "bt_ohyamashimo",
+   "range": "112–106",
+   "pbdb": "112–106",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Scalaridelphys",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Scolomastax",
+   "unit": "bt_lewisville",
+   "range": "96–94",
+   "pbdb": "96–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Secernosaurus",
+   "unit": "bt_lago_colhue",
+   "range": "75–66",
+   "pbdb": "75–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sheikhdzheilia",
+   "unit": "bt_khodzhakul",
+   "range": "100–94",
+   "pbdb": "100–94",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sierraceratops",
+   "unit": "bt_hall_lake",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Simonettoia",
+   "unit": "bt_forni",
+   "range": "216–210",
+   "pbdb": "216–210",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Simurghia",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sinocephale",
+   "unit": "bt_ulansuhai",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Smok",
+   "unit": "bt_zbaszynek",
+   "range": "208–201",
+   "pbdb": "208–201",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Solemys",
+   "unit": "bt_la_posa",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Spalacotheroides",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Spathagnathus",
+   "unit": "bt_solnhofen_lagerstaette",
+   "range": "152–149",
+   "pbdb": "152–149",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sphagesaurus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sphenotitan",
+   "unit": "bt_quebrada_barro",
+   "range": "227–208",
+   "pbdb": "227–208",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Spinops",
+   "unit": "bt_oldman",
+   "range": "79–77",
+   "pbdb": "79–77",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Stangerochampsa",
+   "unit": "bt_horseshoe_canyon",
+   "range": "73–68",
+   "pbdb": "73–68",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Stratiotosuchus",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sulaimanisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Sulaimanisuchus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Symmetrolestes",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Synorerpeton",
+   "unit": "bt_tremp",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tadzhikosuchus",
+   "unit": "bt_yalovach",
+   "range": "86–84",
+   "pbdb": "86–84",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Tagaria",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tamarro",
+   "unit": "bt_talarn",
+   "range": "68–66",
+   "pbdb": "68–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tambatitanis",
+   "unit": "bt_ohyamashimo",
+   "range": "112–106",
+   "pbdb": "112–106",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tashkumyrodon",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tashtykia",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Taytalura",
+   "unit": "bt_ischigualasto",
+   "range": "231–225",
+   "pbdb": "231–225",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tethydraco",
+   "unit": "bt_ouled_abdoun",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tetrapodophis",
+   "unit": "bt_crato",
+   "range": "120–115",
+   "pbdb": "120–115",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Thanatosdrakon",
+   "unit": "bt_plottier",
+   "range": "90–85",
+   "pbdb": "90–85",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tiamat",
+   "unit": "bt_acu",
+   "range": "113–100",
+   "pbdb": "113–100",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Titanochampsa",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Toxocheloides",
+   "unit": "bt_balabansai",
+   "range": "166–162",
+   "pbdb": "166–162",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Transylvanosaurus",
+   "unit": "bt_hateg",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tritylodontoides",
+   "unit": "bt_clarens",
+   "range": "200–190",
+   "pbdb": "200–190",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tromerosaurus",
+   "unit": "bt_oldman",
+   "range": "79–77",
+   "pbdb": "79–77",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tuebingosaurus",
+   "unit": "bt_trossingen",
+   "range": "214–204",
+   "pbdb": "214–204",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Tyrannomimus",
+   "unit": "bt_kitadani",
+   "range": "127–121",
+   "pbdb": "127–121",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Uberabasuchus",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Uberabatrachus",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Unquillosaurus",
+   "unit": "bt_los_blanquitos",
+   "range": "75–70",
+   "pbdb": "75–70",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Urupia",
+   "unit": "bt_itat",
+   "range": "168–165",
+   "pbdb": "168–165",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Utahgenys",
+   "unit": "bt_straight_cliffs",
+   "range": "94–90",
+   "pbdb": "94–90",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Utetitan",
+   "unit": "bt_javelina",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Vallibonavenatrix",
+   "unit": "bt_morella",
+   "range": "130–125",
+   "pbdb": "130–125",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Victoriaconodon",
+   "unit": "bt_la_boca",
+   "range": "193–184",
+   "pbdb": "193–184",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Viridomys",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "pbdb": "84–83",
+   "reason": "仅 1 条细格离群记录，证据不足，维持原值"
+  },
+  {
+   "genus": "Vitakridrinda",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Vitakrisaurus",
+   "unit": "bt_vitakri",
+   "range": "70–66",
+   "pbdb": "70–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Wahasuchus",
+   "unit": "bt_quseir",
+   "range": "84–72",
+   "pbdb": "84–72",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Waluchelys",
+   "unit": "bt_quebrada_barro",
+   "range": "227–208",
+   "pbdb": "227–208",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Wannchampsus",
+   "unit": "bt_antlers",
+   "range": "119–110",
+   "pbdb": "119–110",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Willinakaqe",
+   "unit": "bt_allen",
+   "range": "73–66",
+   "pbdb": "73–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Xenodontolacerta",
+   "unit": "bt_ganzhou_hekou",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Xenovenator",
+   "unit": "bt_cerro_pueblo",
+   "range": "74–72",
+   "pbdb": "74–72",
+   "reason": "多产地记录与库存区间一致，维持原值"
+  },
+  {
+   "genus": "Yamatosaurus",
+   "unit": "bt_kitaama",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Yelaphomte",
+   "unit": "bt_quebrada_barro",
+   "range": "227–208",
+   "pbdb": "227–208",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Ypupiara",
+   "unit": "bt_marilia",
+   "range": "72–66",
+   "pbdb": "72–66",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Yuezhuornis",
+   "unit": "bt_nanyuan",
+   "range": "155–145",
+   "pbdb": "155–145",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Yumenornis",
+   "unit": "bt_xiagou",
+   "range": "121–113",
+   "pbdb": "121–113",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  },
+  {
+   "genus": "Yuraramirim",
+   "unit": "bt_adamantina",
+   "range": "90–80",
+   "pbdb": "90–80",
+   "reason": "仅产于本组（PBDB 1 个地层），属级区间只能等于组跨度"
+  }
+ ],
+ "pending": [
+  {
+   "genus": "Dinodontosaurus",
+   "unit": "bt_santamaria",
+   "range": "233–228",
+   "reason": "多产地（2 个地层），需逐条比对各地层年龄，尚未判定"
+  },
+  {
+   "genus": "Eodelphis",
+   "unit": "bt_judith_river",
+   "range": "78–75",
+   "reason": "多产地（11 个地层），需逐条比对各地层年龄，尚未判定"
+  },
+  {
+   "genus": "Hypsilophodon",
+   "unit": "bt_wessex",
+   "range": "130–125",
+   "reason": "多产地（8 个地层），需逐条比对各地层年龄，尚未判定"
+  },
+  {
+   "genus": "Taquetochelys",
+   "unit": "bt_elrhaz",
+   "range": "115–110",
+   "reason": "多产地（2 个地层），需逐条比对各地层年龄，尚未判定"
+  },
+  {
+   "genus": "Terminonaris",
+   "unit": "bt_blackleaf",
+   "range": "95–90",
+   "reason": "多产地（6 个地层），需逐条比对各地层年龄，尚未判定"
+  },
+  {
+   "genus": "Yurgovuchia",
+   "unit": "bt_cedar_yellowcat",
+   "range": "139–133",
+   "reason": "PBDB 未查到记录，待回原始描述"
+  },
+  {
+   "genus": "Zapsalis",
+   "unit": "bt_milk_river",
+   "range": "84–83",
+   "reason": "PBDB 未查到记录，待回原始描述"
+  },
+  {
+   "genus": "Zavacephale",
+   "unit": "bt_khuren_dukh",
+   "range": "115–100",
+   "reason": "PBDB 未查到记录，待回原始描述"
+  },
+  {
+   "genus": "Zhejiangosaurus",
+   "unit": "bt_jinhua",
+   "range": "100–94",
+   "reason": "PBDB 未查到记录，待回原始描述"
+  },
+  {
+   "genus": "Zygiocuspis",
+   "unit": "bt_wahweap",
+   "range": "81–76",
+   "reason": "PBDB 未查到记录，待回原始描述"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>进度条配色 4 套方案</title>
+<style>
+:root{
+  --mono:ui-monospace,Consolas,"Courier New",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a1416;
+  font-family:"Zalando Sans","LXGW WenKai",KaiTi,"Microsoft YaHei",sans-serif;color:#c6d8d0}
+.page{padding:24px 26px 30px;width:1040px}
+h1{font-size:13px;letter-spacing:.16em;color:#a9c6b9;font-weight:500;margin:0 0 4px}
+.now{font-size:11px;color:#6f8b80;margin-bottom:20px;letter-spacing:.04em}
+.now em{font-style:normal;color:#8fd6ad}
+
+.case{margin-bottom:22px}
+.hd{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.hd b{font-size:12.5px;color:#d8f2e3;font-weight:500;letter-spacing:.08em}
+.hd span{font-size:11px;color:#7f9b93;letter-spacing:.04em}
+.wrap{background:
+    radial-gradient(120% 160% at 30% 0%,rgba(50,92,74,.45),transparent 60%),
+    linear-gradient(180deg,#0b1a1b 0%,#0e2422 55%,#0a1817 100%);
+  border:1px solid rgba(120,230,190,.12);padding:18px 20px 34px}
+.spec{font-size:10.5px;color:#6f8b80;letter-spacing:.03em;margin-top:8px;line-height:1.7}
+.spec i{font-style:normal;color:#a9c6b9;font-family:var(--mono)}
+
+/* ── 进度条（照抄 docs/play 的结构，颜色走变量） ── */
+.tlbar{position:relative;width:940px;height:28px;margin:0 auto;
+  --h:18px;--ds:28px;--dsz:28px;--dtop:4px;--dc:28px;--ch:5.04px;
+  --stL:rgba(143,214,173,.45);--stR:#8a4f4b}
+.tl-frame{position:absolute;left:28px;right:28px;top:50%;height:var(--h);transform:translateY(-50%)}
+.tl-half{position:absolute;top:0;bottom:0;width:50%}
+.tl-half.l{left:0}
+.tl-half.r{right:0}
+.tl-in{position:absolute;inset:0}
+.tl-half.l .tl-in{background:#08201e;
+  clip-path:polygon(0 0,100% 0,100% 100%,var(--ch) 100%,0 calc(100% - var(--ch)))}
+.tl-half.r .tl-in{background:#08201e;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%)}
+.tl-fill{position:absolute;top:0;bottom:0;width:0;overflow:hidden}
+.tl-half.l .tl-fill{right:0;background:var(--fillL)}
+.tl-half.r .tl-fill{left:0;background:var(--fillR)}
+.tl-fill::before{content:"";position:absolute;top:0;bottom:0;width:2px}
+.tl-half.l .tl-fill::before{left:0;background:var(--hiL)}
+.tl-half.r .tl-fill::before{right:0;background:var(--hiR)}
+.tl-in::after{content:"";position:absolute;inset:0;pointer-events:none}
+.tl-half.l .tl-in::after{background:
+  linear-gradient(var(--stL),var(--stL)) left top/100% 1px no-repeat,
+  linear-gradient(var(--stL),var(--stL)) left bottom/100% 1px no-repeat,
+  linear-gradient(var(--stL),var(--stL)) left top/1px 100% no-repeat,
+  linear-gradient(to top right,transparent calc(50% - 1px),var(--stL) calc(50% - 1px),var(--stL) calc(50% + 1px),transparent calc(50% + 1px)) left bottom/var(--ch) var(--ch) no-repeat}
+.tl-half.r .tl-in::after{background:
+  linear-gradient(var(--stR),var(--stR)) left top/100% 1px no-repeat,
+  linear-gradient(var(--stR),var(--stR)) left bottom/100% 1px no-repeat,
+  linear-gradient(var(--stR),var(--stR)) right top/1px 100% no-repeat,
+  linear-gradient(to bottom right,transparent calc(50% - 1px),var(--stR) calc(50% - 1px),var(--stR) calc(50% + 1px),transparent calc(50% + 1px)) right bottom/var(--ch) var(--ch) no-repeat}
+.tl-ic{position:absolute;width:var(--dsz);height:var(--dsz);z-index:3}
+.tl-ic.l{left:calc(var(--ds)/2 - var(--dsz)/2);top:calc(50% - var(--h)/2 + var(--dtop))}
+.tl-ic.r{right:calc(var(--ds)/2 - var(--dsz)/2);top:calc(50% - var(--h)/2 + var(--dtop))}
+.tl-ic.m{left:50%;top:50%;width:var(--dc);height:var(--dc);transform:translate(-50%,-50%);z-index:4}
+.tl-ic::before{content:"";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%) rotate(45deg);width:19.8px;height:19.8px}
+.tl-ic.l::before{border:1.5px solid var(--stL);background:#0b221b}
+.tl-ic.r::before{border:1.5px solid var(--stR);background:#3a1712}
+.tl-ic.m::before{border:2px solid #a9b3ad;background:#131b18}
+.tl-ic .ico{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);
+  width:7px;height:7px;z-index:2}
+.tl-ic.l .ico{background:#8fd6ad}
+.tl-ic.r .ico{background:#f4b7a8}
+.tl-ic.m .ico{transform:translate(-50%,-50%);width:3px;height:11px;background:#e8f4ee;
+  box-shadow:6px 0 0 #e8f4ee}
+.tl-tx{position:absolute;top:calc(100% + 3px);height:11px;line-height:11px;
+  font:500 9.5px/11px var(--mono);letter-spacing:.08em;white-space:nowrap;overflow:hidden;
+  text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.tl-tx.l{left:0;right:50%;padding-left:4px;color:rgba(178,220,204,.82)}
+.tl-tx.r{left:50%;right:0;padding-left:4px;color:#e8a08e}
+</style></head>
+<body><div class="page">
+
+<h1>进度条配色 · 4 套方案</h1>
+<div class="now">现状：左填充 <em>#8fd6ad</em> ／ 右填充 <em>#f4b7a8</em>（太亮）　·　底槽统一 #08201e　·　菱形配色不动</div>
+
+<!-- A -->
+<div class="case">
+  <div class="hd"><b>方案 A｜轻压</b><span>亮度降到约 75%，色相不变，仍是最亮的一档</span></div>
+  <div class="wrap"><div class="tlbar" style="--fillL:#5aad90;--fillR:#c98679;--hiL:#b8ecd6;--hiR:#efc6bb">
+    <div class="tl-ic l"><i class="ico"></i></div>
+    <div class="tl-frame">
+      <div class="tl-half l"><div class="tl-in"><i class="tl-fill" style="width:56%"></i></div></div>
+      <div class="tl-half r"><div class="tl-in"><i class="tl-fill" style="width:70%"></i></div></div>
+      <div class="tl-tx l">距 K–Pg 撞击还剩 1 分 17 秒</div>
+      <div class="tl-tx r">森诺曼—土伦灭绝 还剩 0 分 04 秒</div>
+    </div>
+    <div class="tl-ic m"><i class="ico"></i></div>
+    <div class="tl-ic r"><i class="ico"></i></div>
+  </div></div>
+  <div class="spec">填充 <i>#5aad90</i> ／ <i>#c98679</i>　·　前缘线 <i>#b8ecd6</i> ／ <i>#efc6bb</i>　·　描边不变</div>
+</div>
+
+<!-- B -->
+<div class="case">
+  <div class="hd"><b>方案 B｜中调（推荐）</b><span>亮度降到约 60%，色相不变，进度一眼可读又不抢地图</span></div>
+  <div class="wrap"><div class="tlbar" style="--fillL:#3f8a70;--fillR:#9c5a50;--hiL:#a9e6c6;--hiR:#e8b3a8">
+    <div class="tl-ic l"><i class="ico"></i></div>
+    <div class="tl-frame">
+      <div class="tl-half l"><div class="tl-in"><i class="tl-fill" style="width:56%"></i></div></div>
+      <div class="tl-half r"><div class="tl-in"><i class="tl-fill" style="width:70%"></i></div></div>
+      <div class="tl-tx l">距 K–Pg 撞击还剩 1 分 17 秒</div>
+      <div class="tl-tx r">森诺曼—土伦灭绝 还剩 0 分 04 秒</div>
+    </div>
+    <div class="tl-ic m"><i class="ico"></i></div>
+    <div class="tl-ic r"><i class="ico"></i></div>
+  </div></div>
+  <div class="spec">填充 <i>#3f8a70</i> ／ <i>#9c5a50</i>　·　前缘线 <i>#a9e6c6</i> ／ <i>#e8b3a8</i>　·　描边不变</div>
+</div>
+
+<!-- C -->
+<div class="case">
+  <div class="hd"><b>方案 C｜深调</b><span>亮度降到约 40%，填充退到暗处，靠前缘线读进度</span></div>
+  <div class="wrap"><div class="tlbar" style="--fillL:#245a4a;--fillR:#5e3029;--hiL:#7fc7a8;--hiR:#c98a7e">
+    <div class="tl-ic l"><i class="ico"></i></div>
+    <div class="tl-frame">
+      <div class="tl-half l"><div class="tl-in"><i class="tl-fill" style="width:56%"></i></div></div>
+      <div class="tl-half r"><div class="tl-in"><i class="tl-fill" style="width:70%"></i></div></div>
+      <div class="tl-tx l">距 K–Pg 撞击还剩 1 分 17 秒</div>
+      <div class="tl-tx r">森诺曼—土伦灭绝 还剩 0 分 04 秒</div>
+    </div>
+    <div class="tl-ic m"><i class="ico"></i></div>
+    <div class="tl-ic r"><i class="ico"></i></div>
+  </div></div>
+  <div class="spec">填充 <i>#245a4a</i> ／ <i>#5e3029</i>　·　前缘线 <i>#7fc7a8</i> ／ <i>#c98a7e</i>　·　描边不变</div>
+</div>
+
+<!-- D -->
+<div class="case">
+  <div class="hd"><b>方案 D｜暗底亮线</b><span>填充压到接近底槽，亮的是 2px 前缘线和提亮后的描边</span></div>
+  <div class="wrap"><div class="tlbar" style="--fillL:#1a4a3c;--fillR:#4a2420;--hiL:#d8f2e3;--hiR:#f2cdc8;--stL:rgba(143,214,173,.72);--stR:#a05a54">
+    <div class="tl-ic l"><i class="ico"></i></div>
+    <div class="tl-frame">
+      <div class="tl-half l"><div class="tl-in"><i class="tl-fill" style="width:56%"></i></div></div>
+      <div class="tl-half r"><div class="tl-in"><i class="tl-fill" style="width:70%"></i></div></div>
+      <div class="tl-tx l">距 K–Pg 撞击还剩 1 分 17 秒</div>
+      <div class="tl-tx r">森诺曼—土伦灭绝 还剩 0 分 04 秒</div>
+    </div>
+    <div class="tl-ic m"><i class="ico"></i></div>
+    <div class="tl-ic r"><i class="ico"></i></div>
+  </div></div>
+  <div class="spec">填充 <i>#1a4a3c</i> ／ <i>#4a2420</i>　·　前缘线 <i>#d8f2e3</i> ／ <i>#f2cdc8</i>　·　描边提亮 <i>rgba(143,214,173,.72)</i> ／ <i>#a05a54</i></div>
+</div>
+
+</div></body></html>

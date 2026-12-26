@@ -1,0 +1,370 @@
+{
+ "_doc": "按生境判据反解的降水乘子提案（不是决定）。mult 是**绝对**乘子（含已有修正），要新增的倍数 = mult / rows[].old。share0/share1 是区级符合份额（同一地体、按面积），null 表示那一条只卡格级。",
+ "margin": 1.05,
+ "range": [
+  0.3,
+  3.0
+ ],
+ "share_min": 0.25,
+ "proposals": [
+  {
+   "block": "dec",
+   "si": 2,
+   "ma": 201,
+   "mult": 1.13,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_damodar"
+   ],
+   "rows": [
+    {
+     "id": "bt_damodar",
+     "P0": 870,
+     "biome0": "半干旱疏林",
+     "P1": 983,
+     "biome1": "暖温带混交林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "dec",
+   "si": 10,
+   "ma": 66,
+   "mult": 0.915,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_lameta"
+   ],
+   "rows": [
+    {
+     "id": "bt_lameta",
+     "P0": 766,
+     "biome0": "热带季雨林",
+     "P1": 701,
+     "biome1": "半干旱疏林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "eaus",
+   "si": 8,
+   "ma": 100,
+   "mult": 0.543,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_winton_dino"
+   ],
+   "rows": [
+    {
+     "id": "bt_winton_dino",
+     "P0": 893,
+     "biome0": "暖温带混交林",
+     "P1": 630,
+     "biome1": "半干旱疏林",
+     "old": 0.77
+    }
+   ]
+  },
+  {
+   "block": "iber",
+   "si": 7,
+   "ma": 120,
+   "mult": 1.357,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_amber_iberia"
+   ],
+   "rows": [
+    {
+     "id": "bt_amber_iberia",
+     "P0": 597,
+     "biome0": "半干旱疏林",
+     "P1": 810,
+     "biome1": "热带季雨林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "karoo",
+   "si": 0,
+   "ma": 228,
+   "mult": 1.089,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_molteno"
+   ],
+   "rows": [
+    {
+     "id": "bt_molteno",
+     "P0": 734,
+     "biome0": "暖温带混交林",
+     "P1": 799,
+     "biome1": "暖温带混交林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "karoo",
+   "si": 1,
+   "ma": 215,
+   "mult": 1.308,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_molteno"
+   ],
+   "rows": [
+    {
+     "id": "bt_molteno",
+     "P0": 663,
+     "biome0": "半干旱疏林",
+     "P1": 867,
+     "biome1": "暖温带混交林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "kaz",
+   "si": 2,
+   "ma": 201,
+   "mult": 2.35,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_fergana"
+   ],
+   "rows": [
+    {
+     "id": "bt_fergana",
+     "P0": 748,
+     "biome0": "半干旱疏林",
+     "P1": 911,
+     "biome1": "暖温带混交林",
+     "old": 1.93
+    }
+   ]
+  },
+  {
+   "block": "kaz",
+   "si": 3,
+   "ma": 183,
+   "mult": 2.528,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_fergana"
+   ],
+   "rows": [
+    {
+     "id": "bt_fergana",
+     "P0": 756,
+     "biome0": "地中海灌丛",
+     "P1": 1111,
+     "biome1": "常绿阔叶林",
+     "old": 1.72
+    }
+   ]
+  },
+  {
+   "block": "kaz",
+   "si": 4,
+   "ma": 168,
+   "mult": 2.35,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_fergana"
+   ],
+   "rows": [
+    {
+     "id": "bt_fergana",
+     "P0": 752,
+     "biome0": "地中海灌丛",
+     "P1": 1065,
+     "biome1": "常绿阔叶林",
+     "old": 1.66
+    }
+   ]
+  },
+  {
+   "block": "khor",
+   "si": 6,
+   "ma": 135,
+   "mult": 0.952,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_phu_kradung"
+   ],
+   "rows": [
+    {
+     "id": "bt_phu_kradung",
+     "P0": 540,
+     "biome0": "半干旱疏林",
+     "P1": 514,
+     "biome1": "半干旱疏林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "ordos",
+   "si": 8,
+   "ma": 100,
+   "mult": 0.915,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_eggs_china"
+   ],
+   "rows": [
+    {
+     "id": "bt_eggs_china",
+     "P0": 753,
+     "biome0": "热带季雨林",
+     "P1": 689,
+     "biome1": "热带旱季林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "pata",
+   "si": 0,
+   "ma": 228,
+   "mult": 0.879,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_ischigualasto"
+   ],
+   "rows": [
+    {
+     "id": "bt_ischigualasto",
+     "P0": 952,
+     "biome0": "地中海灌丛",
+     "P1": 837,
+     "biome1": "地中海灌丛",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "pata",
+   "si": 3,
+   "ma": 183,
+   "mult": 1.261,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_chubut"
+   ],
+   "rows": [
+    {
+     "id": "bt_chubut",
+     "P0": 956,
+     "biome0": "地中海灌丛",
+     "P1": 1206,
+     "biome1": "常绿阔叶林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "sich",
+   "si": 4,
+   "ma": 168,
+   "mult": 0.811,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_shaximiao"
+   ],
+   "rows": [
+    {
+     "id": "bt_shaximiao",
+     "P0": 1040,
+     "biome0": "半干旱疏林",
+     "P1": 844,
+     "biome1": "半干旱疏林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "wint_s",
+   "si": 8,
+   "ma": 100,
+   "mult": 0.879,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_cedar_mountain"
+   ],
+   "rows": [
+    {
+     "id": "bt_cedar_mountain",
+     "P0": 783,
+     "biome0": "热带季雨林",
+     "P1": 688,
+     "biome1": "热带旱季林",
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "you",
+   "si": 2,
+   "ma": 201,
+   "mult": 0.811,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_lufeng"
+   ],
+   "rows": [
+    {
+     "id": "bt_lufeng",
+     "P0": 899,
+     "biome0": "半干旱疏林",
+     "P1": 729,
+     "biome1": "半干旱疏林",
+     "share0": 0.22,
+     "share1": 0.42,
+     "old": 1.0
+    }
+   ]
+  },
+  {
+   "block": "you",
+   "si": 4,
+   "ma": 168,
+   "mult": 1.089,
+   "same": true,
+   "n": 1,
+   "support": [
+    "bt_yuanmou"
+   ],
+   "rows": [
+    {
+     "id": "bt_yuanmou",
+     "P0": 1102,
+     "biome0": "半干旱疏林",
+     "P1": 1200,
+     "biome1": "常绿阔叶林",
+     "old": 1.0
+    }
+   ]
+  }
+ ]
+}

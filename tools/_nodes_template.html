@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>兽脚类演化节点图 · 前置关系可视化</title>
+<style>
+  :root{
+    --bg:#f7f4ec; --card:#fffefa; --line:#d3cbb6; --ink:#25221b; --dim:#635c4c;
+    --head:#8a5a2b; --trunk:#4e6b45; --limb:#3f6478; --phys:#7a5a86; --eco:#2f7d72; --beh:#a4553c;
+    --ok:#4e6b45; --can:#b8862f; --lock:#c9c2b0;
+  }
+  *{box-sizing:border-box}
+  /* v2.88 体重轴与退化；v2.89 起体重是一条连续可拖的轴，不再是离散节点 */
+  /* v2.97 判定块 */
+  #verdict{padding:9px 12px;border-bottom:1px solid var(--line);background:#f7f4ec}
+  #verdict:empty{display:none}
+  .vdh{display:flex;align-items:baseline;gap:6px}
+  .vdh .lb2{font-size:11px;color:var(--dim);letter-spacing:.3px}
+  .vdh b{margin-left:auto;font-size:12.5px;color:#3c5c33;text-align:right}
+  .vdh b small{font-weight:400;color:#8a7f66;font-size:10.5px;margin-left:4px}
+  .vdp{margin-top:4px;font-size:10px;color:#7f775f;line-height:1.65;word-break:break-word}
+  .vdp i{color:#c0b7a2;font-style:normal;margin:0 3px}
+  .vdp em{font-style:normal;color:#3c5c33;font-weight:600}
+  .vdl{margin-top:6px;font-size:11.5px;line-height:1.7}
+  .vdl .nm{font-weight:600}
+  .vdl .pf{color:#8a7f66;font-variant-numeric:tabular-nums;margin-left:5px;font-size:10.5px}
+  .vdl .sec{margin-top:2px;color:var(--dim);font-size:10.5px}
+  .vdl .tie{margin-top:3px;color:#8a5a2b;font-size:10.5px;line-height:1.6}
+  .vdl .none{color:#9a9078;font-size:11px}
+  .vdbar{height:3px;background:#e4ddcc;border-radius:2px;margin-top:4px;overflow:hidden}
+  .vdbar i{display:block;height:100%;background:#6d8a5e;border-radius:2px}
+
+  #axisbar{padding:9px 12px;border-bottom:1px solid var(--line);background:#fbf9f3}
+  .axt{display:flex;align-items:center;gap:6px}
+  .lb2{font-size:11px;color:var(--dim);letter-spacing:.3px}
+  .axv{margin-left:auto;margin-right:4px;font-weight:600;font-variant-numeric:tabular-nums}
+  .axb{font:inherit;font-size:11.5px;padding:3px 8px;border:1px solid var(--line);
+    background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+  .axb:hover:not(:disabled){border-color:#b8862f;color:#8a5a2b}
+  .axb:disabled{opacity:.36;cursor:not-allowed}
+  .axb.pri{background:#4e6b45;border-color:#4e6b45;color:#fff}
+  .axn{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.62}
+  .axn .bad{color:#a4553c}
+  .why{color:var(--dim);font-size:11.5px}
+
+  /* —— 体重轴：连续 slider —— */
+  .massline{display:flex;align-items:center;gap:8px;margin-top:3px}
+  .massline .lbl{font-size:10px;color:var(--dim);white-space:nowrap}
+  .massline input[type=range]{flex:1;appearance:none;-webkit-appearance:none;height:4px;
+    background:linear-gradient(90deg,#d9c9a4,#8a5a2b);border-radius:2px;outline:none;cursor:ew-resize}
+  .massline input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;
+    border-radius:50%;background:#4e6b45;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:ew-resize}
+  .massline input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#4e6b45;border:2px solid #fff;cursor:ew-resize}
+  .massline input[type=range]:disabled{opacity:.4;cursor:not-allowed}
+  .massticks{display:flex;justify-content:space-between;font-size:8.5px;color:#9b927d;
+    padding:1px 9px 0;font-variant-numeric:tabular-nums}
+  .massticks .tick-on{color:#4e6b45;font-weight:600}
+
+  /* —— 档内微调 —— */
+  .lb3{font-size:10px;color:#8f8672;letter-spacing:.3px;margin:7px 0 1px;
+    display:flex;align-items:baseline;gap:6px}
+  .lb3 b{font-weight:600;color:#4a4437;font-variant-numeric:tabular-nums}
+  .lb3 .sp{margin-left:auto;font-variant-numeric:tabular-nums;color:#6b6453}
+  .massline.fine input[type=range]{background:linear-gradient(90deg,#c9d6c1,#4e6b45)}
+  .massline.fine input[type=range]::-webkit-slider-thumb{width:13px;height:13px;background:#b8862f}
+  .massline.fine input[type=range]::-moz-range-thumb{width:11px;height:11px;background:#b8862f}
+  .rset{font:inherit;font-size:10px;padding:1px 5px;border:1px solid var(--line);
+    background:#fff;border-radius:4px;cursor:pointer;color:#6b6453;margin-left:4px}
+  .rset:hover{border-color:#b8862f;color:#8a5a2b}
+  .ov{position:fixed;inset:0;background:rgba(37,34,27,.34);display:flex;
+    align-items:center;justify-content:center;z-index:99}
+  .dlg{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 18px;max-width:440px;min-width:300px;box-shadow:0 10px 34px rgba(0,0,0,.16)}
+  .dlg h3{margin:0 0 10px;font-size:14px;font-weight:600}
+  .dlg ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.85;max-height:44vh;overflow:auto}
+  .dact{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font:13px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  #app{display:flex;height:100%;overflow:hidden}
+
+  /* ---------- 画布 ---------- */
+  #stage{flex:1;position:relative;overflow:hidden;cursor:grab}
+  #stage.drag{cursor:grabbing}
+  #world{position:absolute;left:0;top:0;transform-origin:0 0}
+  #wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+  #wires path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .18s,stroke .18s}
+  #nodes{position:absolute;left:0;top:0;z-index:2}
+
+  /* 布局参考：列底色 + 层参考线，让四列先有骨架，线才不会糊成一片
+     （层数由 TIERS 从数据里数出来，不写死；v2.58 起是 9 层） */
+  .colband{position:absolute;border-radius:10px;pointer-events:none;z-index:0}
+  .tierline{position:absolute;pointer-events:none;z-index:0;
+    border-top:1px dashed rgba(150,135,100,.12)}
+
+  .colhead{position:absolute;font-size:11px;letter-spacing:3px;color:var(--dim);white-space:nowrap;z-index:3;pointer-events:none}
+  .tl{position:absolute;left:2px;font-size:9px;color:#8f8672;font-variant-numeric:tabular-nums;letter-spacing:.5px;z-index:3;pointer-events:none}
+  .vars{margin-top:8px;border-top:1px dashed #e2dbc9;padding-top:7px}
+  .vr{display:grid;grid-template-columns:44px 62px 1fr;gap:6px;align-items:baseline;
+    font-size:10.5px;line-height:1.45;padding:3px 0}
+  .vn{color:#3f6478;font-weight:600}
+  .vp{color:#6b6453}
+  .vt{color:#4a4437}
+  .dimbar{margin:2px 0 8px;padding:4px 8px;border-radius:4px;background:#eef4f1;border:1px solid #cfe0d8;
+    font-size:10.5px;color:#26685f;letter-spacing:.2px}
+  .myth{margin-top:10px;padding:7px 9px;border-left:2px solid #d9b871;background:#fdf8e9;
+    font-size:10.5px;line-height:1.55;color:#544d3f;border-radius:0 4px 4px 0}
+  .myth b{color:#a98025;margin-right:5px;letter-spacing:.5px}
+  .colsub{position:absolute;font-size:10px;letter-spacing:1px;color:#756d5c;white-space:nowrap;z-index:3;pointer-events:none}
+
+  .node{position:absolute;width:84px;height:34px;border-radius:5px;background:#fffdf6;
+    border:1px solid #e0d9c7;display:flex;flex-direction:column;justify-content:center;
+    align-items:center;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s,opacity .18s;
+    box-shadow:0 1px 0 rgba(0,0,0,.03);overflow:hidden}
+  .node .nm{font-size:11px;font-weight:500;line-height:1.1;white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis;color:#25221b}
+  .node .ct{font-size:9.5px;color:#6f6857;font-variant-numeric:tabular-nums;font-weight:500}
+  .node::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lock)}
+  .node[data-col="头部"]::before{background:var(--head)}
+  .node[data-col="躯干"]::before{background:var(--trunk)}
+  .node[data-col="四肢"]::before{background:var(--limb)}
+  .node[data-sub="生理"]::before{background:var(--phys)}
+  .node[data-sub="生态位"]::before{background:var(--eco)}
+  .node[data-sub="行为"]::before{background:var(--beh)}
+
+  .node.owned{background:#e3edd9;border-color:#9db58c;box-shadow:0 1px 3px rgba(80,110,70,.13)}
+  .node.owned .ct{color:#6b7d5f}
+  .node.can{background:#fdf0d2;border-color:#d4ad5e;box-shadow:0 1px 3px rgba(180,140,50,.15)}
+  .node.can .ct{color:#a98025}
+  .node.locked{background:#faf7ef;border-color:#e8e2d2}
+  .node.locked .nm{color:#6b6454}
+  .node.locked .ct{color:#7a7260}
+  .node.gate{border-style:dashed;border-width:1.5px}
+  .node:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.09);z-index:5}
+  .node.focus{border-color:#2f2b23;box-shadow:0 0 0 2px rgba(47,43,35,.12)}
+  .node.dim{opacity:.24}
+
+  /* ---------- 右侧面板 ---------- */
+  #panel{width:326px;flex:0 0 326px;background:var(--card);border-left:1px solid var(--line);
+    display:flex;flex-direction:column;overflow:hidden}
+  .phead{padding:14px 16px 10px;border-bottom:1px solid #eee8d8}
+  .ep{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .ep small{font-size:11px;font-weight:400;color:var(--dim);letter-spacing:0}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:10px}
+  .kv{display:flex;justify-content:space-between;font-size:11.5px;padding:2px 0;border-bottom:1px dotted #ece6d6}
+  .kv span:first-child{color:var(--dim)}
+  .kv b{font-weight:600;font-variant-numeric:tabular-nums}
+  .kpgwhy{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:7px;padding-top:6px;border-top:1px dotted #ece6d6}
+  .kpgwhy b{color:#3d5735;font-weight:600}
+
+  #card{flex:1;overflow-y:auto;padding:14px 16px}
+  #card h2{font-size:14px;margin:0 0 3px;font-weight:600}
+  #card .tagline{font-size:11px;color:var(--dim);margin-bottom:10px}
+  .row{display:flex;gap:8px;margin:7px 0;font-size:12px;line-height:1.5}
+  .row .ic{flex:0 0 15px;text-align:center;opacity:.9}
+  .row .tx{flex:1}
+  .row .tx b{font-weight:600}
+  .sec{margin-top:13px;padding-top:11px;border-top:1px solid #f0ebdc}
+  .sec .lb{font-size:10px;letter-spacing:1.5px;color:var(--dim);margin-bottom:5px}
+  .prevlist{display:flex;flex-wrap:wrap;gap:4px}
+  .chip{font-size:10.5px;padding:2px 6px;border-radius:3px;background:#f1ecdd;color:#4f493c;
+    border:1px solid #ddd5be}
+  .chip.hit{background:#e3ecda;border-color:#b3c8a4;color:#3d5735}
+  .chip.miss{background:#f7e4df;border-color:#dfb6ac;color:#8a4536}
+
+  .muted{color:var(--dim);font-size:11.5px;line-height:1.7}
+  #log{flex:0 0 118px;border-top:1px solid #eee8d8;overflow-y:auto;padding:8px 16px;font-size:11px;line-height:1.65}
+  #log .l{color:#4f493c}
+  #log .l.bad{color:#8a4536}
+  #log .l.good{color:#3d5735}
+
+  .toolbar{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:20}
+  .btn{font-size:11px;padding:5px 10px;border-radius:4px;border:1px solid #d6ceba;background:#fffefa;
+    cursor:pointer;color:#4a4436}
+  .btn:hover{background:#f2ecdc}
+  .btn.on{background:#2f2b23;color:#f6f3ea;border-color:#2f2b23}
+  .hint{position:absolute;left:12px;bottom:12px;font-size:10.5px;color:#6b6453;z-index:20}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div class="toolbar">
+      <button class="btn on" id="bAll">全部节点</button>
+      <button class="btn" id="bPath">只看选中链</button>
+      <button class="btn" id="bReset">重置</button>
+    </div>
+    <div id="world">
+      <svg id="wires"></svg>
+      <div id="nodes"></div>
+    </div>
+    <div class="hint">悬停看前置链 · 点击购买 · 拖拽平移 · 滚轮缩放<br><span style="opacity:.72">翼态（无 / 滑翔 / 弱扑翼 / 动力飞行）管"有没有" · <b>空中能力</b>管"好不好" · <b>灭绝风险</b>管"稳不稳" · <b>地面机动</b>只管地面（奔跑、转向、起跳、脱身），不含飞行</span></div>
+  </div>
+
+  <aside id="panel">
+    <div class="phead">
+      <div class="ep"><b id="ep">999</b> <small>EP / 已用 <span id="spent">0</span></small></div>
+      <div class="stats">
+        <div class="kv"><span>节点</span><b id="cnt">0 / 67</b></div>
+        <div class="kv"><span>体重</span><b id="mass">8 kg</b></div>
+        <div class="kv"><span>代谢</span><b id="meta">—</b></div>
+        <div class="kv" id="gliderow" style="display:none" title="空中能力：翼面的质量。滑翔比、能否受控、能否拍出推力。由 glide 承载"><span>空中能力</span><b id="glide">—</b></div>
+        <div class="kv" id="arborrow" style="display:none" title="树栖能力：攀爬树干、抓握枝条、在冠层间移动（不含滑翔）。由抓握手、长指、长臂、翼与体重共同决定"><span>树栖</span><b id="arbor">—</b></div>
+        <div class="kv" id="aquarow" style="display:none" title="水生能力：游泳、潜水、在水中推进。由尾、骨的密度、嘴与颈共同决定"><span>水生</span><b id="aqua">—</b></div>
+        <div class="kv" id="fossorrow" style="display:none" title="穴居能力：挖掘、拓宽、住在自己挖的洞里。由爪、头骨、喙与前肢共同决定"><span>穴居</span><b id="fossor">—</b></div>
+        <div class="kv"><span>K-Pg</span><b id="kpg">—</b></div>
+      </div>
+      <div id="kpgwhy" class="kpgwhy"></div>
+    </div>
+    <div id="verdict"></div>
+    <div id="axisbar"></div>
+    <div id="card"></div>
+    <div id="log"></div>
+  </aside>
+</div>
+
+<script>
+const DATA = __DATA__;
+const NODES = DATA.nodes;
+const CLADE = __CLADE__;   /* 支系 → 父支系（v2.88 退化/体重轴要用） */
+/* v2.97 判定参照库：189 个末端的 [名字, 支系, 真实体重, 节点集]。
+   玩家点完的节点集要跟这份表比「像谁」——没有它就没有参照物。 */
+const SPECIES = __SPECIES__;
+const BY = {}; NODES.forEach(n => BY[n.id] = n);
+
+/* —— 体重轴数据（提前定义：画布节点创建、连线都要用它判断「这是不是轴刻度」）——
+   v2.89 起体重是连续轴，后端把每档整理成区间（kg + lo + hi，对数等分）。 */
+const AXES = DATA.axes.axes;               // {coel:[...], root:[...], off:[...]}
+const MASS_LADDERS = DATA.axes.ladders;    // {coel:[id...], root:[null,id...]}
+const MASS_FLOOR = DATA.axes.floor, MASS_CEIL = DATA.axes.ceil;
+/* v2.90 体重微调的收费模型（后端 build_v90.py 的 TRIM_MODEL，两边必须一致） */
+/* v2.92：逐档的缩放系数——把「挤爆这一档」的报价压到它自己价格的 85% 以下。
+   与 build_v92.py 的 MASS_TRIM_FACTOR 是同一份数据，前端不自己算，免得两边漂。 */
+const TRIMFAC = (DATA.axes && DATA.axes.trimFactor) || {};
+const TRIM = (DATA.axes && DATA.axes.trim) || {
+  C: 18, gamma: 1.25, beta: 0.11, mRef: 50, kUp: 1.25, kDown: 0.9,
+  refund: 0.8, minCost: 1,
+};
+
+/* v2.82 齿列是「覆盖」维度，不是「相加」维度。
+   `锯齿齿` 是 189 个末端全都买的基础牙，长出特化牙以后它就不在了——
+   同一张嘴只有最后一颗牙说了算，和 `mass=` 只认最后一个是一个道理。 */
+const TEETH_DIM = ['锯齿齿', '无齿喙', '细尖弯齿', '深切齿', '碎骨齿', '长吻锥齿', '长吻多齿', '叶状齿'];
+const TEETH_REPL = TEETH_DIM.filter(x => x !== '锯齿齿');
+
+function isAncestor(a, b) {
+  const seen = new Set(), st = [b];
+  while (st.length) {
+    const x = st.pop();
+    if (seen.has(x)) continue;
+    seen.add(x);
+    const n = BY[x]; if (!n) continue;
+    for (const p of (n.prev || []).concat(n.prevOne || [])) {
+      if (p === a) return true;
+      st.push(p);
+    }
+  }
+  return false;
+}
+
+/* 被覆盖掉的节点（记账时跳过）。没有特化牙时返回空集。 */
+function shadowed() {
+  const hit = TEETH_DIM.filter(has);
+  if (hit.length < 2) return new Set();
+  const deep = hit.filter(i => !hit.some(o => o !== i && isAncestor(i, o)));
+  const keep = deep.length === 1 ? deep[0] : hit[hit.length - 1];
+  return new Set(hit.filter(i => i !== keep));
+}
+
+/* ============================================================
+   v2.101：食性 = 三个数值，不是节点
+   ============================================================
+   每个形态节点带一个 `diet` 字段（形如 "meat-0.24;plant+0.50"），
+   这里把它连同体型一起折算成三类适配度，各 0–1，互相独立。
+
+   为什么互不归一：棘龙既能捕鱼（吻端压力感受器）又能拖八吨尸骸，
+   犹他镰刀龙既有叶状齿又保留着肉食咬合力。归一化等于强迫它们二选一，
+   那正是 v2.98 那根三格互斥轴犯的错。
+
+   三条规则照抄 Python 端的 diet_profile()，两边必须给出同一组数
+   —— 构建时有守卫拿 node 对拍，漂了就会红。 */
+const DIET_KEYS = ['肉食', '鱼食', '植食'];
+const DIET_COL = { '肉食': '#8a4536', '鱼食': '#3f6f82', '植食': '#5b7a4a' };
+const _DIET_FIELD = { meat: '肉食', fish: '鱼食', plant: '植食' };
+const TEETH_ALL = ['锯齿齿', '无齿喙', '细尖弯齿', '深切齿', '碎骨齿', '长吻锥齿', '长吻多齿', '叶状齿'];
+
+function parseDietF(n) {
+  const out = {};
+  (n.diet || '').split(';').forEach(t => {
+    const m = t.match(/^(meat|fish|plant)([+-][\d.]+)$/);
+    if (m) out[m[1]] = parseFloat(m[2]);
+  });
+  return out;
+}
+
+function dietOf(set, m) {
+  /* v2.103：接受任意集合 + 体重。原来的版本只读全局状态，
+     于是「买下这一格之后会怎样」的预览（energyAt(trySet, …)）用的是**旧的**食性——
+     买 `无齿喙` 时肠道该随植食份额扩张，预览里却纹丝不动。 */
+  const own = set || S.owned;
+  const kg = (m == null) ? mass() : m;
+  const h = id => own.has(id);
+  const d = { meat: 0.55, fish: 0, plant: 0 };
+  /* 齿列轴互斥：有更深齿型时 `锯齿齿` 不计。
+     和 shadowed() 同一个道理——不这么做，每条兽脚类都白拿一份 +0.10，
+     而那 0.10 在长喙的镰刀龙身上正好能把植食盖过去。 */
+  const teeth = TEETH_ALL.filter(h);
+  const deep = teeth.filter(x => x !== '锯齿齿');
+  const used = new Set(deep.length ? deep : teeth);
+  NODES.forEach(n => {
+    if (!h(n.id)) return;
+    if (TEETH_ALL.indexOf(n.id) >= 0 && !used.has(n.id)) return;
+    const p = parseDietF(n);
+    for (const k in p) d[k] += p[k];
+  });
+  const m2 = kg;
+  if (m2 <= 1) d.meat -= 0.10;
+  else if (m2 <= 5) d.meat -= 0.05;
+  /* v2.103：体型给的是「同一套设备能撑多大」，不是「凭空长出吃草的设备」。
+     原来 ≥1000 kg 无条件 +0.05 植食，等于白送每只大型肉食者 0.10 的植物份额——
+     折成质量就是「霸王龙一天吃 10 公斤叶子」。改成「已经能吃植物的大个子才多这一口」。 */
+  const p0 = d.plant;
+  if (m2 >= 1000) { d.meat += 0.10; if (p0 > 0) d.plant += 0.05; }
+  if (m2 >= 3000) { d.meat += 0.05; if (p0 > 0) d.plant += 0.05; }
+  // 发酵腔 / 胃石要有地方放：半吨以下撑不起「一整天嚼叶子」
+  if (m2 >= 300 && d.plant >= 0.30) d.plant += 0.10;
+  if (h('食虫专精')) {
+    const k = (BY['食虫专精'] || {}).dietNarrow || 0.35;
+    d.meat *= k; d.fish = 0; d.plant = 0;
+  }
+  const out = {};
+  for (const k in d) out[_DIET_FIELD[k]] = Math.round(Math.max(0, Math.min(1, d[k])) * 100) / 100;
+  return out;
+}
+
+function dietLabel(d) {
+  /* 差值 ≥0.15 才算「以什么为主」，否则算兼食。
+     `食虫专精` 单独命名：它三个数都低，按数值排会得到「肉食 0.19 为主」，
+     而 0.19 说的是「只能处理很小的猎物」，不是「以肉食为主」。 */
+  if (has('食虫专精')) return '食虫专精';
+  const order = ['肉食', '鱼食', '植食'];
+  const sorted = order.slice().sort((a, b) => d[b] - d[a]);
+  const top = sorted[0], sec = sorted[1];
+  if (d[top] - d[sec] >= 0.15) return top + '为主';
+  if (d[sec] >= 0.15) {
+    const pair = [top, sec].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return pair[0] + '／' + pair[1] + '兼食';
+  }
+  return top + '为主';
+}
+
+/* 食性宽度：原来由 `杂食`(+0.20) / `植食`(+0.15) 节点给，现在从三个数算。
+   纯专食 → 0；三类均匀 → 0.5×(1-1/3)≈0.33。
+   系数 0.5 是为了和旧量级对齐（旧杂食满配的 width 约 0.20），
+   不至于因为这次改造把 189 只的 K-Pg 分整体推高一档。 */
+function dietWidth() {
+  const d = dietOf();
+  const s = d['肉食'] + d['鱼食'] + d['植食'];
+  if (s <= 0) return 0;
+  const maxShare = Math.max(d['肉食'], d['鱼食'], d['植食']) / s;
+  return Math.round((1 - maxShare) * 0.5 * 100) / 100;
+}
+
+/* ================= 布局 ================= */
+const NW = 84, NH = 34, GAPX = 8, GAPY = 44, COLGAP = 48, PADT = 46, PADL = 16;
+const MAXPER = 3;          // 每层最多并排 3 个，超出换行
+const COLS = ['头部', '躯干', '四肢', '生存'];
+const TIERS = [...new Set(NODES.map(n => n.tier))].sort((a, b) => a - b);
+
+const byCol = {};
+COLS.forEach(c => byCol[c] = {});
+NODES.forEach(n => { (byCol[n.col] = byCol[n.col] || {}), (byCol[n.col][n.tier] = byCol[n.col][n.tier] || []).push(n); });
+
+/* v2.81：每列一行能并排几个。
+   头部要「一个维度一行」，并排数取该列最大的一组（齿列 6 / 装饰 7）；
+   其他列仍是 3。列宽跟着变宽。 */
+const PERCOL = {};
+COLS.forEach(c => {
+  const mx = Math.max(1, ...TIERS.map(t => (((byCol[c] || {})[t]) || []).length));
+  PERCOL[c] = c === '头部' ? Math.max(MAXPER, mx) : MAXPER;
+});
+
+const colW = {}, colX = {}, POS = {};
+let W = 0, H = 0;
+
+(function layout() {
+  let x = PADL;
+  COLS.forEach(c => {
+    const per = PERCOL[c];
+    const rowW = per * NW + (per - 1) * GAPX;
+    colW[c] = rowW; colX[c] = x; x += rowW + COLGAP;
+  });
+  W = x - COLGAP + PADL;
+
+  /* 重心法：按父节点的平均横向位置排同层节点，减少交叉线。
+     父节点都在更早的层，处理到这一层时已经定位好了。 */
+  const bary = n => {
+    const ps = [...(n.prev || []), ...(n.prevOne || [])].filter(p => POS[p]);
+    if (!ps.length) return -1;
+    return ps.reduce((s, p) => s + POS[p].x, 0) / ps.length;
+  };
+
+  /* 所有列共享垂直游标：同一 tier 一定在同一水平线上 */
+  let y = PADT;
+  TIERS.forEach(t => {
+    const rows = Math.max(1, ...COLS.map(c =>
+      Math.ceil((((byCol[c] || {})[t]) || []).length / PERCOL[c])));
+    COLS.forEach(c => {
+      const list = (byCol[c] && byCol[c][t]) || [];
+      if (!list.length) return;
+      /* 重心排序：没有父节点的（根）排在最前，其余按父节点平均 x 排 */
+      list.sort((a, b) => (bary(a) - bary(b)) || a.id.localeCompare(b.id));
+      const per = PERCOL[c];
+      for (let r = 0; r < Math.ceil(list.length / per); r++) {
+        const chunk = list.slice(r * per, (r + 1) * per);
+        /* 左对齐固定槽位：第 0 槽永远在列首，第 1 槽永远在同一偏移。
+           这样同一槽位的节点跨层是一条直线，不会出现「居中对齐」造成的之字形。 */
+        const startX = colX[c];
+        chunk.forEach((n, i) => {
+          POS[n.id] = { x: startX + i * (NW + GAPX), y: y + r * (NH + GAPY) };
+        });
+      }
+    });
+    y += rows * (NH + GAPY);
+  });
+  H = y - GAPY + 30;
+})();
+
+/* 同一层里每个节点的横向槽位：正交走线用它错开通道，避免多条线压在一起 */
+const SLOT = {};
+COLS.forEach(c => TIERS.forEach(t => {
+  NODES.filter(n => n.col === c && n.tier === t)
+    .sort((a, b) => POS[a.id].x - POS[b.id].x)
+    .forEach((n, i) => { SLOT[n.id] = i; });
+}));
+
+/* ================= 渲染 ================= */
+const world = document.getElementById('world');
+const svg = document.getElementById('wires');
+const nodesEl = document.getElementById('nodes');
+world.style.width = W + 'px'; world.style.height = H + 'px';
+svg.setAttribute('width', W); svg.setAttribute('height', H);
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+/* tier 分隔线与标签 */
+(function tiers(){
+  TIERS.forEach(t => {
+    const list0 = NODES.filter(n => n.tier === t);
+    if (!list0.length) return;
+    const y = list0.map(n => POS[n.id].y).sort((a,b)=>a-b)[0];
+    const d = document.createElement('div');
+    d.className = 'tl';
+    d.style.top = (y - 4) + 'px';
+    d.textContent = 'T' + t;
+    world.appendChild(d);
+  });
+})();
+
+/* 列底色 + 层参考线：先给眼睛一副骨架，再看连线 */
+const BANDTINT = {
+  '头部': 'rgba(138,90,43,.022)', '躯干': 'rgba(78,107,69,.022)',
+  '四肢': 'rgba(63,100,120,.022)', '生存': 'rgba(122,90,134,.019)'
+};
+COLS.forEach(c => {
+  const d = document.createElement('div');
+  d.className = 'colband';
+  d.style.left = (colX[c] - 9) + 'px';
+  d.style.top = '30px';
+  d.style.width = (colW[c] + 18) + 'px';
+  d.style.height = (H - 46) + 'px';
+  d.style.background = BANDTINT[c] || 'rgba(140,125,90,.03)';
+  world.insertBefore(d, svg);
+});
+TIERS.forEach(t => {
+  const list = NODES.filter(n => n.tier === t);
+  if (!list.length) return;
+  const y = Math.min(...list.map(n => POS[n.id].y));
+  const d = document.createElement('div');
+  d.className = 'tierline';
+  d.style.left = '14px';
+  d.style.top = y + 'px';
+  d.style.width = (W - 28) + 'px';
+  world.insertBefore(d, svg);
+});
+
+
+
+
+/* 列标题 */
+COLS.forEach(c => {
+  const d = document.createElement('div');
+  d.className = 'colhead';
+  d.style.left = colX[c] + 'px';
+  d.style.top = '8px';
+  d.style.width = colW[c] + 'px';
+  d.style.textAlign = 'center';
+  d.style.fontSize = '11.5px';
+  d.textContent = c;
+  world.appendChild(d);
+});
+/* 生存列三子带图例 */
+(function(){
+  const d = document.createElement('div');
+  d.className = 'colsub';
+  d.style.left = colX['生存'] + 'px';
+  d.style.top = '22px';
+  d.style.width = colW['生存'] + 'px';
+  d.style.textAlign = 'center';
+  d.innerHTML = '<span style="color:#7a5a86">生理</span> · <span style="color:#2f7d72">生态位</span> · <span style="color:#a4553c">行为</span>';
+  world.appendChild(d);
+})();
+
+/* 节点 */
+const nodeEls = {};
+const MASS_AXIS_IDS = new Set(
+  (MASS_LADDERS.coel || []).concat(MASS_LADDERS.root || []).filter(Boolean));
+const isMassNode = n => !!(n && n.axis === 'mass' && MASS_AXIS_IDS.has(n.id));
+NODES.forEach(n => {
+  if (isMassNode(n)) return;
+  const p = POS[n.id];
+  const el = document.createElement('div');
+  el.className = 'node';
+  el.dataset.id = n.id;
+  el.dataset.col = n.col;
+  if (n.sub) el.dataset.sub = n.sub;
+  if (n.gate) el.classList.add('gate');
+  el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+  el.innerHTML = `<div class="nm">${n.id}</div><div class="ct">${n.cost}</div>`;
+  el.title = n.id + ' · ' + n.cost + ' EP';
+  nodesEl.appendChild(el);
+  nodeEls[n.id] = el;
+});
+
+/* 连线 */
+const EDGES = [];
+NODES.forEach(n => n.prev.forEach(p => {
+  if (POS[p] && POS[n.id] && !isMassNode(n) && !isMassNode(BY[p]))
+    EDGES.push({ a: p, b: n.id, cross: BY[p].col !== n.col });
+}));
+/* 或的前置画成虚线：两条翼面本来是互斥的，谁都不会同时拥有两根 */
+NODES.forEach(n => (n.prevOne || []).forEach(p => {
+  if (POS[p] && POS[n.id] && !isMassNode(n) && !isMassNode(BY[p]))
+    EDGES.push({ a: p, b: n.id, cross: BY[p].col !== n.col, any: 1 });
+}));
+
+EDGES.forEach((e, i) => {
+  const A = POS[e.a], B = POS[e.b];
+  const ac = COLS.indexOf(BY[e.a].col), bc = COLS.indexOf(BY[e.b].col);
+  const ax = A.x + NW / 2, ay = A.y + NH, bx = B.x + NW / 2, by = B.y;
+  const dt = BY[e.b].tier - BY[e.a].tier;
+  let d;
+
+  if (ac === bc && dt === 1) {
+    /* 同列相邻层：一条平滑曲线最干净，保留 */
+    if (Math.abs(ax - bx) < 1) {
+      d = `M${ax},${ay} L${bx},${by}`;
+    } else {
+      const my = (ay + by) / 2;
+      d = `M${ax},${ay} C${ax},${my} ${bx},${my} ${bx},${by}`;
+    }
+  } else {
+    /* 其余全部正交走线：横向只走层间空档，纵向只走列间空档。
+       这样线不会从任何节点身上穿过去，跨层也不会穿过中间行。 */
+    let laneX;
+    if (ac === bc) {
+      const cx = colX[BY[e.a].col] + colW[BY[e.a].col] / 2;
+      laneX = ax < cx
+        ? colX[BY[e.a].col] - 12
+        : colX[BY[e.a].col] + colW[BY[e.a].col] + 12;
+    } else {
+      laneX = bc > ac
+        ? colX[BY[e.b].col] - 12
+        : colX[BY[e.b].col] + colW[BY[e.b].col] + 12;
+    }
+    let g1, g2;
+    if (by - (A.y + NH) <= GAPY * 1.7) {
+      /* 只隔一层：两条横线都放在同一个空档里，上下错开 */
+      g1 = A.y + NH + GAPY * 0.38;
+      g2 = A.y + NH + GAPY * 0.62;
+    } else {
+      /* 跨多层：横向通道放在空档正中，同一层的线并成一条「总线」，
+         不再按槽位错开——线少了，眼睛才跟得住 */
+      g1 = A.y + NH + GAPY * 0.5;
+      g2 = B.y - GAPY * 0.5;
+    }
+    d = `M${ax},${ay} L${ax},${g1} L${laneX},${g1} L${laneX},${g2} L${bx},${g2} L${bx},${by}`;
+  }
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', d);
+  p.setAttribute('stroke', e.cross ? '#b9ae95' : '#c8bea6');
+  p.setAttribute('stroke-width', e.cross ? 1 : 1.2);
+  if (e.any) p.setAttribute('stroke-dasharray', '4 3');
+  p.dataset.a = e.a; p.dataset.b = e.b; p.dataset.cross = e.cross ? 1 : 0;
+  p.style.opacity = e.cross ? 0.16 : 0.30;
+  svg.appendChild(p);
+  e.el = p;
+});
+
+/* ================= 状态 ================= */
+const START_EP = 999;
+const S = { ep: START_EP, owned: new Set(), spent: 0, sel: null, mode: 'all', trimKg: null };
+
+function has(id) { return S.owned.has(id); }
+
+/* 前置只有两种写法，都指向「某个具体节点」：
+   prev    —— 全部满足（实线）
+   prevOne —— 任一满足（虚线），用于多条可替代的支线
+   没有「某项能力 ≥ 某一档」这种写法：树上任何一格都必须能指着另一个格子说
+   「我等的就是它」，玩家才不用在脑子里维护一套隐藏的能力表。 */
+/* 翼面二选一：有些节点要的不是「某一个前置」，而是「两种材料里的一种」——
+   动力飞行只关心你有一片能动的翼面，羽毛还是皮膜都行。prevOne = ['飞羽', '四足弹射']。 */
+function oneMiss(n) {
+  const alts = n.prevOne || [];
+  if (!alts.length || alts.some(has)) return [];
+  return ['二选一：' + alts.join(' 或 ')];
+}
+/* v2.77 体型门。读的是 mass()——它只遍历**已购节点**、取数组里最后一个 mass=，
+   所以是「现在多大」，与「点过什么」无关。
+   一条先小型化、再半吨化长回来的路线，体重一变大门就自己开；
+   反过来停在 3 kg 的，门一直关着。
+   这正是 excl 做不到的：excl 记的是历史，这里读的是当下。 */
+function massGate(n) {
+  const m = mass(), out = [];
+  if (n.minMass && m < n.minMass)
+    out.push('体重 ' + fmtMass(m) + '，这一格要 ' + fmtMass(n.minMass) + ' 以上——先长身体');
+  if (n.maxMass && m > n.maxMass)
+    out.push('体重 ' + fmtMass(m) + '，超过 ' + fmtMass(n.maxMass) + ' 的上限——这一格是小型支系的');
+  return out;
+}
+function blockers(n) {
+  const miss = n.prev.filter(p => !has(p));
+  const cap = oneMiss(n);
+  const conflict = (n.excl || []).filter(p => has(p)).map(p => '✕' + p);
+  return miss.concat(cap, conflict, massGate(n));
+}
+function hardBlockers(n) {
+  return n.prev.filter(p => !has(p)).concat(oneMiss(n));
+}
+function canBuy(n) { return !has(n.id) && blockers(n).length === 0 && S.ep >= n.cost; }
+
+/* 体型：档给出标称，微调给出档内的具体位置。
+   v2.90 起体重是「状态」，不再是「点过哪些档」的副作用——
+   所以这里先看 S.trimKg（档内微调的落点），没有才回落到档的标称。 */
+function mass() {
+  if (S.trimKg != null) return S.trimKg;
+  let m = 8;
+  NODES.forEach(n => {
+    if (!has(n.id)) return;
+    let t;
+    /* v2.102：体重只有一个来源——体重轴的标称（`mass=`），最后一个赢。
+       以前这里还乘 `size±x` 的乘子，结果是**顺序决定的**：乘子排在最后一个
+       `mass=` 之前就被覆盖掉，排在之后才生效。同样两个节点，换个字面顺序，
+       体重能差 11%，而且后端 mass_of() 根本不认 size——189 只里有 7 只
+       （新猎龙、吉兰泰龙、西亚茨龙、福井盗龙、南方猎龙、气腔龙、大盗龙）
+       前后端对不上，1.5 t 被显示成 1.34 t，能量面板跟着差 9%。
+       v2.90 之后轴接管了体重，`size` 只作定性标记（卡片上叫「骨架轻量化」）。 */
+    const reM = /mass=([\d.]+)/g;
+    while ((t = reM.exec(n.eff))) m = parseFloat(t[1]);
+  });
+  return m;
+}
+/* v2.90：体重是具体数值，不能再四舍五入到「10 kg」——
+   微调 9.6 kg 与 10.4 kg 是两次不同的操作，显示必须能分开。 */
+function fmtMass(kg) {
+  if (kg >= 1000) {
+    const t = kg / 1000;
+    return (t >= 10 ? t.toFixed(1) : t.toFixed(2)).replace(/\.?0+$/, '') + ' t';
+  }
+  if (kg >= 100) return Math.round(kg) + ' kg';
+  if (kg >= 1) return kg.toFixed(1).replace(/\.0$/, '') + ' kg';
+  return Math.round(kg * 1000) + ' g';
+}
+
+/* 代谢：派生，不再是节点 */
+function metabolism() {
+  const m = mass(), fea = has('绒羽');
+  if (fea && m <= 200) return { k: '内温', v: 'endotherm', note: '绒羽 + 小体型：守住设定点' };
+  if (fea && m > 200) return { k: '过热', v: 'overheat', note: '绒羽 + 大体型：保温层成负担' };
+  if (m >= 1000) return { k: '惯性恒温', v: 'giganto', note: '体型 >1 t，不需要羽毛' };
+  return { k: '中温', v: 'meso', note: '产热但不守设定点' };
+}
+
+/* 解析一个节点「此刻」真正生效的效果。三种条件写法共用一套解析，
+   卡片显示与数值合计都走这里，避免两处各算一遍算出两种答案。 */
+function effOf(n) {
+  let res = { s: n.eff, note: '', label: '' };
+  if (n.effByNode) {
+    /* 组合：第一个「need 全部已拥有」的行生效，need 为空 = 默认档 */
+    const r = n.effByNode.find(r => (r.need || []).every(has));
+    if (r) res = { s: r.eff, note: r.note, label: '当前 ' + (r.label || '无条件') };
+  } else if (n.effByMass) {
+    const m = mass();
+    const r = n.effByMass.find(r => m <= r.max);
+    if (r) res = { s: r.eff, note: r.note, label: '当前 ' + fmtMass(m) };
+  } else if (n.effByMetab) {
+    const mv = metabolism();
+    const r = n.effByMetab.find(r => r.k === mv.v);
+    if (r) res = { s: r.eff, note: r.note, label: '当前代谢 ' + mv.k };
+  }
+  /* v2.95：抑制规则——先解析完整效果，再按条件摘掉某个通道。
+     与 effByNode 的区别是「只做减法，不改选哪一行」，所以不会遮住 effByMass。 */
+  const dr = (n.effDropBy || []).find(r => (r.need || []).every(has));
+  if (dr) {
+    const ks = dr.drop || [];
+    const kept = res.s.split(';').filter(t => !ks.some(k => t.startsWith(k + '+') || t.startsWith(k + '-')));
+    return { s: kept.join(';'), note: dr.note || res.note, label: res.label };
+  }
+  return res;
+}
+
+/* 把已拥有节点的某个通道加起来（食性宽度 / 灭绝风险 / 取食 …） */
+function statSum(key) {
+  let v = 0;
+  const skip = shadowed();          // v2.82：喙长出来以后，牙不再进账
+  NODES.forEach(n => {
+    if (!has(n.id) || skip.has(n.id)) return;
+    effOf(n).s.split(';').forEach(t => {
+      if (t.startsWith(key + '+') || t.startsWith(key + '-')) v += parseFloat(t.slice(key.length));
+    });
+  });
+  return Math.round(v * 100) / 100;
+}
+
+/* 两套展示信号：骨质（骨、角质鞘）与羽饰（羽片、黑素体）。
+   K-Pg 取较强的那一条，不相加——一个足够强的信号就够了；
+   同时长骨冠和彩虹羽，不会让配偶觉得你两倍迷人。
+   生物学依据：Gates & Zanno 2016，<36 kg 基本不长骨质装饰，
+   而鸟翼支放弃骨质装饰、改用羽毛做信号。 */
+function showBest() {
+  let bone = 0, feather = 0;
+  NODES.forEach(n => {
+    if (!has(n.id)) return;
+    effOf(n).s.split(';').forEach(t => {
+      if (t.startsWith('showBone+')) bone += parseFloat(t.slice(9));
+      else if (t.startsWith('showFeather+')) feather += parseFloat(t.slice(12));
+    });
+  });
+  bone = Math.round(bone * 100) / 100;
+  feather = Math.round(feather * 100) / 100;
+  return bone >= feather
+    ? { bone: bone, feather: feather, best: bone, kind: '骨质' }
+    : { bone: bone, feather: feather, best: feather, kind: '羽饰' };
+}
+
+/* 飞行状态取「最强的那一档」，不依赖节点顺序 */
+const WING_RANK = { glide: 1, flap: 2, fly: 3 };
+function wingState() {
+  let best = null;
+  NODES.forEach(n => {
+    if (!has(n.id)) return;
+    const m = effOf(n).s.match(/wing=([\w-]+)/);
+    if (m && (!best || WING_RANK[m[1]] > WING_RANK[best])) best = m[1];
+  });
+  return best;
+}
+
+/* 竞争系数也允许随配套变化：同一个生态位，用羽毛飞进去和用皮膜飞进去，
+   面对地面竞争者的重叠度不一样——皮膜更慢、更小、扑击窗口更窄。 */
+function alphaOf(n) {
+  if (n.alphaByNode) {
+    /* need = 必须具备，not = 必须没有。分档常常靠「缺什么」来区分：
+       十五公斤的翼龙型和 840 g 的蝙蝠型有四足弹射与膜翼这两样完全相同的零件，
+       差别只在「有没有继续变小」。 */
+    const cur = mass();
+    const row = n.alphaByNode.find(r => (r.need || []).every(has)
+                                     && (r.not || []).every(x => !has(x))
+                                     && (r.minMass == null || cur > r.minMass));
+    if (row) return { who: row.who, k: row.k, note: row.note || '' };
+  }
+  return n.alpha ? { who: n.alpha.who, k: n.alpha.k, note: '' } : null;
+}
+
+/* ============================================================
+   v2.102 生存能量模型
+   ============================================================
+   三层，与 tools/energy_model.py 逐项对应：
+     ① 体成分  基准异速 × 节点修饰 → 各组织的质量占比
+     ② 维持    BMR = Kleiber × μ（μ = 体成分对代谢的乘数）
+     ③ 支出    FMR = BMR × 活动倍数 → 日需 → 进食量 → 终身预算
+
+   为什么要有 ①：Kleiber 只说得出「一只 M 公斤的动物烧多少」，
+   说不出「把脑子变大、把肠子加长」改变了多少。组织比代谢率把这一步接上——
+   脑 11 W/kg、肠 7、骨 0.30、脂 0.15，而「其余组织」平均 3.88。
+   所以长骨头省电，长肠子费电。这是「身体部位」进入能量账本的唯一入口。
+
+   指数相消（本模型的核心）：
+     代价   ∝ |Δln M|/r × BMR × t_gen ∝ |Δln M| · M^0.75 · M^0.25
+     终身预算 = BMR × 寿命          ∝ M^0.75 · M^0.25
+     相除，M 整项约掉 → 只剩 |Δln M|
+   这就是「体型变化只跟倍数有关、不跟绝对 kg 有关」的来处：
+   0.75（代谢）+ 0.25（世代）− 1.00（寿命）= 0。 */
+const EN = (DATA.axes && DATA.axes.energy) || null;
+
+function _baseComp(M) {
+  const b = EN.base, K = EN.p.qRefMass;
+  const o = {
+    bone: b.bone[0] * Math.pow(M / K, b.bone[1]),
+    brain: b.brain[0] * Math.pow(M, b.brain[1] - 1),
+    gut: b.gut[0] * Math.pow(M / K, b.gut[1]),
+    lung: b.lung[0] * Math.pow(M / K, b.lung[1]),
+    fat: b.fat
+  };
+  o.rest = 1 - (o.bone + o.brain + o.gut + o.lung + o.fat);
+  return o;
+}
+
+function _compAt(set, M) {
+  const c = _baseComp(M);
+  for (const nid in EN.comp) {
+    if (!set.has(nid)) continue;
+    const mods = EN.comp[nid];
+    for (const t in mods) c[t] *= mods[t];
+  }
+  /* 肠道随植食份额扩张：肉食者肠道 3–5% 体重，植食者可到 10–15%。
+     食性数值（v2.101）在这里第一次反过来吃到能量上——吃叶子得配一台更大的发酵罐。
+     v2.103：用传进来的 set / M，不再读全局——否则节点卡的预览会拿旧的食性算。 */
+  const d = dietOf(set, M);
+  c.gut *= 1 + 2.2 * (d['植食'] || 0);
+  c.rest = 1 - (c.bone + c.brain + c.gut + c.lung + c.fat);
+  return c;
+}
+
+function _qsum(c) {
+  let s = c.rest * EN.qRest;
+  for (const t in EN.q) s += (c[t] || 0) * EN.q[t];
+  return s;
+}
+
+function _actAt(set, M) {
+  let a = EN.p.actBase;
+  for (const nid in EN.act) if (set.has(nid)) a += EN.act[nid];
+  /* 小型恒温代价：BMR 定义在热中性区，而 15 g 的动物大多数时候不在那里。
+     ∝ M^-0.25，只有小体型才明显；绒羽压低下临界温度，直接减这一项。 */
+  let ts = Math.min(1.20, 0.55 * Math.pow(1 / Math.max(M, 1e-3), 0.25));
+  if (set.has('绒羽')) ts *= 0.45;
+  return Math.max(1.20, a + ts);
+}
+
+function energyAt(set, M) {
+  const mu = _qsum(_compAt(set, M)) / _qsum(_baseComp(M));
+  const bmr = EN.p.kleiber * Math.pow(M, 0.75) * mu;
+  const act = _actAt(set, M);
+  const fmr = bmr * act;
+  const kjDay = fmr * 86.4;
+  const d = dietOf(set, M);
+  const keys = ['肉食', '鱼食', '植食'];
+  let tot = 0; const sh = {};
+  keys.forEach(k => { sh[k] = Math.max(0, d[k] || 0); tot += sh[k]; });
+  if (tot <= 0) { sh['肉食'] = 1; tot = 1; }
+  /* 每一类食物按自己的同化率折算，再加总——杂食者两头都要吃，不是取平均。
+     植物 4.2 kJ/g × 0.45 ≈ 1.9，肉 7.0 × 0.80 = 5.6：同样一份能量，叶子要重三倍。 */
+  let g = 0;
+  const byKind = {}, shareByKind = {}, energyShareByKind = {};
+  keys.forEach(k => {
+    const es = sh[k] / tot;
+    energyShareByKind[k] = es * 100;
+    if (sh[k] <= 0) { byKind[k] = 0; shareByKind[k] = 0; return; }
+    const f = EN.food[k];
+    const gg = es * kjDay / (f[0] * f[1]);
+    byKind[k] = gg;
+    g += gg;
+  });
+  /* v2.103：三类各吃多少公斤。质量份额 ≠ 能量份额，两者之间只差同化率——
+     这条差额是「为什么 5 吨的植食者一天要吞 136 公斤叶子」。 */
+  keys.forEach(k => { shareByKind[k] = g > 0 ? byKind[k] / g * 100 : 0; });
+  const years = EN.p.lifeCoef * Math.pow(M, EN.p.lifeExp);
+  return {
+    mu: mu, bmr: bmr, act: act, fmr: fmr, kjDay: kjDay,
+    intakeKgDay: g / 1000, intakePct: g / 1000 / M * 100,
+    byKind: byKind, shareByKind: shareByKind, energyShareByKind: energyShareByKind,
+    dietShares: sh,
+    lifeYears: years, lifeGJ: kjDay * 365.25 * years / 1e6,
+    comp: _compAt(set, M)
+  };
+}
+
+function energyOf() { return energyAt(S.owned, mass()); }
+
+function fmtW(w) {
+  if (w >= 1000) return (w / 1000).toFixed(2) + ' kW';
+  if (w >= 1) return w.toFixed(2) + ' W';
+  return Math.round(w * 1000) + ' mW';
+}
+
+function fmtEnergy(kj) {
+  if (kj >= 1e6) return (kj / 1e6).toFixed(kj >= 1e7 ? 0 : 1) + ' GJ';
+  if (kj >= 1e3) return (kj / 1e3).toFixed(kj >= 1e4 ? 0 : 1) + ' MJ';
+  return Math.round(kj) + ' kJ';
+}
+
+/* K-Pg 幸存判定：只读已经点出来的东西，六条轴。
+   体型（灾后没有大型陆生动物能维持食物网）、食性（残骸与昆虫最先回来）、
+   第三维逃生（飞 / 掘 / 水）、飞行档位（滑翔不算数——没有一种滑翔脊椎动物活下来）。
+   第五项是庇护所：洞穴/岩缝挡得住撞击冬天的温差与落尘，但只有小到能钻进去的动物用得上。
+   第六项是性选择：装饰 + 求偶行为 + 群居，三者齐了才兑现成繁殖缓冲。 */
+function kpg() {
+  const m = mass(), w = Math.round((statSum('width') + dietWidth()) * 100) / 100, wg = wingState();
+  let s = 0; const why = [];
+  if (wg === 'fly') { s += 3; why.push('动力飞行 +3'); }
+  else if (wg === 'flap') { s += 1; why.push('弱扑翼 +1'); }
+  if (has('掘穴')) { s += 1; why.push('掘穴 +1'); }
+  if (has('半水生')) { s += 1; why.push('半水生 +1'); }
+  // 庇护只算一次：自己挖的洞和捡来的洞是同一件事
+  if (has('洞穴栖息') && m <= 5 && !has('掘穴')) { s += 1; why.push('洞穴庇护 +1'); }
+  if (m <= 5) { s += 2; why.push('≤5 kg +2'); }
+  else if (m <= 25) { s += 1; why.push('≤25 kg +1'); }
+  else if (m <= 250) { s += 0; why.push('≤250 kg +0'); }
+  else { s -= 2; why.push('>250 kg −2'); }
+  if (m > 1000) { s -= 1; why.push('>1 t −1'); }
+  if (w >= 0.3) { s += 2; why.push('食性宽度 ' + w + ' +2'); }
+  else if (w >= 0.15) { s += 1; why.push('食性宽度 ' + w + ' +1'); }
+  if (has('食虫专精')) { s += 1; why.push('食虫 +1'); }
+  if (has('食性拓宽')) { s += 1; why.push('广食 +1'); }
+  /* 性选择：个体层面是负担，谱系层面是保险。
+     两条路线（骨质 / 羽饰）取较强的一条，不相加。
+     装饰 + 求偶行为（把装饰兑成择偶成功率）+ 群居（真的有一群同类在互相挑）
+     三者齐了才兑现——独居时长再大的冠也只是给捕食者当靶子。 */
+  const ds = showBest();
+  if (has('求偶展示') && has('群居')) {
+    if (ds.best >= 0.50) { s += 2; why.push('性选择·繁殖缓冲 +2（' + ds.kind + ' ' + ds.best.toFixed(2) + '）'); }
+    else if (ds.best >= 0.35) { s += 1; why.push('性选择·繁殖缓冲 +1（' + ds.kind + ' ' + ds.best.toFixed(2) + '）'); }
+  }
+  const k = s >= 5 ? '繁荣' : s >= 3 ? '幸存' : s >= 1 ? '边缘' : '灭绝';
+  return { k, s, why };
+}
+
+/* 树外判定：这两支不在 189 个兽脚类末端里，identify() 看不到它们。
+   v2.97 之前这里是一整条硬编码 if 链（`深颌短脸 → 兽脚亚目`、
+   `巨型前爪 + 无齿喙 → 镰刀龙类`…），现在兽脚类那部分交给 identify()——
+   它读 189 个真实末端，比手写规则准得多，也能判到亚科级。
+   留下的只有「树里根本没有对应物种」的两个虚构支。 */
+function virtualBranch() {
+  if (has('飞行大型化') && has('四足弹射')) return '膜翼鸟 · 翼龙型（虚构支）';
+  if (has('膜翼') && has('动力飞行'))
+    return has('小型化 III') ? '膜翼鸟 · 蝙蝠型（虚构支）' : '膜翼鸟（虚构支）';
+  return null;
+}
+
+/* ================= v2.97 判定：属于哪一支 + 最像谁 =================
+   两件事必须分开算，因为它们的可靠程度差一个量级：
+
+   ① 分类 —— 层级式判定。从根往下走，每层只在「这几个子支」里选一个。
+      小盗龙亚科不需要赢过窃蛋龙类，它只需要在驰龙科的孩子里排第一。
+      跨支系比较根本不该发生。
+
+   ② 物种 —— IDF 加权的 Dice 相似度。189 个末端里 4 个节点是所有兽脚类
+      共有的（僵直尾/趾行足/锯齿齿/上颌窗），对区分度贡献为零；
+      而 `长吻锥齿` 只有 4 只、`后足翼羽` 只有 8 只，一个顶十个共有特征。
+
+   两个方案被否掉，记在这里免得以后重走：
+
+   ✗ 用 own 判分类。own 是「共有」不是「独有」：`前肢退化` 同时是阿贝力龙科
+     和暴龙科的 own，`长腿` 同时是似鸟龙类和伶盗龙亚科的 own。取「满足的最深
+     支系」，霸王龙就会判成伶盗龙亚科、镰刀龙判成孔子鸟科——189 只里有 78 只
+     跑到不相干的支系去了。own 只能用于身份/退化，不能用于分类。
+
+   ✗ 全局打分（每个支系跟「支外最高」比）。小盗龙亚科吃亏：它 7 只的节点集
+     互相差得远（后足翼羽之外各不相同），支内平均压不过支外某个碰巧更像的
+     窃蛋龙类。结果是 28 只判浅。
+*/
+const NSP = SPECIES.length;
+
+/* IDF：w = ln((N+1)/(df+1))。df=189 → 0，df=130 → 0.37，df=37 → 1.61，df=4 → 3.64
+
+   这里**不加** +1 那个常数（标准 idf 的平滑项）。加了它每个节点都至少算 1 分，
+   于是「4 个所有兽脚类都有的节点」也能凑出 4 分，再把节点集最小的物种
+   推成第一名——实测就是这么把只点了 4 个基础特征的玩家判成「巨齿龙超科」、
+   最像马什龙的。去掉基线之后，共有节点的贡献是 0，它们只能当分母。 */
+const SPW = {}, SPWSUM = [];
+(function () {
+  const df = {};
+  SPECIES.forEach(sp => sp[3].forEach(x => df[x] = (df[x] || 0) + 1));
+  for (const x in df) SPW[x] = Math.log((NSP + 1) / (df[x] + 1));
+  SPECIES.forEach((sp, i) => {
+    SPWSUM[i] = sp[3].reduce((a, x) => a + (SPW[x] || 0), 0);
+  });
+})();
+
+/* 加权 Dice。不用 Jaccard：玩家常常多买几个节点（加个皮肤色素、换个体重档），
+   Jaccard 对「并集变大」惩罚过重——多买一个无关节点，分母就涨，分数就掉。 */
+function spScores() {
+  const owned = S.owned, out = new Array(NSP);
+  let ws = 0;
+  owned.forEach(x => { ws += (SPW[x] || 0); });
+  for (let i = 0; i < NSP; i++) {
+    const a = SPECIES[i][3];
+    let inter = 0;
+    for (let j = 0; j < a.length; j++) if (owned.has(a[j])) inter += (SPW[a[j]] || 0);
+    const den = ws + SPWSUM[i];
+    out[i] = den > 1e-9 ? 2 * inter / den : 0;
+  }
+  return out;
+}
+
+/* 证据量：玩家买到的节点里「超出所有兽脚类共有」的那部分权重和。
+   只点了 4 个共有节点时它是 0——这时候任何判定都是在猜。 */
+function evidence() {
+  let t = 0;
+  S.owned.forEach(x => { t += (SPW[x] || 0); });
+  return t;
+}
+const EVID_MIN = 0.8;
+
+/* 支系 → 直接子支；支系 → 末端索引（构建一次，每次点击直接查） */
+const FAM = {};
+for (const c in CLADE) {
+  const p = CLADE[c];
+  if (p) (FAM[p] = FAM[p] || []).push(c);
+}
+const CMEM = {};
+SPECIES.forEach((sp, i) => {
+  let c = sp[1];
+  while (c) { (CMEM[c] = CMEM[c] || []).push(i); c = CLADE[c] || null; }
+});
+/* 按深度降序，判定路径要用来显示「从宽到窄」 */
+function cladePath(c) {
+  const out = [];
+  while (c) { out.push(c); c = CLADE[c] || null; }
+  return out.reverse();
+}
+function massGap(i) {
+  const m = mass(), r = SPECIES[i][2];
+  return (m && r) ? Math.abs(Math.log(m / r)) : 0;
+}
+
+function identify() {
+  if (!S.owned.size) return null;
+  if (evidence() < EVID_MIN) return { thin: true, conf: 0 };
+  const sc = spScores();
+
+  let cur = '宽阔兽脚类', alt = null;
+  for (;;) {
+    const kids = (FAM[cur] || []).filter(k => CMEM[k] && CMEM[k].length);
+    if (!kids.length) break;
+    const val = {};
+    for (const k of kids) {
+      const v = CMEM[k].map(i => sc[i]).sort((a, b) => b - a);
+      /* top1 决定方向，top2 防止某只孤例（只有 1 只的支系）靠偶然的高分带偏 */
+      val[k] = v[0] * 0.7 + (v.length > 1 ? v[1] : v[0]) * 0.3;
+    }
+    /* cur 自己的直系成员（不属于任何子支）：它们比所有子支都像就停在本层 */
+    const sub = new Set();
+    kids.forEach(k => CMEM[k].forEach(i => sub.add(i)));
+    const direct = (CMEM[cur] || []).filter(i => !sub.has(i));
+    const dsc = direct.length ? Math.max(...direct.map(i => sc[i])) : 0;
+
+    const order = kids.slice().sort((a, b) => val[b] - val[a]);
+    const best = order[0], runner = order.length > 1 ? val[order[1]] : 0;
+    if (val[best] < 0.25 || val[best] <= dsc + 0.02) break;
+    if (val[best] - runner < 0.02) { alt = order[1]; break; }   /* 分不出，别硬猜 */
+    alt = (val[best] - runner < 0.06) ? order[1] : null;        /* 赢不干净，报出来 */
+    cur = best;
+  }
+
+  /* 物种：同分歧算一组（节点集相同，本来就分不开），组内按体重差排 */
+  const idx = SPECIES.map((_, i) => i).sort((a, b) => {
+    const d = sc[b] - sc[a];
+    if (Math.abs(d) > 1e-9) return d;
+    return massGap(a) - massGap(b);
+  });
+  const r9 = v => Math.round(v * 1e9) / 1e9;
+  const best0 = r9(sc[idx[0]]);
+  const tied = idx.filter(i => r9(sc[i]) === best0);
+  const second = idx.filter(i => r9(sc[i]) !== best0).slice(0, 3)
+    .map(i => [i, sc[i]]);
+
+  return { clade: cur, path: cladePath(cur), alt, altPath: alt ? cladePath(alt) : null,
+           top: idx[0], conf: best0, tied, second };
+}
+
+/* ================= 高亮 ================= */
+function ancestors(id, acc) {
+  acc = acc || new Set();
+  const n = BY[id];
+  if (!n) return acc;
+  n.prev.forEach(p => { if (!acc.has(p)) { acc.add(p); ancestors(p, acc); } });
+  (n.prevOne || []).filter(has).forEach(p => { if (!acc.has(p)) { acc.add(p); ancestors(p, acc); } });
+  return acc;
+}
+function descendants(id, acc) {
+  acc = acc || new Set();
+  NODES.forEach(n => {
+    if ((n.prev.includes(id) || (n.prevOne || []).includes(id)) && !acc.has(n.id)) {
+      acc.add(n.id); descendants(n.id, acc);
+    }
+  });
+  return acc;
+}
+
+/* ================= v2.88 身份 / 退化 / 体重轴 ================= */
+const CLADE_OWN = {};
+NODES.forEach(n => (n.own || []).forEach(c => (CLADE_OWN[c] = CLADE_OWN[c] || []).push(n.id)));
+
+function cladeChain(c) {
+  const out = [];
+  while (c) { out.push(c); c = CLADE[c] || null; }
+  return out;
+}
+function identitySet(clade) {
+  const s = new Set();
+  cladeChain(clade).forEach(c => (CLADE_OWN[c] || []).forEach(x => s.add(x)));
+  return s;
+}
+/* 我在哪一支：取「诊断特征全买齐」的**最深**那个支系。
+   为什么取最深：美颌龙科的 own 只有 `小型化 II`，任何买了它的小盗龙都"满足"美颌龙科；
+   但小盗龙亚科（own = 后足翼羽）更深，所以小盗龙算小盗龙亚科——
+   而 `小型化 II` 也就不再是它的身份，退得掉。 */
+function bestClade() {
+  let best = null, bd = -1;
+  for (const c in CLADE_OWN) {
+    const diag = identitySet(c);
+    if (!diag.size || ![...diag].every(has)) continue;
+    const d = cladeChain(c).length;
+    if (d > bd) { best = c; bd = d; }
+  }
+  return best || '宽阔兽脚类';
+}
+function ownOf(node, clade) {
+  return cladeChain(clade).filter(c => (CLADE_OWN[c] || []).includes(node));
+}
+
+/* —— 体重轴：一条连续可拖的轴 ——
+   v2.89 起，体重不再是「小型化/中型化/大型化」一串离散节点，而是一条轴。
+   后端已把每档整理成区间（kg + lo + hi，对数等分），前端只读这份档位表：
+   - 拖动 slider 得到目标档 → 复用 planWeightTo 的级联（买档/退遮蔽档/退身份）。
+   - 两条锚点梯子（虚骨龙类底 50 / 根 8）仍在，slider 只在自己这条梯子的区间内滑动。
+   档位节点本身仍在数据里（它们带着 cost/eff），但玩家不再一个个点——
+   它们只是轴的「刻度」，由拖动统一驱动。 */
+const massOfNode = id => {
+  const m = /mass=([\d.]+)/.exec(BY[id].eff || '');
+  return m ? parseFloat(m[1]) : 8;
+};
+function massOfSet(set) {
+  let m = 8;
+  NODES.forEach(n => { if (set.has(n.id) && /mass=/.test(n.eff || '')) m = massOfNode(n.id); });
+  return m;
+}
+function massNodeOf() {
+  let last = null;
+  NODES.forEach(n => { if (has(n.id) && /mass=/.test(n.eff || '')) last = n.id; });
+  return last;
+}
+const axisKey = () => has('小型化 I') ? 'coel' : 'root';
+/* 当前轴：一条有序档位表（含 null 根档），只取本支能用的档 */
+function axisRungs() {
+  const lad = MASS_LADDERS[axisKey()];
+  return AXES[axisKey()].map((e, i) => ({ ...e, ladderId: lad[i] }));
+}
+function axisIndex() {
+  const lad = MASS_LADDERS[axisKey()], k = massNodeOf();
+  return k && lad.includes(k) ? lad.indexOf(k) : 0;
+}
+/* slider 档位 → 在当前轴里的实际槽位（root 的 ladder 首格是 null=根 8kg） */
+function rungAt(i) { return axisRungs()[i] || null; }
+/* 目标 kg 落进哪一档：按区间 lo..hi 取（对数轴，边界靠 lo/hi） */
+function tierAt(kg) {
+  const rs = axisRungs();
+  for (let i = 0; i < rs.length; i++) {
+    const e = rs[i];
+    if (e.id === null) { if (kg <= e.hi) return i; continue; }
+    if (kg >= e.lo && kg <= e.hi) return i;
+    if (i === 0 && kg < e.lo) return i;
+    if (i === rs.length - 1 && kg > e.hi) return i;
+  }
+  return rs.length - 1;
+}
+function nextRung(dir) {
+  const lad = MASS_LADDERS[axisKey()], i = axisIndex();
+  const js = dir === 'up'
+    ? Array.from({ length: lad.length - i - 1 }, (_, x) => i + 1 + x)
+    : Array.from({ length: i }, (_, x) => i - 1 - x);
+  for (const j of js) {
+    const k = lad[j];
+    if (k === null) return { j, k: null };
+    if (has(k)) return { j, k };
+    const n = BY[k];
+    if ((n.prev || []).some(p => !has(p))) continue;
+    if ((n.prevOne || []).length && !n.prevOne.some(has)) continue;
+    if ((n.excl || []).some(has)) continue;
+    return { j, k };
+  }
+  return null;
+}
+
+/* —— 级联：退掉不再成立的格子 —— */
+function settleSet(base, add, remove, kgOverride) {
+  const s = new Set(base), added = new Set(add || []), log = [];
+  (add || []).forEach(x => s.add(x));
+  (remove || []).forEach(x => s.delete(x));
+  let changed = true;
+  while (changed) {
+    changed = false;
+    /* 判门用的是「这一刻的体重」：档内微调时它不等于档的标称，
+       所以必须能传进来（v2.90）。没有覆盖值时才回落到标称。 */
+    const m = kgOverride != null ? kgOverride
+      : (S.trimKg != null ? S.trimKg : massOfSet(s));
+    for (const n of NODES) {
+      if (!s.has(n.id) || added.has(n.id)) continue;
+      let why = null;
+      if ((n.prev || []).some(p => !s.has(p))) why = '前置 ' + n.prev.find(p => !s.has(p)) + ' 不在了';
+      else if ((n.prevOne || []).length && !n.prevOne.some(p => s.has(p))) why = '二选一的前置全没了';
+      else if (n.minMass && m < n.minMass) why = '要体重 ≥' + fmtMass(n.minMass) + '，现在是 ' + fmtMass(m);
+      else if (n.maxMass && m > n.maxMass) why = '要体重 ≤' + fmtMass(n.maxMass) + '，现在是 ' + fmtMass(m);
+      if (why) { s.delete(n.id); log.push([n.id, why]); changed = true; }
+    }
+  }
+  return { set: s, log };
+}
+const REFUND = 0.8;
+const refundOf = ids => ids.filter(x => BY[x]).reduce((a, x) => a + Math.floor(BY[x].cost * REFUND), 0);
+
+function planRemove(id) {
+  const clade = bestClade(), idn = identitySet(clade);
+  if (idn.has(id))
+    return { ok: false, identity: true, reason: ownOf(id, clade).join(' / ') + ' 的定义特征' };
+  const r = settleSet(S.owned, [], [id]);
+  const removes = [id].concat(r.log.map(x => x[0]));
+  const bad = removes.filter(x => idn.has(x));
+  if (bad.length)
+    return { ok: false, identity: true, blocked: bad,
+             reason: '会连带退掉 ' + bad[0] + '——它是 ' + ownOf(bad[0], clade).join(' / ') + ' 的定义特征' };
+  const why = {}; r.log.forEach(([k, v]) => why[k] = v);
+  return { ok: true, removes, why, refund: refundOf(removes), set: r.set };
+}
+/* 目标：轴上的第 tierIndex 档（slider 位置）。返回与 planWeight 同构的预案。
+   档位节点本身可能带 prev / prevOne / excl，也要一并查——否则滑过去会漏前置。 */
+function planWeightTo(tierIndex) {
+  const clade = bestClade(), idn = identitySet(clade);
+  const lad = MASS_LADDERS[axisKey()];
+  const gotK = lad[tierIndex];                       // null = 根 8kg
+  if (gotK === undefined) return { ok: false, reason: '档位越界' };
+  // 档位自己的前置/互斥
+  if (gotK && !has(gotK)) {
+    const n = BY[gotK];
+    if ((n.prev || []).some(p => !has(p)))
+      return { ok: false, reason: '要买 ' + gotK + '，但前置 ' + n.prev.find(p => !has(p)) + ' 没满足' };
+    if ((n.prevOne || []).length && !n.prevOne.some(p => has(p)))
+      return { ok: false, reason: '要买 ' + gotK + '，但二选一前置一个都没满足' };
+    if ((n.excl || []).some(p => has(p)))
+      return { ok: false, reason: '要买 ' + gotK + '，但和 ' + n.excl.find(p => has(p)) + ' 互斥' };
+  }
+  const idxOf = id => NODES.findIndex(n => n.id === id);
+  const tIdx = gotK ? idxOf(gotK) : -1;
+  const shadow = [...S.owned].filter(x =>
+    /mass=/.test(BY[x].eff || '') && x !== gotK && idxOf(x) > tIdx);
+  const add = (gotK && !has(gotK)) ? [gotK] : [];
+  const wantKg = gotK ? massOfNode(gotK) : 8;
+  const r = settleSet(S.owned, add, shadow, wantKg);
+  const removes = shadow.concat(r.log.map(x => x[0]));
+  const bad = removes.filter(x => idn.has(x));
+  const why = {}; r.log.forEach(([k, v]) => why[k] = v);
+  if (bad.length)
+    return { ok: false, identity: true, blocked: bad,
+             reason: '要退掉 ' + bad[0] + '——它是 ' + ownOf(bad[0], clade).join(' / ') + ' 的定义特征',
+             target: gotK };
+  const tm = massOfSet(r.set);
+  const want = gotK ? massOfNode(gotK) : 8;
+  if (Math.abs(tm - want) > 1e-9)
+    return { ok: false, reason: '轴位移不动：被更靠后的体重档遮蔽了', target: gotK };
+  return { ok: true, target: gotK, adds: add, removes, why,
+           refund: refundOf(removes), cost: add.reduce((a, x) => a + BY[x].cost, 0),
+           massBefore: massOfSet(S.owned), targetMass: tm, set: r.set };
+}
+function planWeight(dir) {
+  const got = nextRung(dir);
+  if (!got) return { ok: false, reason: '已在轴的端点' };
+  return planWeightTo(got.j);
+}
+
+/* ================= v2.90 档内微调：花 EP 挪体重 =================
+   Φ(m) = C · |ln(m/m_t)|^γ · (√(m·m_t)/M_ref)^β · k±
+   ——与 build_v90.py 的 trim_phi 逐字对应，两边的守卫都盯着同五条性质。
+
+   为什么不是「每公斤 X EP」：霸王龙从 5 t 挪到 6 t 是 1000 kg，
+   小鼠从 840 g 挪到 1008 g 是 168 g，线性收费下前者贵 6 倍，
+   而它们在生物学上是同一件事——体重变了 20%。ln 尺度才把它们拉平。
+   (√(m·m_t)/M_ref)^β 是唯一与绝对体重有关的一项，β 只有 0.11：
+   同样 +20%，8 t 的档比 0.84 kg 的档贵 2.7 倍，不是 10000 倍。 */
+function trimPhi(kg, t) {
+  const d = Math.log(kg / t.kg);
+  if (!isFinite(d) || d === 0) return 0;
+  const scale = Math.pow(Math.sqrt(kg * t.kg) / TRIM.mRef, TRIM.beta);
+  const k = d > 0 ? TRIM.kUp : TRIM.kDown;
+  const raw = TRIM.C * Math.pow(Math.abs(d), TRIM.gamma) * scale * k;
+  /* v2.92：按档缩放，保证「挤爆这一档」比「买这一档」便宜 */
+  return raw * (TRIMFAC[t.id || '__base__'] || 1);
+}
+/* 从 frm 挪到 to 的应收（正=花，负=可退）。
+   跨过标称要「先拆再建」，两侧的势都得付——否则来回穿标称可以白嫖。 */
+const TRIM_EPS = 0.005;   // 0.5% 的对数死区：滑条落点不可能精确命中标称
+function trimDelta(frm, to, t) {
+  const mTier = t.kg;
+  let a = Math.log(frm / mTier), b = Math.log(to / mTier);
+  /* 落点离标称不足 0.5% 就算「在标称」。没有这道死区，
+     拖回 7.995 kg（差 0.06%）会被当成「跨过标称」——
+     本应退款的一步反而又收一次「先拆再建」的钱。 */
+  if (Math.abs(a) < TRIM_EPS) a = 0;
+  if (Math.abs(b) < TRIM_EPS) b = 0;
+  if (a === 0) return trimPhi(to, t);
+  if (b === 0) return -trimPhi(frm, t);
+  if (a * b > 0) return trimPhi(to, t) - trimPhi(frm, t);
+  return trimPhi(to, t) + trimPhi(frm, t);
+}
+function trimCharge(frm, to, t) {
+  const d = trimDelta(frm, to, t);
+  if (d > 1e-9) return Math.max(TRIM.minCost, Math.ceil(d));
+  if (d < -1e-9) return -Math.floor(Math.abs(d) * TRIM.refund);
+  return 0;
+}
+function tierOf() {
+  const rs = axisRungs();
+  return rs[axisIndex()] || null;
+}
+/* 换档 / 退化之后，微调落点可能已经掉出本档区间——那就作废，回到标称。 */
+function normalizeTrim() {
+  if (S.trimKg == null) return;
+  const t = tierOf();
+  if (!t || S.trimKg < t.lo - 1e-9 || S.trimKg > t.hi + 1e-9) S.trimKg = null;
+}
+function planTrim(kg) {
+  const t = tierOf();
+  if (!t) return { ok: false, reason: '没有可调的档' };
+  let to = Math.min(t.hi, Math.max(t.lo, kg));
+  /* 1% 内吸附到标称：滑条的像素分辨率换算过来就是这个量级，
+     不吸附会出现「明明拖回来了，状态还写着 7.995 kg」。 */
+  if (Math.abs(to - t.kg) / t.kg < 0.01) to = t.kg;
+  const from = mass();
+  if (Math.abs(to - from) / from < 1e-5) return { ok: false, reason: '没变化' };
+  /* 微调不是后门：调到这个体重后失效的已买节点，一个都不许有。
+     想越过门就先退化那一格——这和「先长后买」是同一把尺。 */
+  /* 逐个称重，不走 settleSet：级联是先到先删，某个节点要是先因为别的原因
+     （比如前置）被删掉，它的体重门就轮不到报——测试里正是这么漏检的。
+     体重门本来就只跟 kg 有关，直接对每个已买节点问一句「这个体重你还成立吗」。 */
+  const bad = [];
+  S.owned.forEach(id => {
+    const n = BY[id];
+    if (!n) return;
+    if (n.minMass && to < n.minMass - 1e-9) bad.push([id, '要体重 ≥' + fmtMass(n.minMass)]);
+    else if (n.maxMass && to > n.maxMass + 1e-9) bad.push([id, '要体重 ≤' + fmtMass(n.maxMass)]);
+  });
+  if (bad.length) {
+    return { ok: false, gate: bad[0][0],
+             reason: '到 ' + fmtMass(to) + ' 会让 `' + bad[0][0] + '` 失效（' + bad[0][1] + '）' };
+  }
+  const charge = trimCharge(from, to, t);
+  if (charge > 0 && S.ep < charge)
+    return { ok: false, reason: 'EP 不足（要 ' + charge + '，只剩 ' + S.ep + '）' };
+  return { ok: true, from, to, mTier: t.kg, charge, lo: t.lo, hi: t.hi };
+}
+function doTrim(kg) {
+  const p = planTrim(kg);
+  if (!p.ok) {
+    if (p.gate) log('不能微调：' + p.reason + '——先退化那一格，或者用上面的档轴换一档', 'bad');
+    else log('不能微调：' + p.reason, 'bad');
+    return;
+  }
+  S.ep -= p.charge; S.spent += p.charge;
+  S.trimKg = (Math.abs(p.to - p.mTier) / p.mTier < 5e-4) ? null : p.to;
+  log('微调 ' + fmtMass(p.from) + ' → ' + fmtMass(p.to)
+      + '（' + (p.charge >= 0 ? '−' : '+') + Math.abs(p.charge) + ' EP）', 'good');
+  renderStats(); renderAxis(); renderCard(S.sel ? BY[S.sel] : null); paint();
+}
+
+function confirmPlan(title, lines, onOk) {
+  const ov = document.createElement('div');
+  ov.className = 'ov';
+  ov.innerHTML = '<div class="dlg"><h3>' + title + '</h3><ul>' + lines.join('') + '</ul>'
+    + '<div class="dact"><button class="axb" id="dno">取消</button>'
+    + '<button class="axb pri" id="dok">确认</button></div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector('#dno').onclick = () => ov.remove();
+  ov.querySelector('#dok').onclick = () => { ov.remove(); onOk(); };
+}
+
+function doDevolve(id) {
+  const p = planRemove(id);
+  if (!p.ok) { log('不能退化：' + p.reason, 'bad'); return; }
+  const lines = p.removes.map(x =>
+    '<li>退掉 <b>' + x + '</b>' + (p.why[x] ? ' <span class="why">' + p.why[x] + '</span>' : '') + '</li>');
+  lines.push('<li>退回 <b>' + p.refund + ' EP</b>（按 80% 折价，每列再退一次会更低）</li>');
+  confirmPlan('退化 ' + id, lines, () => {
+    S.ep += p.refund; S.spent -= p.refund;
+    S.owned = p.set; normalizeTrim();
+    if (!S.owned.has(S.sel)) S.sel = null;
+    log('退化 ' + p.removes.join(' / ') + '（+' + p.refund + ' EP）→ ' + fmtMass(mass()), 'good');
+    renderStats(); renderAxis(); renderCard(S.sel ? BY[S.sel] : null); paint();
+  });
+}
+
+function doWeightTo(tierIndex) {
+  const p = planWeightTo(tierIndex);
+  if (!p.ok) { log('不能改体重：' + p.reason, 'bad'); return; }
+  const lines = [];
+  if (p.adds.length) lines.push('<li>买入 <b>' + p.adds.join(' / ') + '</b>（−' + p.cost + ' EP）</li>');
+  p.removes.forEach(x =>
+    lines.push('<li>退掉 <b>' + x + '</b>' + (p.why[x] ? ' <span class="why">' + p.why[x] + '</span>' : '') + '</li>'));
+  if (p.refund) lines.push('<li>退回 <b>' + p.refund + ' EP</b></li>');
+  if (!lines.length) lines.push('<li>没有需要连带退掉的格子</li>');
+  confirmPlan(fmtMass(p.massBefore) + ' → ' + fmtMass(p.targetMass), lines, () => {
+    S.ep += p.refund - p.cost; S.spent += p.cost - p.refund;
+    S.owned = p.set; S.trimKg = null;
+    if (S.sel && !S.owned.has(S.sel)) S.sel = null;
+    log('改体重 ' + fmtMass(p.massBefore) + ' → ' + fmtMass(p.targetMass)
+        + (p.removes.length ? '（退掉 ' + p.removes.length + ' 格）' : ''), 'good');
+    renderStats(); renderAxis(); renderCard(S.sel ? BY[S.sel] : null); paint();
+  });
+}
+function doWeight(dir) { doWeightTo(nextRung(dir).j); }
+
+function renderAxis() {
+  const el = document.getElementById('axisbar');
+  if (!el) return;
+  normalizeTrim();
+  const rs = axisRungs();
+  const cur = axisIndex();
+  const t = rs[cur] || null;
+  const max = rs.length - 1;
+  const kg = mass();
+  const tickLabel = i => {
+    const e = rs[i];
+    if (!e) return '';
+    return e.id === null ? '根' : fmtMass(e.kg);
+  };
+  /* 刻度密了就隔一个标一个：v2.91 起这条轴有 11 档，
+     全标出来在 170px 的面板里会叠成一团。空 span 仍占位，对齐不变。 */
+  const dense = rs.length > 8;
+  const ticks = rs.map((_, i) => {
+    const show = !dense || i === cur || i % 2 === 0;
+    return '<span class="' + (i === cur ? 'tick-on' : '') + '">'
+      + (show ? tickLabel(i) : '') + '</span>';
+  }).join('');
+
+  /* 档内微调：滑条按对数铺（lo→hi），才能和上面的档轴用同一把尺子。
+     拖到哪就是多少 kg，代价由 trimCharge 现算——不按 kg 线性，按 ln 比例。 */
+  const lo = t ? t.lo : MASS_FLOOR, hi = t ? t.hi : MASS_CEIL;
+  const lr = Math.log(hi / lo);
+  const pct = lr > 0
+    ? Math.round(1000 * Math.log(Math.min(hi, Math.max(lo, kg)) / lo) / lr) : 0;
+  const off = t ? (kg / t.kg - 1) : 0;
+  const offStr = Math.abs(off) < 5e-4 ? '在标称'
+    : (off > 0 ? '+' : '') + (off * 100).toFixed(1) + '%';
+
+  el.innerHTML =
+    '<div class="axt"><span class="lb2">体重</span>'
+    + '<span class="axv">' + fmtMass(kg) + '</span></div>'
+    + '<div class="lb3">换档<span class="sp">跨档＝买节点</span></div>'
+    + '<div class="massline"><span class="lbl">' + fmtMass(MASS_FLOOR) + '</span>'
+    + '<input type="range" id="masssl" min="0" max="' + max + '" step="1" value="' + cur + '">'
+    + '<span class="lbl">' + fmtMass(MASS_CEIL) + '</span></div>'
+    + '<div class="massticks">' + ticks + '</div>'
+    + '<div class="lb3">档内微调<b>' + (t ? fmtMass(t.kg) : '—') + '</b>'
+    + '<button class="rset" id="trimrst"' + (Math.abs(off) < 5e-4 ? ' disabled' : '') + '>复位</button>'
+    + '<span class="sp">' + offStr + '</span></div>'
+    + '<div class="massline fine"><span class="lbl">' + fmtMass(lo) + '</span>'
+    + '<input type="range" id="trims" min="0" max="1000" step="1" value="' + pct + '">'
+    + '<span class="lbl">' + fmtMass(hi) + '</span></div>'
+    + '<div class="axn" id="massprev"></div>';
+
+  const prev = el.querySelector('#massprev');
+  const sl = el.querySelector('#masssl');
+  const showPreview = () => {
+    const want = parseInt(sl.value, 10);
+    if (want === cur) { prev.innerHTML = '拖到新的档位看会连带退掉什么'; return; }
+    const p = planWeightTo(want);
+    if (!p.ok) { prev.innerHTML = '<span class="bad">' + p.reason + '</span>'; return; }
+    const money = p.cost ? '花 ' + p.cost + ' EP' : (p.refund ? '回 ' + p.refund + ' EP' : '不花钱');
+    const n = p.removes.length ? '，退 ' + p.removes.length + ' 格' : '';
+    /* 这一步跨了多少倍（v2.102）。价格是这件事的函数，所以把倍数摆出来——
+       否则玩家看到 `超巨型化`（×1.6）比 `巨型化`（×3.3）便宜，只会觉得定价错了。
+       注意：这一行只能活在换档预览里。13 个体型档节点都是 axis='mass'，
+       不可点（isMassNode 直接 early-return），所以卡片里写它等于写了一段死代码。 */
+    const ms = p.target && BY[p.target] && BY[p.target].massStep;
+    const step = ms ? '　<span style="opacity:.72" title="档位本身仍按档深定价（和档内微调的上限耦合在一起）；物理定价是能量模型按 |Δln M| 算出来的价，摆出来只为对照">体型 ×'
+      + ms.folds.toFixed(2) + ' · 物理定价 ' + ms.ep.toFixed(1) + ' EP</span>' : '';
+    prev.innerHTML = '到 ' + (p.target ? p.target + ' · ' : '根 · ') + fmtMass(p.targetMass)
+      + '（' + money + n + '）' + step;
+  };
+  if (sl) {
+    sl.oninput = showPreview;
+    /* 换档就等于换了标称，档内的微调落点作废（否则会悄悄多走一截） */
+    sl.onchange = () => { S.trimKg = null; doWeightTo(parseInt(sl.value, 10)); };
+  }
+  showPreview();
+
+  const ts = el.querySelector('#trims');
+  const kgOf = p => lo * Math.pow(hi / lo, p / 1000);
+  if (ts) {
+    ts.oninput = () => {
+      const p = planTrim(kgOf(+ts.value));
+      const d = kgOf(+ts.value) / (t ? t.kg : kg) - 1;
+      const pct2 = (d > 0 ? '+' : '') + (d * 100).toFixed(1) + '%';
+      if (!p.ok) { prev.innerHTML = '<span class="bad">' + p.reason + '</span>'; return; }
+      prev.innerHTML = '到 <b>' + fmtMass(p.to) + '</b>（' + pct2 + '）　'
+        + (p.charge >= 0 ? '花 ' + p.charge + ' EP' : '退 ' + (-p.charge) + ' EP');
+    };
+    ts.onchange = () => doTrim(kgOf(+ts.value));
+  }
+  const rb = el.querySelector('#trimrst');
+  if (rb) rb.onclick = () => { if (t) doTrim(t.kg); };
+}
+
+function paint() {
+  const focus = S.sel;
+  let hiNodes = null, hiEdges = null;
+  /* 同列前置线用该列的主色：头褐、躯干绿、四肢蓝；生存按子类分紫/青/橙。
+     跨列仍然中性灰——这样四列谱系一眼分得开，跨列关系退到背景。 */
+  const EDGECOL = { '头部': '#b0834f', '躯干': '#7b9469', '四肢': '#6a8b9e' };
+  const SUBCOL = { '生理': '#9a7fa6', '生态位': '#5aa196', '行为': '#b87a5f' };
+  const edgeCol = n => n.col === '生存' ? (SUBCOL[n.sub] || '#9a7fa6')
+    : (EDGECOL[n.col] || '#9f947a');
+
+  if (focus) {
+    const anc = ancestors(focus); anc.add(focus);
+    const des = descendants(focus); des.delete(focus);
+    hiNodes = S.mode === 'path' ? anc : new Set([...anc, ...des]);
+    hiEdges = new Set();
+    EDGES.forEach(e => {
+      if (hiNodes.has(e.a) && hiNodes.has(e.b)) hiEdges.add(e);
+    });
+  }
+
+  NODES.forEach(n => {
+    const el = nodeEls[n.id];
+    if (!el) return;                       // 体重档不画卡片
+    el.classList.toggle('owned', has(n.id));
+    el.classList.toggle('can', canBuy(n));
+    el.classList.toggle('locked', !has(n.id) && !canBuy(n));
+    el.classList.toggle('focus', n.id === focus);
+    el.classList.toggle('dim', !!hiNodes && !hiNodes.has(n.id));
+  });
+
+  EDGES.forEach(e => {
+    let op, col, wd;
+    if (hiEdges) {
+      if (hiEdges.has(e)) { op = 1; col = has(e.a) ? '#63814f' : '#b8862f'; wd = 2.2; }
+      else { op = 0.025; col = '#c8bea6'; wd = 1; }
+    } else {
+      if (has(e.a) && has(e.b)) { op = 0.72; col = '#7f9c6b'; wd = 1.7; }
+      else if (has(e.a)) { op = 0.42; col = '#b8862f'; wd = 1.4; }
+      else { op = e.cross ? 0.15 : 0.52; col = e.cross ? '#bcb198' : edgeCol(BY[e.a]); wd = e.cross ? 0.9 : 1.3; }
+    }
+    e.el.style.opacity = op;
+    e.el.setAttribute('stroke', col);
+    e.el.setAttribute('stroke-width', wd);
+  });
+}
+
+/* ================= 面板 ================= */
+/* 判定块：一句话给出「你是哪一类 + 最像谁」。
+   路径太长（鸟类能到 11 级），超过 6 级就掐掉中间——首两级给方位，
+   末三级给落点，中间那些「手盗龙形类 → 手盗龙类 → 彭纳盗龙类」是过渡。 */
+function renderVerdict() {
+  const el = document.getElementById('verdict');
+  if (!el) return;
+  const vb = virtualBranch();
+  if (vb) {
+    el.innerHTML = '<div class="vdh"><span class="lb2">分类判定</span><b>' + vb + '</b></div>'
+      + '<div class="vdp">这一支不在兽脚类演化树的 189 个末端里——'
+      + '它是从膜翼那条路走出来的虚构支，没有现生物种可比</div>';
+    return;
+  }
+  const v = identify();
+  if (!v) {
+    el.innerHTML = '<div class="vdh"><span class="lb2">分类判定</span><b>—</b></div>'
+      + '<div class="vdp">还没点任何节点</div>';
+    return;
+  }
+  if (v.thin) {
+    /* 只点了「所有兽脚类都有」的那几格——它们能说明「这是一只兽脚类」，
+       说明不了是哪种。硬判的话，节点集最小的物种会自动排第一。 */
+    el.innerHTML = '<div class="vdh"><span class="lb2">分类判定</span><b>—</b></div>'
+      + '<div class="vdp">这些特征所有兽脚类都有，分不出是哪一支'
+      + '（僵直尾、趾行足、锯齿齿、上颌窗这类共有特征不算证据）</div>';
+    return;
+  }
+  const p = v.path, last = p[p.length - 1];
+  const shown = p.length <= 7 ? p : p.slice(0, 2).concat(['…'], p.slice(-3));
+  const seg = shown.map(x => x === '…' ? '<i>…</i>'
+    : (x === last ? '<em>' + x + '</em>' : x)).join('<i>›</i>');
+
+  let h = '<div class="vdh"><span class="lb2">分类判定</span><b>' + v.clade
+    + (v.alt ? '<small>或 ' + v.alt + '</small>' : '') + '</b></div>'
+    + '<div class="vdp">' + seg + '</div>';
+
+  const top = SPECIES[v.top];
+  /* 并列时别只报一个名字——那会让玩家以为系统认出了它。
+     6 只阿贝力龙科的节点集逐项相同、体重也相同，本来就分不开。 */
+  const nm0 = top[0] + (v.tied.length > 1 ? ' 等 ' + v.tied.length + ' 只' : '');
+  h += '<div class="vdl"><div><span class="nm">' + nm0 + '</span>'
+    + '<span class="pf">' + v.conf.toFixed(2) + '　' + fmtMass(top[2]) + '</span></div>'
+    + '<div class="vdbar"><i style="width:' + Math.round(Math.min(1, v.conf) * 100) + '%"></i></div>';
+
+  if (v.second.length) {
+    h += '<div class="sec">次近　' + v.second
+      .map(x => SPECIES[x[0]][0] + ' ' + x[1].toFixed(2)).join(' · ') + '</div>';
+  }
+  if (v.tied.length > 1) {
+    const nm = v.tied.slice(0, 4).map(i => SPECIES[i][0]);
+    h += '<div class="tie">另外 ' + (v.tied.length - 1) + ' 只与它形态完全相同（节点集逐项一致），'
+      + '按体重排序也分不开：' + nm.join('、')
+      + (v.tied.length > 4 ? ' 等' : '') + '</div>';
+  }
+  if (v.conf < 0.45) {
+    h += '<div class="sec" style="color:#a4553c">证据还不足——这套特征跟谁都只像 '
+      + (v.conf * 100).toFixed(0) + '%，再多点几个再判</div>';
+  }
+  /* 生态位：两根轴各自的落点。**两者都有默认态，而默认态没有节点。**
+     接近方式空 = 巡猎（边走边找、遇到就抓）；
+     食性空 = 机会主义（有什么吃什么）。
+     这不是「还没选」，而是最常见的一种生存方式——162 只里空着的都是这样。
+     不给它造节点（那会变成第三格互斥，把「伏击 + 巡猎」判成非法），
+     但要给它名字，否则玩家会以为自己没有生态位。 */
+  const appr = has('伏击猎手') ? '伏击' : has('追击猎手') ? '追击' : '巡猎';
+  /* 食性空**不等于**机会主义——霸王龙也是空的，而它是专性肉食。
+     空是祖先状态：兽脚类默认吃肉，没有节点就是没改变。
+     小型兽脚类的「什么都能吃」是体型逼出来的（等不起、也追不上），
+     那是 `巡猎 + 肉食` 这个交点的**行为**含义，不是一个节点能写的。
+     这也是为什么 `食性拓宽` 不能拿来套它们：那个节点的前置是 `颌力强化`，
+     讲的是「饿极了连骨头都啃」（代表物种是暴龙），完全是另一件事。 */
+  const dt = dietOf();
+  const dl = dietLabel(dt);
+  const wide = has('食性拓宽') ? ' · 广食' : '';
+  h += '<div class="sec" style="margin-top:4px">生态位　'
+    + (appr === '巡猎' ? '<b style="color:#8a5a2b">巡猎</b>' : appr) + ' · '
+    + (dl === '肉食' ? '<b style="color:#8a5a2b">肉食</b>' : dl) + wide + '</div>';
+  /* 三个数画成条。「食性 0.48／0.45」这种话说起来绕，两根几乎等长的条一眼就懂。
+     ≥0.30 才当主色，否则算潜力——0.04 的植食不该和 0.70 的一样醒目。
+     注意这三条是**适配度**，不是进食量：0.46 的肉食适配度在 5 吨的镰刀龙身上
+     是每天 30 公斤肉，而 0.70 的植食适配度是 135 公斤叶子——中间隔着同化率。 */
+  const _dc = DIET_COL;
+  h += '<div style="margin:3px 0 5px" '
+    + 'title="适配度：这副身体对三类食物的适合程度（0–1）。它不是每天的进食量——'
+    + '进食量在同化率折算之后，见下面的「能量」。"'
+    + '>' + DIET_KEYS.map(k => {
+    const v = dt[k], on = v >= 0.30;
+    return '<div style="display:flex;align-items:center;gap:6px;font-size:10.5px;line-height:1.7">'
+      + '<span style="width:26px;color:' + (on ? '#25221b' : '#8d8577') + '">' + k + '</span>'
+      + '<span style="flex:1;height:5px;background:#ece6d8;border-radius:3px;overflow:hidden">'
+      + '<i style="display:block;height:100%;width:' + Math.round(v * 100) + '%;background:' + _dc[k] + '"></i></span>'
+      + '<span style="width:26px;text-align:right;color:' + (on ? '#25221b' : '#8d8577') + '">'
+      + v.toFixed(2) + '</span></div>';
+  }).join('') + '</div>';
+
+  /* ── 生存能量（v2.102 / v2.103）──────────────────────────────
+     四个数：烧多少（BMR）、每天支出多少（FMR）、要吃多少、一辈子总共多少。
+     「每日进食」是这套模型里唯一能跟现实对表的一栏——
+     5 吨的镰刀龙 166 kg/日，现实里 5 吨的大象 150 kg/日；
+     8 吨的霸王龙 92 kg/日，约等于每两个多月吃掉一头大象。
+     终身预算是「值不值」的分母：一次体型变化的价格就是它的一个比例。
+
+     v2.103：进食量拆成三类。**质量份额和上面的适配度条不是一回事**——
+     中间隔着同化率（植 1.89 kJ/g vs 肉 5.60），所以一家「适配度 46/70」的
+     镰刀龙，按质量是 18%/82%。两栏摆在一起才看得出「吃叶子得一天吞几百斤」。 */
+  const en = energyOf();
+  const enSplit = DIET_KEYS.map(k => {
+    const kg = (en.byKind[k] || 0) / 1000;
+    const on = kg >= 0.001;
+    return '<span style="color:' + (on ? DIET_COL[k] : '#b3aa97') + '">'
+      + k + ' ' + (on ? fmtMass(kg) : '0') + '</span>';
+  }).join('<span style="color:#c3b9a4"> · </span>');
+  h += '<div class="sec" style="margin-top:7px">能量</div>'
+    + '<div style="font-size:10.5px;line-height:1.75;color:#4b4538">'
+    + '<div>基础代谢　<b>' + fmtW(en.bmr) + '</b>'
+    + '　<span style="color:#8d8577">活动 ×' + en.act.toFixed(2) + '</span></div>'
+    + '<div>每日支出　<b>' + fmtEnergy(en.kjDay) + '</b>'
+    + '　<span style="color:#8d8577">平均 ' + fmtW(en.fmr) + '</span></div>'
+    + '<div>每日进食　<b>' + fmtMass(en.intakeKgDay) + '</b>'
+    + '　<span style="color:#8d8577">' + en.intakePct.toFixed(1) + '% 体重</span></div>'
+    + '<div style="padding-left:4em;font-size:10px;line-height:1.7" '
+    + 'title="质量份额按同化率折算：肉 7.0×0.80=5.60 kJ/g，鱼 5.0×0.85=4.25，植 4.2×0.45=1.89。'
+    + '所以同样一份能量，叶子要重 2.96 倍——植食者的公斤数永远比它的适配度高。"'
+    + '>' + enSplit + '</div>'
+    + '<div>终身预算　<b>' + fmtEnergy(en.lifeGJ * 1e6) + '</b>'
+    + '　<span style="color:#8d8577">' + en.lifeYears.toFixed(0) + ' 年</span></div>'
+    + '</div>';
+  h += '</div>';
+  el.innerHTML = h;
+}
+
+function renderStats() {
+  document.getElementById('ep').textContent = S.ep;
+  document.getElementById('spent').textContent = S.spent;
+  document.getElementById('cnt').textContent = S.owned.size + ' / ' + NODES.length;
+  const m = mass();
+  document.getElementById('mass').textContent = fmtMass(m);
+  const mt = metabolism();
+  document.getElementById('meta').textContent = mt.k;
+  renderVerdict();
+  const kp = kpg();
+  /* 滑翔比：翼面的「质量」而不是「有无」。
+     以前只有 glide/flap/fly 三档，同档之内的差别完全看不见——
+     四点式、鸭翼、尾帆都是 glide，玩起来一模一样。这条轴就是补这个洞。
+
+     v2.68：门槛从 >0 提到 ≥0.05。原先只要有一分就挂一行「粗糙滑翔」，
+     于是一只买了 `半翼` 的八吨动物也会被判成「有滑翔能力」——可 `半翼`
+     自己写的是「兜风的布不产生升力，只能当减速板」，0.02 分就是那块布。
+     三条生态轴（树栖/水生/穴居）一直用的是 0.05，这里是跟着对齐。 */
+  const gl = statSum('glide');
+  const glRow = document.getElementById('gliderow');
+  if (gl >= 0.05) {
+    glRow.style.display = '';
+    document.getElementById('glide').textContent = gl.toFixed(2) + '　' +
+      (gl >= 0.25 ? '优秀（能长距离转场）' : gl >= 0.15 ? '受控滑翔' : '粗糙滑翔');
+  } else {
+    glRow.style.display = 'none';
+  }
+  /* 三条生态轴（v2.53）：树栖 / 水生 / 穴居。
+     loco 讲地面、glide 讲空中，这三条各讲一个「别的场地」。
+     都只在 >0 时显示——一只不会爬树的动物没必要挂一行 0.00。 */
+  const niche = [
+    ['arbor', 'arborrow', v => v >= 0.30 ? '真正的树栖者' : v >= 0.15 ? '能在树上活动' : '勉强能爬'],
+    ['aqua', 'aquarow', v => v >= 0.30 ? '真正的半水生' : v >= 0.15 ? '会游泳' : '只沾水'],
+    ['fossor', 'fossorrow', v => v >= 0.30 ? '自己挖洞' : v >= 0.15 ? '能用洞' : '只会刨'],
+  ];
+  for (const [k, rid, grade] of niche) {
+    const v = statSum(k), row = document.getElementById(rid);
+    if (v >= 0.05) {
+      row.style.display = '';
+      document.getElementById(k).textContent = v.toFixed(2) + '　' + grade(v);
+    } else {
+      row.style.display = 'none';
+    }
+  }
+  const kEl = document.getElementById('kpg');
+  kEl.textContent = kp.k + ' ' + (kp.s > 0 ? '+' + kp.s : kp.s);
+  kEl.style.color = kp.k === '繁荣' ? '#2f6b3f' : kp.k === '幸存' ? '#4f7a3d'
+    : kp.k === '边缘' ? '#8a6510' : '#8a4536';
+  kEl.title = '判定依据：' + (kp.why.join(' · ') || '什么都还没点');
+  /* 把判定依据直接摊开：藏进 tooltip 的机制等于没做。
+     性选择那一行加粗——它是唯一一条「玩家可能不知道自己触发了」的轴。 */
+  document.getElementById('kpgwhy').innerHTML = kp.why.length
+    ? '判定依据　' + kp.why.map(x => /^性选择/.test(x) ? `<b>${x}</b>` : x).join(' · ')
+    : '';
+}
+
+/* 正文里的 **强调** 要真的加粗，否则卡片上全是星号 */
+const bd = s => (s || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+
+function renderCard(n) {
+  const el = document.getElementById('card');
+  if (!n) {
+    el.innerHTML = `<h2>选择左侧任一节点</h2>
+      <div class="muted">悬停时会亮起它的<b>整条前置链</b>——这样你不用去表格里对照「前置」那一列。<br><br>
+      虚线边框 = 不可逆的门。<br>
+      色条与同列连线：<span style="color:#8a5a2b">头</span> ·
+      <span style="color:#4e6b45">躯</span> ·
+      <span style="color:#3f6478">肢</span> ·
+      <span style="color:#7a5a86">生理</span> ·
+      <span style="color:#2f7d72">生态位</span> ·
+      <span style="color:#a4553c">行为</span>；<span style="color:#b9ae95">跨列线</span> 为浅灰。</div>`;
+    return;
+  }
+  if (isMassNode(n)) {
+    el.innerHTML = `<h2>${n.id}</h2>
+      <div class="muted">体重不再是可点的节点，而是一条连续轴——请用顶部「体重轴」的滑条左右拖动调节。</div>`;
+    return;
+  }
+  const miss = blockers(n);
+  const owned = has(n.id);
+  const ready = !owned && miss.length === 0;
+  const afford = S.ep >= n.cost;
+
+  let statusLine, statusColor;
+  if (owned) { statusLine = '已演化'; statusColor = 'var(--ok)'; }
+  else if (!ready) { statusLine = '前置未满足'; statusColor = 'var(--dim)'; }
+  else if (!afford) { statusLine = 'EP 不足（差 ' + (n.cost - S.ep) + '）'; statusColor = '#a98025'; }
+  else { statusLine = '可以演化'; statusColor = 'var(--can)'; }
+
+  const e0 = effOf(n);
+  let effStr = e0.s, condNote = e0.note, condLabel = e0.label;
+  const effs = effStr.split(';').filter(Boolean).map(t => {
+    if (t.includes('=')) {
+      const [k, v] = t.split('=');
+      if (k === 'wing') {
+        const nm = { fly: '动力飞行', flap: '弱扑翼', glide: '滑翔' }[v] || v;
+        return `<span style="color:#3f6478">飞行能力 ${nm}</span>`;
+      }
+      if (k === 'mass') return `<span style="color:#3f6478">体重设定 ${fmtMass(parseFloat(v))}</span>`;
+      return `<span>${k} = ${v}</span>`;
+    }
+    const [k, v] = t.split(/(?=[+-])/);
+    const num = parseFloat(v);
+    /* 颜色看的是「好坏」不是「正负」：risk 越小越好，size 无所谓好坏。
+       曾经的 bug：risk-0.14（降低灭绝风险）被显示成红色。 */
+    const NEG = { risk: 1 };          // 越小越好
+    const NEUTRAL = { size: 1 };      // 中性，不判好坏
+    const labels = { jaw: '咬力', width: '食性宽度', sense: '感知', loco: '地面机动', weapon: '战力',
+      size: '骨架轻量化', temp: '耐温', o2: '耐低氧', resist: '抗逆', r: '繁殖率', risk: '灭绝风险',
+      reach: '取食高度', neck: '颈长', show: '展示', showBone: '骨质展示',
+      showFeather: '羽饰展示', forage: '取食', glide: '空中能力',
+      arbor: '树栖', aqua: '水生', fossor: '穴居' };
+    const col = NEUTRAL[k] ? '#4f493c' : ((NEG[k] ? num < 0 : num > 0) ? '#3d5735' : '#8a4536');
+    return `<span style="color:${col}">${labels[k] || k} ${v}</span>`;
+  }).join(' · ');
+
+  el.innerHTML = `
+    <h2>${n.id}</h2>
+    <div class="tagline">${n.col}${n.sub ? ' · ' + n.sub : ''} · T${n.tier} · <b>${n.cost} EP</b> ·
+      <span style="color:${statusColor}">${statusLine}</span></div>
+    ${n.dim ? `<div class="dimbar">生态位维度：<b>${n.dim}</b> — 同一维度只能占一个</div>` : ''}
+    <div class="row"><div class="ic">▸</div><div class="tx">${bd(n.gain)}</div></div>
+    <div class="row"><div class="ic">▸</div><div class="tx">${n.price && n.price !== '—' ? bd(n.price) : '无额外代价'}</div></div>
+    <div class="row"><div class="ic">▸</div><div class="tx" style="font-size:11.5px">${effs || '—'}
+      ${condNote ? `<div style="margin-top:3px;color:#6b6453;font-size:10.5px">${condLabel}：${condNote}</div>` : ''}</div></div>
+    ${(() => {
+      /* 食性倾向：v2.101 起「吃什么」是数值，节点只负责给分。
+         写在这里，玩家才知道这一格把身体往哪个方向推了多少。 */
+      const pd = parseDietF(n);
+      const ks = Object.keys(pd);
+      if (n.dietNarrow) {
+        return `<div class="row"><div class="ic">◈</div><div class="tx" style="font-size:11.5px;color:#6b6453">`
+          + `食性倾向　<b>食谱压窄 ×${n.dietNarrow}</b>——三类同时下降，只剩「能处理很小的猎物」`
+          + (n.maxMass ? `　<span style="color:#8a4536">体型门 ≤${fmtMass(n.maxMass)}</span>` : '')
+          + `</div></div>`;
+      }
+      if (!ks.length) return '';
+      const lb = { meat: '肉食', fish: '鱼食', plant: '植食' };
+      return `<div class="row"><div class="ic">◈</div><div class="tx" style="font-size:11.5px">食性倾向　`
+        + ks.map(k => `<span style="color:${pd[k] > 0 ? '#3d5735' : '#8a4536'}">${lb[k]} `
+          + `${pd[k] > 0 ? '+' : '−'}${Math.abs(pd[k]).toFixed(2)}</span>`).join(' · ')
+        + `</div></div>`;
+    })()}
+    ${(() => {
+      /* 能量：这一格把日常支出推了多少（v2.102）。
+         只对「改体成分 / 改活动方式 / 改食性」的节点有意义——骨架、肠道、脑、羽毛、飞行。
+         牙型、角、尾羽这些不改代谢，就不显示，免得满屏 0.0%。
+         v2.103 补上食性：`无齿喙` 这类节点没有 COMP_MOD，但它把植食份额推上去，
+         肠道就跟着扩张（`gut *= 1+2.2·plant`）——吃叶子得配一台更贵的发酵罐。 */
+      if (owned) return '';
+      const hasC = EN.comp[n.id], hasA = EN.act[n.id] !== undefined, hasD = !!n.diet;
+      if (!hasC && !hasA && !hasD) return '';
+      const trySet = new Set(S.owned); trySet.add(n.id);
+      const now = energyOf(), aft = energyAt(trySet, mass());
+      const d = (aft.kjDay / now.kjDay - 1) * 100;
+      if (Math.abs(d) < 0.05) return '';
+      const col = d > 0 ? '#8a4536' : '#3d5735';
+      const why = [];
+      if (hasC) why.push('体成分');
+      if (hasA) why.push(EN.act[n.id] > 0 ? '活动增强' : '活动减少');
+      if (hasD) why.push('食性 → 肠道');
+      return `<div class="row"><div class="ic">⚡</div><div class="tx" style="font-size:11.5px">`
+        + `日常支出 <b style="color:${col}">${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}%</b>`
+        + `<span style="color:#8d8577">（${why.join(' · ')}）</span>`
+        + `</div></div>`;
+    })()}
+    ${(() => {
+      /* 体型档的「跨了多少倍」不放这里：13 个体型档节点全是 axis='mass'，
+         renderCard 在上面就 early-return 了，写了也没人看得到。
+         那行字在 renderAxis 的换档预览里（v2.102）。 */
+      return '';
+    })()}
+    ${(() => { const a = alphaOf(n); return a ? `<div class="row"><div class="ic">α</div><div class="tx">对<b>${a.who}</b>的竞争系数 ×${a.k}${a.k > 1 ? ' <span style="color:#8a4536">（更激烈）</span>' : ''}${a.note ? `<div style="margin-top:3px;color:#6b6453;font-size:10.5px">${a.note}</div>` : ''}</div></div>` : ''; })()}
+    ${n.ecoNote ? `<div class="row"><div class="ic">◎</div><div class="tx" style="font-size:11.5px;color:#26685f">${bd(n.ecoNote)}</div></div>` : ''}
+    ${n.rep ? `<div class="row"><div class="ic">◇</div><div class="tx" style="color:var(--dim)">现实对应：${n.rep}</div></div>` : ''}
+    ${n.variants ? `<div class="vars">${n.variants.map(v => `
+      <div class="vr"><span class="vn">${v.name}</span><span class="vp">${v.rep}</span>
+        <span class="vt">${v.text}</span></div>`).join('')}</div>` : ''}
+    ${n.myth ? `<div class="myth"><b>反直觉</b>${bd(n.myth)}</div>` : ''}
+    <div class="sec"><div class="lb">前置 ${hardBlockers(n).length ? '（红＝缺）' : '（已齐）'}</div>
+      <div class="prevlist">${(n.prev.length || n.prevOne) ? n.prev.map(p =>
+        `<span class="chip ${has(p) ? 'hit' : 'miss'}">${p}</span>`).join('') +
+        (n.prevOne ? `<span class="chip ${n.prevOne.some(has) ? 'hit' : 'miss'}" title="任一满足：这几条支线都能通向这里，走通任意一条就算满足">${n.prevOne.join(' 或 ')}</span>` : '') : '<span class="chip hit">无（根节点）</span>'}</div>
+      ${(n.minMass || n.maxMass) ? `<div class="lb" style="margin-top:9px">体型前置（按当前体重判，不按「点过什么」）</div>
+      <div class="prevlist">
+        ${n.minMass ? `<span class="chip ${mass() >= n.minMass ? 'hit' : 'miss'}">体重 ≥ ${fmtMass(n.minMass)}</span>` : ''}
+        ${n.maxMass ? `<span class="chip ${mass() <= n.maxMass ? 'hit' : 'miss'}">体重 ≤ ${fmtMass(n.maxMass)}</span>` : ''}
+      </div>` : ''}
+      ${owned ? (() => {
+        const p = planRemove(n.id);
+        if (!p.ok) {
+          return `<div class="lb" style="margin-top:9px">退化</div>
+            <div class="prevlist"><span class="chip miss" title="身份特征不可退化：退了就不再属于这一支">身份 · ${p.reason}</span></div>`;
+        }
+        const more = p.removes.length > 1
+          ? `<span class="why">（会连带退掉 ${p.removes.length - 1} 格）</span>` : '';
+        return `<div class="lb" style="margin-top:9px">退化 — 选择可以退，身份不行</div>
+          <div class="prevlist"><button class="axb" id="dvbtn">退化这一格 · 退回 ${p.refund} EP</button>
+          ${more}</div>`;
+      })() : ''}
+      ${n.id === '锯齿齿'
+        ? (() => {
+            const w = TEETH_REPL.filter(has);
+            return w.length ? `<div class="lb" style="margin-top:9px">已被覆盖 — 同一张嘴只有最后一颗牙说了算</div>
+              <div class="prevlist"><span class="chip miss">✕ 这一格不再进账（现由 ${w[0]} 接管）</span></div>` : '';
+          })()
+        : (TEETH_REPL.indexOf(n.id) >= 0 && has('锯齿齿')
+            ? `<div class="lb" style="margin-top:9px">覆盖 — 像体型一样，旧的那一格不再进账</div>
+              <div class="prevlist"><span class="chip hit">锯齿齿 的 +0.15 战力 / +0.10 咬力作废</span></div>`
+            : '')}
+      ${(() => {
+        const ex = n.excl || [];
+        if (!ex.length) return '';
+        const byId = {}; NODES.forEach(x => byId[x.id] = x);
+        const chip = p => `<span class="chip ${has(p) ? 'miss' : ''}">${has(p) ? '✕ ' : ''}${p}</span>`;
+        /* v2.78：互斥分两组显示。
+           有 dim 时，同一维度的是「同一张谱上的其他取值」，跨维度的是
+           「形态上真的不能共存」（比如长吻锥齿 ⟂ 无齿喙）。混在一起列，
+           会把「无齿喙」错说成「吻形」维度的成员。 */
+        const same = n.dim ? ex.filter(p => (byId[p] || {}).dim === n.dim) : [];
+        const other = ex.filter(p => !n.dim || (byId[p] || {}).dim !== n.dim);
+        let out = '';
+        if (same.length) out += `<div class="lb" style="margin-top:9px">同一维度（${n.dim}）的其他取值 — 只能选一个</div><div class="prevlist">${same.map(chip).join('')}</div>`;
+        if (other.length) out += `<div class="lb" style="margin-top:9px">${same.length ? '跨维度互斥 — 形态上不能共存' : '互斥（点了就回不去）'}</div><div class="prevlist">${other.map(chip).join('')}</div>`;
+        return out;
+      })()}
+    </div>
+    ${S.mode === 'path' ? '' : ''}
+  `;
+}
+
+function log(msg, kind) {
+  const d = document.createElement('div');
+  d.className = 'l ' + (kind || '');
+  d.textContent = msg;
+  const L = document.getElementById('log');
+  L.appendChild(d); L.scrollTop = L.scrollHeight;
+}
+
+/* 退化的按钮是每次渲染重建的，用事件委托挂一次就够 */
+document.getElementById('card').addEventListener('click', e => {
+  if (e.target && e.target.id === 'dvbtn') {
+    const id = S.sel;
+    if (id) doDevolve(id);
+  }
+});
+
+function buy(n) {
+  if (has(n.id) || blockers(n).length || S.ep < n.cost) return;
+  S.ep -= n.cost; S.spent += n.cost; S.owned.add(n.id);
+  log(`演化 ${n.id}（−${n.cost} EP）→ ${fmtMass(mass())}`, 'good');
+  renderStats(); renderAxis(); renderCard(n); paint();
+}
+
+/* ================= 交互 ================= */
+nodesEl.addEventListener('mouseover', e => {
+  const el = e.target.closest('.node'); if (!el) return;
+  const n = BY[el.dataset.id];
+  S.sel = n.id; paint(); renderCard(n);
+});
+nodesEl.addEventListener('click', e => {
+  const el = e.target.closest('.node'); if (!el) return;
+  const n = BY[el.dataset.id];
+  S.sel = n.id;
+  if (canBuy(n)) buy(n);
+  else { paint(); renderCard(n); }
+});
+
+document.getElementById('bAll').onclick = () => {
+  S.mode = 'all';
+  document.getElementById('bAll').classList.add('on');
+  document.getElementById('bPath').classList.remove('on');
+  paint();
+};
+document.getElementById('bPath').onclick = () => {
+  S.mode = 'path';
+  document.getElementById('bPath').classList.add('on');
+  document.getElementById('bAll').classList.remove('on');
+  paint();
+};
+document.getElementById('bReset').onclick = () => {
+  S.ep = START_EP; S.spent = 0; S.owned.clear(); S.sel = null; S.trimKg = null;
+  document.getElementById('log').innerHTML = '';
+  log('重置。999 EP 起手。');
+  renderStats(); renderAxis(); renderCard(null); paint();
+};
+
+/* 平移与缩放 */
+(() => {
+  const stage = document.getElementById('stage');
+  let k = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0;
+
+  function apply() {
+    world.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
+  }
+  function fit() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    k = Math.min(1, (w - 30) / W, (h - 30) / H);
+    tx = Math.max(12, (w - W * k) / 2);
+    ty = Math.max(10, (h - H * k) / 2);
+    apply();
+  }
+  window.__fit = fit;
+
+  stage.addEventListener('mousedown', e => {
+    if (e.target.closest('.node') || e.target.closest('.btn')) return;
+    dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
+    stage.classList.add('drag');
+  });
+  window.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    tx = e.clientX - sx; ty = e.clientY - sy; apply();
+  });
+  window.addEventListener('mouseup', () => { dragging = false; stage.classList.remove('drag'); });
+
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = stage.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const nk = Math.max(0.35, Math.min(2.2, k * (e.deltaY < 0 ? 1.1 : 0.9)));
+    tx = mx - (mx - tx) * (nk / k);
+    ty = my - (my - ty) * (nk / k);
+    k = nk; apply();
+  }, { passive: false });
+
+  window.addEventListener('resize', fit);
+  fit();
+})();
+
+window.__order = (list) => list.forEach(id => { if (BY[id] && canBuy(BY[id])) buy(BY[id]); });
+window.__sync = (sel) => { if (sel) S.sel = sel; renderStats(); renderAxis(); paint(); renderCard(S.sel ? BY[S.sel] : null); };
+
+/* ================= 启动 ================= */
+log('999 EP 起手。悬停节点看它的前置链。');
+renderStats(); renderAxis(); renderCard(null); paint();
+</script>
+</body>
+</html>

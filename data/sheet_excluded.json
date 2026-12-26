@@ -1,0 +1,2525 @@
+{
+"Aberratiodontus": [
+"bt_jiufotang"
+],
+"Acipenser": [
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance",
+"bt_oldman"
+],
+"Aclistochara": [
+"bt_charophyte"
+],
+"Acrodus": [
+"bt_forest_marble",
+"bt_guimarota",
+"bt_khok_kruat",
+"bt_phu_kradung"
+],
+"Acrorhizodus": [
+"bt_khok_kruat"
+],
+"Adocus": [
+"bt_bayan_shire"
+],
+"Aegirosaurus": [
+"bt_solnhofen_lagerstaette"
+],
+"Aegyptobatus": [
+"bt_bahariya_dino"
+],
+"Aeolosaurus": [
+"bt_bajo_barreal"
+],
+"Aethalion": [
+"bt_bernissart"
+],
+"Aetobatus": [
+"bt_kirkwood_za"
+],
+"Agaleus": [
+"bt_charmouth"
+],
+"Alamosaurus": [
+"bt_hall_lake",
+"bt_kirtland"
+],
+"Alavesia": [
+"bt_amber_iberia"
+],
+"Albertochampsa": [
+"bt_dinosaur_park"
+],
+"Albertosaurus": [
+"bt_fruitland",
+"bt_judith_river",
+"bt_kirtland"
+],
+"Albula": [
+"bt_maevarano"
+],
+"Allosaurus": [
+"bt_tendaguru_dino"
+],
+"Amblydactylus": [
+"bt_winton_dino"
+],
+"Amia": [
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_inbeceten",
+"bt_judith_river",
+"bt_kirtland",
+"bt_lance",
+"bt_nemegt",
+"bt_wahweap"
+],
+"Amiopsis": [
+"bt_bernissart",
+"bt_las_hoyas",
+"bt_wealden_dino"
+],
+"Amoeboceras": [
+"bt_boreal_ammonite"
+],
+"Anchisauripus": [
+"bt_kayenta"
+],
+"Angiosperm": [
+"bt_amber_charentes"
+],
+"Anhanguera": [
+"bt_bahariya_dino",
+"bt_kemkem"
+],
+"Ankylosauria": [
+"bt_teete"
+],
+"Ankylosaurus": [
+"bt_kirtland"
+],
+"Anomoeodus": [
+"bt_las_hoyas",
+"bt_sao_khua"
+],
+"Anomoepus": [
+"bt_guimarota",
+"bt_kayenta",
+"bt_lourinha",
+"bt_lufeng",
+"bt_shaximiao",
+"bt_timezgadiouine"
+],
+"Anosteira": [
+"bt_bayan_shire"
+],
+"Anura": [
+"bt_teete",
+"bt_yixian"
+],
+"Apalone": [
+"bt_hellcreek_dino"
+],
+"Apateodus": [
+"bt_lameta"
+],
+"Apatopus": [
+"bt_timezgadiouine"
+],
+"Aquatilavipes": [
+"bt_kitadani"
+],
+"Araneae": [
+"bt_amber_iberia",
+"bt_lebanon_amber"
+],
+"Araripemys": [
+"bt_elrhaz"
+],
+"Araucaria": [
+"bt_chubut",
+"bt_eromanga_flora",
+"bt_vega"
+],
+"Araucariacites": [
+"bg_realm_palyno"
+],
+"Archaefructus": [
+"bt_angiosperm_origin",
+"bt_jehol",
+"bt_jehol_angiosperm"
+],
+"Archaeognatha": [
+"bt_lebanon_amber"
+],
+"Archaeolamna": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Archaeotriakis": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Archaeovolans": [
+"bt_jiufotang"
+],
+"Archeopelta": [
+"bt_santamaria"
+],
+"Arganodus": [
+"bt_elrhaz",
+"bt_kemkem",
+"bt_timezgadiouine"
+],
+"Argyrosaurus": [
+"bt_bajo_barreal"
+],
+"Aristonectes": [
+"bt_dorotea"
+],
+"Arius": [
+"bt_lameta"
+],
+"Arotus": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Ascalabos": [
+"bt_las_hoyas"
+],
+"Asianopodus": [
+"bt_hami_shengjinkou",
+"bt_khok_kruat"
+],
+"Asiatolepis": [
+"bt_yixian"
+],
+"Aspideretes": [
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance",
+"bt_milk_river"
+],
+"Aspidorhynchus": [
+"bt_solnhofen_lagerstaette"
+],
+"Asteracanthus": [
+"bt_bahariya_dino",
+"bt_forest_marble",
+"bt_guimarota",
+"bt_isalo_ii",
+"bt_wadi_milk"
+],
+"Atlantoceratodus": [
+"bt_allen"
+],
+"Atopocephala": [
+"bt_timezgadiouine"
+],
+"Atopochara": [
+"bg_realm_charophyte",
+"bt_charophytes_cret"
+],
+"Atractosteus": [
+"bt_figuerola",
+"bt_hellcreek_dino",
+"bt_tremp"
+],
+"Atreipus": [
+"bt_timezgadiouine"
+],
+"Austral": [
+"bt_austral_bivalve"
+],
+"Aves": [
+"bt_yixian"
+],
+"Avimimus": [
+"bt_dinosaur_park"
+],
+"Axelrodichthys": [
+"bt_kemkem"
+],
+"Baculites": [
+"bt_ohio_ammonite"
+],
+"Baharipristis": [
+"bt_bahariya_dino"
+],
+"Baptornis": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Barberenasuchus": [
+"bt_santamaria"
+],
+"Barbourula": [
+"bt_hellcreek_dino"
+],
+"Bardackichthys": [
+"bt_lewisville"
+],
+"Batrachopus": [
+"bt_kayenta"
+],
+"Belemnobatis": [
+"bt_purbeck"
+],
+"Belemnopsis": [
+"bt_belemnite"
+],
+"Bellulia": [
+"bt_jiufotang"
+],
+"Belonostomus": [
+"bt_allen",
+"bt_bernissart",
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance",
+"bt_milk_river",
+"bt_solnhofen_lagerstaette"
+],
+"Bernissartia": [
+"bt_purbeck",
+"bt_tendaguru_dino"
+],
+"Bishanopliosaurus": [
+"bt_shaximiao"
+],
+"Bissektipelta": [
+"bt_bissekty"
+],
+"Bonacynodon": [
+"bt_chananares"
+],
+"Boreal": [
+"bt_anabar"
+],
+"Bouliachelys": [
+"bt_mackunda"
+],
+"Brachyceratops": [
+"bt_milk_river"
+],
+"Brachychirotherium": [
+"bt_timezgadiouine"
+],
+"Brachyopidae": [
+"bt_phu_kradung"
+],
+"Brachyphyllum": [
+"bg_realm_plant_jur",
+"bt_morrison_plant",
+"bt_solnhofen_plants",
+"bt_tendaguru_plants"
+],
+"Brachyuranochampsa": [
+"bt_dinosaur_park"
+],
+"Brasilichnium": [
+"bt_kayenta"
+],
+"Breviacanthus": [
+"bt_forest_marble"
+],
+"Breviparopus": [
+"bt_reuchenette"
+],
+"Brodiechelys": [
+"bt_morella"
+],
+"Brontopodus": [
+"bt_guimarota",
+"bt_reuchenette",
+"bt_villar_arzobispo"
+],
+"Bryceomys": [
+"bt_cloverly"
+],
+"Cairanoolithus": [
+"bt_la_posa"
+],
+"Callialasporites": [
+"bg_realm_palyno",
+"bt_classopollis"
+],
+"Callipurbeckia": [
+"bt_tendaguru_dino"
+],
+"Callopterus": [
+"bt_bernissart"
+],
+"Calyptocephalella": [
+"bt_chorrillo"
+],
+"Camptodontornis": [
+"bt_jiufotang"
+],
+"Candelariodon": [
+"bt_santamaria"
+],
+"Cantioscyllium": [
+"bt_hellcreek_dino",
+"bt_lance",
+"bt_lewisville",
+"bt_wahweap"
+],
+"Caprina": [
+"bt_rudist"
+],
+"Carcharias": [
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance"
+],
+"Carcharodontosaurus": [
+"bt_bahariya_dino",
+"bt_elrhaz",
+"bt_quseir"
+],
+"Cardioceras": [
+"bt_boreal_ammonite"
+],
+"Carinodens": [
+"bt_ouled_abdoun"
+],
+"Caririchnium": [
+"bt_fruitland",
+"bt_khok_kruat",
+"bt_lewisville"
+],
+"Carmelopodus": [
+"bt_forest_marble",
+"bt_reuchenette",
+"bt_shaximiao"
+],
+"Catopsalis": [
+"bt_hellcreek_dino"
+],
+"Catopsbaatar": [
+"bt_djadochta"
+],
+"Caturus": [
+"bt_bernissart",
+"bt_las_hoyas",
+"bt_lourinha",
+"bt_solnhofen_lagerstaette",
+"bt_wessex"
+],
+"Caudata": [
+"bt_teete",
+"bt_yixian"
+],
+"Cederstroemia": [
+"bt_judith_river"
+],
+"Ceratodus": [
+"bt_antlers",
+"bt_capeotway",
+"bt_cloverly",
+"bt_echkar",
+"bt_eumeralla",
+"bt_ilek",
+"bt_kemkem",
+"bt_lightning_ridge",
+"bt_maleri_lower",
+"bt_quseir",
+"bt_shaximiao",
+"bt_wadi_milk",
+"bt_willow_tank"
+],
+"Cetiosaurus": [
+"bt_morella"
+],
+"Chamops": [
+"bt_fruitland",
+"bt_kirtland"
+],
+"Chanaresuchus": [
+"bt_chananares"
+],
+"Changichthys": [
+"bt_yixian"
+],
+"Changpeipus": [
+"bt_walloon"
+],
+"Changzuiornis": [
+"bt_jiufotang"
+],
+"Chelichnus": [
+"bt_elgin"
+],
+"Chelone": [
+"bt_wealden_dino"
+],
+"Chelonia": [
+"bt_kaiparowits"
+],
+"Chelycarapookus": [
+"bt_eumeralla"
+],
+"Chiloscyllium": [
+"bt_bahariya_dino",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kaiparowits"
+],
+"Chirotherium": [
+"bt_timezgadiouine"
+],
+"Chondrostei": [
+"bt_teete"
+],
+"Chthonophis": [
+"bt_hellcreek_dino"
+],
+"Chuannanchelys": [
+"bt_shaximiao"
+],
+"Chubutinectes": [
+"bt_lacolonia"
+],
+"Cimolopteryx": [
+"bt_dinosaur_park"
+],
+"Cladoceramus": [
+"bt_inoceramid2"
+],
+"Cladophlebis": [
+"bt_hanson",
+"bt_yuanmou"
+],
+"Classopollis": [
+"bg_realm_palyno",
+"bt_classopollis",
+"bt_solnhofen_plants",
+"bt_tendaguru_plants"
+],
+"Clavatipollenites": [
+"bt_angiosperm_origin"
+],
+"Clidastes": [
+"bt_cerro_pueblo"
+],
+"Clupea": [
+"bt_lameta"
+],
+"Clypeator": [
+"bg_realm_charophyte",
+"bt_charophytes_cret"
+],
+"Coccolepis": [
+"bt_bernissart",
+"bt_kimmeridge_fish"
+],
+"Coelodus": [
+"bt_bahariya_dino",
+"bt_las_hoyas",
+"bt_maevarano"
+],
+"Colhuehuapisuchus": [
+"bt_bajo_barreal"
+],
+"Coloborhynchus": [
+"bt_kemkem"
+],
+"Compsognathidae": [
+"bt_yixian"
+],
+"Condorlepis": [
+"bt_canadon_asfalto"
+],
+"Confuciusornithidae": [
+"bt_yixian"
+],
+"Coniopteris": [
+"bt_fergana",
+"bt_morrison_plant",
+"bt_xishanyao",
+"bt_yima",
+"bt_yuanmou"
+],
+"Continuoolithus": [
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_oldman"
+],
+"Coptoclava": [
+"bt_jehol_insect"
+],
+"Coralloidoolithus": [
+"bt_baruungoyot",
+"bt_nemegt"
+],
+"Coriops": [
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kaiparowits",
+"bt_lance",
+"bt_scollard"
+],
+"Corviconodon": [
+"bt_cloverly"
+],
+"Coupatezia": [
+"bt_la_posa"
+],
+"Cratochelone": [
+"bt_mackunda"
+],
+"Cretaceous": [
+"bt_lauraceae_amber",
+"bt_myanmar_amber",
+"bt_myanmar_ant",
+"bt_newjersey_amber"
+],
+"Cretalamna": [
+"bt_judith_river"
+],
+"Cretodus": [
+"bt_bahariya_dino"
+],
+"Cretophareodus": [
+"bt_dinosaur_park"
+],
+"Cretorectolobus": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Cristomylus": [
+"bt_hellcreek_dino",
+"bt_wahweap"
+],
+"Crocoliscus": [
+"bt_bissekty"
+],
+"Cteniogenys": [
+"bt_dinosaur_park"
+],
+"Cycadites": [
+"bt_morrison_plant",
+"bt_wealden_flora"
+],
+"Cyclurus": [
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance",
+"bt_scollard"
+],
+"Cypridea": [
+"bg_realm_ostracod",
+"bt_charophytes_cret",
+"bt_ostracod"
+],
+"Czekanowskia": [
+"bg_realm_plant_jur",
+"bt_boreal_plants_jur",
+"bt_xishanyao",
+"bt_yanliao"
+],
+"Dactylioceras": [
+"bt_posidonia"
+],
+"Daeodon": [
+"bt_kirkwood_za"
+],
+"Dakosaurus": [
+"bt_reuchenette",
+"bt_solnhofen_lagerstaette"
+],
+"Dalianraptor": [
+"bt_jiufotang"
+],
+"Darwinula": [
+"bg_realm_ostracod",
+"bt_ostracod"
+],
+"Daspletosaurus": [
+"bt_kirtland",
+"bt_ojo_alamo"
+],
+"Dasyatis": [
+"bt_lameta"
+],
+"Deccanodon": [
+"bt_maleri_lower"
+],
+"Deltapodus": [
+"bt_lameta",
+"bt_lourinha",
+"bt_villar_arzobispo"
+],
+"Dendroolithus": [
+"bt_baruungoyot",
+"bt_bayan_shire",
+"bt_eggs_china",
+"bt_nemegt"
+],
+"Dercetis": [
+"bt_dinosaur_park"
+],
+"Desmatosuchus": [
+"bt_dharmaram_lower"
+],
+"Desmoceras": [
+"bt_tethyan_ammonite"
+],
+"Dicroidium": [
+"bt_chubut",
+"bt_damodar",
+"bt_gondwana_flora2",
+"bt_hanson",
+"bt_hanson_plant",
+"bt_molteno"
+],
+"Dilophosauripus": [
+"bt_kayenta"
+],
+"Dilophosaurus": [
+"bt_dharmaram_upper"
+],
+"Dimorphodon": [
+"bt_charmouth"
+],
+"Dinehichnus": [
+"bt_guimarota"
+],
+"Dingavis": [
+"bt_jiufotang"
+],
+"Dinosauria": [
+"bt_shangshaximiao"
+],
+"Diplomystus": [
+"bt_dinosaur_park"
+],
+"Dipteronotus": [
+"bt_timezgadiouine"
+],
+"Distobatus": [
+"bt_bahariya_dino",
+"bt_kemkem"
+],
+"Dongyangopelta": [
+"bt_cn_sich_4"
+],
+"Doratodon": [
+"bt_judith_river"
+],
+"Dorsoplanites": [
+"bt_boreal_ammonite"
+],
+"Dromaeosauridae": [
+"bt_yixian"
+],
+"Dsungaripterus": [
+"bt_dsungaria"
+],
+"Duvalia": [
+"bt_belemnite"
+],
+"Dzhadochtosaurus": [
+"bt_djadochta"
+],
+"Ectoconodon": [
+"bt_hellcreek_dino"
+],
+"Edentosuchus": [
+"bt_kayenta"
+],
+"Egertonia": [
+"bt_maevarano"
+],
+"Egertonodus": [
+"bt_cloverly",
+"bt_ksar_metlili",
+"bt_purbeck",
+"bt_solnhofen_lagerstaette",
+"bt_wealden_dino"
+],
+"Eiectus": [
+"bt_mackunda"
+],
+"Eiffellithus": [
+"bt_nannofossil"
+],
+"Elaltitan": [
+"bt_bajo_barreal"
+],
+"Elasmodus": [
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_judith_river"
+],
+"Elatocladus": [
+"bt_gondwana_flora2"
+],
+"Ellipsoolithus": [
+"bt_lameta"
+],
+"Elongatoolithus": [
+"bt_baruungoyot",
+"bt_djadochta",
+"bt_eggs_china",
+"bt_ganzhou_hekou",
+"bt_nanxiong",
+"bt_nemegt",
+"bt_ohyamashimo"
+],
+"Elorhynchus": [
+"bt_chananares"
+],
+"Enantiornithes": [
+"bt_yixian"
+],
+"Enchodus": [
+"bt_bahariya_dino",
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_lameta",
+"bt_maevarano",
+"bt_quseir"
+],
+"Engaibatis": [
+"bt_tendaguru_dino"
+],
+"Eodortoka": [
+"bt_wessex"
+],
+"Eomesodon": [
+"bt_las_hoyas"
+],
+"Eopelobates": [
+"bt_fruitland",
+"bt_kirtland"
+],
+"Eoscyllium": [
+"bt_forest_marble"
+],
+"Eoserranus": [
+"bt_lameta"
+],
+"Eotrigonodon": [
+"bt_lameta"
+],
+"Ephemeropsis": [
+"bt_jehol_insect"
+],
+"Equisetites": [
+"bt_xishanyao"
+],
+"Ericaceae-like": [
+"bt_lauraceae_amber"
+],
+"Eromangasaurus": [
+"bt_mackunda"
+],
+"Erpetosuchus": [
+"bt_elgin"
+],
+"Erymnochelys": [
+"bt_inbeceten",
+"bt_maevarano"
+],
+"Estesesox": [
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_kaiparowits",
+"bt_lance",
+"bt_scollard"
+],
+"Eubrontes": [
+"bt_caturrita",
+"bt_kayenta",
+"bt_timezgadiouine"
+],
+"Euclastes": [
+"bt_cerro_pueblo"
+],
+"Eucrossorhinus": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Euenantiornithes": [
+"bt_yixian"
+],
+"Exaeretodon": [
+"bt_maleri_lower"
+],
+"Exesipollenites": [
+"bt_classopollis"
+],
+"Exostinus": [
+"bt_judith_river",
+"bt_kaiparowits"
+],
+"Eypea": [
+"bt_forest_marble"
+],
+"Faveoloolithus": [
+"bt_baruungoyot",
+"bt_djadochta"
+],
+"Feathered": [
+"bt_myanmar_amber"
+],
+"Fenestrosaurus": [
+"bt_djadochta"
+],
+"Ferganiella": [
+"bt_fergana"
+],
+"Ferganoceratodus": [
+"bt_balabansai",
+"bt_maleri_upper",
+"bt_pebbly_arkose",
+"bt_phu_kradung"
+],
+"Fluvionectes": [
+"bt_dinosaur_park"
+],
+"Fusioolithus": [
+"bt_lameta"
+],
+"Galagadon": [
+"bt_hellcreek_dino"
+],
+"Gallimimus": [
+"bt_baruungoyot"
+],
+"Geosaurus": [
+"bt_solnhofen_lagerstaette"
+],
+"Gerontoformica": [
+"bt_myanmar_ant"
+],
+"Gerrhonotus": [
+"bt_lance"
+],
+"Ginkgo": [
+"bt_eromanga_flora",
+"bt_fergana",
+"bt_yanliao",
+"bt_yima"
+],
+"Globotruncana": [
+"bg_realm_foram"
+],
+"Glossopteris": [
+"bt_damodar"
+],
+"Glyptodontopelta": [
+"bt_kirtland"
+],
+"Glyptops": [
+"bt_cloverly"
+],
+"Gobioolithus": [
+"bt_baruungoyot"
+],
+"Gobiops": [
+"bt_toutunhe"
+],
+"Gondwanax": [
+"bt_santamaria"
+],
+"Gordichthys": [
+"bt_las_hoyas"
+],
+"Gracilisuchus": [
+"bt_chananares"
+],
+"Grallator": [
+"bt_chinle",
+"bt_issi",
+"bt_timezgadiouine"
+],
+"Gualosuchus": [
+"bt_chananares"
+],
+"Gymnura": [
+"bt_bahariya_dino"
+],
+"Gyposaurus": [
+"bt_lufeng"
+],
+"Gyrodus": [
+"bt_solnhofen_lagerstaette"
+],
+"Hadrosauropodus": [
+"bt_figuerola",
+"bt_la_posa",
+"bt_lance",
+"bt_menefee",
+"bt_nanxiong",
+"bt_wahweap"
+],
+"Hagiastrum": [
+"bg_realm_radiolarian",
+"bt_radiolarian"
+],
+"Haimirichia": [
+"bt_kemkem"
+],
+"Hainosaurus": [
+"bt_elrhaz"
+],
+"Hastanectes": [
+"bt_wealden_dino"
+],
+"Hatcherichnus": [
+"bt_winton_dino"
+],
+"Hedbergella": [
+"bg_realm_foram"
+],
+"Heidiphyllum": [
+"bt_molteno"
+],
+"Hesperornis": [
+"bt_hellcreek_dino",
+"bt_judith_river"
+],
+"Heterodontosaurus": [
+"bt_upper_elliot"
+],
+"Heteroptychodus": [
+"bt_khok_kruat",
+"bt_phu_kradung",
+"bt_sao_khua"
+],
+"Hibolithes": [
+"bt_belemnite"
+],
+"Hippurites": [
+"bt_rudist"
+],
+"Holophagus": [
+"bt_las_hoyas"
+],
+"Horseshoeichthys": [
+"bt_dinosaur_park"
+],
+"Huanghetitan": [
+"bt_xinminbao"
+],
+"Huaxiapterus": [
+"bt_jiufotang"
+],
+"Hybodus": [
+"bt_bahariya_dino",
+"bt_cloverly",
+"bt_elrhaz",
+"bt_forest_marble",
+"bt_fruitland",
+"bt_judith_river",
+"bt_jung_qigu",
+"bt_kemkem",
+"bt_khok_kruat",
+"bt_kimmeridge_fish",
+"bt_ksar_metlili",
+"bt_lourinha",
+"bt_phu_kradung",
+"bt_purbeck",
+"bt_sao_khua",
+"bt_shaximiao",
+"bt_tendaguru_dino",
+"bt_toutunhe",
+"bt_wadi_milk",
+"bt_wealden_dino"
+],
+"Hydotherium": [
+"bt_djadochta"
+],
+"Hymenosaurus": [
+"bt_djadochta"
+],
+"Hyperodapedon": [
+"bt_santo_domingo"
+],
+"Hypotodus": [
+"bt_judith_river"
+],
+"Hypsocormus": [
+"bt_solnhofen_lagerstaette"
+],
+"Iberomiris": [
+"bt_amber_iberia"
+],
+"Iberosauripus": [
+"bt_villar_arzobispo"
+],
+"Ichthyokentema": [
+"bt_purbeck"
+],
+"Ichthyosauria": [
+"bg_realm_marine_reptile"
+],
+"Ichthyosaurus": [
+"bt_charmouth",
+"bt_posidonia",
+"bt_svalbard_reptile"
+],
+"Igdabatis": [
+"bt_lameta"
+],
+"Iguanodon": [
+"bt_purbeck",
+"bt_wadi_milk"
+],
+"Iguanodontia": [
+"bt_uruguay_guichon"
+],
+"Iguanodontipus": [
+"bt_papo_seco"
+],
+"Ilyocypris": [
+"bt_ostracod"
+],
+"Indocoelacanthus": [
+"bt_kota"
+],
+"Indotrigonodon": [
+"bt_lameta"
+],
+"Indozostrodon": [
+"bt_kota"
+],
+"Ingenia": [
+"bt_nemegt"
+],
+"Inoceramus": [
+"bt_inoceramid2"
+],
+"Invictibellatrix": [
+"bt_wessex"
+],
+"Isanichthys": [
+"bt_phu_kradung"
+],
+"Isanodus": [
+"bt_sao_khua"
+],
+"Ischnolepis": [
+"bt_timezgadiouine"
+],
+"Ischyodus": [
+"bt_hellcreek_dino",
+"bt_judith_river"
+],
+"Ischyrhiza": [
+"bt_dinosaur_park",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance"
+],
+"Isidobatus": [
+"bt_bahariya_dino"
+],
+"Isochirotherium": [
+"bt_timezgadiouine"
+],
+"Istiorachis": [
+"bt_wessex"
+],
+"Isurus": [
+"bt_fruitland"
+],
+"Ixobatis": [
+"bt_ouled_abdoun"
+],
+"Jeholornis": [
+"bt_jiufotang"
+],
+"Jialingpus": [
+"bt_jung_tugulu"
+],
+"Jiaodontus": [
+"bt_jung_qigu",
+"bt_phu_kradung"
+],
+"Jibeinia": [
+"bt_yixian"
+],
+"Jinanichthys": [
+"bt_yixian"
+],
+"Jinyunpelta": [
+"bt_cn_sich_4"
+],
+"Joaquinraptor": [
+"bt_bajo_barreal"
+],
+"Jurabrontes": [
+"bt_lourinha",
+"bt_reuchenette"
+],
+"Jurassipanorpa": [
+"bt_daohugou_insect"
+],
+"Kababisha": [
+"bt_kemkem"
+],
+"Kakuru": [
+"bt_mackunda"
+],
+"Kalligramma": [
+"bt_daohugou_insect",
+"bt_karatau"
+],
+"Karataus": [
+"bt_karatau"
+],
+"Kawanectes": [
+"bt_lacolonia"
+],
+"Kayentapus": [
+"bt_kayenta",
+"bt_shaximiao"
+],
+"Kemkemia": [
+"bt_kemkem"
+],
+"Khoratichthys": [
+"bt_phu_kradung"
+],
+"Khunnuchelys": [
+"bt_erlian"
+],
+"Kimmerosaurus": [
+"bt_svalbard_reptile"
+],
+"Kimurachelys": [
+"bt_dinosaur_park"
+],
+"Kizylkumemys": [
+"bt_sao_khua"
+],
+"Krokolithes": [
+"bt_dinosaur_park"
+],
+"Kronosaurus": [
+"bt_mackunda",
+"bt_villa_de_leyva"
+],
+"Kuangyuanpus": [
+"bt_shaximiao"
+],
+"Lacertilia": [
+"bt_yixian"
+],
+"Laevisoolithus": [
+"bt_nemegt"
+],
+"Lagerpeton": [
+"bt_chananares"
+],
+"Lagosuchus": [
+"bt_chananares"
+],
+"Lanceoloolithus": [
+"bt_nanxiong"
+],
+"Lanxangichthys": [
+"bt_khok_kruat"
+],
+"Lebanoraphidia": [
+"bt_lebanon_amber"
+],
+"Leedsichthys": [
+"bt_kimmeridge_fish"
+],
+"Leefructus": [
+"bt_jehol_angiosperm"
+],
+"Lepidosauria": [
+"bt_yixian"
+],
+"Lepidosteus": [
+"bt_judith_river",
+"bt_lance"
+],
+"Lepidotes": [
+"bt_bahariya_dino",
+"bt_bernissart",
+"bt_echkar",
+"bt_el_mers",
+"bt_elrhaz",
+"bt_forest_marble",
+"bt_guimarota",
+"bt_ilek",
+"bt_kemkem",
+"bt_kota",
+"bt_ksar_metlili",
+"bt_lameta",
+"bt_las_hoyas",
+"bt_lourinha",
+"bt_maevarano",
+"bt_morella",
+"bt_papo_seco",
+"bt_phu_kradung",
+"bt_sao_khua",
+"bt_shaximiao",
+"bt_solnhofen_lagerstaette",
+"bt_tendaguru_dino",
+"bt_villar_arzobispo",
+"bt_wealden_dino",
+"bt_wessex"
+],
+"Lepidotus": [
+"bt_bahariya_dino",
+"bt_dinosaur_park",
+"bt_forest_marble",
+"bt_judith_river"
+],
+"Lepisosteus": [
+"bt_acu",
+"bt_cerro_pueblo",
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kaiparowits",
+"bt_kirtland",
+"bt_lameta",
+"bt_lance",
+"bt_maevarano",
+"bt_ojo_alamo",
+"bt_scollard"
+],
+"Leptocleidus": [
+"bt_mackunda",
+"bt_wealden_dino"
+],
+"Leptolepis": [
+"bt_bernissart"
+],
+"Leptorhynchos": [
+"bt_dinosaur_park"
+],
+"Lessemsaurus": [
+"bt_quebrada_barro"
+],
+"Levnesovia": [
+"bt_bissekty"
+],
+"Lewisuchus": [
+"bt_chananares"
+],
+"Leyesaurus": [
+"bt_quebrada_barro"
+],
+"Liaoxitriton": [
+"bt_jiufotang"
+],
+"Lissodus": [
+"bt_bahariya_dino",
+"bt_forest_marble",
+"bt_kemkem",
+"bt_kota",
+"bt_phu_kradung",
+"bt_wessex"
+],
+"Lockeia": [
+"bt_khok_kruat"
+],
+"Lonchidion": [
+"bt_cloverly",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_ksar_metlili",
+"bt_lance",
+"bt_phu_kradung",
+"bt_purbeck",
+"bt_sao_khua",
+"bt_tendaguru_dino",
+"bt_wealden_dino",
+"bt_wessex"
+],
+"Longchengpterus": [
+"bt_jiufotang"
+],
+"Longdeichthys": [
+"bt_yixian"
+],
+"Longosuchus": [
+"bt_chinle"
+],
+"Lopadichthys": [
+"bt_lance"
+],
+"Lukousaurus": [
+"bt_lufeng"
+],
+"Lupaceradotus": [
+"bt_galula"
+],
+"Luperosuchus": [
+"bt_chananares"
+],
+"Lytoceras": [
+"bt_tethyan_ammonite"
+],
+"Machimosaurus": [
+"bt_guimarota",
+"bt_lourinha"
+],
+"Macrocephalosaurus": [
+"bt_baruungoyot"
+],
+"Macroelongatoolithus": [
+"bt_bayan_shire",
+"bt_eggs_china",
+"bt_willow_tank"
+],
+"Macromesodon": [
+"bt_las_hoyas",
+"bt_solnhofen_lagerstaette"
+],
+"Macronaria": [
+"bt_teete"
+],
+"Macroolithus": [
+"bt_baruungoyot",
+"bt_djadochta",
+"bt_ganzhou_hekou",
+"bt_nanxiong",
+"bt_nemegt"
+],
+"Mafdetia": [
+"bt_bahariya_dino"
+],
+"Mamenchisauridae": [
+"bt_phu_kradung"
+],
+"Marasuchus": [
+"bt_chananares"
+],
+"Marckgrafia": [
+"bt_bahariya_dino",
+"bt_kemkem"
+],
+"Massospondylus": [
+"bt_lower_elliot",
+"bt_pebbly_arkose",
+"bt_upper_elliot"
+],
+"Matonidium": [
+"bt_tendaguru_plants"
+],
+"Mauritanichthys": [
+"bt_timezgadiouine"
+],
+"Mawsonia": [
+"bt_bahariya_dino",
+"bt_elrhaz",
+"bt_kemkem"
+],
+"Megaloolithus": [
+"bt_lameta",
+"bt_talarn",
+"bt_villalba"
+],
+"Megalosauripus": [
+"bt_forest_marble",
+"bt_kemkem",
+"bt_reuchenette"
+],
+"Megalosaurus": [
+"bt_tendaguru_dino"
+],
+"Melvius": [
+"bt_cerro_pueblo",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kaiparowits",
+"bt_kirtland",
+"bt_lance"
+],
+"Meniscognathus": [
+"bt_kaiparowits"
+],
+"Meristodonoides": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Mesochara": [
+"bt_charophyte"
+],
+"Mesochelydia": [
+"bt_teete"
+],
+"Mesodon": [
+"bt_bernissart",
+"bt_forest_marble"
+],
+"Mesohagla": [
+"bt_karatau"
+],
+"Mesolygaeus": [
+"bt_jehol_insect"
+],
+"Metaceratodus": [
+"bt_lacolonia",
+"bt_winton_dino"
+],
+"Metasequoia": [
+"bt_hellcreek_plant"
+],
+"Metriorhynchus": [
+"bt_reuchenette"
+],
+"Microdon": [
+"bt_las_hoyas"
+],
+"Microenantiornis": [
+"bt_jiufotang"
+],
+"Microrhabdulus": [
+"bt_nannofossil"
+],
+"Mochlodon": [
+"bt_austro_hungarian"
+],
+"Monoclonius": [
+"bt_fruitland",
+"bt_judith_river",
+"bt_kirtland"
+],
+"Montlivaltia": [
+"bg_realm_coral",
+"bt_tethys_coral"
+],
+"Morosaurus": [
+"bt_guimarota"
+],
+"Mosasaurs": [
+"bg_realm_marine_reptile"
+],
+"Mycomorphoolithus": [
+"bt_purbeck"
+],
+"Myledaphus": [
+"bt_cerro_pueblo",
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kaiparowits",
+"bt_kirtland",
+"bt_lance",
+"bt_ojo_alamo",
+"bt_scollard"
+],
+"Myliobatis": [
+"bt_lance"
+],
+"Mytiloides": [
+"bt_inoceramid2"
+],
+"Nanhsiungoolithus": [
+"bt_djadochta",
+"bt_nanxiong"
+],
+"Nanotyrannus": [
+"bt_hellcreek_dino",
+"bt_lance"
+],
+"Nanshiungosaurus": [
+"bt_ganzhou_hekou",
+"bt_xinminbao"
+],
+"Neoceratodus": [
+"bt_bahariya_dino",
+"bt_capeotway",
+"bt_elrhaz",
+"bt_kemkem",
+"bt_lightning_ridge"
+],
+"Neorhombolepis": [
+"bt_wealden_dino"
+],
+"Nerinea": [
+"bt_tendaguru_invert"
+],
+"Nicrosaurus": [
+"bt_dharmaram_lower"
+],
+"Nihilichnus": [
+"bt_zbaszynek"
+],
+"Nilssonia": [
+"bt_yuanmou"
+],
+"Nodosaurus": [
+"bt_dinosaur_park"
+],
+"Nomingia": [
+"bt_nemegt"
+],
+"Notagogus": [
+"bt_bernissart",
+"bt_las_hoyas"
+],
+"Nothofagus": [
+"bt_vega"
+],
+"Notochelone": [
+"bt_mackunda"
+],
+"Notogoneus": [
+"bt_hellcreek_dino"
+],
+"Nunikuluk": [
+"bt_dinosaur_park"
+],
+"Obaichthys": [
+"bt_kemkem"
+],
+"Oblongoolithus": [
+"bt_baruungoyot"
+],
+"Ocepechelon": [
+"bt_ouled_abdoun"
+],
+"Ocloedus": [
+"bt_las_hoyas",
+"bt_wealden_dino"
+],
+"Odontaspis": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Ojoraptorsaurus": [
+"bt_ojo_alamo"
+],
+"Oldmanesox": [
+"bt_dinosaur_park"
+],
+"Omeisaurus": [
+"bt_shangshaximiao"
+],
+"Omnivoropteryx": [
+"bt_jiufotang"
+],
+"Onchopristis": [
+"bt_bahariya_dino",
+"bt_echkar"
+],
+"Onychiopsis": [
+"bt_wealden_flora"
+],
+"Oolithes": [
+"bt_nanxiong",
+"bt_wessex"
+],
+"Opallionectes": [
+"bt_mackunda"
+],
+"Ophiopsiella": [
+"bt_bernissart",
+"bt_purbeck"
+],
+"Orectoloboides": [
+"bt_bahariya_dino"
+],
+"Ornithocheirus": [
+"bt_kemkem"
+],
+"Ornithoides": [
+"bt_djadochta"
+],
+"Ornithomimus": [
+"bt_cloverly"
+],
+"Ostariostoma": [
+"bt_dinosaur_park",
+"bt_lance",
+"bt_scollard"
+],
+"Osteichthyes": [
+"bt_yixian"
+],
+"Ostrombatrachos": [
+"bt_cloverly"
+],
+"Ouranosaurus": [
+"bt_wadi_milk"
+],
+"Ovaloolithus": [
+"bt_bayan_shire",
+"bt_djadochta",
+"bt_nemegt"
+],
+"Ovoraptor": [
+"bt_djadochta"
+],
+"Pachycephalosaurus": [
+"bt_dinosaur_park"
+],
+"Pachythrissops": [
+"bt_bernissart",
+"bt_wealden_dino"
+],
+"Palaeobates": [
+"bt_jung_qigu"
+],
+"Palaeolabrus": [
+"bt_hellcreek_dino"
+],
+"Palaeoniscidae": [
+"bt_teete"
+],
+"Palaeosaniwa": [
+"bt_dinosaur_park"
+],
+"Palaeosauropus": [
+"bt_timezgadiouine"
+],
+"Palaeoscyllium": [
+"bt_forest_marble",
+"bt_wessex"
+],
+"Paleopsephurus": [
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_lance"
+],
+"Pandemonium": [
+"bt_scollard"
+],
+"Panthellia": [
+"bg_realm_radiolarian",
+"bt_radiolarian"
+],
+"Pantydraco": [
+"bt_pant_y_ffynnon"
+],
+"Parabrontopodus": [
+"bt_reuchenette",
+"bt_shangshaximiao",
+"bt_shaximiao",
+"bt_villar_arzobispo"
+],
+"Paracestracion": [
+"bt_forest_marble"
+],
+"Parachirotherium": [
+"bt_timezgadiouine"
+],
+"Paradapedium": [
+"bt_kota"
+],
+"Paraderma": [
+"bt_judith_river"
+],
+"Paralbula": [
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_maevarano"
+],
+"Paramacellodus": [
+"bt_cloverly"
+],
+"Paranogmius": [
+"bt_bahariya_dino"
+],
+"Paraorthacodus": [
+"bt_judith_river"
+],
+"Parapengornis": [
+"bt_yixian"
+],
+"Parasitic": [
+"bt_myanmar_amber"
+],
+"Parasitoid": [
+"bt_amber_charentes"
+],
+"Paraspheroolithus": [
+"bt_baruungoyot",
+"bt_bayan_shire",
+"bt_erlian",
+"bt_nemegt"
+],
+"Paratarpon": [
+"bt_dinosaur_park"
+],
+"Paratypothorax": [
+"bt_dharmaram_lower"
+],
+"Paronychodon": [
+"bt_ilek"
+],
+"Parvodus": [
+"bt_cloverly",
+"bt_forest_marble",
+"bt_purbeck",
+"bt_sao_khua",
+"bt_wealden_dino",
+"bt_wessex"
+],
+"Parvoolithus": [
+"bt_baruungoyot"
+],
+"Parvosaurus": [
+"bt_trossingen"
+],
+"Pectinidae": [
+"bt_austral_bivalve"
+],
+"Peltochelys": [
+"bt_bernissart"
+],
+"Perleidus": [
+"bt_timezgadiouine"
+],
+"Peyeria": [
+"bt_bahariya_dino",
+"bt_kemkem"
+],
+"Phaedrolosaurus": [
+"bt_jung_tugulu"
+],
+"Phareodus": [
+"bt_lameta"
+],
+"Philydrosaurus": [
+"bt_jiufotang"
+],
+"Phoenicopsis": [
+"bg_realm_plant_jur",
+"bt_boreal_plants_jur",
+"bt_xishanyao",
+"bt_yima"
+],
+"Pholidophorus": [
+"bt_bernissart",
+"bt_kota"
+],
+"Phuwiangosaurus": [
+"bt_khok_kruat"
+],
+"Phycodes": [
+"bt_khok_kruat"
+],
+"Phylloceras": [
+"bt_tethyan_ammonite"
+],
+"Phyllodus": [
+"bt_hellcreek_dino"
+],
+"Phyllopteroides": [
+"bt_eromanga_flora"
+],
+"Phytosaurus": [
+"bt_chinle"
+],
+"Pinnatoolithus": [
+"bt_nanxiong"
+],
+"Pisdurodon": [
+"bt_lameta"
+],
+"Placenticeras": [
+"bt_ohio_ammonite"
+],
+"Planohybodus": [
+"bt_purbeck",
+"bt_wealden_dino"
+],
+"Planolites": [
+"bt_khok_kruat"
+],
+"Platacodon": [
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_lance",
+"bt_scollard"
+],
+"Platypterygius": [
+"bt_mackunda"
+],
+"Platyspondylus": [
+"bt_echkar"
+],
+"Plesiosauria": [
+"bg_realm_marine_reptile"
+],
+"Plesiosaurus": [
+"bt_charmouth"
+],
+"Plethodus": [
+"bt_bahariya_dino"
+],
+"Pleuropholis": [
+"bt_las_hoyas"
+],
+"Pliodetes": [
+"bt_elrhaz"
+],
+"Podocarpus": [
+"bt_vega"
+],
+"Podozamites": [
+"bt_boreal_plants_jur",
+"bt_hanson_plant",
+"bt_xishanyao"
+],
+"Polyacrodus": [
+"bt_ksar_metlili",
+"bt_wealden_dino"
+],
+"Porituberoolithus": [
+"bt_cerro_pueblo",
+"bt_dinosaur_park",
+"bt_fruitland"
+],
+"Porochara": [
+"bg_realm_charophyte",
+"bt_charophyte"
+],
+"Portheus": [
+"bt_bahariya_dino"
+],
+"Predator": [
+"bt_svalbard_reptile"
+],
+"Prenocephale": [
+"bt_kirtland"
+],
+"Priscacara": [
+"bt_hellcreek_dino"
+],
+"Priscosturion": [
+"bt_judith_river"
+],
+"Prismatoolithus": [
+"bt_dinosaur_park",
+"bt_djadochta",
+"bt_fruitland",
+"bt_ilek"
+],
+"Probrachylophosaurus": [
+"bt_judith_river"
+],
+"Procheirichthys": [
+"bt_timezgadiouine"
+],
+"Procolophonichnium": [
+"bt_timezgadiouine"
+],
+"Prodesmodon": [
+"bt_fruitland",
+"bt_judith_river",
+"bt_kaiparowits",
+"bt_kirtland"
+],
+"Proeryon": [
+"bt_la_voulte"
+],
+"Proheterodontus": [
+"bt_forest_marble"
+],
+"Protamia": [
+"bt_lance",
+"bt_scollard"
+],
+"Protoceratopsidovum": [
+"bt_baruungoyot",
+"bt_bayan_shire",
+"bt_djadochta"
+],
+"Protochirotherium": [
+"bt_timezgadiouine"
+],
+"Protolamna": [
+"bt_judith_river"
+],
+"Protoplatyrhina": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Protopsephurus": [
+"bt_yixian"
+],
+"Protopterus": [
+"bt_kemkem",
+"bt_wadi_milk"
+],
+"Protoscaphirhynchus": [
+"bt_hellcreek_dino"
+],
+"Protospinax": [
+"bt_solnhofen_lagerstaette"
+],
+"Pseudoegertonia": [
+"bt_fruitland"
+],
+"Pseudohypolophus": [
+"bt_cloverly"
+],
+"Pseudolagosuchus": [
+"bt_chananares"
+],
+"Pseudonotidanus": [
+"bt_forest_marble"
+],
+"Pteraichnus": [
+"bt_jung_tugulu",
+"bt_lourinha"
+],
+"Pterodactyloidea": [
+"bt_yixian"
+],
+"Pterodactylus": [
+"bt_tendaguru_dino"
+],
+"Pterosauria": [
+"bt_quebrada_barro"
+],
+"Ptilophyllum": [
+"bt_chubut",
+"bt_gondwana_flora2"
+],
+"Ptychoceratodus": [
+"bt_elrhaz"
+],
+"Ptycholepis": [
+"bt_phu_kradung"
+],
+"Ptychotrygon": [
+"bt_bahariya_dino",
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_judith_river"
+],
+"Purbeckodon": [
+"bt_purbeck"
+],
+"Purbeckopus": [
+"bt_purbeck"
+],
+"Purgatorius": [
+"bt_hellcreek_dino"
+],
+"Pycnodus": [
+"bt_lameta",
+"bt_wealden_dino"
+],
+"Quadridigitus": [
+"bt_timezgadiouine"
+],
+"Radiolites": [
+"bt_rudist"
+],
+"Rayososaurus": [
+"bt_huincul"
+],
+"Renpetia": [
+"bt_bahariya_dino"
+],
+"Restesia": [
+"bt_dinosaur_park",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_lance"
+],
+"Reticuloolithus": [
+"bt_dinosaur_park"
+],
+"Rhacheosaurus": [
+"bt_solnhofen_lagerstaette"
+],
+"Rhamphorhynchus": [
+"bt_tendaguru_dino"
+],
+"Rhinoptera": [
+"bt_bahariya_dino",
+"bt_lameta"
+],
+"Rhombodus": [
+"bt_lameta"
+],
+"Rhynchonella": [
+"bg_realm_brachiopod"
+],
+"Rhynchosauroides": [
+"bt_timezgadiouine"
+],
+"Richmondichthys": [
+"bt_lightning_ridge"
+],
+"Riojanodon": [
+"bt_chananares"
+],
+"Rissikia": [
+"bt_hanson"
+],
+"Romaleon": [
+"bt_la_voulte"
+],
+"Rotalipora": [
+"bg_realm_foram"
+],
+"Rotodactylus": [
+"bt_timezgadiouine"
+],
+"Rubiesichthys": [
+"bt_las_hoyas"
+],
+"Rudists": [
+"bg_realm_coral"
+],
+"Sarcosuchus": [
+"bt_kemkem"
+],
+"Sarjeantopodus": [
+"bt_lance"
+],
+"Saturnalia": [
+"bt_pebbly_arkose"
+],
+"Saurexallopus": [
+"bt_lance"
+],
+"Saurichthys": [
+"bt_issi"
+],
+"Saurillodon": [
+"bt_ilek"
+],
+"Saurolophus": [
+"bt_kirtland"
+],
+"Saurophthirus": [
+"bt_daohugou_insect"
+],
+"Sauropoda": [
+"bt_shangshaximiao"
+],
+"Sauropodichnus": [
+"bt_villar_arzobispo"
+],
+"Scansoriopteryx": [
+"bt_yixian"
+],
+"Scapanorhynchus": [
+"bt_bahariya_dino",
+"bt_hellcreek_dino",
+"bt_judith_river"
+],
+"Scaphites": [
+"bt_ohio_ammonite"
+],
+"Scheenstia": [
+"bt_wealden_dino",
+"bt_wessex"
+],
+"Schizorhiza": [
+"bt_cerro_pueblo"
+],
+"Secernosaurus": [
+"bt_bajo_barreal"
+],
+"Sechmetia": [
+"bt_bahariya_dino"
+],
+"Seldsienean": [
+"bt_forest_marble"
+],
+"Septaliphoria": [
+"bg_realm_brachiopod"
+],
+"Serratolamna": [
+"bt_cerro_pueblo"
+],
+"Shakajlura": [
+"bt_chananares"
+],
+"Shamosuchus": [
+"bt_nemegt"
+],
+"Shengjingornis": [
+"bt_jiufotang"
+],
+"Shenzhouraptor": [
+"bt_yixian"
+],
+"Shixingoolithus": [
+"bt_nanxiong"
+],
+"Shuleichthys": [
+"bt_xiagou"
+],
+"Siamamia": [
+"bt_khok_kruat",
+"bt_sao_khua"
+],
+"Sigilmassasaurus": [
+"bt_kemkem"
+],
+"Simoliophis": [
+"bt_kemkem"
+],
+"Sinocarpus": [
+"bt_angiosperm_origin",
+"bt_jehol_angiosperm"
+],
+"Sinopliosaurus": [
+"bt_jung_tugulu"
+],
+"Skolithos": [
+"bt_khok_kruat"
+],
+"Spathobatis": [
+"bt_forest_marble"
+],
+"Sphaerovum": [
+"bt_uruguay_guichon"
+],
+"Sphecomyrma": [
+"bt_newjersey_amber"
+],
+"Spheroolithus": [
+"bt_baruungoyot",
+"bt_dinosaur_park",
+"bt_djadochta",
+"bt_lameta",
+"bt_nemegt"
+],
+"Spinostropheus": [
+"bt_echkar"
+],
+"Springtails": [
+"bt_amber_charentes"
+],
+"Squalicorax": [
+"bt_bahariya_dino",
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Squamata": [
+"bt_yixian"
+],
+"Squatina": [
+"bt_dinosaur_park",
+"bt_judith_river"
+],
+"Squatirhina": [
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kirtland",
+"bt_ojo_alamo"
+],
+"Squatiscyllium": [
+"bt_judith_river"
+],
+"Stahleckeria": [
+"bt_chananares",
+"bt_santamaria"
+],
+"Stegosauria": [
+"bt_shangshaximiao",
+"bt_teete"
+],
+"Stegosaurides": [
+"bt_xinminbao"
+],
+"Steneosaurus": [
+"bt_el_mers"
+],
+"Stenopterygius": [
+"bt_posidonia"
+],
+"Stephanodus": [
+"bt_bahariya_dino",
+"bt_lameta"
+],
+"Stromerichthys": [
+"bt_bahariya_dino",
+"bt_kemkem"
+],
+"Struthiomimus": [
+"bt_kirtland"
+],
+"Stylosmilia": [
+"bt_tethys_coral"
+],
+"Subtiliolithus": [
+"bt_nemegt"
+],
+"Sulcavis": [
+"bt_jiufotang"
+],
+"Sunosuchus": [
+"bt_phu_kradung"
+],
+"Synaptichnium": [
+"bt_timezgadiouine"
+],
+"Syntarsus": [
+"bt_kayenta"
+],
+"Tanystropheus": [
+"bt_trossingen"
+],
+"Taquetochelys": [
+"bt_ksar_metlili"
+],
+"Tarjadia": [
+"bt_chananares"
+],
+"Tatankaceratops": [
+"bt_hellcreek_dino"
+],
+"Teleosaurus": [
+"bt_wealden_dino"
+],
+"Terebratula": [
+"bg_realm_brachiopod"
+],
+"Testudoolithus": [
+"bt_fruitland"
+],
+"Tetori": [
+"bt_tetori"
+],
+"Tetragonolepis": [
+"bt_kota"
+],
+"Texatrygon": [
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_lance"
+],
+"Thaiichthys": [
+"bt_phu_kradung",
+"bt_sao_khua"
+],
+"Thaiodus": [
+"bt_khok_kruat"
+],
+"Thalassemys": [
+"bt_reuchenette"
+],
+"Thecodontosaurus": [
+"bt_pant_y_ffynnon"
+],
+"Thecosmilia": [
+"bg_realm_coral",
+"bt_tethys_coral"
+],
+"Therangospodus": [
+"bt_lourinha",
+"bt_shangshaximiao",
+"bt_shaximiao",
+"bt_villar_arzobispo"
+],
+"Theriosuchus": [
+"bt_morella",
+"bt_phu_kradung"
+],
+"Theriosynoecum": [
+"bg_realm_ostracod"
+],
+"Theropoda": [
+"bt_shangshaximiao"
+],
+"Thescelosaurus": [
+"bt_dinosaur_park",
+"bt_fruitland"
+],
+"Thiesus": [
+"bt_forest_marble"
+],
+"Thoracosaurus": [
+"bt_fruitland"
+],
+"Thrissops": [
+"bt_solnhofen_lagerstaette"
+],
+"Titanosauriformes": [
+"bt_yixian"
+],
+"Torosaurus": [
+"bt_kirtland"
+],
+"Torvoneustes": [
+"bt_reuchenette"
+],
+"Trachoolithus": [
+"bt_lameta"
+],
+"Tribodus": [
+"bt_elrhaz"
+],
+"Triceratops": [
+"bt_dinosaur_park"
+],
+"Tricolocapsa": [
+"bg_realm_radiolarian",
+"bt_radiolarian"
+],
+"Tridactylus": [
+"bt_timezgadiouine"
+],
+"Trigonia": [
+"bt_austral_bivalve",
+"bt_tendaguru_invert"
+],
+"Trionyx": [
+"bt_baruungoyot",
+"bt_bayan_shire",
+"bt_bostobe",
+"bt_fruitland",
+"bt_hellcreek_dino",
+"bt_judith_river",
+"bt_kirtland",
+"bt_menefee",
+"bt_nemegt",
+"bt_ojo_alamo",
+"bt_wessex",
+"bt_yalovach"
+],
+"Triprojectacites": [
+"bt_newjersey_amber"
+],
+"Troodontidae": [
+"bt_yixian"
+],
+"Tropidemys": [
+"bt_reuchenette",
+"bt_villar_arzobispo"
+],
+"Tropidosuchus": [
+"bt_chananares"
+],
+"Tsaotanemys": [
+"bt_nemegt"
+],
+"Turbomesodon": [
+"bt_las_hoyas"
+],
+"Turcosuchus": [
+"bt_bissekty"
+],
+"Tyrannosauripus": [
+"bt_ganzhou_hekou"
+],
+"Tyrannosaurus": [
+"bt_dinosaur_park",
+"bt_judith_river",
+"bt_kirtland"
+],
+"Umkomasia": [
+"bt_molteno"
+],
+"Umoonasaurus": [
+"bt_mackunda"
+],
+"Urbacodon": [
+"bt_ilek"
+],
+"Vampyronassa": [
+"bt_la_voulte"
+],
+"Vango": [
+"bt_maevarano"
+],
+"Vertebraria": [
+"bt_damodar"
+],
+"Vescornis": [
+"bt_yixian"
+],
+"Vidalamia": [
+"bt_las_hoyas"
+],
+"Watznaueria": [
+"bt_nannofossil"
+],
+"Weichselia": [
+"bt_wealden_flora"
+],
+"Wilsonichthys": [
+"bt_hellcreek_dino",
+"bt_lance",
+"bt_scollard"
+],
+"Wintonopus": [
+"bt_winton_dino"
+],
+"Woolungasaurus": [
+"bt_mackunda"
+],
+"Wuguia": [
+"bt_jung_tugulu"
+],
+"Xenacanthus": [
+"bt_maleri_lower"
+],
+"Xenostius": [
+"bt_dzunbain"
+],
+"Xericeps": [
+"bt_kemkem"
+],
+"Xinjiangchelys": [
+"bt_jung_tugulu"
+],
+"Xinjiangtitan": [
+"bt_jung_qigu"
+],
+"Yaminuechelys": [
+"bt_anacleto",
+"bt_dorotea"
+],
+"Yanoconodon": [
+"bt_jiufotang"
+],
+"Yanosteus": [
+"bt_yixian"
+],
+"Yehguia": [
+"bt_shangshaximiao"
+],
+"Zamites": [
+"bt_solnhofen_plants"
+],
+"Zapsalis": [
+"bt_hellcreek_dino",
+"bt_lance"
+],
+"Zaraapelta": [
+"bt_bayan_shire"
+],
+"Zarafasaura": [
+"bt_ouled_abdoun"
+],
+"Zhejiangopterus": [
+"bt_bissekty"
+],
+"Zhejiangosaurus": [
+"bt_cn_sich_4"
+],
+"Zigrasimecia": [
+"bt_myanmar_ant"
+]
+}

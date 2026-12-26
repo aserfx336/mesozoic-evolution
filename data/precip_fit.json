@@ -1,0 +1,707 @@
+{
+ "_doc": "降水模型五参数网格搜索：目标 = 岩相 + 区域气候的越界量，约束 = 雨林带/沙漠带/全球均值/干湿对比度。",
+ "grid": {
+  "stLat": [
+   28.0,
+   32.0,
+   35.0,
+   38.0
+  ],
+  "stDrop": [
+   0.22,
+   0.3,
+   0.4
+  ],
+  "stW": [
+   12.5,
+   14.0,
+   15.5
+  ],
+  "contFloor": [
+   0.1,
+   0.14,
+   0.2
+  ],
+  "contRelief": [
+   0.45,
+   0.6,
+   0.75
+  ],
+  "monGain": [
+   0.95,
+   1.1
+  ]
+ },
+ "baseline": {
+  "score": 29.729251659451663,
+  "viol": 26.71,
+  "pen": 3.02,
+  "n": 49,
+  "eq90": 2131,
+  "arid_min": 129,
+  "mean": 983,
+  "gap": 158,
+  "by_kind": {
+   "cp": [
+    17,
+    5
+   ],
+   "lf": [
+    32,
+    23
+   ]
+  }
+ },
+ "best": {
+  "params": {
+   "stLat": 28.0,
+   "stDrop": 0.4,
+   "stW": 15.5,
+   "contFloor": 0.1,
+   "contRelief": 0.75,
+   "monGain": 0.95
+  },
+  "result": {
+   "score": 25.52998857741175,
+   "viol": 23.05,
+   "pen": 2.48,
+   "n": 49,
+   "eq90": 2013,
+   "arid_min": 49,
+   "mean": 875,
+   "gap": 201,
+   "by_kind": {
+    "cp": [
+     17,
+     6
+    ],
+    "lf": [
+     32,
+     18
+    ]
+   }
+  }
+ },
+ "top": [
+  {
+   "score": 25.52998857741175,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.75,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 25.52998857741175,
+    "viol": 23.05,
+    "pen": 2.48,
+    "n": 49,
+    "eq90": 2013,
+    "arid_min": 49,
+    "mean": 875,
+    "gap": 201,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "score": 25.54182316545243,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.75,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 25.54182316545243,
+    "viol": 23.13,
+    "pen": 2.41,
+    "n": 49,
+    "eq90": 2023,
+    "arid_min": 50,
+    "mean": 882,
+    "gap": 207,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "score": 25.673207871396897,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.6,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 25.673207871396897,
+    "viol": 23.08,
+    "pen": 2.59,
+    "n": 49,
+    "eq90": 2013,
+    "arid_min": 49,
+    "mean": 863,
+    "gap": 193,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 25.678343902439025,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.6,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 25.678343902439025,
+    "viol": 23.16,
+    "pen": 2.52,
+    "n": 49,
+    "eq90": 2023,
+    "arid_min": 50,
+    "mean": 870,
+    "gap": 199,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 25.895010600781326,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.45,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 25.895010600781326,
+    "viol": 23.2,
+    "pen": 2.7,
+    "n": 49,
+    "eq90": 2013,
+    "arid_min": 49,
+    "mean": 851,
+    "gap": 184,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 25.903889186287966,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.45,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 25.903889186287966,
+    "viol": 23.28,
+    "pen": 2.62,
+    "n": 49,
+    "eq90": 2023,
+    "arid_min": 50,
+    "mean": 858,
+    "gap": 190,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.111549725477772,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.3,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.75,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.111549725477772,
+    "viol": 23.68,
+    "pen": 2.43,
+    "n": 49,
+    "eq90": 2050,
+    "arid_min": 57,
+    "mean": 919,
+    "gap": 206,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.137570288248337,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.3,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.75,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.137570288248337,
+    "viol": 23.78,
+    "pen": 2.36,
+    "n": 49,
+    "eq90": 2050,
+    "arid_min": 57,
+    "mean": 926,
+    "gap": 211,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.198999991201212,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.14,
+    "contRelief": 0.75,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.198999991201212,
+    "viol": 23.57,
+    "pen": 2.63,
+    "n": 49,
+    "eq90": 2027,
+    "arid_min": 70,
+    "mean": 887,
+    "gap": 190,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.209425111744626,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.14,
+    "contRelief": 0.75,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.209425111744626,
+    "viol": 23.66,
+    "pen": 2.55,
+    "n": 49,
+    "eq90": 2031,
+    "arid_min": 70,
+    "mean": 895,
+    "gap": 196,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.22938534297681,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.3,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.6,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.22938534297681,
+    "viol": 23.69,
+    "pen": 2.54,
+    "n": 49,
+    "eq90": 2050,
+    "arid_min": 57,
+    "mean": 906,
+    "gap": 197,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.256882254601766,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.3,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.6,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.256882254601766,
+    "viol": 23.8,
+    "pen": 2.46,
+    "n": 49,
+    "eq90": 2050,
+    "arid_min": 57,
+    "mean": 914,
+    "gap": 203,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.293108203991128,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.14,
+    "contRelief": 0.6,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.293108203991128,
+    "viol": 23.56,
+    "pen": 2.73,
+    "n": 49,
+    "eq90": 2027,
+    "arid_min": 70,
+    "mean": 875,
+    "gap": 182,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      20
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.3012783989723,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.14,
+    "contRelief": 0.6,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.3012783989723,
+    "viol": 23.65,
+    "pen": 2.66,
+    "n": 49,
+    "eq90": 2031,
+    "arid_min": 70,
+    "mean": 883,
+    "gap": 188,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      20
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.384030985816356,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 14.0,
+    "contFloor": 0.1,
+    "contRelief": 0.75,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.384030985816356,
+    "viol": 23.86,
+    "pen": 2.52,
+    "n": 49,
+    "eq90": 2061,
+    "arid_min": 50,
+    "mean": 891,
+    "gap": 198,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.39340494315982,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 14.0,
+    "contFloor": 0.1,
+    "contRelief": 0.75,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.39340494315982,
+    "viol": 23.95,
+    "pen": 2.45,
+    "n": 49,
+    "eq90": 2062,
+    "arid_min": 50,
+    "mean": 899,
+    "gap": 204,
+    "by_kind": {
+     "cp": [
+      17,
+      6
+     ],
+     "lf": [
+      32,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.42331931510224,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.3,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.45,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.42331931510224,
+    "viol": 23.78,
+    "pen": 2.64,
+    "n": 49,
+    "eq90": 2050,
+    "arid_min": 57,
+    "mean": 894,
+    "gap": 189,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.450466226727205,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.3,
+    "stW": 15.5,
+    "contFloor": 0.1,
+    "contRelief": 0.45,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.450466226727205,
+    "viol": 23.88,
+    "pen": 2.57,
+    "n": 49,
+    "eq90": 2050,
+    "arid_min": 57,
+    "mean": 901,
+    "gap": 195,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      21
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.481286810614854,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.14,
+    "contRelief": 0.45,
+    "monGain": 0.95
+   },
+   "result": {
+    "score": 26.481286810614854,
+    "viol": 23.65,
+    "pen": 2.83,
+    "n": 49,
+    "eq90": 2027,
+    "arid_min": 70,
+    "mean": 864,
+    "gap": 173,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      19
+     ]
+    }
+   }
+  },
+  {
+   "score": 26.490557866117623,
+   "params": {
+    "stLat": 28.0,
+    "stDrop": 0.4,
+    "stW": 15.5,
+    "contFloor": 0.14,
+    "contRelief": 0.45,
+    "monGain": 1.1
+   },
+   "result": {
+    "score": 26.490557866117623,
+    "viol": 23.73,
+    "pen": 2.76,
+    "n": 49,
+    "eq90": 2031,
+    "arid_min": 70,
+    "mean": 871,
+    "gap": 179,
+    "by_kind": {
+     "cp": [
+      17,
+      5
+     ],
+     "lf": [
+      32,
+      20
+     ]
+    }
+   }
+  }
+ ]
+}

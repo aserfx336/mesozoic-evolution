@@ -1,0 +1,1751 @@
+{
+ "_doc": "干湿证据台账。claims = 每条文献需要的降水乘子；cand = 同块同片 ≥2 条同向且偏离 >1.30× 的候选修正。",
+ "claims": [
+  {
+   "id": "clm_tendaguru",
+   "zh": "坦达古鲁（坦桑尼亚，晚侏罗）",
+   "kind": "climate",
+   "ma": 152,
+   "si": 5,
+   "block": "tanz",
+   "P": 859,
+   "band": [
+    500,
+    1000
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "clm_morrison",
+   "zh": "莫里森（美国西部，晚侏罗）",
+   "kind": "climate",
+   "ma": 152,
+   "si": 5,
+   "block": "wint_s",
+   "P": 474,
+   "band": [
+    300,
+    700
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "clm_jehol",
+   "zh": "热河（辽西，早白垩）",
+   "kind": "climate",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    700,
+    1300
+   ],
+   "mult": 0.91,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_solnhofen",
+   "zh": "索伦霍芬（德国，晚侏罗）",
+   "kind": "climate",
+   "ma": 152,
+   "si": 5,
+   "block": "cent",
+   "P": 830,
+   "band": [
+    600,
+    1100
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "clm_wealden",
+   "zh": "威尔登（英国，早白垩）",
+   "kind": "climate",
+   "ma": 135,
+   "si": 6,
+   "block": "cent",
+   "P": 886,
+   "band": [
+    800,
+    1400
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "clm_kemkem",
+   "zh": "凯姆凯姆（摩洛哥，晚白垩）",
+   "kind": "climate",
+   "ma": 100,
+   "si": 8,
+   "block": "magh",
+   "P": 623,
+   "band": [
+    300,
+    700
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "clm_james_ross",
+   "zh": "詹姆斯罗斯岛（南极半岛，晚白垩）",
+   "kind": "climate",
+   "ma": 66,
+   "si": 10,
+   "block": "pen",
+   "P": 1191,
+   "band": [
+    500,
+    1000
+   ],
+   "mult": 0.84,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_eromanga_air",
+   "zh": "埃罗曼加（澳中，早白垩）",
+   "kind": "climate",
+   "ma": 120,
+   "si": 7,
+   "block": "eaus",
+   "P": 1120,
+   "band": [
+    500,
+    1000
+   ],
+   "mult": 0.893,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_ordos_arid",
+   "zh": "鄂尔多斯（中侏罗，干旱）",
+   "kind": "climate",
+   "ma": 168,
+   "si": 4,
+   "block": "ordos",
+   "P": 1047,
+   "band": [
+    150,
+    450
+   ],
+   "mult": 0.43,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "kind": "climate",
+   "ma": 120,
+   "si": 7,
+   "block": "sahw",
+   "P": 1842,
+   "band": [
+    100,
+    400
+   ],
+   "mult": 0.217,
+   "biome": "热带雨林"
+  },
+  {
+   "id": "clm_sahara_cret",
+   "zh": "撒哈拉（早白垩，干旱）",
+   "kind": "climate",
+   "ma": 100,
+   "si": 8,
+   "block": "sahw",
+   "P": 1996,
+   "band": [
+    100,
+    400
+   ],
+   "mult": 0.2,
+   "biome": "热带雨林"
+  },
+  {
+   "id": "clm_india_cret",
+   "zh": "印度（晚白垩，热带季风）",
+   "kind": "climate",
+   "ma": 66,
+   "si": 10,
+   "block": "dec",
+   "P": 766,
+   "band": [
+    250,
+    700
+   ],
+   "mult": 0.914,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "clm_antarctic_forest_limit",
+   "zh": "南极圈内的森林界线",
+   "kind": "climate",
+   "ma": 100,
+   "si": 8,
+   "block": "eant",
+   "P": 722,
+   "band": [
+    300,
+    800
+   ],
+   "mult": 1.0,
+   "biome": "极地针叶林"
+  },
+  {
+   "id": "clm_antarctic_forest_limit",
+   "zh": "南极圈内的森林界线",
+   "kind": "climate",
+   "ma": 85,
+   "si": 9,
+   "block": "eant",
+   "P": 632,
+   "band": [
+    300,
+    800
+   ],
+   "mult": 1.0,
+   "biome": "极地针叶林"
+  },
+  {
+   "id": "clm_antarctic_forest_limit",
+   "zh": "南极圈内的森林界线",
+   "kind": "climate",
+   "ma": 66,
+   "si": 10,
+   "block": "eant",
+   "P": 594,
+   "band": [
+    300,
+    800
+   ],
+   "mult": 1.0,
+   "biome": "冷温带湿润林"
+  },
+  {
+   "id": "lf_navajo",
+   "zh": "纳瓦霍砂岩（美国西南，早侏罗）",
+   "kind": "lithofacies",
+   "ma": 183,
+   "si": 3,
+   "block": "wint_s",
+   "P": 397,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_newark",
+   "zh": "纽瓦克超群红层（美国东北，晚三叠）",
+   "kind": "lithofacies",
+   "ma": 228,
+   "si": 0,
+   "block": "appl",
+   "P": 1183,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 0.761,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "lf_newark",
+   "zh": "纽瓦克超群红层（美国东北，晚三叠）",
+   "kind": "lithofacies",
+   "ma": 215,
+   "si": 1,
+   "block": "appl",
+   "P": 702,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_newark",
+   "zh": "纽瓦克超群红层（美国东北，晚三叠）",
+   "kind": "lithofacies",
+   "ma": 201,
+   "si": 2,
+   "block": "appl",
+   "P": 593,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_danxia",
+   "zh": "华南白垩红层（丹霞）",
+   "kind": "lithofacies",
+   "ma": 100,
+   "si": 8,
+   "block": "xia",
+   "P": 731,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_danxia",
+   "zh": "华南白垩红层（丹霞）",
+   "kind": "lithofacies",
+   "ma": 85,
+   "si": 9,
+   "block": "xia",
+   "P": 655,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_gobi_djadochta",
+   "zh": "戈壁 Djadochta 红层（蒙古，晚白垩）",
+   "kind": "lithofacies",
+   "ma": 85,
+   "si": 9,
+   "block": "mong",
+   "P": 750,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 0.533,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "lf_botucatu",
+   "zh": "博图卡图沙漠（巴西—乌拉圭，早白垩）",
+   "kind": "lithofacies",
+   "ma": 135,
+   "si": 6,
+   "block": "para",
+   "P": 362,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_etjo",
+   "zh": "埃乔砂岩（纳米比亚，早侏罗）",
+   "kind": "lithofacies",
+   "ma": 201,
+   "si": 2,
+   "block": "karoo",
+   "P": 412,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 0.971,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "lf_etjo",
+   "zh": "埃乔砂岩（纳米比亚，早侏罗）",
+   "kind": "lithofacies",
+   "ma": 183,
+   "si": 3,
+   "block": "karoo",
+   "P": 358,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_louann",
+   "zh": "Louann 盐（墨西哥湾，中侏罗）",
+   "kind": "lithofacies",
+   "ma": 168,
+   "si": 4,
+   "block": "appl",
+   "P": 1596,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 0.251,
+   "biome": "热带雨林"
+  },
+  {
+   "id": "lf_aptian_salt",
+   "zh": "南大西洋阿普特盐（安哥拉—巴西）",
+   "kind": "lithofacies",
+   "ma": 120,
+   "si": 7,
+   "block": "congo",
+   "P": 124,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 1.0,
+   "biome": "干旱荒漠"
+  },
+  {
+   "id": "lf_sahara_intercalaire",
+   "zh": "撒哈拉陆相夹层（Continental Intercalaire）",
+   "kind": "lithofacies",
+   "ma": 135,
+   "si": 6,
+   "block": "sahw",
+   "P": 1703,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 0.235,
+   "biome": "热带雨林"
+  },
+  {
+   "id": "lf_sahara_intercalaire",
+   "zh": "撒哈拉陆相夹层（Continental Intercalaire）",
+   "kind": "lithofacies",
+   "ma": 120,
+   "si": 7,
+   "block": "sahw",
+   "P": 1842,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 0.217,
+   "biome": "热带雨林"
+  },
+  {
+   "id": "lf_sahara_intercalaire",
+   "zh": "撒哈拉陆相夹层（Continental Intercalaire）",
+   "kind": "lithofacies",
+   "ma": 100,
+   "si": 8,
+   "block": "sahw",
+   "P": 1996,
+   "band": [
+    0,
+    400
+   ],
+   "mult": 0.2,
+   "biome": "热带雨林"
+  },
+  {
+   "id": "lf_sichuan_red",
+   "zh": "四川盆地白垩红层（嘉定群）",
+   "kind": "lithofacies",
+   "ma": 120,
+   "si": 7,
+   "block": "sich",
+   "P": 1016,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 0.886,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_sichuan_red",
+   "zh": "四川盆地白垩红层（嘉定群）",
+   "kind": "lithofacies",
+   "ma": 100,
+   "si": 8,
+   "block": "sich",
+   "P": 808,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "lf_gondwana_coal",
+   "zh": "冈瓦纳晚三叠煤（印度 Damodar）",
+   "kind": "lithofacies",
+   "ma": 228,
+   "si": 0,
+   "block": "dec",
+   "P": 932,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_gondwana_coal",
+   "zh": "冈瓦纳晚三叠煤（印度 Damodar）",
+   "kind": "lithofacies",
+   "ma": 215,
+   "si": 1,
+   "block": "dec",
+   "P": 904,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_gondwana_coal",
+   "zh": "冈瓦纳晚三叠煤（印度 Damodar）",
+   "kind": "lithofacies",
+   "ma": 201,
+   "si": 2,
+   "block": "dec",
+   "P": 870,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_walloon",
+   "zh": "Walloon 煤（澳东，中侏罗）",
+   "kind": "lithofacies",
+   "ma": 168,
+   "si": 4,
+   "block": "eaus",
+   "P": 1011,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_victoria_coal",
+   "zh": "维多利亚地煤（南极，早侏罗）",
+   "kind": "lithofacies",
+   "ma": 201,
+   "si": 2,
+   "block": "trams",
+   "P": 1097,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_victoria_coal",
+   "zh": "维多利亚地煤（南极，早侏罗）",
+   "kind": "lithofacies",
+   "ma": 183,
+   "si": 3,
+   "block": "trams",
+   "P": 1121,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_lena_coal",
+   "zh": "勒拿煤（西伯利亚，早白垩）",
+   "kind": "lithofacies",
+   "ma": 135,
+   "si": 6,
+   "block": "csib",
+   "P": 742,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.078,
+   "biome": "冷温带湿润林"
+  },
+  {
+   "id": "lf_lena_coal",
+   "zh": "勒拿煤（西伯利亚，早白垩）",
+   "kind": "lithofacies",
+   "ma": 120,
+   "si": 7,
+   "block": "csib",
+   "P": 534,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.498,
+   "biome": "冷温带湿润林"
+  },
+  {
+   "id": "lf_southchina_coal",
+   "zh": "华南早侏罗煤",
+   "kind": "lithofacies",
+   "ma": 201,
+   "si": 2,
+   "block": "xia",
+   "P": 1210,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_southchina_coal",
+   "zh": "华南早侏罗煤",
+   "kind": "lithofacies",
+   "ma": 183,
+   "si": 3,
+   "block": "xia",
+   "P": 1049,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "lf_provence_bauxite",
+   "zh": "普罗旺斯铝土矿（法国，晚白垩）",
+   "kind": "lithofacies",
+   "ma": 100,
+   "si": 8,
+   "block": "cent",
+   "P": 656,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.22,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_provence_bauxite",
+   "zh": "普罗旺斯铝土矿（法国，晚白垩）",
+   "kind": "lithofacies",
+   "ma": 85,
+   "si": 9,
+   "block": "cent",
+   "P": 786,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.018,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "lf_solnhofen",
+   "zh": "索伦霍芬灰岩（德国，晚侏罗）",
+   "kind": "lithofacies",
+   "ma": 152,
+   "si": 5,
+   "block": "cent",
+   "P": 830,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "lf_winton",
+   "zh": "温顿组（澳中，晚白垩）",
+   "kind": "lithofacies",
+   "ma": 100,
+   "si": 8,
+   "block": "eaus",
+   "P": 1159,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 0.776,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_hell_creek",
+   "zh": "地狱溪组（美国，最晚白垩）",
+   "kind": "lithofacies",
+   "ma": 66,
+   "si": 10,
+   "block": "wint_n",
+   "P": 776,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.031,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_patagonia_apt",
+   "zh": "巴塔哥尼亚（早白垩，温带）",
+   "kind": "climate",
+   "ma": 120,
+   "si": 7,
+   "block": "pata",
+   "P": 1162,
+   "band": [
+    500,
+    1000
+   ],
+   "mult": 0.861,
+   "biome": "常绿阔叶林"
+  },
+  {
+   "id": "lf_antarctic_peninsula_flora",
+   "zh": "南极半岛植物群（晚白垩）",
+   "kind": "lithofacies",
+   "ma": 100,
+   "si": 8,
+   "block": "pen",
+   "P": 1192,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "冷温带湿润林"
+  },
+  {
+   "id": "lf_antarctic_peninsula_flora",
+   "zh": "南极半岛植物群（晚白垩）",
+   "kind": "lithofacies",
+   "ma": 85,
+   "si": 9,
+   "block": "pen",
+   "P": 1197,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "冷温带湿润林"
+  },
+  {
+   "id": "lf_antarctic_peninsula_flora",
+   "zh": "南极半岛植物群（晚白垩）",
+   "kind": "lithofacies",
+   "ma": 66,
+   "si": 10,
+   "block": "pen",
+   "P": 1191,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_transantarctic_jur",
+   "zh": "横贯南极（早侏罗，凉温带）",
+   "kind": "climate",
+   "ma": 201,
+   "si": 2,
+   "block": "trams",
+   "P": 1097,
+   "band": [
+    500,
+    1000
+   ],
+   "mult": 0.912,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_transantarctic_jur",
+   "zh": "横贯南极（早侏罗，凉温带）",
+   "kind": "climate",
+   "ma": 183,
+   "si": 3,
+   "block": "trams",
+   "P": 1121,
+   "band": [
+    500,
+    1000
+   ],
+   "mult": 0.892,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "lf_gippsland",
+   "zh": "吉普斯兰煤（澳东南，早白垩）",
+   "kind": "lithofacies",
+   "ma": 120,
+   "si": 7,
+   "block": "tas",
+   "P": 1029,
+   "band": [
+    800,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "冷温带湿润林"
+  },
+  {
+   "id": "clm_sverdrup",
+   "zh": "斯维尔德鲁普盆地（加拿大北极，白垩）",
+   "kind": "climate",
+   "ma": 120,
+   "si": 7,
+   "block": "cord",
+   "P": 1310,
+   "band": [
+    400,
+    900
+   ],
+   "mult": 0.687,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "clm_sverdrup",
+   "zh": "斯维尔德鲁普盆地（加拿大北极，白垩）",
+   "kind": "climate",
+   "ma": 100,
+   "si": 8,
+   "block": "cord",
+   "P": 1362,
+   "band": [
+    400,
+    900
+   ],
+   "mult": 0.661,
+   "biome": "常绿阔叶林"
+  },
+  {
+   "id": "bt_molteno",
+   "zh": "莫尔泰诺生物群（南非，晚三叠）",
+   "kind": "biota",
+   "ma": 228,
+   "si": 0,
+   "block": "karoo",
+   "P": 734,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.022,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_molteno",
+   "zh": "莫尔泰诺生物群（南非，晚三叠）",
+   "kind": "biota",
+   "ma": 215,
+   "si": 1,
+   "block": "karoo",
+   "P": 663,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.131,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "kind": "biota",
+   "ma": 228,
+   "si": 0,
+   "block": "dec",
+   "P": 932,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "kind": "biota",
+   "ma": 215,
+   "si": 1,
+   "block": "dec",
+   "P": 904,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "kind": "biota",
+   "ma": 201,
+   "si": 2,
+   "block": "dec",
+   "P": 870,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_chubut",
+   "zh": "丘布特植物群（巴塔哥尼亚，早侏罗）",
+   "kind": "biota",
+   "ma": 183,
+   "si": 3,
+   "block": "pata",
+   "P": 956,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_chubut",
+   "zh": "丘布特植物群（巴塔哥尼亚，早侏罗）",
+   "kind": "biota",
+   "ma": 168,
+   "si": 4,
+   "block": "pata",
+   "P": 1077,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "常绿阔叶林"
+  },
+  {
+   "id": "bt_yuanmou",
+   "zh": "元谋植物群（云南，中侏罗）",
+   "kind": "biota",
+   "ma": 168,
+   "si": 4,
+   "block": "you",
+   "P": 1102,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_yima",
+   "zh": "义马植物群（河南，中侏罗）",
+   "kind": "biota",
+   "ma": 168,
+   "si": 4,
+   "block": "ordos",
+   "P": 1011,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "常绿阔叶林"
+  },
+  {
+   "id": "bt_wealden_flora",
+   "zh": "威尔登植物群（英国，早白垩）",
+   "kind": "biota",
+   "ma": 135,
+   "si": 6,
+   "block": "cent",
+   "P": 886,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_vega",
+   "zh": "维加岛植物群（南极半岛，最晚白垩）",
+   "kind": "biota",
+   "ma": 66,
+   "si": 10,
+   "block": "pen",
+   "P": 1191,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_loscolorados",
+   "zh": "洛斯彩色生物群（阿根廷，晚三叠）",
+   "kind": "biota",
+   "ma": 215,
+   "si": 1,
+   "block": "pata",
+   "P": 739,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_chinle",
+   "zh": "钦利组生物群（美国西南，晚三叠）",
+   "kind": "biota",
+   "ma": 228,
+   "si": 0,
+   "block": "wint_s",
+   "P": 760,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_chinle",
+   "zh": "钦利组生物群（美国西南，晚三叠）",
+   "kind": "biota",
+   "ma": 215,
+   "si": 1,
+   "block": "wint_s",
+   "P": 511,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_kayenta",
+   "zh": "卡延塔组生物群（美国西南，早侏罗）",
+   "kind": "biota",
+   "ma": 183,
+   "si": 3,
+   "block": "wint_s",
+   "P": 397,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_morrison_dino",
+   "zh": "莫里森组脊椎动物群（美国西部，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "wint_s",
+   "P": 474,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_lourinha",
+   "zh": "洛里尼扬动物群（葡萄牙，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "iber",
+   "P": 612,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_jiufotang",
+   "zh": "九佛堂组生物群（辽西，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_djadochta",
+   "zh": "扎多赫塔组生物群（蒙古戈壁，晚白垩）",
+   "kind": "biota",
+   "ma": 85,
+   "si": 9,
+   "block": "mong",
+   "P": 750,
+   "band": [
+    0,
+    450
+   ],
+   "mult": 0.6,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_hellcreek_dino",
+   "zh": "地狱溪组脊椎动物群（美国，最晚白垩）",
+   "kind": "biota",
+   "ma": 66,
+   "si": 10,
+   "block": "wint_n",
+   "P": 776,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_lameta",
+   "zh": "拉梅塔组生物群（印度，最晚白垩）",
+   "kind": "biota",
+   "ma": 66,
+   "si": 10,
+   "block": "dec",
+   "P": 766,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_winton_dino",
+   "zh": "温顿组脊椎动物群（澳中，晚白垩）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "eaus",
+   "P": 1159,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 0.776,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_jehol_insect",
+   "zh": "热河昆虫群（辽西，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_myanmar_amber",
+   "zh": "缅甸琥珀生物群（森诺曼期）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "ebur",
+   "P": 1060,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_angiosperm_origin",
+   "zh": "被子植物早期记录（早白垩）",
+   "kind": "biota",
+   "ma": 135,
+   "si": 6,
+   "block": "yanliao",
+   "P": 1402,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_angiosperm_origin",
+   "zh": "被子植物早期记录（早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_jehol_bird",
+   "zh": "热河鸟类（辽西，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_jehol_mammal",
+   "zh": "热河哺乳动物（辽西，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_jehol_angiosperm",
+   "zh": "热河被子植物（辽西，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_jehol_fish",
+   "zh": "热河鱼类（辽西，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "yanliao",
+   "P": 1429,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_morrison_plant",
+   "zh": "莫里森植物群（美国西部，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "wint_s",
+   "P": 474,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_morrison_paleosol",
+   "zh": "莫里森古土壤（钙质结核）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "wint_s",
+   "P": 474,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_solnhofen_lagerstaette",
+   "zh": "索伦霍芬潟湖（德国，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "cent",
+   "P": 830,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_hellcreek_plant",
+   "zh": "地狱溪植物群与孢粉（美国，最晚白垩）",
+   "kind": "biota",
+   "ma": 66,
+   "si": 10,
+   "block": "wint_n",
+   "P": 776,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_ischigualasto",
+   "zh": "伊斯基瓜拉斯托组（阿根廷，晚三叠）",
+   "kind": "biota",
+   "ma": 228,
+   "si": 0,
+   "block": "pata",
+   "P": 952,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 0.945,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_myanmar_ant",
+   "zh": "缅甸琥珀蚂蚁（森诺曼期）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "ebur",
+   "P": 1060,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_lourinha_turtle",
+   "zh": "洛里尼扬龟类与鳄类（葡萄牙，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "iber",
+   "P": 612,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_phu_kradung",
+   "zh": "普卡东组（泰国，早白垩）",
+   "kind": "biota",
+   "ma": 135,
+   "si": 6,
+   "block": "khor",
+   "P": 540,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_cedar_mountain",
+   "zh": "雪松山组（美国犹他，早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "wint_s",
+   "P": 659,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_cedar_mountain",
+   "zh": "雪松山组（美国犹他，早白垩）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "wint_s",
+   "P": 783,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_anzu",
+   "zh": "安祖（美国南达科他，早白垩）",
+   "kind": "biota",
+   "ma": 66,
+   "si": 10,
+   "block": "wint_n",
+   "P": 776,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_vega_bird",
+   "zh": "维加鸟（南极，最晚白垩）",
+   "kind": "biota",
+   "ma": 66,
+   "si": 10,
+   "block": "pen",
+   "P": 1191,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "暖温带混交林"
+  },
+  {
+   "id": "bt_amber_iberia",
+   "zh": "伊比利亚琥珀（早白垩）",
+   "kind": "biota",
+   "ma": 120,
+   "si": 7,
+   "block": "iber",
+   "P": 597,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.256,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_amber_charentes",
+   "zh": "法国夏朗德琥珀（森诺曼期）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "cent",
+   "P": 1244,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_eggs_china",
+   "zh": "中国白垩纪恐龙蛋（河南—广东）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "ordos",
+   "P": 753,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_eggs_china",
+   "zh": "中国白垩纪恐龙蛋（河南—广东）",
+   "kind": "biota",
+   "ma": 85,
+   "si": 9,
+   "block": "ordos",
+   "P": 617,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_lauraceae_amber",
+   "zh": "琥珀中的被子植物花（缅甸—波罗的海方向）",
+   "kind": "biota",
+   "ma": 100,
+   "si": 8,
+   "block": "ebur",
+   "P": 1060,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.0,
+   "biome": "热带季雨林"
+  },
+  {
+   "id": "bt_shaximiao",
+   "zh": "沙溪庙组（四川自贡，中侏罗）",
+   "kind": "biota",
+   "ma": 168,
+   "si": 4,
+   "block": "sich",
+   "P": 1040,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 0.865,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_lufeng",
+   "zh": "禄丰组（云南，早侏罗）",
+   "kind": "biota",
+   "ma": 201,
+   "si": 2,
+   "block": "you",
+   "P": 899,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "kind": "biota",
+   "ma": 201,
+   "si": 2,
+   "block": "kaz",
+   "P": 387,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.935,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "kind": "biota",
+   "ma": 183,
+   "si": 3,
+   "block": "kaz",
+   "P": 439,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.706,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "kind": "biota",
+   "ma": 168,
+   "si": 4,
+   "block": "kaz",
+   "P": 453,
+   "band": [
+    750,
+    4000
+   ],
+   "mult": 1.656,
+   "biome": "地中海灌丛"
+  },
+  {
+   "id": "bt_tendaguru_plants",
+   "zh": "坦达古鲁植物群（坦桑尼亚，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "tanz",
+   "P": 859,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_wealden_dino",
+   "zh": "威尔登恐龙（英国—比利时，早白垩）",
+   "kind": "biota",
+   "ma": 135,
+   "si": 6,
+   "block": "cent",
+   "P": 886,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_solnhofen_plants",
+   "zh": "索伦霍芬植物群（德国，晚侏罗）",
+   "kind": "biota",
+   "ma": 152,
+   "si": 5,
+   "block": "cent",
+   "P": 830,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  },
+  {
+   "id": "bt_brazil_bauru",
+   "zh": "包鲁群（巴西，晚白垩）",
+   "kind": "biota",
+   "ma": 85,
+   "si": 9,
+   "block": "para",
+   "P": 393,
+   "band": [
+    200,
+    900
+   ],
+   "mult": 1.0,
+   "biome": "半干旱疏林"
+  }
+ ],
+ "cand": [
+  {
+   "block": "sahw",
+   "ma": 100,
+   "mult": 0.2,
+   "n": 2,
+   "same": true,
+   "big": true,
+   "items": [
+    "clm_sahara_cret",
+    "lf_sahara_intercalaire"
+   ],
+   "detail": [
+    "clm_sahara_cret [100, 400]→0.2 P1996",
+    "lf_sahara_intercalaire [0, 400]→0.2 P1996"
+   ]
+  },
+  {
+   "block": "sahw",
+   "ma": 120,
+   "mult": 0.217,
+   "n": 2,
+   "same": true,
+   "big": true,
+   "items": [
+    "clm_sahara_cret",
+    "lf_sahara_intercalaire"
+   ],
+   "detail": [
+    "clm_sahara_cret [100, 400]→0.217 P1842",
+    "lf_sahara_intercalaire [0, 400]→0.217 P1842"
+   ]
+  },
+  {
+   "block": "mong",
+   "ma": 85,
+   "mult": 0.566,
+   "n": 2,
+   "same": true,
+   "big": true,
+   "items": [
+    "lf_gobi_djadochta",
+    "bt_djadochta"
+   ],
+   "detail": [
+    "lf_gobi_djadochta [0, 400]→0.533 P750",
+    "bt_djadochta [0, 450]→0.6 P750"
+   ]
+  },
+  {
+   "block": "eaus",
+   "ma": 100,
+   "mult": 0.776,
+   "n": 2,
+   "same": true,
+   "big": false,
+   "items": [
+    "lf_winton",
+    "bt_winton_dino"
+   ],
+   "detail": [
+    "lf_winton [200, 900]→0.776 P1159",
+    "bt_winton_dino [200, 900]→0.776 P1159"
+   ]
+  }
+ ]
+}

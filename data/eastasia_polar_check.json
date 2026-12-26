@@ -1,0 +1,149 @@
+{
+ "rows": [
+  {
+   "id": "ea_ncb_168",
+   "terrane": "nchi",
+   "ma": 168,
+   "lit": 37.5,
+   "sigma": 2.5,
+   "ours": 39.0,
+   "paleomap": 41.53666666666667,
+   "diff": 1.5,
+   "grade": "A",
+   "flag": "合"
+  },
+  {
+   "id": "ea_ncb_159",
+   "terrane": "nchi",
+   "ma": 159,
+   "lit": 37.5,
+   "sigma": 2.5,
+   "ours": 40.125,
+   "paleomap": 40.361041666666665,
+   "diff": 2.625,
+   "grade": "A",
+   "flag": "合"
+  },
+  {
+   "id": "ea_ncb_155",
+   "terrane": "nchi",
+   "ma": 155,
+   "lit": 37.5,
+   "sigma": 2.5,
+   "ours": 40.625,
+   "paleomap": 39.838541666666664,
+   "diff": 3.125,
+   "grade": "A",
+   "flag": "合"
+  },
+  {
+   "id": "ea_ncb_147",
+   "terrane": "nchi",
+   "ma": 147,
+   "lit": 25.5,
+   "sigma": 3.0,
+   "ours": 41.294117647058826,
+   "paleomap": 39.51529411764706,
+   "diff": 15.794117647058826,
+   "grade": "A",
+   "flag": "不合"
+  },
+  {
+   "id": "ea_ncb_141",
+   "terrane": "nchi",
+   "ma": 141,
+   "lit": 35.5,
+   "sigma": 3.0,
+   "ours": 41.64705882352941,
+   "paleomap": 39.597647058823526,
+   "diff": 6.147058823529413,
+   "grade": "A",
+   "flag": "偏"
+  },
+  {
+   "id": "ea_ncb_135",
+   "terrane": "nchi",
+   "ma": 135,
+   "lit": 40.0,
+   "sigma": 3.0,
+   "ours": 42.0,
+   "paleomap": 39.68,
+   "diff": 2.0,
+   "grade": "A",
+   "flag": "合"
+  },
+  {
+   "id": "ea_scb_228",
+   "terrane": "schi",
+   "ma": 228,
+   "lit": 20.0,
+   "sigma": 5.0,
+   "ours": 20,
+   "paleomap": 27.346666666666664,
+   "diff": 0.0,
+   "grade": "A",
+   "flag": "合"
+  },
+  {
+   "id": "ea_scb_210",
+   "terrane": "schi",
+   "ma": 210,
+   "lit": 18.0,
+   "sigma": 5.0,
+   "ours": 21.357142857142858,
+   "paleomap": 36.076190476190476,
+   "diff": 3.3571428571428577,
+   "grade": "C",
+   "flag": "合"
+  },
+  {
+   "id": "ea_scb_201",
+   "terrane": "schi",
+   "ma": 201,
+   "lit": 20.0,
+   "sigma": 5.0,
+   "ours": 22.0,
+   "paleomap": 37.98333333333333,
+   "diff": 2.0,
+   "grade": "C",
+   "flag": "合"
+  },
+  {
+   "id": "ea_tarim_245",
+   "terrane": "tarim",
+   "ma": 245,
+   "lit": 32.6,
+   "sigma": 6.0,
+   "ours": 35,
+   "paleomap": 46.614999999999995,
+   "diff": 2.3999999999999986,
+   "grade": "B",
+   "flag": "合"
+  },
+  {
+   "id": "ea_tarim_150",
+   "terrane": "tarim",
+   "ma": 150,
+   "lit": 21.0,
+   "sigma": 6.0,
+   "ours": 42.0,
+   "paleomap": 38.98882352941177,
+   "diff": 21.0,
+   "grade": "B",
+   "flag": "偏"
+  }
+ ],
+ "times": [
+  228,
+  215,
+  201,
+  183,
+  168,
+  152,
+  135,
+  120,
+  100,
+  85,
+  66
+ ]
+}

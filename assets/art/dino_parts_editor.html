@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兽脚类 DIY 剪影 · 曲线编辑器</title>
+<style>
+  :root{
+    --bg:#061013; --panel:#081417; --panel2:#0b1b1e;
+    --line:rgba(178,220,204,.2); --line2:rgba(178,220,204,.12);
+    --ink:#cfe8dd; --dim:#8fa9a0; --cyan:#78e6be; --gold:#e0b164;
+    --serif:"LXGW WenKai","KaiTi","STKaiti",serif;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    --mono:"Consolas","Cascadia Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{background:var(--bg);color:var(--ink);font:12px/1.45 var(--sans);overflow:hidden;user-select:none}
+  button{font:inherit;color:var(--ink);background:rgba(12,30,29,.9);border:1px solid var(--line);border-radius:2px;padding:5px 10px;cursor:pointer;transition:border-color .12s,background .12s,color .12s}
+  button:hover{border-color:rgba(120,230,190,.65);color:#eafff7;background:rgba(16,40,37,.95)}
+  button:active{background:rgba(24,56,50,.95)}
+  button:disabled{opacity:.32;cursor:not-allowed;border-color:var(--line2);background:rgba(10,22,24,.6)}
+  button.danger:hover{border-color:rgba(244,183,168,.7);color:#f4b7a8}
+  #app{display:flex;flex-direction:column;height:100%}
+  /* 顶栏 */
+  #topbar{display:flex;align-items:center;gap:14px;padding:0 14px;height:52px;flex:0 0 auto;
+    background:linear-gradient(180deg,#0c1e20,#081416);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+  .brand b{font:600 15px/1 var(--serif);letter-spacing:.08em;color:#eafaf3}
+  .brand span{font-size:10.5px;color:var(--dim);letter-spacing:.14em}
+  .tools{display:flex;align-items:center;gap:6px;margin-left:8px}
+  .tools .sep{width:1px;height:20px;background:var(--line2);margin:0 4px}
+  #btnPreview.on,#btnPreview.on:hover{background:rgba(120,230,190,.16);border-color:rgba(120,230,190,.62);color:#eafff7}
+  #prevInfo{color:#e6c07c}
+  #topbar .meta{margin-left:auto;display:flex;align-items:center;gap:12px;font:10.5px var(--mono);color:var(--dim);white-space:nowrap}
+  #saveState{color:#7f9b93}
+  #zoomLabel{color:#9fe0c4}
+  /* 主体 */
+  #main{flex:1 1 auto;min-height:0;display:flex}
+  #sidebar{width:292px;flex:0 0 auto;display:flex;flex-direction:column;min-height:0;
+    background:var(--panel);border-right:1px solid var(--line2)}
+  .side-head{padding:10px 12px 8px;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line2)}
+  .side-head span{font:600 12px var(--sans);letter-spacing:.1em;color:#dfeee8}
+  .side-head small{font-size:10px;color:#6f8b82}
+  #partList{flex:1 1 auto;overflow-y:auto;padding:9px 10px 12px}
+  #partList::-webkit-scrollbar{width:8px}
+  #partList::-webkit-scrollbar-thumb{background:rgba(120,230,190,.18);border-radius:4px}
+  .part{border:1px solid var(--line2);background:rgba(9,22,24,.72);margin-bottom:8px;padding:7px 8px 5px;position:relative}
+  .part.off{opacity:.5}
+  .part.off .curve-name{text-decoration:line-through;text-decoration-color:rgba(178,220,204,.35)}
+  .part-head{display:flex;align-items:center;gap:6px;min-height:24px}
+  .part-head input[type=checkbox]{width:14px;height:14px;margin:0;accent-color:var(--cyan);cursor:pointer;flex:0 0 auto}
+  .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 7px currentColor}
+  .pname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:12.5px;color:#e6f4ee;cursor:text}
+  .newcls{padding:3px 6px;font-size:10.5px;white-space:nowrap;color:#a9d8c8}
+  .scl{flex:0 0 auto;padding:2px 5px;font-size:11px;line-height:1.1;color:#a9c8bc;white-space:nowrap}
+  .clslist{margin-top:6px;padding-left:20px;display:flex;flex-direction:column;gap:3px}
+  .cls{display:flex;align-items:center;gap:3px;padding:4px 5px;border:1px solid transparent;cursor:pointer;color:#8fa9a0;font-size:11.5px;line-height:1.3}
+  .cls:hover{background:rgba(120,230,190,.06);color:#cfeee2}
+  .cls.active{background:rgba(120,230,190,.13);border-color:rgba(120,230,190,.32);color:#e9fff7}
+  .cls.off{opacity:.45}
+  .cls.off .cname{text-decoration:line-through;text-decoration-color:rgba(178,220,204,.35)}
+  .cls input[type=checkbox]{width:12px;height:12px;margin:0;accent-color:var(--cyan);cursor:pointer;flex:0 0 auto}
+  .cls .scl{flex:0 0 auto;padding:0 2px;width:16px;text-align:center;font-size:12px;line-height:1.15;color:#a9c8bc}
+  .cls .anchbtn{flex:0 0 auto;padding:0 4px;font-size:9.5px;line-height:1.55;color:#cfe8dd;white-space:nowrap;
+    border:1px solid rgba(178,220,204,.32);background:rgba(12,30,29,.6);border-radius:2px;cursor:pointer}
+  .cls .anchbtn:hover{border-color:rgba(120,230,190,.7);color:#eafff7;background:rgba(16,40,37,.95)}
+  .cname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ren{flex:0 0 auto;border:none;background:none;padding:0 3px;color:inherit;opacity:.45;font-size:11px;cursor:pointer}
+  .ren:hover{opacity:1;background:none;border:none}
+  .grip{flex:0 0 auto;border:none;background:none;padding:0 2px;color:inherit;opacity:.32;font-size:10px;line-height:1;cursor:grab;letter-spacing:-1px;user-select:none}
+  .grip:hover{opacity:.85;background:none;border:none}
+  .grip:active{cursor:grabbing}
+  .del{flex:0 0 auto;border:none;background:none;padding:0 3px;color:inherit;opacity:.38;font-size:10px;cursor:pointer}
+  .del:hover{opacity:1;color:#f4b7a8;background:none;border:none}
+  .del:disabled{opacity:.15;cursor:not-allowed}
+  .cls.dragging{opacity:.32}
+  .cls.drop-before{box-shadow:inset 0 2px 0 var(--cyan)}
+  .cls.drop-after{box-shadow:inset 0 -2px 0 var(--cyan)}
+  .inline-edit{width:100%;min-width:0;font:inherit;color:#f2fffa;background:#102826;border:1px solid rgba(120,230,190,.6);padding:1px 4px;outline:none;border-radius:1px}
+  #refPanel{flex:0 0 auto;border-top:1px solid var(--line2);padding:8px 10px 9px;background:rgba(8,20,22,.92)}
+  .ref-head{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+  .ref-head .rt{font:600 11.5px var(--sans);letter-spacing:.08em;color:#dfeee8;flex:1;white-space:nowrap}
+  .ref-head button{padding:3px 7px;font-size:10.5px}
+  .ref-name-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .ref-name{flex:1;min-width:0;font-size:10px;color:#6f8b82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ref-name.on{color:#9fe0c4}
+  .ref-name-row button{flex:0 0 auto;padding:2px 6px;font-size:10px}
+  .ref-row{display:flex;gap:5px;margin-bottom:4px}
+  .ref-row button{flex:1;padding:4px 4px;font-size:10.5px;color:#a9c8bc;white-space:nowrap}
+  .ref-row button.on{background:rgba(120,230,190,.15);border-color:rgba(120,230,190,.55);color:#e9fff7}
+  .ref-slider{display:flex;align-items:center;gap:6px;font-size:10px;color:#8fa9a0;margin-top:5px}
+  .ref-slider .rl{width:32px;flex:0 0 auto}
+  .ref-slider input[type=range]{flex:1;min-width:0;accent-color:var(--cyan);height:14px}
+  .ref-slider .rv{width:38px;text-align:right;font:10px var(--mono);color:#cfe8dd;flex:0 0 auto}
+  .ref-note{font-size:9.5px;color:#5f7a72;margin-top:6px;line-height:1.4}
+  .side-foot{padding:8px 12px;border-top:1px solid var(--line2);font-size:10px;color:#6f8b82;display:flex;justify-content:space-between;gap:8px}
+  #stage{flex:1;min-width:0;position:relative;background:#061013;overflow:hidden}
+  #cv{display:block;width:100%;height:100%;touch-action:none;cursor:default}
+  #hud{position:absolute;left:12px;top:10px;display:flex;gap:16px;align-items:center;pointer-events:none;
+    font:10.5px var(--mono);color:#8fa9a0;background:rgba(4,12,14,.72);border:1px solid var(--line2);padding:4px 8px}
+  #selInfo{color:#cfe8dd}
+  #posInfo{color:#7f9b93}
+  #hintbar{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:2px 10px;padding:5px 14px 6px;
+    background:#050e10;border-top:1px solid var(--line2);font-size:10.5px;color:#7f9b93;line-height:1.5}
+  #hintbar b{font-weight:500;color:#a9c8bc;font-family:var(--mono);font-size:10px}
+  b.sep{display:inline-block;width:1px;height:9px;background:var(--line2);margin:0 2px}
+  @media (max-width:900px){
+    #sidebar{width:236px}
+    .brand span{display:none}
+    #topbar{gap:8px;padding:0 8px}
+    .tools{gap:4px}
+    .tools button{padding:5px 7px;font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><b>兽脚类 DIY 剪影</b><span>曲线编辑器</span></div>
+    <div class="tools">
+      <button id="btnUndo" title="撤销 (Ctrl+Z)">↶ 撤销</button>
+      <button id="btnRedo" title="重做 (Ctrl+Shift+Z)">↷ 重做</button>
+      <span class="sep"></span>
+      <button id="btnFit" title="按内容居中显示">复位视图</button>
+      <button id="btnPreview" title="按接口（末端端点重合 + 定位点挂接）把部件接上并预览装配后的效果">接口预览</button>
+      <button id="btnExport" title="导出 JSON 文件">导出 JSON</button>
+      <button id="btnImport" title="导入 JSON 文件">导入 JSON</button>
+      <input id="fileImport" type="file" accept=".json,application/json" hidden>
+      <button id="btnReset" class="danger" title="恢复到默认部件数据">重置默认</button>
+    </div>
+    <div class="meta"><span id="saveState">就绪</span><span id="zoomLabel">—</span></div>
+  </header>
+  <div id="main">
+    <aside id="sidebar">
+      <div class="side-head">
+        <span>部位 / 类</span>
+        <small>部位勾选 = 全部显示 / 隐藏 · 类行可单独显隐、－＋ 缩放 · 双击名字重命名 · ⋮⋮ 拖动排序 · ✕ 删除类 · 头冠类行标签切换 crest/horn</small>
+      </div>
+      <div id="partList"></div>
+      <div id="refPanel">
+        <div class="ref-head">
+          <span class="rt">参考图（垫底）</span>
+          <button id="refPick" title="导入 PNG / JPG / SVG 参考图">导入</button>
+          <button id="refClear" title="移除参考图">移除</button>
+        </div>
+        <div class="ref-name-row">
+          <div class="ref-name" id="refName">未导入（PNG / JPG / SVG）</div>
+          <button id="refReset" title="复位参考图的位置 / 缩放 / 旋转 / 镜像">复位</button>
+        </div>
+        <div class="ref-row">
+          <button id="refFlipX" title="左右镜像">⇋ 水平镜像</button>
+          <button id="refFlipY" title="上下镜像">⇅ 垂直镜像</button>
+          <button id="refLock" title="锁定后不能移动、缩放、旋转、镜像">锁定</button>
+        </div>
+        <label class="ref-slider"><span class="rl">旋转</span><input id="refRot" type="range" min="-180" max="180" step="1" value="0"><span class="rv" id="refRotV">0°</span></label>
+        <label class="ref-slider"><span class="rl">缩放</span><input id="refScale" type="range" min="20" max="400" step="1" value="100"><span class="rv" id="refScaleV">100%</span></label>
+        <label class="ref-slider"><span class="rl">透明度</span><input id="refOpa" type="range" min="5" max="100" step="1" value="45"><span class="rv" id="refOpaV">45%</span></label>
+        <div class="ref-note">未锁定时：右键拖动移动参考图。参考图只用于垫底描摹，不参与导出；刷新后需重新导入。</div>
+      </div>
+      <input id="refFile" type="file" accept="image/*" hidden>
+      <div class="side-foot"><span>共 <b id="partCount">0</b> 个部位</span><span>数据自动保存在本地</span></div>
+    </aside>
+    <section id="stage">
+      <canvas id="cv"></canvas>
+      <div id="hud"><span id="selInfo">未选中</span><span id="posInfo">x — y —</span><span id="prevInfo"></span></div>
+    </section>
+  </div>
+  <footer id="hintbar">
+    <span><b>左键拖空白</b> 框选（选区）</span><b class="sep"></b>
+    <span><b>左键点/拖曲线</b> 新建曲线点并拖动变形</span><b class="sep"></b>
+    <span><b>左键拖点</b> 移动（多选一起动）</span><b class="sep"></b>
+    <span><b>中键拖曲线</b> 移动整条曲线</span><b class="sep"></b>
+    <span><b>Shift</b> 加选/减选</span><b class="sep"></b>
+    <span>选中 1 个点后拖 <b>小圆手柄</b> 调切线（Alt 断开对称）</span><b class="sep"></b>
+    <span><b>左键拖定位点/中心点</b> 移动</span><b class="sep"></b>
+    <span><b>Del</b> 删点</span><b class="sep"></b>
+    <span><b>Ctrl+A</b> 全选可见点</span><b class="sep"></b>
+    <span><b>滚轮</b> 缩放</span><b class="sep"></b>
+    <span><b>空格 + 拖</b> 平移画布</span><b class="sep"></b>
+    <span><b>右键拖</b> 移动参考图（未锁定）</span>
+  </footer>
+</div>
+<script>
+'use strict';
+/* =========================================================================
+   兽脚类 DIY 剪影 · 贝塞尔曲线编辑器（单文件、无依赖）
+   朝向：头朝右（在示意图基础上左右镜像）
+   ========================================================================= */
+const W0 = 1560, H0 = 970;
+const LS_KEY = 'dino_parts_editor_v1';
+const TAU = Math.PI * 2;
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const uid = () => 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+function hexA(hex, a){
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return hex;
+  const n = parseInt(m[1], 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+
+/* ---------- 初始数据（原始朝向：头朝左；后面统一镜像为头朝右） ---------- */
+function P(x, y, ix, iy, ox, oy){ return { x, y, ix: ix || 0, iy: iy || 0, ox: ox || 0, oy: oy || 0 }; }
+function C(id, closed, pts){ return { id, closed, pts }; }
+function buildInitialDoc(){
+  const parts = [
+    { id:'head', name:'头部', color:'#eafaf3', classes:[{ id:'head_c0', name:'默认', curves:[
+      C('h0', false, [
+        P(255,200,   0,0,   -40,-48),
+        P( 86,214,  44,-54, -26, 30),
+        P(100,296, -32,-20,  42, 26),
+        P(262,332, -54, 6,    0,  0)
+      ])
+    ], anchors:[
+      { id:'crest', name:'crest', kind:'anchor', x:130, y:170 },
+      { id:'horn', name:'horn', kind:'anchor', x:220, y:186 }
+    ] }] },
+    { id:'neck', name:'颈部', color:'#a9e6c6', classes:[{ id:'neck_c0', name:'默认', curves:[
+      C('n0', false, [ P(270,300, 0,0, 42,-4),  P(430,420, -65,-90, 0,0) ]),
+      C('n1', false, [ P(286,366, 0,0, 40,16),  P(446,476, -74,-64, 0,0) ])
+    ], anchors:[] }] },
+    { id:'torso', name:'躯干', color:'#78e6be', classes:[{ id:'torso_c0', name:'默认', curves:[
+      C('t0', false, [ P(480,430, 0,0, 65,-36),  P(820,445, -130,-43, 0,0) ]),
+      C('t1', false, [ P(490,505, 0,0, 70,29),   P(830,510, -108,25, 0,0) ])
+    ], anchors:[
+      { id:'hip', name:'hip', kind:'anchor', x:690, y:506 },
+      { id:'shoulder', name:'shoulder', kind:'anchor', x:552, y:479 },
+      { id:'center', name:'center', kind:'center', x:648, y:460 }
+    ] }] },
+    { id:'tail', name:'尾巴', color:'#f2d7a6', classes:[{ id:'tail_c0', name:'默认', curves:[
+      C('tl0', false, [ P(880,452, 0,0, 70,-20),  P(1090,500, -60,-32, 0,0) ]),
+      C('tl1', false, [ P(890,516, 0,0, 70,6),    P(1090,500, -50,24, 0,0) ])
+    ], anchors:[ { id:'feather', name:'feather', kind:'anchor', x:1005, y:478 } ] }] },
+    { id:'thigh', name:'大腿+小腿', color:'#f4b7a8', classes:[{ id:'thigh_c0', name:'默认', curves:[
+      C('th0', false, [
+        P(655,700,  0,0, -15,-60),
+        P(688,570, -52,16, 54,-4),
+        P(735,700, 27,-60,  0,0)
+      ])
+    ], anchors:[
+      { id:'hip', name:'hip', kind:'anchor', x:675, y:609 },
+      { id:'wing', name:'wing', kind:'anchor', x:702, y:578 }
+    ] }] },
+    { id:'foot', name:'脚部', color:'#e8b3a8', classes:[{ id:'foot_c0', name:'默认', curves:[
+      C('ft0', false, [
+        P(640,790,  0,0, -10,52),
+        P(698,888, -42,-4, 42,-2),
+        P(760,790, 10,56,  0,0)
+      ])
+    ], anchors:[] }] },
+    { id:'arm', name:'前肢', color:'#a8d8e8', classes:[{ id:'arm_c0', name:'默认', curves:[
+      C('a0', true, [
+        P(514,586, -6,24,  4,-22),
+        P(556,574, -12,-18, 12,20),
+        P(540,632, 22,-8, -22,2)
+      ])
+    ], anchors:[ { id:'shoulder', name:'shoulder', kind:'anchor', x:528, y:559 } ] }] },
+    { id:'crest', name:'头冠', color:'#c9f0c4', classes:[{ id:'crest_c0', name:'默认', curves:[
+      C('cr0', true, [
+        P(118,140,  4,6,   2,-20),
+        P(156,110, -20,-2, -4,14),
+        P(136,146, 12,-8, -8,2)
+      ])
+    ], anchors:[
+      { id:'crest', name:'crest', kind:'anchor', x:137, y:128 }
+    ] }] },
+    { id:'feathers', name:'尾羽', color:'#f0d69e', classes:[{ id:'feat_c0', name:'默认', curves:[
+      C('fe0', true, [
+        P(1000,596, -10,18, 16,4),
+        P(1024,640,  4,-22, -22,-6)
+      ])
+    ], anchors:[
+      { id:'feather', name:'feather', kind:'anchor', x:1008, y:596 }
+    ] }] },
+    /* 新增部位「第二翼」（与头冠同样的封闭图形）：拥有定位点 wing，和大腿+小腿的 wing 对应 */
+    { id:'wing2', name:'第二翼', color:'#d9c2f0', classes:[{ id:'wing2_c0', name:'默认', curves:[
+      C('wg0', true, [
+        P(742,552,  4,6,   2,-18),
+        P(776,528, -18,-2, -4,12),
+        P(762,562, 10,-8, -8,2)
+      ])
+    ], anchors:[
+      { id:'wing', name:'wing', kind:'anchor', x:760, y:546 }
+    ] }] }
+  ];
+  const doc = { version:1, frame:{ w:W0, h:H0 }, parts };
+  mirrorDoc(doc);
+  return doc;
+}
+function mirrorDoc(doc){
+  for (const part of doc.parts){
+    for (const cls of part.classes){
+      for (const curve of cls.curves){
+        for (const pt of curve.pts){
+          pt.x = W0 - pt.x; pt.ix = -pt.ix; pt.ox = -pt.ox;
+        }
+      }
+      for (const a of (cls.anchors || [])){
+        a.x = W0 - a.x;
+      }
+    }
+  }
+}
+/* 新增定位点的默认坐标（头朝右的镜像后坐标）。迁移旧数据时按部位补缺：
+   - 头部 / 头冠：crest 与 horn（头冠类二选一，切换时保留坐标）；头冠类缺省给 crest
+   - 尾羽：feather
+   - 大腿+小腿：wing（与第二翼的 wing 对应）
+   - 第二翼：wing
+   （躯干不再有 feather 接口，迁移旧数据时会删除） */
+const ANCHOR_TEMPLATES = {
+  head:     [ { id:'crest', x:1430, y:170 }, { id:'horn', x:1340, y:186 } ],
+  crest:    [ { id:'crest', x:1423, y:128 } ],
+  feathers: [ { id:'feather', x:552, y:596 } ],
+  thigh:    [ { id:'wing', x:858, y:578 } ],
+  wing2:    [ { id:'wing', x:800, y:546 } ],
+};
+function migrateDoc(d){
+  // 旧文件没有「第二翼」部位：追加默认模板（与头冠同类的封闭图形 + wing 定位点）
+  if (!d.parts.some(p => p.id === 'wing2')){
+    const tpl = buildInitialDoc().parts.find(p => p.id === 'wing2');
+    if (tpl) d.parts.push(tpl);
+  }
+  for (const part of d.parts){
+    if (part.id === 'torso'){
+      // 躯干的 feather 接口已删除：旧存档里若有，加载时清掉
+      for (const cls of part.classes) if (Array.isArray(cls.anchors))
+        cls.anchors = cls.anchors.filter(a => a.name !== 'feather' && a.id !== 'feather');
+    }
+    if (part.id === 'tail'){
+      // 尾巴的定位点 feathers 已改名 feather（与尾羽的 feather 对应）：旧存档加载时改名
+      for (const cls of part.classes) for (const a of (cls.anchors || [])){
+        if (a.name === 'feathers') a.name = 'feather';
+        if (a.id === 'feathers') a.id = 'feather';
+      }
+    }
+    const tmpl = ANCHOR_TEMPLATES[part.id];
+    if (!tmpl) continue;
+    for (const cls of part.classes){
+      if (!Array.isArray(cls.anchors)) cls.anchors = [];
+      const has = n => cls.anchors.some(a => a.name === n || a.id === n);
+      if (part.id === 'crest'){
+        // 头冠类只能拥有 crest / horn 中的一种：多出的删掉，没有的补默认 crest
+        const cand = cls.anchors.filter(a => a.name === 'crest' || a.name === 'horn' || a.id === 'crest' || a.id === 'horn');
+        if (cand.length){
+          const keep = cand[0];
+          const nm = (keep.name === 'horn' || keep.id === 'horn') ? 'horn' : 'crest';
+          keep.name = nm; keep.id = nm; keep.kind = 'anchor';
+          cls.anchors = cls.anchors.filter(a => cand.indexOf(a) < 0 || a === keep);
+        } else {
+          cls.anchors.push({ id:'crest', name:'crest', kind:'anchor', x:tmpl[0].x, y:tmpl[0].y });
+        }
+      } else {
+        for (const t of tmpl){
+          if (!has(t.id)) cls.anchors.push({ id:t.id, name:t.id, kind:'anchor', x:t.x, y:t.y });
+        }
+      }
+    }
+  }
+  return d;
+}
+function normalizeDoc(obj){
+  if (!obj || !Array.isArray(obj.parts) || !obj.parts.length) return buildInitialDoc();
+  const parts = [];
+  for (const p of obj.parts){
+    if (!p || typeof p.id !== 'string') continue;
+    const classes = [];
+    for (const c of (Array.isArray(p.classes) ? p.classes : [])){
+      if (!c) continue;
+      const curves = [];
+      for (const cv of (Array.isArray(c.curves) ? c.curves : [])){
+        if (!cv || !Array.isArray(cv.pts)) continue;
+        const pts = cv.pts.filter(q => q && isFinite(q.x) && isFinite(q.y)).map(q => P(+q.x, +q.y, +(q.ix||0), +(q.iy||0), +(q.ox||0), +(q.oy||0)));
+        if (!pts.length) continue;
+        curves.push({ id: cv.id || uid(), closed: !!cv.closed, pts });
+      }
+      const anchors = (Array.isArray(c.anchors) ? c.anchors : []).filter(a => a && isFinite(a.x) && isFinite(a.y)).map(a => ({
+        id: a.id || uid(), name: a.name || a.id || 'anchor', kind: a.kind === 'center' ? 'center' : 'anchor', x:+a.x, y:+a.y
+      }));
+      classes.push({ id: c.id || uid(), name: String(c.name || '默认'), curves, anchors });
+    }
+    if (!classes.length) continue;
+    parts.push({ id:p.id, name:String(p.name || p.id), color: p.color || '#cfe8dd', classes });
+  }
+  if (!parts.length) return buildInitialDoc();
+  return migrateDoc({ version:1, frame:{ w:W0, h:H0 }, parts });
+}
+
+/* ---------- 状态 ---------- */
+let doc = null;
+let ui = { visible:{}, active:{}, visCls:{} };
+const selection = new Set();      // 选中的曲线锚点对象（pt）
+let drag = null;                  // 当前拖拽
+let classDrag = null;             // 侧栏类排序拖拽
+let previewMode = false;          // 接口预览：按锚点把部件接上之后的样子（临时模式，不持久化）
+let spaceDown = false;
+const ref = { img:null, name:'', flipX:false, flipY:false, rot:0, scale:1, opacity:0.45, x:W0/2, y:H0/2, locked:false }; // 参考图（仅内存）
+let hoverInfo = null;
+let undoStack = [], redoStack = [];
+let saveTimer = null;
+
+function isVisible(part){ return ui.visible[part.id] !== false; }
+function isClsVisible(part, cls){ return isVisible(part) && ui.visCls[cls.id] !== false; }
+function activeIdxOf(part){
+  let i = ui.active[part.id] | 0;
+  if (i < 0 || i >= part.classes.length) i = 0;
+  return i;
+}
+function activeClsOf(part){ return part.classes[activeIdxOf(part)]; }
+function ensureUI(){
+  if (!ui || typeof ui !== 'object') ui = { visible:{}, active:{}, visCls:{} };
+  if (!ui.visible) ui.visible = {};
+  if (!ui.active) ui.active = {};
+  if (!ui.visCls || typeof ui.visCls !== 'object') ui.visCls = {};
+  for (const part of doc.parts){
+    if (ui.visible[part.id] === undefined) ui.visible[part.id] = true;
+    if (!Number.isInteger(ui.active[part.id]) || ui.active[part.id] < 0 || ui.active[part.id] >= part.classes.length) ui.active[part.id] = 0;
+    for (const cls of part.classes){
+      if (ui.visCls[cls.id] === undefined) ui.visCls[cls.id] = true;
+    }
+  }
+}
+/* 画布上显示/可命中的是「所有可见的类」（部位可见 && 该类勾选可见），
+   不再只显示当前 active 类——同一个部位的多个类可以同时显示、各自编辑。 */
+function* visiblePartCls(){
+  for (const part of doc.parts){
+    if (!isVisible(part)) continue;
+    for (const cls of part.classes){
+      if (ui.visCls[cls.id] === false) continue;
+      yield { part, cls };
+    }
+  }
+}
+function allPartCls(){
+  const out = [];
+  for (const part of doc.parts) for (const cls of part.classes) out.push({ part, cls });
+  return out;
+}
+
+/* ---------- 存储 ---------- */
+function loadState(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const o = JSON.parse(raw);
+    if (!o || !o.doc) return false;
+    doc = normalizeDoc(o.doc);
+    ui = o.ui || { visible:{}, active:{} };
+    ensureUI();
+    return true;
+  } catch (err){ return false; }
+}
+function queueSave(){
+  const el = $('#saveState');
+  if (el) el.textContent = '保存中…';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({ doc, ui }));
+      const d = new Date();
+      const t = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+      if (el) el.textContent = '已自动保存 ' + t;
+    } catch (err){
+      if (el) el.textContent = '本地存储不可用，请导出 JSON';
+    }
+  }, 160);
+}
+function snapshot(){ return JSON.stringify(doc); }
+function pushUndoStr(s){
+  undoStack.push(s);
+  if (undoStack.length > 80) undoStack.shift();
+  redoStack.length = 0;
+  updateUndoButtons();
+}
+function pushUndo(){ pushUndoStr(snapshot()); }
+function undo(){
+  if (!undoStack.length) return;
+  redoStack.push(snapshot());
+  doc = normalizeDoc(JSON.parse(undoStack.pop()));
+  afterHistoryJump();
+}
+function redo(){
+  if (!redoStack.length) return;
+  undoStack.push(snapshot());
+  doc = normalizeDoc(JSON.parse(redoStack.pop()));
+  afterHistoryJump();
+}
+function afterHistoryJump(){
+  ensureUI(); selection.clear(); drag = null;
+  renderSidebar(); queueSave(); updateHud(); draw(); updateUndoButtons();
+}
+function updateUndoButtons(){
+  const u = $('#btnUndo'), r = $('#btnRedo');
+  if (u) u.disabled = !undoStack.length;
+  if (r) r.disabled = !redoStack.length;
+}
+
+/* ---------- 画布 / 视图 ---------- */
+const cv = $('#cv'), ctx = cv.getContext('2d');
+let cw = 800, ch = 600, dpr = 1;
+let view = { scale:1, tx:0, ty:0 };
+let fitScale = 1;
+const view$ = { inited:false };
+function toScreen(wx, wy){ return [wx * view.scale + view.tx, wy * view.scale + view.ty]; }
+function toWorld(sx, sy){ return [(sx - view.tx) / view.scale, (sy - view.ty) / view.scale]; }
+function resizeCanvas(){
+  const r = $('#stage').getBoundingClientRect();
+  cw = Math.max(80, Math.round(r.width)); ch = Math.max(80, Math.round(r.height));
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+  cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+  if (!view$.inited){ view$.inited = true; fitView(); } else draw();
+}
+function contentBBox(){
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  for (const { cls } of visiblePartCls()){
+    for (const cvr of cls.curves) for (const pt of cvr.pts){
+      minX = Math.min(minX, pt.x, pt.x + pt.ix, pt.x + pt.ox);
+      maxX = Math.max(maxX, pt.x, pt.x + pt.ix, pt.x + pt.ox);
+      minY = Math.min(minY, pt.y, pt.y + pt.iy, pt.y + pt.oy);
+      maxY = Math.max(maxY, pt.y, pt.y + pt.iy, pt.y + pt.oy);
+    }
+    for (const a of (cls.anchors || [])){
+      minX = Math.min(minX, a.x - 60); maxX = Math.max(maxX, a.x + 90);
+      minY = Math.min(minY, a.y - 24); maxY = Math.max(maxY, a.y + 24);
+    }
+  }
+  if (!isFinite(minX)) return { minX:0, minY:0, maxX:W0, maxY:H0 };
+  return { minX, minY, maxX, maxY };
+}
+function fitView(){
+  const b = contentBBox();
+  const w = Math.max(120, b.maxX - b.minX), h = Math.max(120, b.maxY - b.minY);
+  const pad = 34;
+  const s = Math.min((cw - pad*2) / w, (ch - pad*2) / h);
+  fitScale = s;
+  view.scale = s;
+  const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+  view.tx = cw/2 - cx * s; view.ty = ch/2 - cy * s;
+  updateZoomLabel(); draw();
+}
+function updateZoomLabel(){
+  const el = $('#zoomLabel');
+  if (el) el.textContent = Math.round((view.scale / (fitScale || 1)) * 100) + '%';
+}
+function evPos(e){
+  const r = cv.getBoundingClientRect();
+  return { sx: e.clientX - r.left, sy: e.clientY - r.top };
+}
+
+/* ---------- 几何 / 命中测试 ---------- */
+function usedHandles(curve, idx){
+  if (curve.closed) return ['in', 'out'];
+  const n = curve.pts.length;
+  if (idx === 0) return ['out'];
+  if (idx === n - 1) return ['in'];
+  return ['in', 'out'];
+}
+function findPtContext(pt){
+  for (const { part, cls } of allPartCls()){
+    for (const curve of cls.curves){
+      const idx = curve.pts.indexOf(pt);
+      if (idx >= 0) return { part, cls, curve, idx };
+    }
+  }
+  return null;
+}
+function hitMarker(sx, sy){
+  let best = null;
+  for (const { part, cls } of visiblePartCls()){
+    for (const m of (cls.anchors || [])){
+      const p = toScreen(m.x, m.y);
+      const d = Math.hypot(p[0] - sx, p[1] - sy);
+      if (d <= 11 && (!best || d < best.d)) best = { part, cls, marker: m, d };
+    }
+  }
+  return best;
+}
+function hitAnchor(sx, sy){
+  let best = null;
+  for (const { part, cls } of visiblePartCls()){
+    for (const curve of cls.curves){
+      for (let i = 0; i < curve.pts.length; i++){
+        const pt = curve.pts[i];
+        const p = toScreen(pt.x, pt.y);
+        const d = Math.hypot(p[0] - sx, p[1] - sy);
+        if (d <= 9.5 && (!best || d < best.d)) best = { part, cls, curve, pt, idx:i, d };
+      }
+    }
+  }
+  return best;
+}
+function hitHandle(sx, sy){
+  if (selection.size !== 1) return null;
+  const pt = selection.values().next().value;
+  const c = findPtContext(pt);
+  if (!c) return null;
+  let best = null;
+  for (const which of usedHandles(c.curve, c.idx)){
+    const hx = pt.x + (which === 'in' ? pt.ix : pt.ox);
+    const hy = pt.y + (which === 'in' ? pt.iy : pt.oy);
+    // 手柄偏移为 0 时不作为命中（端点未使用的那一侧）
+    if (Math.abs(hx - pt.x) < 0.01 && Math.abs(hy - pt.y) < 0.01) continue;
+    const p = toScreen(hx, hy);
+    const d = Math.hypot(p[0] - sx, p[1] - sy);
+    if (d <= 9 && (!best || d < best.d)) best = { pt, ctx:c, which, d };
+  }
+  return best;
+}
+function curveNearest(curve, sx, sy){
+  const pts = curve.pts, n = pts.length;
+  if (n < 2) return null;
+  const segCount = curve.closed ? n : n - 1;
+  let best = null;
+  for (let i = 0; i < segCount; i++){
+    const a = pts[i], b = pts[(i + 1) % n];
+    const P0 = toScreen(a.x, a.y);
+    const P1 = toScreen(a.x + a.ox, a.y + a.oy);
+    const P2 = toScreen(b.x + b.ix, b.y + b.iy);
+    const P3 = toScreen(b.x, b.y);
+    const evalT = t => {
+      const u = 1 - t, u2 = u*u, t2 = t*t;
+      return [
+        u2*u*P0[0] + 3*u2*t*P1[0] + 3*u*t2*P2[0] + t2*t*P3[0],
+        u2*u*P0[1] + 3*u2*t*P1[1] + 3*u*t2*P2[1] + t2*t*P3[1]
+      ];
+    };
+    const N = 24;
+    let bt = 0, bd = Infinity;
+    for (let k = 0; k <= N; k++){
+      const t = k / N, p = evalT(t);
+      const d = Math.hypot(p[0] - sx, p[1] - sy);
+      if (d < bd){ bd = d; bt = t; }
+    }
+    let lo = Math.max(0, bt - 1/N), hi = Math.min(1, bt + 1/N);
+    for (let it = 0; it < 16; it++){
+      const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3;
+      const p1 = evalT(m1), p2 = evalT(m2);
+      const d1 = Math.hypot(p1[0] - sx, p1[1] - sy), d2 = Math.hypot(p2[0] - sx, p2[1] - sy);
+      if (d1 < d2) hi = m2; else lo = m1;
+    }
+    const t = (lo + hi) / 2, p = evalT(t);
+    const d = Math.hypot(p[0] - sx, p[1] - sy);
+    if (!best || d < best.dist) best = { segIdx:i, t, dist:d };
+  }
+  return best;
+}
+function hitCurve(sx, sy, tol){
+  tol = tol || 8;
+  let best = null;
+  for (const { part, cls } of visiblePartCls()){
+    for (const curve of cls.curves){
+      const hit = curveNearest(curve, sx, sy);
+      if (hit && hit.dist <= tol && (!best || hit.dist < best.dist)){
+        best = { part, cls, curve, segIdx: hit.segIdx, t: hit.t, dist: hit.dist };
+      }
+    }
+  }
+  return best;
+}
+function hitCurveOrPoint(sx, sy){
+  let best = null;
+  for (const { part, cls } of visiblePartCls()){
+    for (const curve of cls.curves){
+      for (const pt of curve.pts){
+        const p = toScreen(pt.x, pt.y);
+        const d = Math.hypot(p[0] - sx, p[1] - sy);
+        if (d <= 11 && (!best || d < best.d)) best = { part, cls, curve, d };
+      }
+    }
+  }
+  if (best) return best;
+  return hitCurve(sx, sy, 9);
+}
+
+/* ---------- 新建点（de Casteljau 精确分割，不改变原曲线形状） ---------- */
+function insertPointOnCurve(curve, segIdx, t){
+  const pts = curve.pts, n = pts.length;
+  const i = segIdx, j = curve.closed ? (i + 1) % n : i + 1;
+  const p0 = pts[i], p3 = pts[j];
+  const P0 = [p0.x, p0.y];
+  const P1 = [p0.x + p0.ox, p0.y + p0.oy];
+  const P2 = [p3.x + p3.ix, p3.y + p3.iy];
+  const P3 = [p3.x, p3.y];
+  const A = lerp2(P0, P1, t), B = lerp2(P1, P2, t), Cc = lerp2(P2, P3, t);
+  const D = lerp2(A, B, t), E = lerp2(B, Cc, t);
+  const F = lerp2(D, E, t);
+  p0.ox = A[0] - P0[0]; p0.oy = A[1] - P0[1];
+  p3.ix = Cc[0] - P3[0]; p3.iy = Cc[1] - P3[1];
+  const np = P(F[0], F[1], D[0] - F[0], D[1] - F[1], E[0] - F[0], E[1] - F[1]);
+  pts.splice(i + 1, 0, np);
+  return np;
+}
+
+/* ---------- 绘制 ---------- */
+function curveScreenPath(curve){
+  const pts = curve.pts, n = pts.length;
+  const path = new Path2D();
+  if (n < 2) return path;
+  const segCount = curve.closed ? n : n - 1;
+  let s = toScreen(pts[0].x, pts[0].y);
+  path.moveTo(s[0], s[1]);
+  for (let i = 0; i < segCount; i++){
+    const a = pts[i], b = pts[(i + 1) % n];
+    const c1 = toScreen(a.x + a.ox, a.y + a.oy);
+    const c2 = toScreen(b.x + b.ix, b.y + b.iy);
+    const e = toScreen(b.x, b.y);
+    path.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+  }
+  if (curve.closed) path.closePath();
+  return path;
+}
+function drawGrid(){
+  const tl = toWorld(0, 0), br = toWorld(cw, ch);
+  const step = 28;
+  if (step * view.scale >= 7){
+    ctx.strokeStyle = 'rgba(120,160,180,.062)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    const x0 = Math.floor(tl[0] / step) * step, x1 = Math.ceil(br[0] / step) * step;
+    for (let x = x0; x <= x1; x += step){
+      const a = toScreen(x, tl[1]), b = toScreen(x, br[1]);
+      ctx.moveTo(a[0] + .5, a[1]); ctx.lineTo(b[0] + .5, b[1]);
+    }
+    const y0 = Math.floor(tl[1] / step) * step, y1 = Math.ceil(br[1] / step) * step;
+    for (let y = y0; y <= y1; y += step){
+      const a = toScreen(tl[0], y), b = toScreen(br[0], y);
+      ctx.moveTo(a[0], a[1] + .5); ctx.lineTo(b[0], b[1] + .5);
+    }
+    ctx.stroke();
+  }
+  // 世界边框
+  const a = toScreen(0, 0), b = toScreen(W0, H0);
+  ctx.strokeStyle = 'rgba(178,220,204,.10)';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(a[0] + .5, a[1] + .5, b[0] - a[0], b[1] - a[1]);
+}
+function drawCurve(part, curve){
+  const path = curveScreenPath(curve);
+  if (curve.closed){
+    ctx.fillStyle = hexA(part.color, .10);
+    ctx.fill(path);
+  }
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(4,12,14,.6)'; ctx.lineWidth = 6; ctx.stroke(path);
+  ctx.strokeStyle = part.color; ctx.lineWidth = 2.1; ctx.stroke(path);
+}
+function drawPoint(part, curve, pt, idx){
+  const s = toScreen(pt.x, pt.y);
+  const sel = selection.has(pt);
+  const isEnd = !curve.closed && (idx === 0 || idx === curve.pts.length - 1);
+  if (sel){
+    ctx.beginPath(); ctx.arc(s[0], s[1], 11, 0, TAU);
+    ctx.fillStyle = 'rgba(120,230,190,.22)'; ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(s[0], s[1], sel ? 5.2 : 4.2, 0, TAU);
+  if (sel){ ctx.fillStyle = '#f2fffa'; ctx.strokeStyle = '#78e6be'; ctx.lineWidth = 2.1; }
+  else { ctx.fillStyle = part.color; ctx.strokeStyle = '#061013'; ctx.lineWidth = 1.6; }
+  ctx.fill(); ctx.stroke();
+  if (isEnd && !sel){
+    ctx.beginPath(); ctx.arc(s[0], s[1], 6.5, 0, TAU);
+    ctx.strokeStyle = hexA(part.color, .5); ctx.lineWidth = 1; ctx.stroke();
+  }
+}
+function drawHandlesForSelection(){
+  if (selection.size !== 1) return;
+  const pt = selection.values().next().value;
+  const c = findPtContext(pt);
+  if (!c) return;
+  const a = toScreen(pt.x, pt.y);
+  for (const which of usedHandles(c.curve, c.idx)){
+    const hx = pt.x + (which === 'in' ? pt.ix : pt.ox);
+    const hy = pt.y + (which === 'in' ? pt.iy : pt.oy);
+    if (Math.abs(hx - pt.x) < 0.01 && Math.abs(hy - pt.y) < 0.01) continue;
+    const h = toScreen(hx, hy);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(h[0], h[1]);
+    ctx.strokeStyle = 'rgba(120,230,190,.55)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(h[0], h[1], 3.6, 0, TAU);
+    ctx.fillStyle = '#0b2523'; ctx.strokeStyle = '#78e6be'; ctx.lineWidth = 1.4; ctx.fill(); ctx.stroke();
+  }
+}
+function drawMarkers(items){
+  const list = items || [...visiblePartCls()];
+  const anyAct = list.some(it => activeClsOf(it.part) === it.cls);
+  for (const { part, cls } of list){
+    const dim = anyAct && activeClsOf(part) !== cls;
+    ctx.save();
+    if (dim) ctx.globalAlpha = 0.5;
+    for (const m of (cls.anchors || [])){
+      const s = toScreen(m.x, m.y);
+      const dragging = drag && drag.mode === 'marker' && drag.marker === m;
+      const r = dragging ? 7 : 5.6;
+      ctx.beginPath();
+      ctx.moveTo(s[0], s[1] - r); ctx.lineTo(s[0] + r, s[1]);
+      ctx.lineTo(s[0], s[1] + r); ctx.lineTo(s[0] - r, s[1]); ctx.closePath();
+      if (m.kind === 'center'){
+        ctx.fillStyle = 'rgba(6,16,19,.88)'; ctx.fill();
+        ctx.strokeStyle = '#f4b7a8'; ctx.lineWidth = 1.7; ctx.stroke();
+      } else {
+        ctx.fillStyle = dragging ? '#ffd489' : '#e0b164'; ctx.fill();
+        ctx.strokeStyle = '#061013'; ctx.lineWidth = 1.2; ctx.stroke();
+      }
+      ctx.font = "10px Consolas,'Microsoft YaHei',monospace";
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = m.kind === 'center' ? '#f4b7a8' : '#e6c07c';
+      ctx.fillText(m.name || m.id || '', s[0] + 9, s[1] - 1);
+    }
+    ctx.restore();
+  }
+}
+function drawPartLabels(items){
+  const list = items || [...visiblePartCls()];
+  const anyAct = list.some(it => activeClsOf(it.part) === it.cls);
+  const countByPart = new Map();
+  for (const { part } of list) countByPart.set(part.id, (countByPart.get(part.id) || 0) + 1);
+  for (const { part, cls } of list){
+    const dim = anyAct && activeClsOf(part) !== cls;
+    let minX = Infinity, minY = Infinity, found = false;
+    for (const cvr of cls.curves) for (const pt of cvr.pts){
+      found = true;
+      if (pt.x < minX) minX = pt.x;
+      if (pt.y < minY) minY = pt.y;
+    }
+    if (!found) continue;
+    const s = toScreen(minX, minY);
+    ctx.save();
+    if (dim) ctx.globalAlpha = 0.5;
+    ctx.font = "11px 'Microsoft YaHei',sans-serif";
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = hexA(part.color, .78);
+    const multi = countByPart.get(part.id) > 1;
+    ctx.fillText(multi ? (part.name + ' · ' + cls.name) : part.name, s[0], s[1] - 12);
+    ctx.restore();
+  }
+}
+function drawReference(){
+  const img = ref.img;
+  if (!img) return;
+  const iw = img.naturalWidth || img.width || 0, ih = img.naturalHeight || img.height || 0;
+  if (!iw || !ih) return;
+  const pad = 14;
+  const fit = Math.min((W0 - pad * 2) / iw, (H0 - pad * 2) / ih);
+  const w = iw * fit * ref.scale * view.scale, h = ih * fit * ref.scale * view.scale;
+  const c = toScreen(ref.x, ref.y);
+  ctx.save();
+  ctx.globalAlpha = ref.opacity;
+  ctx.translate(c[0], c[1]);
+  ctx.rotate(ref.rot * Math.PI / 180);
+  ctx.scale(ref.flipX ? -1 : 1, ref.flipY ? -1 : 1);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+/* ---------- 接口预览（定位点 + 末端端点把部件接上） ----------
+   两类接口：
+   1) 末端端点接口（重合）：子件的两个端点 ↔ 宿主的两个端点。用两点相似变换
+      （平移 + 旋转 + 等比缩放）把子件端点精确叠到宿主端点上。连线顺序：
+      头左 2 端 ↔ 颈右 2 端；颈左 2 端 ↔ 躯干右 2 端；躯干左 2 端 ↔ 尾右 2 端；
+      大腿+小腿底 2 端 ↔ 脚部上 2 端；尾左 2 端（尾尖）自重合。
+   2) 定位点接口（挂接）：子件锚点与宿主锚点重合，子件继承宿主的线性变换（旋转/缩放）。
+      thigh→torso.hip；wing2→thigh.wing；arm→torso.shoulder；crest→head.crest/horn（用头冠类当前选中的锚点名）；
+      feathers→tail.feather（尾羽挂尾羽锚点，与尾巴的 feather 拼接）。
+   PREVIEW_LINKS 的顺序即计算顺序（宿主必须先算好变换）。
+   端点引用：[which, openCurveIdx]，which='start'|'end'，openCurveIdx 只数未闭合且有 ≥2 点的曲线。
+   配对写成 [子件端点, 宿主端点]，首↔首（背侧上端点）、尾↔尾（腹侧下端点）。 */
+const PREVIEW_LINKS = [
+  { kind:'end', child:'neck',  host:'torso', pairs:[ [['end',0],  ['start',0]], [['end',1],  ['start',1]] ] },
+  { kind:'end', child:'head',  host:'neck',  pairs:[ [['start',0],['start',0]], [['end',0],  ['start',1]] ] },
+  { kind:'end', child:'tail',  host:'torso', pairs:[ [['start',0],['end',0]],   [['start',1],['end',1]] ] },
+  { kind:'anchor', child:'thigh',    host:'torso', anchor:'hip',      hostAnchor:'hip' },
+  { kind:'end', child:'foot',  host:'thigh', pairs:[ [['start',0],['start',0]], [['end',0],  ['end',0]] ] },
+  { kind:'anchor', child:'wing2',    host:'thigh', anchor:'wing',     hostAnchor:'wing' },
+  { kind:'anchor', child:'arm',      host:'torso', anchor:'shoulder', hostAnchor:'shoulder' },
+  { kind:'anchor', child:'feathers', host:'tail',  anchor:'feather',  hostAnchor:'feather' },
+  { kind:'anchor', child:'crest',    host:'head',  anchor:'auto',     hostAnchor:'auto' },
+];
+/* 部件内部自闭合的端点（尾巴左端两点在尾尖接在一起） */
+const SELF_JOINS = [
+  { part:'tail', name:'尾尖', a:['end',0], b:['end',1] },
+];
+const SELF_JOIN_TOL = 4;            // 世界单位：两端点距离 ≤ 此值算接上
+
+function IDENT_TR(){ return { a:1, b:0, tx:0, ty:0 }; }   // 局部 (x,y) → 世界：x'=a*x-b*y+tx, y'=b*x+a*y+ty
+function applyTr(t, x, y){ return { x: t.a * x - t.b * y + t.tx, y: t.b * x + t.a * y + t.ty }; }
+function openCurvesOf(cls){ return ((cls && cls.curves) || []).filter(c => !c.closed && c.pts && c.pts.length >= 2); }
+function endRefOf(part, which, ci){
+  const cv = openCurvesOf(activeClsOf(part))[ci];
+  if (!cv) return null;
+  return which === 'start' ? cv.pts[0] : cv.pts[cv.pts.length - 1];
+}
+function endpointLabel(which, ci){ return (which === 'start' ? '起点' : '终点') + ('①②③④'[ci] || (ci + 1)); }
+/* 两对点求相似变换：p1→q1、p2→q2（复数比 v/u） */
+function similarity2(p1, p2, q1, q2){
+  const ux = p2.x - p1.x, uy = p2.y - p1.y;
+  const vx = q2.x - q1.x, vy = q2.y - q1.y;
+  const d = ux * ux + uy * uy;
+  if (d < 1e-6) return null;
+  const a = (vx * ux + vy * uy) / d;
+  const b = (vy * ux - vx * uy) / d;
+  return { a, b, tx: q1.x - (a * p1.x - b * p1.y), ty: q1.y - (b * p1.x + a * p1.y) };
+}
+/* 把「世界坐标里的局部点」的屏幕变换写进 ctx：路径点本身已经是屏幕坐标（toScreen(p)），
+   所以这里把屏幕点 u 映射到 A*(u - T) + s*t + T，T=(view.tx,view.ty)，s=view.scale */
+function applyTrToCtx(c, t){
+  const s = view.scale, T = { x: view.tx, y: view.ty };
+  const e = T.x - (t.a * T.x - t.b * T.y) + s * t.tx;
+  const f = T.y - (t.b * T.x + t.a * T.y) + s * t.ty;
+  c.transform(t.a, t.b, -t.b, t.a, e, f);
+}
+function ctxApplyTr(t){ applyTrToCtx(ctx, t); }
+function computePreviewShifts(){
+  const transforms = new Map(doc.parts.map(p => [p.id, IDENT_TR()]));
+  const byId = id => doc.parts.find(p => p.id === id);
+  const anchorsOf = part => (activeClsOf(part) || {}).anchors || [];
+  const findA = (part, name) => anchorsOf(part).find(a => a.name === name || a.id === name);
+  const links = [];
+  // 失败：子件贴到宿主的平移分量上（至少不飞走）
+  const fallback = (child, host) => {
+    const ht = transforms.get(host) || IDENT_TR();
+    transforms.set(child, { a:1, b:0, tx: ht.tx, ty: ht.ty });
+  };
+  for (const L of PREVIEW_LINKS){
+    const cPart = byId(L.child), hPart = byId(L.host);
+    if (!cPart) continue;                              // 没有这个部位（例如删过）
+    if (L.kind === 'end'){
+      const ht = transforms.get(L.host) || IDENT_TR();
+      if (!hPart){ fallback(L.child, L.host); links.push({ kind:'end', child:L.child, host:L.host, ok:false, pairs:[] }); continue; }
+      const pairs = [];
+      let ok = true;
+      for (const [cp, hp] of L.pairs){
+        const cpt = endRefOf(cPart, cp[0], cp[1]);
+        const hpt = endRefOf(hPart, hp[0], hp[1]);
+        if (!cpt || !hpt){ ok = false; continue; }
+        const q = applyTr(ht, hpt.x, hpt.y);
+        pairs.push({ childLab: (L.child + '·' + endpointLabel(cp[0], cp[1])), hostLab: hpt ? (L.host + '·' + endpointLabel(hp[0], hp[1])) : '',
+                     c: cp, h: hp, p: { x: cpt.x, y: cpt.y }, q });
+      }
+      if (!ok || pairs.length !== L.pairs.length){ fallback(L.child, L.host); links.push({ kind:'end', child:L.child, host:L.host, ok:false, pairs }); continue; }
+      const tr = similarity2(pairs[0].p, pairs[1].p, pairs[0].q, pairs[1].q);
+      if (!tr){ fallback(L.child, L.host); links.push({ kind:'end', child:L.child, host:L.host, ok:false, pairs }); continue; }
+      transforms.set(L.child, tr);
+      links.push({ kind:'end', child:L.child, host:L.host, ok:true, pairs,
+                   scale: Math.hypot(tr.a, tr.b), rot: Math.atan2(tr.b, tr.a) });
+      continue;
+    }
+    // 定位点挂接
+    if (!hPart){ fallback(L.child, L.host); links.push({ kind:'anchor', child:L.child, host:L.host, anchor:L.anchor, ok:false }); continue; }
+    let aName = L.anchor, hName = L.hostAnchor;
+    if (aName === 'auto'){                             // 头冠：取类当前选中的 crest / horn
+      const a = anchorsOf(cPart).find(x => x.name === 'crest' || x.name === 'horn' || x.id === 'crest' || x.id === 'horn');
+      const nm = a ? ((a.name === 'horn' || a.id === 'horn') ? 'horn' : 'crest') : null;
+      aName = nm || 'crest'; hName = aName;
+    }
+    const ca = findA(cPart, aName), ha = findA(hPart, hName);
+    if (!ca || !ha){ fallback(L.child, L.host); links.push({ kind:'anchor', child:L.child, host:L.host, anchor:aName, hostAnchor:hName, ok:false }); continue; }
+    const ht = transforms.get(L.host) || IDENT_TR();
+    const w = applyTr(ht, ha.x, ha.y);
+    // 子件继承宿主线性变换（旋转/等比缩放），再把子锚点平移到宿主锚点世界位置
+    const tx = w.x - (ht.a * ca.x - ht.b * ca.y);
+    const ty = w.y - (ht.b * ca.x + ht.a * ca.y);
+    transforms.set(L.child, { a: ht.a, b: ht.b, tx, ty });
+    links.push({ kind:'anchor', child:L.child, host:L.host, anchor:aName, hostAnchor:hName, ok:true, at:w });
+  }
+  // 部件内自闭合（尾尖）
+  const selfJoins = [];
+  for (const S of SELF_JOINS){
+    const part = byId(S.part);
+    if (!part) continue;
+    const p1 = endRefOf(part, S.a[0], S.a[1]), p2 = endRefOf(part, S.b[0], S.b[1]);
+    if (!p1 || !p2){ selfJoins.push({ part:S.part, name:S.name, ok:false, dist:Infinity }); continue; }
+    const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    const tr = transforms.get(S.part) || IDENT_TR();
+    const mid = applyTr(tr, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+    selfJoins.push({ part:S.part, name:S.name, ok: dist <= SELF_JOIN_TOL, dist, at: mid });
+  }
+  const shifts = new Map([...transforms].map(([id, t]) => [id, { dx: t.tx, dy: t.ty }]));
+  return { transforms, shifts, links, selfJoins };
+}
+
+/* ---------- 剪影填充：并集蒙版 + 外扩描边 ----------
+   目标：内部整块纯色填充，只有「最外一圈轮廓线」，不出现各部件之间的内部轮廓。
+   做法（成本低、与部件数量无关）：
+   1) 每个部件的曲线整理成一个/多个闭合填充区域（2 条开放曲线＝背线→腹线反走→底边闭合），
+      统一绕向（面积取正），避免 nonzero 规则下不同绕向重叠处出现洞；
+   2) 用 nonzero 把所有区域白填充进一张离屏蒙版（自然取并集，重叠/接合处无缝、无内部线）；
+   3) 蒙版整体染色 → 纯黑填充层；
+   4) 蒙版 16 方向偏移叠加做外扩（膨胀）→ 染色成浅色轮廓层，垫在填充层下面：
+      外扩只出现在整个并集的外边界，内部接合处被填充层完全盖住，所以不会出现内部轮廓线；
+   5) 两层各一次 drawImage 贴回主画布。全程 O(部件数) 次路径填充 + 固定 32 次位图拷贝。 */
+function partRegionPieces(cls){
+  // 每项 = 一条闭合环的 pieces 列表：[{curve, rev}]；多 piece 之间用直线相连闭合
+  const closed = (cls.curves || []).filter(c => c.closed && c.pts.length >= 2);
+  const open = (cls.curves || []).filter(c => !c.closed && c.pts.length >= 2);
+  const loops = closed.map(c => [{ curve:c, rev:false }]);
+  if (open.length === 1){
+    loops.push([{ curve:open[0], rev:false }]);
+  } else if (open.length === 2){
+    // 背线正向 → 直线到腹线末端 → 腹线反向 → 闭合回背线起点
+    loops.push([{ curve:open[0], rev:false }, { curve:open[1], rev:true }]);
+  } else {
+    for (const c of open) loops.push([{ curve:c, rev:false }]);
+  }
+  return loops;
+}
+function piecesAreaSign(ps){                       // 用锚点多边形判断绕向（只取符号）
+  const poly = [];
+  for (const pc of ps){
+    const arr = pc.rev ? pc.curve.pts.slice().reverse() : pc.curve.pts;
+    for (const p of arr) poly.push([p.x, p.y]);
+  }
+  let a = 0;
+  for (let i = 0; i < poly.length; i++){
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    a += p[0] * q[1] - q[0] * p[1];
+  }
+  return a;
+}
+function regionPath(pieces){
+  let ps = pieces;
+  if (piecesAreaSign(ps) < 0) ps = ps.slice().reverse().map(p => ({ curve:p.curve, rev:!p.rev }));
+  const path = new Path2D();
+  if (!ps.length) return path;
+  if (ps.length === 1 && ps[0].curve.closed){
+    const pts = ps[0].curve.pts, n = pts.length, rev = ps[0].rev;
+    const s0 = toScreen(pts[0].x, pts[0].y); path.moveTo(s0[0], s0[1]);
+    if (!rev){
+      for (let i = 0; i < n; i++){
+        const a = pts[i], b = pts[(i + 1) % n];
+        const c1 = toScreen(a.x + a.ox, a.y + a.oy), c2 = toScreen(b.x + b.ix, b.y + b.iy), e = toScreen(b.x, b.y);
+        path.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+      }
+    } else {
+      for (let i = n - 1; i >= 0; i--){
+        const a = pts[(i + 1) % n], b = pts[i];
+        const c1 = toScreen(a.x + a.ix, a.y + a.iy), c2 = toScreen(b.x + b.ox, b.y + b.oy), e = toScreen(b.x, b.y);
+        path.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+      }
+    }
+    path.closePath();
+    return path;
+  }
+  ps.forEach((pc, k) => {
+    const pts = pc.curve.pts, n = pts.length;
+    if (!pc.rev){
+      const s0 = toScreen(pts[0].x, pts[0].y);
+      if (k === 0) path.moveTo(s0[0], s0[1]); else path.lineTo(s0[0], s0[1]);
+      for (let i = 0; i < n - 1; i++){
+        const a = pts[i], b = pts[i + 1];
+        const c1 = toScreen(a.x + a.ox, a.y + a.oy), c2 = toScreen(b.x + b.ix, b.y + b.iy), e = toScreen(b.x, b.y);
+        path.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+      }
+    } else {
+      const s0 = toScreen(pts[n - 1].x, pts[n - 1].y);
+      if (k === 0) path.moveTo(s0[0], s0[1]); else path.lineTo(s0[0], s0[1]);
+      for (let i = n - 2; i >= 0; i--){
+        const a = pts[i + 1], b = pts[i];
+        const c1 = toScreen(a.x + a.ix, a.y + a.iy), c2 = toScreen(b.x + b.ox, b.y + b.oy), e = toScreen(b.x, b.y);
+        path.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], e[0], e[1]);
+      }
+    }
+  });
+  path.closePath();
+  return path;
+}
+const SIL = { mask:null, mctx:null, fill:null, fctx:null, ring:null, rctx:null, w:0, h:0 };
+function ensureSilCanvases(wDev, hDev){
+  if (!SIL.mask){
+    SIL.mask = document.createElement('canvas'); SIL.mctx = SIL.mask.getContext('2d');
+    SIL.fill = document.createElement('canvas'); SIL.fctx = SIL.fill.getContext('2d');
+    SIL.ring = document.createElement('canvas'); SIL.rctx = SIL.ring.getContext('2d');
+  }
+  if (SIL.w !== wDev || SIL.h !== hDev){
+    SIL.mask.width = wDev; SIL.mask.height = hDev;
+    SIL.fill.width = wDev; SIL.fill.height = hDev;
+    SIL.ring.width = wDev; SIL.ring.height = hDev;
+    SIL.w = wDev; SIL.h = hDev;
+  }
+}
+const SIL_FILL = '#04090a', SIL_RIM = '#9fd8c2', SIL_RIM_R = 2.2;
+function drawSilhouette(items, pv){
+  const wDev = Math.max(1, Math.round(cw * dpr)), hDev = Math.max(1, Math.round(ch * dpr));
+  ensureSilCanvases(wDev, hDev);
+  const m = SIL.mctx, f = SIL.fctx, r = SIL.rctx;
+  // 1) 并集蒙版（白）
+  m.setTransform(dpr, 0, 0, dpr, 0, 0);
+  m.globalCompositeOperation = 'source-over';
+  m.clearRect(0, 0, cw, ch);
+  m.fillStyle = '#fff';
+  // lighter 叠加：相邻区域公共边抗锯齿 alpha 相加 = 1，避免内部透出轮廓层细线
+  m.globalCompositeOperation = 'lighter';
+  for (const { part, cls } of items){
+    const tr = pv.transforms.get(part.id) || IDENT_TR();
+    m.save();
+    if (tr.a !== 1 || tr.b !== 0 || tr.tx !== 0 || tr.ty !== 0) applyTrToCtx(m, tr);
+    for (const pcs of partRegionPieces(cls)){
+      if (!pcs.length) continue;
+      try { m.fill(regionPath(pcs), 'nonzero'); } catch (_){}
+    }
+    m.restore();
+  }
+  // 2) 填充层 = 蒙版染成纯黑
+  f.setTransform(1, 0, 0, 1, 0, 0);
+  f.globalCompositeOperation = 'source-over';
+  f.clearRect(0, 0, wDev, hDev);
+  f.drawImage(SIL.mask, 0, 0);
+  f.globalCompositeOperation = 'source-in';
+  f.fillStyle = SIL_FILL;
+  f.fillRect(0, 0, wDev, hDev);
+  f.globalCompositeOperation = 'source-over';
+  // 3) 轮廓层 = 蒙版外扩后染浅色（只在外边界露出）
+  const rDev = Math.max(1, Math.round(SIL_RIM_R * dpr));
+  r.setTransform(1, 0, 0, 1, 0, 0);
+  r.globalCompositeOperation = 'source-over';
+  r.clearRect(0, 0, wDev, hDev);
+  for (let i = 0; i < 16; i++){
+    const ang = i / 16 * TAU;
+    r.drawImage(SIL.mask, Math.round(Math.cos(ang) * rDev), Math.round(Math.sin(ang) * rDev));
+  }
+  r.globalCompositeOperation = 'source-in';
+  r.fillStyle = SIL_RIM;
+  r.fillRect(0, 0, wDev, hDev);
+  r.globalCompositeOperation = 'source-over';
+  // 4) 贴回主画布：先轮廓、后填充
+  ctx.save();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.drawImage(SIL.ring, 0, 0, cw, ch);
+  ctx.drawImage(SIL.fill, 0, 0, cw, ch);
+  ctx.restore();
+}
+
+function drawPreview(){
+  const pv = computePreviewShifts();
+  const items = [...visiblePartCls()];
+  // 剪影：整体并集纯黑填充 + 仅外边界一圈浅色轮廓（无部件内部线）
+  drawSilhouette(items, pv);
+  // 部位 / 类名标签（对齐后的位置）
+  const cnt = new Map();
+  for (const { part } of items) cnt.set(part.id, (cnt.get(part.id) || 0) + 1);
+  for (const { part, cls } of items){
+    const tr = pv.transforms.get(part.id) || IDENT_TR();
+    let minX = Infinity, minY = Infinity, found = false;
+    for (const cvr of cls.curves) for (const pt of cvr.pts){
+      found = true;
+      const w = applyTr(tr, pt.x, pt.y);
+      if (w.x < minX) minX = w.x;
+      if (w.y < minY) minY = w.y;
+    }
+    if (!found) continue;
+    const s = toScreen(minX, minY);
+    ctx.font = "11px 'Microsoft YaHei',sans-serif";
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = hexA(part.color, .82);
+    ctx.fillText(cnt.get(part.id) > 1 ? (part.name + ' · ' + cls.name) : part.name, s[0], s[1] - 10);
+  }
+  // 接口标记：定位点＝金菱形；末端端点＝青圆（两个配对端点重合 → 叠在一起）
+  const partNameOf = id => { const p = doc.parts.find(x => x.id === id); return p ? p.name : id; };
+  const fontMono = "10px Consolas,'Microsoft YaHei',monospace";
+  for (const l of pv.links){
+    if (l.kind === 'anchor'){
+      if (!l.ok || !l.at) continue;
+      const s = toScreen(l.at.x, l.at.y);
+      ctx.beginPath(); ctx.arc(s[0], s[1], 5.2, 0, TAU);
+      ctx.fillStyle = 'rgba(6,16,19,.85)'; ctx.fill();
+      ctx.strokeStyle = '#e0b164'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(s[0], s[1], 1.7, 0, TAU);
+      ctx.fillStyle = '#e0b164'; ctx.fill();
+      ctx.font = fontMono; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#e6c07c';
+      ctx.fillText(l.anchor + ' ⇄ ' + l.host, s[0] + 9, s[1] - 1);
+      continue;
+    }
+    if (!l.ok){ continue; }
+    for (const pr of l.pairs){
+      const s = toScreen(pr.q.x, pr.q.y);
+      ctx.beginPath(); ctx.arc(s[0], s[1], 5.6, 0, TAU);
+      ctx.fillStyle = 'rgba(6,16,19,.85)'; ctx.fill();
+      ctx.strokeStyle = '#78e6be'; ctx.lineWidth = 1.7; ctx.stroke();
+      ctx.beginPath(); ctx.arc(s[0], s[1], 1.8, 0, TAU);
+      ctx.fillStyle = '#78e6be'; ctx.fill();
+    }
+    // 只在第 1 对端点旁标注一次「子↔宿主（缩放倍率）」，避免堆叠
+    const q0 = l.pairs[0].q;
+    const s0 = toScreen(q0.x, q0.y);
+    const sc = Math.hypot(l.scale - 1, 0) > 0.01 ? ' ×' + l.scale.toFixed(2) : '';
+    ctx.font = fontMono; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#9fe0c4';
+    ctx.fillText(partNameOf(l.child) + '↔' + partNameOf(l.host) + sc, s0[0] + 9, s0[1] + 13);
+  }
+  // 尾尖自闭合标记
+  for (const j of pv.selfJoins){
+    if (!j.at) continue;
+    const s = toScreen(j.at.x, j.at.y);
+    ctx.beginPath(); ctx.arc(s[0], s[1], 6.2, 0, TAU);
+    ctx.strokeStyle = j.ok ? '#78e6be' : '#f4b7a8'; ctx.lineWidth = 1.7;
+    ctx.setLineDash(j.ok ? [] : [3, 3]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = fontMono; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = j.ok ? '#9fe0c4' : '#f4b7a8';
+    ctx.fillText(j.name + (j.ok ? ' 两端点重合 ✓' : ' 两端点未重合（差 ' + j.dist.toFixed(1) + '）'), s[0] + 9, s[1] - 11);
+  }
+  // HUD
+  const aLinks = pv.links.filter(l => l.kind === 'anchor');
+  const eLinks = pv.links.filter(l => l.kind === 'end');
+  const aOk = aLinks.filter(l => l.ok).length;
+  let ePairsOk = 0, ePairsTotal = 0;
+  for (const l of eLinks){
+    const want = (PREVIEW_LINKS.find(L => L.child === l.child && L.kind === 'end') || { pairs: [] }).pairs.length || 2;
+    ePairsTotal += want;
+    if (l.ok) ePairsOk += l.pairs.length;
+  }
+  const selfOk = pv.selfJoins.filter(j => j.ok).length;
+  const pi = $('#prevInfo');
+  if (pi) pi.textContent = '接口预览：定位点 ' + aOk + '/' + aLinks.length +
+    ' · 末端端点 ' + ePairsOk + '/' + ePairsTotal +
+    ' · 尾尖 ' + (selfOk ? '已闭合' : '未闭合') +
+    ((aOk < aLinks.length || ePairsOk < ePairsTotal) ? '（有接口缺锚点/端点未接上）' : '') + ' · Esc 退出';
+  const si = $('#selInfo');
+  if (si) si.textContent = '预览模式（编辑已锁定）';
+}
+function setPreview(on){
+  previewMode = !!on;
+  selection.clear(); drag = null;
+  const b = $('#btnPreview'); if (b) b.classList.toggle('on', previewMode);
+  const pi = $('#prevInfo'); if (pi && !previewMode) pi.textContent = '';
+  cv.style.cursor = 'default';
+  updateHud(); draw();
+}
+function draw(){
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  ctx.fillStyle = '#061013';
+  ctx.fillRect(0, 0, cw, ch);
+  drawGrid();
+  drawReference();   // 参考图垫在所有曲线之下
+  if (previewMode){ drawPreview(); return; }
+  // 可见的类：非当前编辑类淡显并先画，当前编辑类最后画（在最上层）
+  const items = [...visiblePartCls()];
+  const isAct = it => activeClsOf(it.part) === it.cls;
+  const anyAct = items.some(isAct);
+  items.sort((a, b) => (isAct(a) ? 1 : 0) - (isAct(b) ? 1 : 0));
+  // 曲线
+  for (const it of items){
+    ctx.save();
+    if (anyAct && !isAct(it)) ctx.globalAlpha = 0.42;
+    for (const curve of it.cls.curves) drawCurve(it.part, curve);
+    ctx.restore();
+  }
+  // 选中点的切线手柄
+  drawHandlesForSelection();
+  // 曲线点
+  for (const it of items){
+    ctx.save();
+    if (anyAct && !isAct(it)) ctx.globalAlpha = 0.5;
+    for (const curve of it.cls.curves){
+      for (let i = 0; i < curve.pts.length; i++) drawPoint(it.part, curve, curve.pts[i], i);
+    }
+    ctx.restore();
+  }
+  // 定位点 / 中心点
+  drawMarkers(items);
+  drawPartLabels(items);
+  // 框选矩形
+  if (drag && drag.mode === 'marquee'){
+    const x = Math.min(drag.s0[0], drag.cur[0]), y = Math.min(drag.s0[1], drag.cur[1]);
+    const w = Math.abs(drag.cur[0] - drag.s0[0]), h = Math.abs(drag.cur[1] - drag.s0[1]);
+    ctx.fillStyle = 'rgba(120,230,190,.08)';
+    ctx.strokeStyle = 'rgba(120,230,190,.85)';
+    ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeRect(x + .5, y + .5, w, h);
+    ctx.setLineDash([]);
+  }
+}
+
+/* ---------- 侧栏 ---------- */
+const partListEl = $('#partList');
+function renderSidebar(){
+  const sc = partListEl.scrollTop;
+  partListEl.innerHTML = '';
+  for (const part of doc.parts){
+    const activeIdx = activeIdxOf(part);
+    const vis = isVisible(part);
+    const card = document.createElement('div');
+    card.className = 'part' + (vis ? '' : ' off');
+    card.dataset.id = part.id;
+
+    const head = document.createElement('div');
+    head.className = 'part-head';
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = vis; cb.title = '显示 / 隐藏整个部位（所有类）';
+    cb.addEventListener('change', () => {
+      ui.visible[part.id] = cb.checked;
+      if (!cb.checked) selection.clear();
+      queueSave(); draw(); renderSidebar();
+    });
+
+    const dot = document.createElement('span');
+    dot.className = 'dot'; dot.style.background = part.color; dot.style.color = part.color;
+
+    const nm = document.createElement('span');
+    nm.className = 'pname'; nm.textContent = part.name; nm.title = '双击重命名部位';
+    nm.addEventListener('dblclick', () => {
+      inlineEdit(nm, part.name, v => {
+        pushUndo(); part.name = v; queueSave(); renderSidebar(); draw();
+      });
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'newcls'; addBtn.textContent = '＋ 新建类';
+    addBtn.title = '复制当前选中的类（上一个图层），在该部位新建一个同类的新种类图层';
+    addBtn.addEventListener('click', () => newClass(part));
+
+    head.append(cb, dot, nm, addBtn);
+    card.appendChild(head);
+
+    const list = document.createElement('div');
+    list.className = 'clslist';
+    part.classes.forEach((cls, idx) => {
+      const clsVis = ui.visCls[cls.id] !== false;
+      const row = document.createElement('div');
+      row.className = 'cls' + (idx === activeIdx ? ' active' : '') + (clsVis ? '' : ' off');
+      row.dataset.idx = idx;
+      row.title = '点击切换当前编辑的类；双击名字重命名；⋮⋮ 拖动排序';
+
+      const ccb = document.createElement('input');
+      ccb.type = 'checkbox'; ccb.checked = clsVis; ccb.title = '显示 / 隐藏这个类';
+      ccb.addEventListener('click', e => e.stopPropagation());
+      ccb.addEventListener('change', () => {
+        ui.visCls[cls.id] = ccb.checked;
+        if (!ccb.checked){
+          for (const pt of [...selection]){
+            const c = findPtContext(pt);
+            if (c && c.cls === cls) selection.delete(pt);
+          }
+        }
+        queueSave(); draw(); renderSidebar();
+      });
+
+      const grip = document.createElement('span');
+      grip.className = 'grip'; grip.textContent = '⋮⋮'; grip.title = '按住拖动，调整类的顺序';
+      grip.addEventListener('click', e => e.stopPropagation());
+      grip.addEventListener('pointerdown', e => startClassDrag(e, part, idx, row, list));
+
+      const cn = document.createElement('span');
+      cn.className = 'cname'; cn.textContent = cls.name;
+      cn.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        inlineEdit(cn, cls.name, v => renamed(part, cls, v));
+      });
+
+      // 头冠类只能拥有 crest / horn 中的一种定位点：行内小按钮切换
+      let anchBtn = null;
+      if (part.id === 'crest'){
+        const cur = (cls.anchors || []).find(a => a.name === 'crest' || a.name === 'horn' || a.id === 'crest' || a.id === 'horn');
+        anchBtn = document.createElement('button');
+        anchBtn.className = 'anchbtn';
+        anchBtn.textContent = cur ? ((cur.name === 'horn' || cur.id === 'horn') ? 'horn' : 'crest') : 'crest';
+        anchBtn.title = '切换这个头冠类的定位点：crest / horn（只能二选一）';
+        anchBtn.addEventListener('click', e => { e.stopPropagation(); toggleCrestAnchor(part, cls); });
+      }
+
+      const sclDown = document.createElement('button');
+      sclDown.className = 'scl'; sclDown.textContent = '－';
+      sclDown.title = '整体缩小这个类（Shift = 缩 10%）';
+      sclDown.addEventListener('click', e => { e.stopPropagation(); scaleClass(cls, e.shiftKey ? 0.9 : 0.95); });
+
+      const sclUp = document.createElement('button');
+      sclUp.className = 'scl'; sclUp.textContent = '＋';
+      sclUp.title = '整体放大这个类（Shift = 放 10%）';
+      sclUp.addEventListener('click', e => { e.stopPropagation(); scaleClass(cls, e.shiftKey ? 1.1 : 1.05); });
+
+      const ren = document.createElement('button');
+      ren.className = 'ren'; ren.textContent = '✎'; ren.title = '重命名这个类';
+      ren.addEventListener('click', e => {
+        e.stopPropagation();
+        row.classList.add('editing');
+        inlineEdit(cn, cls.name, v => renamed(part, cls, v));
+      });
+
+      const del = document.createElement('button');
+      del.className = 'del'; del.textContent = '✕';
+      del.title = part.classes.length > 1 ? '删除这个类' : '至少保留一个类';
+      del.disabled = part.classes.length <= 1;
+      del.addEventListener('click', e => {
+        e.stopPropagation();
+        deleteClass(part, idx);
+      });
+
+      row.addEventListener('click', e => {
+        if (e.target.closest('.ren') || e.target.closest('.del') || e.target.closest('.grip') || e.target.closest('.scl') || e.target.tagName === 'INPUT') return;
+        setActiveClass(part, idx);
+      });
+      row.append(...[ccb, grip, cn, anchBtn, sclDown, sclUp, ren, del].filter(Boolean));
+      list.appendChild(row);
+    });
+    card.appendChild(list);
+    partListEl.appendChild(card);
+  }
+  $('#partCount').textContent = doc.parts.length;
+  partListEl.scrollTop = sc;
+}
+/* 头冠类定位点切换：crest ⇄ horn（只能拥有一种；切换保留当前坐标，可再拖） */
+function toggleCrestAnchor(part, cls){
+  if (!cls) return;
+  pushUndo();
+  if (!Array.isArray(cls.anchors)) cls.anchors = [];
+  const cand = cls.anchors.filter(a => a.name === 'crest' || a.name === 'horn' || a.id === 'crest' || a.id === 'horn');
+  let a = cand[0];
+  if (!a){
+    const t = (ANCHOR_TEMPLATES.crest || [{ x:1423, y:128 }])[0];
+    a = { id:'crest', name:'crest', kind:'anchor', x:t.x, y:t.y };
+    cls.anchors.push(a);
+  } else {
+    const next = (a.name === 'crest' || a.id === 'crest') ? 'horn' : 'crest';
+    a.name = next; a.id = next; a.kind = 'anchor';
+    // 清掉多余的另一项（保证只能拥有一种）
+    cls.anchors = cls.anchors.filter(x => cand.indexOf(x) < 0 || x === a);
+  }
+  queueSave(); renderSidebar(); draw();
+}
+function renamed(part, cls, value){
+  if (!value || value === cls.name) { renderSidebar(); return; }
+  pushUndo();
+  cls.name = value;
+  queueSave();
+  renderSidebar();
+  updateHud();
+}
+function setActiveClass(part, idx){
+  if (activeIdxOf(part) === idx) return;
+  ui.active[part.id] = idx;
+  selection.clear();
+  queueSave(); draw(); renderSidebar();
+}
+/* 在画布上命中某个非当前类时，把当前编辑类切过去（不清选区，便于跨类多选/拖拽） */
+function ensureActive(part, cls){
+  const idx = part.classes.indexOf(cls);
+  if (idx < 0) return;
+  if (activeIdxOf(part) !== idx){
+    ui.active[part.id] = idx;
+    renderSidebar();
+    queueSave();
+  }
+}
+function uniqueClassName(part, base){
+  const names = new Set(part.classes.map(c => c.name));
+  if (!names.has(base)) return base;
+  for (let i = 2; i < 999; i++){
+    const n = base + ' ' + i;
+    if (!names.has(n)) return n;
+  }
+  return base + ' ' + Date.now();
+}
+function newClass(part){
+  // 「新建类」= 复制该部位当前选中的类（上一个图层），紧跟在它后面插入一个新图层。
+  // 曲线、定位点、中心点全部深拷贝并换新 id，之后各自独立编辑、显隐、缩放。
+  const srcIdx = activeIdxOf(part);
+  const src = part.classes[srcIdx];
+  if (!src) return;
+  pushUndo();
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = uid();
+  copy.name = uniqueClassName(part, src.name + ' 副本');
+  for (const cvr of copy.curves) cvr.id = uid();
+  for (const a of (copy.anchors || [])) a.id = uid();
+  const insertAt = srcIdx + 1;
+  part.classes.splice(insertAt, 0, copy);
+  ui.active[part.id] = insertAt;
+  ui.visCls[copy.id] = true;
+  selection.clear();
+  queueSave(); renderSidebar(); updateHud(); draw();
+  // 立刻进入重命名
+  const row = partListEl.querySelector('.part[data-id="' + part.id + '"] .cls[data-idx="' + insertAt + '"] .cname');
+  if (row) inlineEdit(row, copy.name, v => renamed(part, copy, v));
+}
+function scaleClass(cls, factor){
+  if (!cls) return;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  const addPt = (x, y) => {
+    if (x < minX) minX = x; if (x > maxX) maxX = x;
+    if (y < minY) minY = y; if (y > maxY) maxY = y;
+  };
+  for (const curve of cls.curves) for (const pt of curve.pts){
+    addPt(pt.x, pt.y);
+    addPt(pt.x + pt.ix, pt.y + pt.iy);
+    addPt(pt.x + pt.ox, pt.y + pt.oy);
+  }
+  for (const a of (cls.anchors || [])) addPt(a.x, a.y);
+  if (!isFinite(minX)) return;
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  pushUndo();
+  for (const curve of cls.curves) for (const pt of curve.pts){
+    pt.x = cx + (pt.x - cx) * factor;
+    pt.y = cy + (pt.y - cy) * factor;
+    pt.ix *= factor; pt.iy *= factor; pt.ox *= factor; pt.oy *= factor;
+  }
+  for (const a of (cls.anchors || [])){
+    a.x = cx + (a.x - cx) * factor;
+    a.y = cy + (a.y - cy) * factor;
+  }
+  queueSave(); updateUndoButtons(); draw();
+}
+function deleteClass(part, idx){
+  if (part.classes.length <= 1) return;
+  const cls = part.classes[idx];
+  if (!confirm('删除「' + part.name + ' / ' + cls.name + '」这个类？此操作可用撤销恢复。')) return;
+  pushUndo();
+  const oldActive = activeIdxOf(part);
+  part.classes.splice(idx, 1);
+  delete ui.visCls[cls.id];
+  let na = oldActive;
+  if (oldActive === idx) na = Math.min(idx, part.classes.length - 1);
+  else if (oldActive > idx) na = oldActive - 1;
+  ui.active[part.id] = clamp(na, 0, part.classes.length - 1);
+  selection.clear();
+  queueSave(); renderSidebar(); updateHud(); draw();
+}
+function startClassDrag(e, part, idx, row, list){
+  if (e.button !== 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const rows = [...list.querySelectorAll('.cls')];
+  if (rows.length < 2) return;
+  classDrag = { part, fromIdx: idx, target: idx, rows, pointerId: e.pointerId };
+  row.classList.add('dragging');
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_){}
+  const clearMarks = () => {
+    rows.forEach(rw => rw.classList.remove('dragging', 'drop-before', 'drop-after'));
+  };
+  const onMove = ev => {
+    if (!classDrag || ev.pointerId !== classDrag.pointerId) return;
+    ev.preventDefault();
+    const y = ev.clientY;
+    let target = rows.length;
+    for (let i = 0; i < rows.length; i++){
+      const r = rows[i].getBoundingClientRect();
+      if (y < r.top + r.height / 2){ target = i; break; }
+    }
+    classDrag.target = target;
+    rows.forEach(rw => rw.classList.remove('drop-before', 'drop-after'));
+    if (target < rows.length) rows[target].classList.add('drop-before');
+    else rows[rows.length - 1].classList.add('drop-after');
+  };
+  const finish = (cancelled) => {
+    if (!classDrag) return;
+    const d = classDrag; classDrag = null;
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    clearMarks();
+    if (cancelled){ renderSidebar(); return; }
+    let finalIdx = d.target > d.fromIdx ? d.target - 1 : d.target;
+    finalIdx = clamp(finalIdx, 0, d.part.classes.length - 1);
+    if (finalIdx === d.fromIdx){ renderSidebar(); return; }
+    pushUndo();
+    const oldActive = activeIdxOf(d.part);
+    const activeCls = d.part.classes[oldActive];
+    const moved = d.part.classes.splice(d.fromIdx, 1)[0];
+    d.part.classes.splice(finalIdx, 0, moved);
+    ui.active[d.part.id] = d.part.classes.indexOf(activeCls);
+    queueSave(); renderSidebar(); draw();
+  };
+  const onUp = ev => {
+    if (!classDrag || ev.pointerId !== classDrag.pointerId) return;
+    finish(false);
+  };
+  const onCancel = ev => {
+    if (!classDrag || ev.pointerId !== classDrag.pointerId) return;
+    finish(true);
+  };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onCancel);
+}
+function inlineEdit(span, initial, onCommit){
+  const input = document.createElement('input');
+  input.className = 'inline-edit';
+  input.value = initial;
+  span.replaceWith(input);
+  input.focus(); input.select();
+  let done = false;
+  const finish = commit => {
+    if (done) return;
+    done = true;
+    const v = input.value.trim();
+    if (commit && v && v !== initial) onCommit(v);
+    else renderSidebar();
+  };
+  input.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Enter'){ e.preventDefault(); finish(true); }
+    else if (e.key === 'Escape'){ e.preventDefault(); finish(false); }
+  });
+  input.addEventListener('blur', () => finish(true));
+  input.addEventListener('pointerdown', e => e.stopPropagation());
+  input.addEventListener('click', e => e.stopPropagation());
+  input.addEventListener('dblclick', e => e.stopPropagation());
+}
+
+/* ---------- 撤销 / 拖拽辅助 ---------- */
+function beginDrag(d, pointerId){
+  d.pointerId = pointerId;
+  drag = d;
+  try { if (typeof pointerId === 'number') cv.setPointerCapture(pointerId); } catch (_){}
+}
+function ensureUndoForDrag(){
+  if (drag && !drag.snapPushed){
+    pushUndoStr(drag.before);
+    drag.snapPushed = true;
+  }
+}
+function endDragSave(){
+  if (drag && drag.snapPushed){ queueSave(); updateUndoButtons(); }
+}
+
+/* ---------- 指针交互 ---------- */
+function onPointerDown(e){
+  const { sx, sy } = evPos(e);
+  const pointerId = e.pointerId;
+  // 预览模式：只允许「空格 + 左键」平移画布，其余编辑动作全部锁住
+  if (previewMode){
+    if (spaceDown && e.button === 0){
+      e.preventDefault();
+      beginDrag({ mode:'pan', s0:[sx, sy], tx:view.tx, ty:view.ty }, pointerId);
+      cv.style.cursor = 'grabbing';
+    }
+    return;
+  }
+  // 中键：移动整条曲线
+  if (e.button === 1){
+    e.preventDefault();
+    const hit = hitCurveOrPoint(sx, sy);
+    if (!hit) return;
+    ensureActive(hit.part, hit.cls);
+    beginDrag({
+      mode:'curve', curve:hit.curve, w0:toWorld(sx, sy),
+      starts:hit.curve.pts.map(p => ({ pt:p, x:p.x, y:p.y })),
+      before:snapshot(), snapPushed:false
+    }, pointerId);
+    cv.style.cursor = 'grabbing';
+    return;
+  }
+  // 右键：移动参考图（未锁定）
+  if (e.button === 2){
+    if (ref.img && !ref.locked){
+      e.preventDefault();
+      beginDrag({ mode:'refmove', w0:toWorld(sx, sy), x0:ref.x, y0:ref.y }, pointerId);
+      cv.style.cursor = 'grabbing';
+    }
+    return;
+  }
+  if (e.button !== 0) return;
+  e.preventDefault();
+  // 空格 + 左键 = 平移
+  if (spaceDown){
+    beginDrag({ mode:'pan', s0:[sx, sy], tx:view.tx, ty:view.ty }, pointerId);
+    cv.style.cursor = 'grabbing';
+    return;
+  }
+  // 1) 选中点的手柄
+  const hh = hitHandle(sx, sy);
+  if (hh){
+    if (hh.ctx) ensureActive(hh.ctx.part, hh.ctx.cls);
+    beginDrag({
+      mode:'handle', pt:hh.pt, ctx:hh.ctx, which:hh.which,
+      before:snapshot(), snapPushed:false
+    }, pointerId);
+    return;
+  }
+  // 2) 定位点 / 中心点
+  const hm = hitMarker(sx, sy);
+  if (hm){
+    ensureActive(hm.part, hm.cls);
+    beginDrag({
+      mode:'marker', marker:hm.marker, w0:toWorld(sx, sy),
+      x0:hm.marker.x, y0:hm.marker.y,
+      before:snapshot(), snapPushed:false
+    }, pointerId);
+    return;
+  }
+  // 3) 曲线上的点
+  const ha = hitAnchor(sx, sy);
+  if (ha){
+    ensureActive(ha.part, ha.cls);
+    const pt = ha.pt;
+    if (e.shiftKey){
+      if (selection.has(pt)) selection.delete(pt); else selection.add(pt);
+      updateHud(); draw();
+      return;
+    }
+    if (!selection.has(pt)){ selection.clear(); selection.add(pt); }
+    beginDrag({
+      mode:'anchors', w0:toWorld(sx, sy),
+      starts:[...selection].map(p => ({ pt:p, x:p.x, y:p.y })),
+      before:snapshot(), snapPushed:false
+    }, pointerId);
+    updateHud(); draw();
+    return;
+  }
+  // 4) 在曲线上按下 → 精确插点并立即拖动
+  const hc = hitCurve(sx, sy);
+  if (hc){
+    ensureActive(hc.part, hc.cls);
+    const before = snapshot();
+    const np = insertPointOnCurve(hc.curve, hc.segIdx, hc.t);
+    pushUndoStr(before);
+    selection.clear(); selection.add(np);
+    beginDrag({
+      mode:'anchors', w0:toWorld(sx, sy),
+      starts:[{ pt:np, x:np.x, y:np.y }],
+      before, snapPushed:true
+    }, pointerId);
+    updateHud(); draw();
+    return;
+  }
+  // 5) 空白 → 框选
+  const additive = e.shiftKey;
+  if (!additive) selection.clear();
+  beginDrag({
+    mode:'marquee', s0:[sx, sy], cur:[sx, sy],
+    base: additive ? new Set(selection) : new Set(), moved:false
+  }, pointerId);
+  updateHud(); draw();
+}
+function onPointerMove(e){
+  const { sx, sy } = evPos(e);
+  const w = toWorld(sx, sy);
+  const posEl = $('#posInfo');
+  if (posEl) posEl.textContent = 'x ' + w[0].toFixed(0) + '  y ' + w[1].toFixed(0);
+  if (drag && e.pointerId === drag.pointerId){
+    const dx = w[0] - (drag.w0 ? drag.w0[0] : 0);
+    const dy = w[1] - (drag.w0 ? drag.w0[1] : 0);
+    if (drag.mode === 'pan'){
+      view.tx = drag.tx + (sx - drag.s0[0]);
+      view.ty = drag.ty + (sy - drag.s0[1]);
+      draw();
+      return;
+    }
+    if (drag.mode === 'refmove'){
+      ref.x = drag.x0 + dx; ref.y = drag.y0 + dy;
+      draw();
+      return;
+    }
+    if (drag.mode === 'marquee'){
+      drag.cur = [sx, sy];
+      const moved = Math.abs(sx - drag.s0[0]) > 2 || Math.abs(sy - drag.s0[1]) > 2;
+      if (moved) drag.moved = true;
+      draw();
+      return;
+    }
+    if (drag.mode === 'anchors'){
+      if (dx === 0 && dy === 0) return;
+      ensureUndoForDrag();
+      for (const s of drag.starts){ s.pt.x = s.x + dx; s.pt.y = s.y + dy; }
+      draw();
+      return;
+    }
+    if (drag.mode === 'curve'){
+      if (dx === 0 && dy === 0) return;
+      ensureUndoForDrag();
+      for (const s of drag.starts){ s.pt.x = s.x + dx; s.pt.y = s.y + dy; }
+      draw();
+      return;
+    }
+    if (drag.mode === 'marker'){
+      if (dx === 0 && dy === 0) return;
+      ensureUndoForDrag();
+      drag.marker.x = drag.x0 + dx; drag.marker.y = drag.y0 + dy;
+      draw();
+      return;
+    }
+    if (drag.mode === 'handle'){
+      const pt = drag.pt, ctx0 = drag.ctx;
+      const ox = w[0] - pt.x, oy = w[1] - pt.y;
+      ensureUndoForDrag();
+      if (drag.which === 'in'){ pt.ix = ox; pt.iy = oy; } else { pt.ox = ox; pt.oy = oy; }
+      if (!e.altKey){
+        const opp = drag.which === 'in' ? 'out' : 'in';
+        const kx = opp === 'in' ? 'ix' : 'ox', ky = opp === 'in' ? 'iy' : 'oy';
+        const len = Math.hypot(pt[kx], pt[ky]);
+        const curLen = Math.hypot(ox, oy);
+        if (curLen > 0.0001 && len > 0.0001){
+          pt[kx] = -ox / curLen * len;
+          pt[ky] = -oy / curLen * len;
+        }
+      }
+      draw();
+      return;
+    }
+    return;
+  }
+  // 非拖拽：更新光标
+  if (previewMode){ cv.style.cursor = spaceDown ? 'grab' : 'default'; return; }
+  if (spaceDown){ cv.style.cursor = 'grab'; return; }
+  if (hitHandle(sx, sy)){ cv.style.cursor = 'pointer'; return; }
+  if (hitMarker(sx, sy)){ cv.style.cursor = 'grab'; return; }
+  if (hitAnchor(sx, sy)){ cv.style.cursor = 'grab'; return; }
+  if (hitCurve(sx, sy)){ cv.style.cursor = 'crosshair'; return; }
+  cv.style.cursor = 'default';
+}
+function onPointerUp(e){
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const d = drag;
+  if (d.mode === 'refmove'){
+    drag = null; cv.style.cursor = 'default'; draw();
+    return;
+  }
+  if (d.mode === 'pan'){
+    drag = null;
+    cv.style.cursor = spaceDown ? 'grab' : 'default';
+    return;
+  }
+  if (d.mode === 'marquee'){
+    const x0 = Math.min(d.s0[0], d.cur[0]), x1 = Math.max(d.s0[0], d.cur[0]);
+    const y0 = Math.min(d.s0[1], d.cur[1]), y1 = Math.max(d.s0[1], d.cur[1]);
+    if (d.moved){
+      selection.clear();
+      for (const pt of d.base) selection.add(pt);
+      for (const { cls } of visiblePartCls()){
+        for (const curve of cls.curves){
+          for (const pt of curve.pts){
+            const p = toScreen(pt.x, pt.y);
+            if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) selection.add(pt);
+          }
+        }
+      }
+    } else {
+      selection.clear();
+      for (const pt of d.base) selection.add(pt);
+    }
+    drag = null;
+    updateHud(); draw();
+    return;
+  }
+  const mutated = d.snapPushed;
+  drag = null;
+  if (mutated){
+    queueSave(); updateUndoButtons();
+    renderSidebar();
+  }
+  updateHud(); draw();
+}
+function onPointerCancel(e){
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  const mutated = drag.snapPushed;
+  drag = null;
+  if (mutated){ queueSave(); updateUndoButtons(); renderSidebar(); }
+  updateHud(); draw();
+}
+function updateHud(){
+  const el = $('#selInfo');
+  if (!el) return;
+  if (previewMode){ el.textContent = '预览模式（编辑已锁定）'; return; }
+  el.textContent = selection.size ? ('已选 ' + selection.size + ' 个点') : '未选中';
+}
+
+/* ---------- 删除选中点 ---------- */
+function deleteSelected(){
+  if (!selection.size) return;
+  const byCurve = new Map();
+  for (const pt of selection){
+    const c = findPtContext(pt);
+    if (!c) continue;
+    const { curve, idx } = c;
+    const n = curve.pts.length;
+    if (!curve.closed && (idx === 0 || idx === n - 1)) continue; // 开放曲线端点不可删
+    if (curve.closed && n <= 3) continue;
+    if (!byCurve.has(curve)) byCurve.set(curve, []);
+    byCurve.get(curve).push(idx);
+  }
+  if (!byCurve.size) return;
+  pushUndo();
+  for (const [curve, idxs] of byCurve){
+    idxs.sort((a, b) => b - a);
+    for (const i of idxs){
+      if (curve.closed && curve.pts.length <= 3) break;
+      curve.pts.splice(i, 1);
+    }
+  }
+  selection.clear();
+  drag = null;
+  queueSave(); renderSidebar(); updateHud(); updateUndoButtons(); draw();
+}
+
+/* ---------- 键盘 / 滚轮 ---------- */
+function isTypingTarget(t){
+  if (!t) return false;
+  const tag = (t.tagName || '').toUpperCase();
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || t.isContentEditable;
+}
+window.addEventListener('keydown', e => {
+  if (isTypingTarget(e.target)) return;
+  if (previewMode){
+    if (e.key === 'Escape'){ e.preventDefault(); setPreview(false); return; }
+    if (e.code === 'Space'){
+      if (!spaceDown){ spaceDown = true; if (!drag) cv.style.cursor = 'grab'; }
+      e.preventDefault(); return;
+    }
+    return;
+  }
+  if (e.code === 'Space'){
+    if (!spaceDown){ spaceDown = true; if (!drag) cv.style.cursor = 'grab'; }
+    e.preventDefault();
+    return;
+  }
+  if (e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); deleteSelected(); return; }
+  if (e.key === 'Escape'){ drag = null; selection.clear(); updateHud(); draw(); return; }
+  const mod = e.ctrlKey || e.metaKey;
+  if (mod && e.key.toLowerCase() === 'z'){ e.preventDefault(); if (e.shiftKey) redo(); else undo(); return; }
+  if (mod && e.key.toLowerCase() === 'y'){ e.preventDefault(); redo(); return; }
+  if (mod && e.key.toLowerCase() === 'a'){
+    e.preventDefault();
+    selection.clear();
+    for (const { cls } of visiblePartCls()) for (const curve of cls.curves) for (const pt of curve.pts) selection.add(pt);
+    updateHud(); draw();
+    return;
+  }
+});
+window.addEventListener('keyup', e => {
+  if (e.code === 'Space'){
+    spaceDown = false;
+    if (!drag) cv.style.cursor = 'default';
+  }
+});
+cv.addEventListener('wheel', e => {
+  e.preventDefault();
+  const { sx, sy } = evPos(e);
+  const before = toWorld(sx, sy);
+  const factor = Math.exp(-e.deltaY * 0.0014);
+  const ns = clamp(view.scale * factor, 0.1, 8);
+  view.scale = ns;
+  view.tx = sx - before[0] * ns;
+  view.ty = sy - before[1] * ns;
+  updateZoomLabel(); draw();
+}, { passive:false });
+cv.addEventListener('pointerdown', onPointerDown);
+cv.addEventListener('pointermove', onPointerMove);
+cv.addEventListener('pointerup', onPointerUp);
+cv.addEventListener('pointercancel', onPointerCancel);
+cv.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+cv.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault(); });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- 参考图 ---------- */
+function syncRefUI(){
+  const nm = $('#refName');
+  if (!nm) return;
+  const has = !!ref.img;
+  nm.textContent = has ? ref.name : '未导入（PNG / JPG / SVG）';
+  nm.classList.toggle('on', has);
+  $('#refFlipX').classList.toggle('on', ref.flipX);
+  $('#refFlipY').classList.toggle('on', ref.flipY);
+  $('#refRot').value = String(ref.rot);
+  $('#refRotV').textContent = ref.rot + '°';
+  const sc = Math.round(ref.scale * 100);
+  $('#refScale').value = String(sc);
+  $('#refScaleV').textContent = sc + '%';
+  const op = Math.round(ref.opacity * 100);
+  $('#refOpa').value = String(op);
+  $('#refOpaV').textContent = op + '%';
+  const lock = $('#refLock');
+  lock.textContent = ref.locked ? '已锁定' : '锁定';
+  lock.classList.toggle('on', ref.locked);
+  const geomDis = !has || ref.locked;
+  ['refFlipX', 'refFlipY', 'refRot', 'refScale', 'refReset'].forEach(id => {
+    const el = $('#' + id); if (el) el.disabled = geomDis;
+  });
+  $('#refOpa').disabled = !has;
+  $('#refClear').disabled = !has;
+  lock.disabled = !has;
+}
+function applyRefUrl(url, name){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      ref.img = img; ref.name = name || '参考图';
+      ref.flipX = false; ref.flipY = false; ref.rot = 0; ref.scale = 1;
+      ref.opacity = 0.45; ref.x = W0 / 2; ref.y = H0 / 2; ref.locked = false;
+      syncRefUI(); draw(); resolve();
+    };
+    img.onerror = () => reject(new Error('图片加载失败'));
+    img.src = url;
+  });
+}
+function loadRefFile(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')){ alert('请选择图片文件（PNG / JPG / SVG 等）'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    applyRefUrl(String(rd.result), file.name).catch(() => alert('参考图加载失败：' + file.name));
+  };
+  rd.onerror = () => alert('参考图读取失败：' + file.name);
+  rd.readAsDataURL(file);
+}
+
+/* ---------- 顶栏按钮 ---------- */
+function bindButton(id, fn){
+  const el = $(id);
+  if (!el) return;
+  el.addEventListener('click', e => { el.blur(); fn(e); });
+}
+bindButton('#btnUndo', undo);
+bindButton('#btnRedo', redo);
+bindButton('#btnFit', fitView);
+bindButton('#btnPreview', () => setPreview(!previewMode));
+bindButton('#btnExport', () => {
+  const data = JSON.stringify({ version:1, frame:doc.frame, parts:doc.parts, ui }, null, 2);
+  const blob = new Blob([data], { type:'application/json' });
+  const a = document.createElement('a');
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '_' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'dino_parts_' + stamp + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+});
+bindButton('#btnImport', () => $('#fileImport').click());
+$('#fileImport').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const o = JSON.parse(String(rd.result));
+      if (!o || !Array.isArray(o.parts)) throw new Error('缺少 parts');
+      pushUndo();
+      doc = normalizeDoc(o);
+      ui = (o.ui && typeof o.ui === 'object') ? o.ui : { visible:{}, active:{} };
+      ensureUI(); selection.clear(); drag = null;
+      renderSidebar(); queueSave(); updateHud(); updateUndoButtons(); fitView();
+      $('#saveState').textContent = '已导入 ' + f.name;
+    } catch (err){
+      alert('导入失败：不是有效的编辑器 JSON\n' + err.message);
+    }
+    e.target.value = '';
+  };
+  rd.readAsText(f, 'utf-8');
+});
+bindButton('#btnReset', () => {
+  if (!confirm('恢复为默认部件数据？当前编辑会丢失（可先导出 JSON）。')) return;
+  doc = buildInitialDoc();
+  ui = { visible:{}, active:{}, visCls:{} };
+  ensureUI(); selection.clear(); drag = null; undoStack = []; redoStack = [];
+  renderSidebar(); queueSave(); updateHud(); updateUndoButtons(); fitView();
+});
+/* 参考图控件 */
+bindButton('#refPick', () => $('#refFile').click());
+bindButton('#refClear', () => {
+  ref.img = null; ref.name = ''; ref.flipX = false; ref.flipY = false; ref.rot = 0;
+  ref.scale = 1; ref.opacity = 0.45; ref.x = W0 / 2; ref.y = H0 / 2; ref.locked = false;
+  syncRefUI(); draw();
+});
+bindButton('#refFlipX', () => { if (ref.locked) return; ref.flipX = !ref.flipX; syncRefUI(); draw(); });
+bindButton('#refFlipY', () => { if (ref.locked) return; ref.flipY = !ref.flipY; syncRefUI(); draw(); });
+bindButton('#refLock', () => { if (!ref.img) return; ref.locked = !ref.locked; syncRefUI(); });
+bindButton('#refReset', () => {
+  if (!ref.img || ref.locked) return;
+  ref.flipX = false; ref.flipY = false; ref.rot = 0; ref.scale = 1; ref.x = W0 / 2; ref.y = H0 / 2;
+  syncRefUI(); draw();
+});
+$('#refScale').addEventListener('input', e => {
+  if (ref.locked) return;
+  ref.scale = clamp((+e.target.value || 100) / 100, 0.2, 4);
+  $('#refScaleV').textContent = Math.round(ref.scale * 100) + '%';
+  draw();
+});
+$('#refFile').addEventListener('change', e => {
+  loadRefFile(e.target.files && e.target.files[0]);
+  e.target.value = '';
+});
+$('#refRot').addEventListener('input', e => {
+  ref.rot = clamp(Math.round(+e.target.value || 0), -180, 180);
+  $('#refRotV').textContent = ref.rot + '°';
+  draw();
+});
+$('#refOpa').addEventListener('input', e => {
+  ref.opacity = clamp((+e.target.value || 0) / 100, 0.05, 1);
+  $('#refOpaV').textContent = Math.round(ref.opacity * 100) + '%';
+  draw();
+});
+
+/* ---------- 初始化 ---------- */
+function init(){
+  if (!loadState()){
+    doc = buildInitialDoc();
+    ui = { visible:{}, active:{}, visCls:{} };
+    ensureUI();
+  }
+  selection.clear();
+  renderSidebar();
+  syncRefUI();
+  updateUndoButtons();
+  updateHud();
+  if (window.ResizeObserver){
+    new ResizeObserver(() => resizeCanvas()).observe($('#stage'));
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+  fitView();
+  // 调试 / 自动化接口（不影响正常使用）
+  window.__editor = {
+    doc: () => doc, ui: () => ui, selection: () => selection, view: () => view,
+    visiblePartCls: () => [...visiblePartCls()],
+    ref: () => ref, loadRefUrl: applyRefUrl,
+    preview: () => previewMode, setPreview,
+    previewInfo: () => { const pv = computePreviewShifts(); return { shifts: Object.fromEntries(pv.shifts), transforms: Object.fromEntries(pv.transforms), links: pv.links, selfJoins: pv.selfJoins }; },
+    toScreen, toWorld, fitView, undo, redo,
+    snapshot: () => JSON.parse(JSON.stringify(doc)),
+    setDocForTest: d => { doc = normalizeDoc(d); ensureUI(); selection.clear(); renderSidebar(); draw(); },
+    insertTest: () => {}
+  };
+  queueSave();
+}
+init();
+</script>
+</body>
+</html>

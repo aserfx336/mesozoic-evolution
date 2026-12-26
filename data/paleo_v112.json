@@ -1,0 +1,82 @@
+{
+ "zhenghe": {
+  "lon": 136.66,
+  "lat": 41.18
+ },
+ "yanliao": {
+  "lon": 136.71,
+  "lat": 54.93
+ },
+ "jehol": {
+  "lon": 132.97,
+  "lat": 53.57
+ },
+ "lufeng": {
+  "lon": 126.28,
+  "lat": 31.3
+ },
+ "dashanpu": {
+  "lon": 124.54,
+  "lat": 40.75
+ },
+ "guanling": {
+  "lon": 112.62,
+  "lat": 36.02
+ },
+ "morrison": {
+  "lon": -48.78,
+  "lat": 34.62
+ },
+ "chinle": {
+  "lon": -46.09,
+  "lat": 17.93
+ },
+ "solnhofen": {
+  "lon": 26.26,
+  "lat": 34.98
+ },
+ "wealden": {
+  "lon": 15.14,
+  "lat": 37.33
+ },
+ "tendaguru": {
+  "lon": 13.18,
+  "lat": -34.94
+ },
+ "ischigualasto": {
+  "lon": -44.91,
+  "lat": -41.22
+ },
+ "santamaria": {
+  "lon": -28.76,
+  "lat": -43.57
+ },
+ "dinosaurpark": {
+  "lon": -83.57,
+  "lat": 57.72
+ },
+ "hellcreek": {
+  "lon": -83.87,
+  "lat": 53.57
+ },
+ "kemkem": {
+  "lon": -4.21,
+  "lat": 20.71
+ },
+ "capeotway": {
+  "lon": 128.0,
+  "lat": -69.99
+ },
+ "junggar": {
+  "lon": 93.21,
+  "lat": 52.24
+ },
+ "burmese": {
+  "lon": 97.82,
+  "lat": 20.12
+ },
+ "nemegt": {
+  "lon": 98.59,
+  "lat": 44.57
+ }
+}

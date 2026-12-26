@@ -1,0 +1,1826 @@
+{
+ "_doc": "通道体检：两块岸线间最近距离 km，与 lit_ocean_v1 的 states 比对。",
+ "open_km": 500.0,
+ "closed_km": 150.0,
+ "times": [
+  228,
+  215,
+  201,
+  183,
+  168,
+  152,
+  135,
+  120,
+  100,
+  85,
+  66
+ ],
+ "gateways": [
+  {
+   "id": "gw_hispanic",
+   "zh": "西班牙走廊",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 22,
+     "mid": 5889,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 109,
+     "mid": 5798,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "closed",
+     "km": 83,
+     "mid": 5767,
+     "ok": true
+    },
+    {
+     "t": 183,
+     "exp": "filter",
+     "got": "closed",
+     "km": 105,
+     "mid": 5949,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "open",
+     "got": "closed",
+     "km": 133,
+     "mid": 6359,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "open",
+     "got": "closed",
+     "km": 89,
+     "mid": 6915,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "open",
+     "got": "closed",
+     "km": 110,
+     "mid": 7355,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "open",
+     "got": "closed",
+     "km": 91,
+     "mid": 7784,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "filter",
+     "km": 153,
+     "mid": 8310,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "open",
+     "km": 509,
+     "mid": 8670,
+     "ok": true
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "open",
+     "km": 1016,
+     "mid": 8820,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "gw_viking",
+   "zh": "维京走廊",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 6,
+     "mid": 6906,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 52,
+     "mid": 6749,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "closed",
+     "km": 137,
+     "mid": 6453,
+     "ok": true
+    },
+    {
+     "t": 183,
+     "exp": "open",
+     "got": "closed",
+     "km": 6,
+     "mid": 6112,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "open",
+     "got": "closed",
+     "km": 18,
+     "mid": 6214,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "open",
+     "got": "closed",
+     "km": 69,
+     "mid": 6380,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "open",
+     "got": "closed",
+     "km": 43,
+     "mid": 6523,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "open",
+     "got": "closed",
+     "km": 20,
+     "mid": 6646,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "closed",
+     "km": 37,
+     "mid": 6772,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "closed",
+     "km": 16,
+     "mid": 6933,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "closed",
+     "km": 140,
+     "mid": 7219,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "gw_turgai",
+   "zh": "图尔盖海峡",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 60,
+     "mid": 5373,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 12,
+     "mid": 5053,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "closed",
+     "km": 147,
+     "mid": 4708,
+     "ok": true
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "closed",
+     "km": 67,
+     "mid": 4572,
+     "ok": true
+    },
+    {
+     "t": 168,
+     "exp": "filter",
+     "got": "closed",
+     "km": 23,
+     "mid": 5126,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "filter",
+     "got": "closed",
+     "km": 88,
+     "mid": 4985,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "filter",
+     "got": "closed",
+     "km": 57,
+     "mid": 4917,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "open",
+     "got": "closed",
+     "km": 71,
+     "mid": 4902,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "closed",
+     "km": 65,
+     "mid": 4886,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "closed",
+     "km": 21,
+     "mid": 4809,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "closed",
+     "km": 113,
+     "mid": 4793,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "gw_southafrican",
+   "zh": "南非通道",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "filter",
+     "km": 355,
+     "mid": 5710,
+     "ok": false
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 131,
+     "mid": 6268,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "filter",
+     "km": 254,
+     "mid": 6891,
+     "ok": false
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "filter",
+     "km": 316,
+     "mid": 7170,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "closed",
+     "got": "filter",
+     "km": 260,
+     "mid": 7230,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "filter",
+     "km": 206,
+     "mid": 7069,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "closed",
+     "got": "filter",
+     "km": 334,
+     "mid": 6887,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "filter",
+     "got": "filter",
+     "km": 220,
+     "mid": 6755,
+     "ok": true
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "open",
+     "km": 1438,
+     "mid": 6864,
+     "ok": true
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "open",
+     "km": 2012,
+     "mid": 7297,
+     "ok": true
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "open",
+     "km": 2795,
+     "mid": 7744,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "gw_indian_australian",
+   "zh": "印度—澳洲通道",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 105,
+     "mid": 3697,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "filter",
+     "km": 165,
+     "mid": 4676,
+     "ok": false
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "filter",
+     "km": 173,
+     "mid": 5190,
+     "ok": false
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "filter",
+     "km": 164,
+     "mid": 5137,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "closed",
+     "got": "filter",
+     "km": 193,
+     "mid": 5121,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "filter",
+     "km": 227,
+     "mid": 5070,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "filter",
+     "got": "filter",
+     "km": 217,
+     "mid": 5196,
+     "ok": true
+    },
+    {
+     "t": 120,
+     "exp": "open",
+     "got": "filter",
+     "km": 225,
+     "mid": 5489,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "open",
+     "km": 1518,
+     "mid": 5782,
+     "ok": true
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "open",
+     "km": 2381,
+     "mid": 6585,
+     "ok": true
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "open",
+     "km": 3430,
+     "mid": 7235,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "gw_tasman",
+   "zh": "塔斯曼通道",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 123,
+     "mid": 3534,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 58,
+     "mid": 3442,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "closed",
+     "km": 6,
+     "mid": 3349,
+     "ok": true
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "closed",
+     "km": 105,
+     "mid": 3264,
+     "ok": true
+    },
+    {
+     "t": 168,
+     "exp": "closed",
+     "got": "filter",
+     "km": 175,
+     "mid": 3404,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "closed",
+     "km": 87,
+     "mid": 3765,
+     "ok": true
+    },
+    {
+     "t": 135,
+     "exp": "closed",
+     "got": "closed",
+     "km": 90,
+     "mid": 4329,
+     "ok": true
+    },
+    {
+     "t": 120,
+     "exp": "closed",
+     "got": "closed",
+     "km": 46,
+     "mid": 4742,
+     "ok": true
+    },
+    {
+     "t": 100,
+     "exp": "closed",
+     "got": "filter",
+     "km": 198,
+     "mid": 5072,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "filter",
+     "got": "closed",
+     "km": 54,
+     "mid": 5560,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "closed",
+     "got": "closed",
+     "km": 58,
+     "mid": 5919,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "gw_weddell",
+   "zh": "威德尔海",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 96,
+     "mid": 4360,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 67,
+     "mid": 4789,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "closed",
+     "km": 79,
+     "mid": 5385,
+     "ok": true
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "filter",
+     "km": 328,
+     "mid": 5812,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "closed",
+     "got": "filter",
+     "km": 372,
+     "mid": 5948,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "filter",
+     "km": 366,
+     "mid": 5792,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "filter",
+     "got": "closed",
+     "km": 13,
+     "mid": 5613,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "open",
+     "got": "closed",
+     "km": 3,
+     "mid": 5490,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "closed",
+     "km": 23,
+     "mid": 5519,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "closed",
+     "km": 27,
+     "mid": 5752,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "closed",
+     "km": 67,
+     "mid": 6046,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "org_qinling",
+   "zh": "秦岭—大别缝合带",
+   "kind": "orogen",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "open",
+     "got": "filter",
+     "km": 306,
+     "mid": 2160,
+     "ok": false
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "filter",
+     "km": 167,
+     "mid": 1806,
+     "ok": false
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "closed",
+     "km": 81,
+     "mid": 1547,
+     "ok": true
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "closed",
+     "km": 78,
+     "mid": 1436,
+     "ok": true
+    },
+    {
+     "t": 168,
+     "exp": "closed",
+     "got": "closed",
+     "km": 78,
+     "mid": 1437,
+     "ok": true
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "filter",
+     "km": 151,
+     "mid": 1506,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "closed",
+     "got": "filter",
+     "km": 175,
+     "mid": 1437,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "closed",
+     "got": "filter",
+     "km": 223,
+     "mid": 1437,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "closed",
+     "got": "filter",
+     "km": 224,
+     "mid": 1437,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "closed",
+     "got": "filter",
+     "km": 220,
+     "mid": 1437,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "closed",
+     "got": "closed",
+     "km": 128,
+     "mid": 1437,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "org_songma",
+   "zh": "松马缝合带",
+   "kind": "orogen",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "closed",
+     "got": "closed",
+     "km": 113,
+     "mid": 1331,
+     "ok": true
+    },
+    {
+     "t": 215,
+     "exp": "closed",
+     "got": "closed",
+     "km": 120,
+     "mid": 1206,
+     "ok": true
+    },
+    {
+     "t": 201,
+     "exp": "closed",
+     "got": "filter",
+     "km": 158,
+     "mid": 1239,
+     "ok": false
+    },
+    {
+     "t": 183,
+     "exp": "closed",
+     "got": "filter",
+     "km": 155,
+     "mid": 1259,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "closed",
+     "got": "closed",
+     "km": 136,
+     "mid": 1267,
+     "ok": true
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "filter",
+     "km": 169,
+     "mid": 1248,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "closed",
+     "got": "closed",
+     "km": 142,
+     "mid": 1275,
+     "ok": true
+    },
+    {
+     "t": 120,
+     "exp": "closed",
+     "got": "closed",
+     "km": 72,
+     "mid": 1278,
+     "ok": true
+    },
+    {
+     "t": 100,
+     "exp": "closed",
+     "got": "closed",
+     "km": 75,
+     "mid": 1281,
+     "ok": true
+    },
+    {
+     "t": 85,
+     "exp": "closed",
+     "got": "closed",
+     "km": 81,
+     "mid": 1278,
+     "ok": true
+    },
+    {
+     "t": 66,
+     "exp": "closed",
+     "got": "filter",
+     "km": 196,
+     "mid": 1274,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "gw_hispanic2",
+   "zh": "西班牙走廊（Hispanic Corridor）",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "filter",
+     "got": "closed",
+     "km": 22,
+     "mid": 5889,
+     "ok": false
+    },
+    {
+     "t": 215,
+     "exp": "filter",
+     "got": "closed",
+     "km": 109,
+     "mid": 5798,
+     "ok": false
+    },
+    {
+     "t": 201,
+     "exp": "filter",
+     "got": "closed",
+     "km": 83,
+     "mid": 5767,
+     "ok": false
+    },
+    {
+     "t": 183,
+     "exp": "filter",
+     "got": "closed",
+     "km": 105,
+     "mid": 5949,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "filter",
+     "got": "closed",
+     "km": 133,
+     "mid": 6359,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "closed",
+     "got": "closed",
+     "km": 89,
+     "mid": 6915,
+     "ok": true
+    },
+    {
+     "t": 135,
+     "exp": "closed",
+     "got": "closed",
+     "km": 110,
+     "mid": 7355,
+     "ok": true
+    },
+    {
+     "t": 120,
+     "exp": "closed",
+     "got": "closed",
+     "km": 91,
+     "mid": 7784,
+     "ok": true
+    },
+    {
+     "t": 100,
+     "exp": "closed",
+     "got": "filter",
+     "km": 153,
+     "mid": 8310,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "closed",
+     "got": "open",
+     "km": 509,
+     "mid": 8670,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "closed",
+     "got": "open",
+     "km": 1016,
+     "mid": 8820,
+     "ok": false
+    }
+   ]
+  },
+  {
+   "id": "gw_panama",
+   "zh": "巴拿马海道",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "open",
+     "got": "closed",
+     "km": 22,
+     "mid": 5889,
+     "ok": false
+    },
+    {
+     "t": 215,
+     "exp": "open",
+     "got": "closed",
+     "km": 109,
+     "mid": 5798,
+     "ok": false
+    },
+    {
+     "t": 201,
+     "exp": "open",
+     "got": "closed",
+     "km": 83,
+     "mid": 5767,
+     "ok": false
+    },
+    {
+     "t": 183,
+     "exp": "open",
+     "got": "closed",
+     "km": 105,
+     "mid": 5949,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "open",
+     "got": "closed",
+     "km": 133,
+     "mid": 6359,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "open",
+     "got": "closed",
+     "km": 89,
+     "mid": 6915,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "open",
+     "got": "closed",
+     "km": 110,
+     "mid": 7355,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "open",
+     "got": "closed",
+     "km": 91,
+     "mid": 7784,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "open",
+     "got": "filter",
+     "km": 153,
+     "mid": 8310,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "open",
+     "got": "open",
+     "km": 509,
+     "mid": 8670,
+     "ok": true
+    },
+    {
+     "t": 66,
+     "exp": "open",
+     "got": "open",
+     "km": 1016,
+     "mid": 8820,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "gw_indonesian",
+   "zh": "印尼海道（澳—亚深水通道）",
+   "kind": "gateway",
+   "rows": [
+    {
+     "t": 228,
+     "exp": "shallow",
+     "got": "open",
+     "km": 2093,
+     "mid": 7552,
+     "ok": false
+    },
+    {
+     "t": 215,
+     "exp": "shallow",
+     "got": "open",
+     "km": 2424,
+     "mid": 8059,
+     "ok": false
+    },
+    {
+     "t": 201,
+     "exp": "shallow",
+     "got": "open",
+     "km": 3097,
+     "mid": 8444,
+     "ok": false
+    },
+    {
+     "t": 183,
+     "exp": "shallow",
+     "got": "open",
+     "km": 4200,
+     "mid": 8902,
+     "ok": false
+    },
+    {
+     "t": 168,
+     "exp": "shallow",
+     "got": "open",
+     "km": 4616,
+     "mid": 9176,
+     "ok": false
+    },
+    {
+     "t": 152,
+     "exp": "shallow",
+     "got": "open",
+     "km": 5111,
+     "mid": 9250,
+     "ok": false
+    },
+    {
+     "t": 135,
+     "exp": "shallow",
+     "got": "open",
+     "km": 5000,
+     "mid": 9114,
+     "ok": false
+    },
+    {
+     "t": 120,
+     "exp": "shallow",
+     "got": "open",
+     "km": 4781,
+     "mid": 9010,
+     "ok": false
+    },
+    {
+     "t": 100,
+     "exp": "shallow",
+     "got": "open",
+     "km": 3980,
+     "mid": 8798,
+     "ok": false
+    },
+    {
+     "t": 85,
+     "exp": "shallow",
+     "got": "open",
+     "km": 3442,
+     "mid": 8650,
+     "ok": false
+    },
+    {
+     "t": 66,
+     "exp": "shallow",
+     "got": "open",
+     "km": 3085,
+     "mid": 8426,
+     "ok": false
+    }
+   ]
+  }
+ ],
+ "fails": [
+  [
+   "gw_southafrican",
+   "南非通道",
+   228,
+   "closed",
+   "filter",
+   355
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   228,
+   "open",
+   "filter",
+   306
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   228,
+   "filter",
+   "closed",
+   22
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   228,
+   "open",
+   "closed",
+   22
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   228,
+   "shallow",
+   "open",
+   2093
+  ],
+  [
+   "gw_indian_australian",
+   "印度—澳洲通道",
+   215,
+   "closed",
+   "filter",
+   165
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   215,
+   "closed",
+   "filter",
+   167
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   215,
+   "filter",
+   "closed",
+   109
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   215,
+   "open",
+   "closed",
+   109
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   215,
+   "shallow",
+   "open",
+   2424
+  ],
+  [
+   "gw_southafrican",
+   "南非通道",
+   201,
+   "closed",
+   "filter",
+   254
+  ],
+  [
+   "gw_indian_australian",
+   "印度—澳洲通道",
+   201,
+   "closed",
+   "filter",
+   173
+  ],
+  [
+   "org_songma",
+   "松马缝合带",
+   201,
+   "closed",
+   "filter",
+   158
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   201,
+   "filter",
+   "closed",
+   83
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   201,
+   "open",
+   "closed",
+   83
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   201,
+   "shallow",
+   "open",
+   3097
+  ],
+  [
+   "gw_hispanic",
+   "西班牙走廊",
+   183,
+   "filter",
+   "closed",
+   105
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   183,
+   "open",
+   "closed",
+   6
+  ],
+  [
+   "gw_southafrican",
+   "南非通道",
+   183,
+   "closed",
+   "filter",
+   316
+  ],
+  [
+   "gw_indian_australian",
+   "印度—澳洲通道",
+   183,
+   "closed",
+   "filter",
+   164
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   183,
+   "closed",
+   "filter",
+   328
+  ],
+  [
+   "org_songma",
+   "松马缝合带",
+   183,
+   "closed",
+   "filter",
+   155
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   183,
+   "filter",
+   "closed",
+   105
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   183,
+   "open",
+   "closed",
+   105
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   183,
+   "shallow",
+   "open",
+   4200
+  ],
+  [
+   "gw_hispanic",
+   "西班牙走廊",
+   168,
+   "open",
+   "closed",
+   133
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   168,
+   "open",
+   "closed",
+   18
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   168,
+   "filter",
+   "closed",
+   23
+  ],
+  [
+   "gw_southafrican",
+   "南非通道",
+   168,
+   "closed",
+   "filter",
+   260
+  ],
+  [
+   "gw_indian_australian",
+   "印度—澳洲通道",
+   168,
+   "closed",
+   "filter",
+   193
+  ],
+  [
+   "gw_tasman",
+   "塔斯曼通道",
+   168,
+   "closed",
+   "filter",
+   175
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   168,
+   "closed",
+   "filter",
+   372
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   168,
+   "filter",
+   "closed",
+   133
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   168,
+   "open",
+   "closed",
+   133
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   168,
+   "shallow",
+   "open",
+   4616
+  ],
+  [
+   "gw_hispanic",
+   "西班牙走廊",
+   152,
+   "open",
+   "closed",
+   89
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   152,
+   "open",
+   "closed",
+   69
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   152,
+   "filter",
+   "closed",
+   88
+  ],
+  [
+   "gw_southafrican",
+   "南非通道",
+   152,
+   "closed",
+   "filter",
+   206
+  ],
+  [
+   "gw_indian_australian",
+   "印度—澳洲通道",
+   152,
+   "closed",
+   "filter",
+   227
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   152,
+   "closed",
+   "filter",
+   366
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   152,
+   "closed",
+   "filter",
+   151
+  ],
+  [
+   "org_songma",
+   "松马缝合带",
+   152,
+   "closed",
+   "filter",
+   169
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   152,
+   "open",
+   "closed",
+   89
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   152,
+   "shallow",
+   "open",
+   5111
+  ],
+  [
+   "gw_hispanic",
+   "西班牙走廊",
+   135,
+   "open",
+   "closed",
+   110
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   135,
+   "open",
+   "closed",
+   43
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   135,
+   "filter",
+   "closed",
+   57
+  ],
+  [
+   "gw_southafrican",
+   "南非通道",
+   135,
+   "closed",
+   "filter",
+   334
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   135,
+   "filter",
+   "closed",
+   13
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   135,
+   "closed",
+   "filter",
+   175
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   135,
+   "open",
+   "closed",
+   110
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   135,
+   "shallow",
+   "open",
+   5000
+  ],
+  [
+   "gw_hispanic",
+   "西班牙走廊",
+   120,
+   "open",
+   "closed",
+   91
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   120,
+   "open",
+   "closed",
+   20
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   120,
+   "open",
+   "closed",
+   71
+  ],
+  [
+   "gw_indian_australian",
+   "印度—澳洲通道",
+   120,
+   "open",
+   "filter",
+   225
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   120,
+   "open",
+   "closed",
+   3
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   120,
+   "closed",
+   "filter",
+   223
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   120,
+   "open",
+   "closed",
+   91
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   120,
+   "shallow",
+   "open",
+   4781
+  ],
+  [
+   "gw_hispanic",
+   "西班牙走廊",
+   100,
+   "open",
+   "filter",
+   153
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   100,
+   "open",
+   "closed",
+   37
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   100,
+   "open",
+   "closed",
+   65
+  ],
+  [
+   "gw_tasman",
+   "塔斯曼通道",
+   100,
+   "closed",
+   "filter",
+   198
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   100,
+   "open",
+   "closed",
+   23
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   100,
+   "closed",
+   "filter",
+   224
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   100,
+   "closed",
+   "filter",
+   153
+  ],
+  [
+   "gw_panama",
+   "巴拿马海道",
+   100,
+   "open",
+   "filter",
+   153
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   100,
+   "shallow",
+   "open",
+   3980
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   85,
+   "open",
+   "closed",
+   16
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   85,
+   "open",
+   "closed",
+   21
+  ],
+  [
+   "gw_tasman",
+   "塔斯曼通道",
+   85,
+   "filter",
+   "closed",
+   54
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   85,
+   "open",
+   "closed",
+   27
+  ],
+  [
+   "org_qinling",
+   "秦岭—大别缝合带",
+   85,
+   "closed",
+   "filter",
+   220
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   85,
+   "closed",
+   "open",
+   509
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   85,
+   "shallow",
+   "open",
+   3442
+  ],
+  [
+   "gw_viking",
+   "维京走廊",
+   66,
+   "open",
+   "closed",
+   140
+  ],
+  [
+   "gw_turgai",
+   "图尔盖海峡",
+   66,
+   "open",
+   "closed",
+   113
+  ],
+  [
+   "gw_weddell",
+   "威德尔海",
+   66,
+   "open",
+   "closed",
+   67
+  ],
+  [
+   "org_songma",
+   "松马缝合带",
+   66,
+   "closed",
+   "filter",
+   196
+  ],
+  [
+   "gw_hispanic2",
+   "西班牙走廊（Hispanic Corridor）",
+   66,
+   "closed",
+   "open",
+   1016
+  ],
+  [
+   "gw_indonesian",
+   "印尼海道（澳—亚深水通道）",
+   66,
+   "shallow",
+   "open",
+   3085
+  ]
+ ]
+}

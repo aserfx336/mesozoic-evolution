@@ -1,0 +1,5654 @@
+[
+ {
+  "genus": "Abditosaurus",
+  "unit": "bt_tremp",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Achillobator",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Acrotholus",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Acynodon",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Adamantisaurus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Adamisaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Adelolophus",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ },
+ {
+  "genus": "Adeopapposaurus",
+  "unit": "bt_canon_colorado",
+  "range": "199–190",
+  "width": 9
+ },
+ {
+  "genus": "Adinodon",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Adratiklit",
+  "unit": "bt_el_mers",
+  "range": "168–161",
+  "width": 7
+ },
+ {
+  "genus": "Aegyptosuchus",
+  "unit": "bt_bahariya_dino",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Aenigmadelphys",
+  "unit": "bt_kaiparowits",
+  "range": "76–74",
+  "width": 2
+ },
+ {
+  "genus": "Aepyornithomimus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Aetobarbakinoides",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Afromimus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Ahvaytum",
+  "unit": "bt_popo_agie",
+  "range": "232–228",
+  "width": 4
+ },
+ {
+  "genus": "Aiolosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Ajnabia",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Alamosaurus",
+  "unit": "bt_ojo_alamo",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Albertadromeus",
+  "unit": "bt_oldman",
+  "range": "79–77",
+  "width": 2
+ },
+ {
+  "genus": "Albertatherium",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Albertochampsa",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Albinykus",
+  "unit": "bt_javkhlant",
+  "range": "86–84",
+  "width": 2
+ },
+ {
+  "genus": "Alcione",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Alectrosaurus",
+  "unit": "bt_erlian",
+  "range": "96–90",
+  "width": 6
+ },
+ {
+  "genus": "Alemoatherium",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Alexornis",
+  "unit": "bt_bocana_roja",
+  "range": "74–72",
+  "width": 2
+ },
+ {
+  "genus": "Alligatorellus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Allodaposuchus",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Allodaposuchus",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Allodaposuchus",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Almas",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Almasaurus",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Alpkarakush",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Altanteius",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Alticonodon",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Amargatitanis",
+  "unit": "bt_la_amarga",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Ampelognathus",
+  "unit": "bt_lewisville",
+  "range": "96–94",
+  "width": 2
+ },
+ {
+  "genus": "Ampelosaurus",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Amphibetulimus",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Amphitherium",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Amtocephale",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Anatolemys",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Anatosuchus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Anchiceratops",
+  "unit": "bt_horseshoe_canyon",
+  "range": "73–68",
+  "width": 5
+ },
+ {
+  "genus": "Anchistodelphys",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Aniksosaurus",
+  "unit": "bt_bajo_barreal",
+  "range": "96–91",
+  "width": 5
+ },
+ {
+  "genus": "Ankylosaurus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Anmolpakhi",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Anteavis",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Anthracolestes",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Aocnodromeus",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Apatorhamphus",
+  "unit": "bt_kemkem",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Apistodon",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Aplestosuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Aprisaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Aragosaurus",
+  "unit": "bt_villar_arzobispo",
+  "range": "155–143",
+  "width": 12
+ },
+ {
+  "genus": "Aralazhdarcho",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Aralosaurus",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Araripedactylus",
+  "unit": "bt_santana",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Archaeornithomimus",
+  "unit": "bt_erlian",
+  "range": "96–90",
+  "width": 6
+ },
+ {
+  "genus": "Archetheridium",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Ardeadactylus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Ardeosaurus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Arenysaurus",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Arenysuchus",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Arganasuchus",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Argentinadraco",
+  "unit": "bt_portezuelo",
+  "range": "90–88",
+  "width": 2
+ },
+ {
+  "genus": "Argentodites",
+  "unit": "bt_lacolonia",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Arginbaatar",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Arguimus",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Armadillosuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Artzosuchus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Asiaceratops",
+  "unit": "bt_khodzhakul",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Asiatherium",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Atacamatitan",
+  "unit": "bt_tolar",
+  "range": "80–70",
+  "width": 10
+ },
+ {
+  "genus": "Atokasaurus",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Augustynolophus",
+  "unit": "bt_moreno",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Aurorazhdarcho",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Australophis",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Austroposeidon",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Avashishta",
+  "unit": "bt_deccan_intertrappean",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Aviatyrannis",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Avimaia",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Aymberedactylus",
+  "unit": "bt_santana",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Azendohsaurus",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Bagualosaurus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Bahariasaurus",
+  "unit": "bt_echkar",
+  "range": "98–93",
+  "width": 5
+ },
+ {
+  "genus": "Baidabatyr",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Bainguis",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Bajadasaurus",
+  "unit": "bt_bajada_colorada",
+  "range": "140–134",
+  "width": 6
+ },
+ {
+  "genus": "Bakiribu",
+  "unit": "bt_santana",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Balaur",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Balnealacerta",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Balochisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Bambiraptor",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Baminornis",
+  "unit": "bt_zhenghe",
+  "range": "150–148",
+  "width": 2
+ },
+ {
+  "genus": "Barbaridactylus",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Barbatodon",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Barbosania",
+  "unit": "bt_santana",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Barreirosuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Barrosasuchus",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Barungoia",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Barunlestes",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Bathmochoffatia",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Batyrosaurus",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Baurubatrachus",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Baurusuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Bavarisaurus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Bayshinoryctes",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Beelzebufo",
+  "unit": "bt_maevarano",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Bellairsia",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Berberosaurus",
+  "unit": "bt_toundoute",
+  "range": "183–174",
+  "width": 9
+ },
+ {
+  "genus": "Bernardodon",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Bicharracosaurus",
+  "unit": "bt_canadon_calc",
+  "range": "160–150",
+  "width": 10
+ },
+ {
+  "genus": "Bishara",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Bistahieversor",
+  "unit": "bt_kirtland",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Bisticeratops",
+  "unit": "bt_kirtland",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Bistius",
+  "unit": "bt_kirtland",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Bobolestes",
+  "unit": "bt_khodzhakul",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Bocaconodon",
+  "unit": "bt_la_boca",
+  "range": "193–184",
+  "width": 9
+ },
+ {
+  "genus": "Bonapartemys",
+  "unit": "bt_bajo_barreal",
+  "range": "96–91",
+  "width": 5
+ },
+ {
+  "genus": "Bonapartenykus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Bonatitan",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Borealestes",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Boreonykus",
+  "unit": "bt_wapiti",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Brachyrhinodon",
+  "unit": "bt_elgin",
+  "range": "228–216",
+  "width": 12
+ },
+ {
+  "genus": "Brachytrachelopan",
+  "unit": "bt_canadon_calc",
+  "range": "160–150",
+  "width": 10
+ },
+ {
+  "genus": "Brachyuranochampsa",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Brasileodactylus",
+  "unit": "bt_romualdo",
+  "range": "115–108",
+  "width": 7
+ },
+ {
+  "genus": "Brasiliguana",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Brasilitherium",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Bravoceratops",
+  "unit": "bt_javelina",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Breviceratops",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Brighstoneus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Bulganbaatar",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Buriolestes",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Caieiria",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Caipirasuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Caiuajara",
+  "unit": "bt_caiua",
+  "range": "125–113",
+  "width": 12
+ },
+ {
+  "genus": "Calanguban",
+  "unit": "bt_crato",
+  "range": "120–115",
+  "width": 5
+ },
+ {
+  "genus": "Caletodraco",
+  "unit": "bt_caletodraco",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Calvarichelys",
+  "unit": "bt_lacolonia",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Calvarius",
+  "unit": "bt_talarn",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Campedosaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Campinasuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Campylodoniscus",
+  "unit": "bt_bajo_barreal",
+  "range": "96–91",
+  "width": 5
+ },
+ {
+  "genus": "Campylognathoides",
+  "unit": "bt_holzmaden",
+  "range": "183–178",
+  "width": 5
+ },
+ {
+  "genus": "Canardia",
+  "unit": "bt_marnes_auzas",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Cardiodon",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Cargninia",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Cariocecus",
+  "unit": "bt_papo_seco",
+  "range": "126–121",
+  "width": 5
+ },
+ {
+  "genus": "Carteremys",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Carusia",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Cassissuchus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Caulkicephalus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Cearadactylus",
+  "unit": "bt_romualdo",
+  "range": "115–108",
+  "width": 7
+ },
+ {
+  "genus": "Ceoptera",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Ceramornis",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Ceratonykus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Ceratosuchops",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Chamaeleognathus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Changchunerpeton",
+  "unit": "bt_nenjiang",
+  "range": "84–72",
+  "width": 12
+ },
+ {
+  "genus": "Changetisaurus",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Changmachelys",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Changmaornis",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Chenanisaurus",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Cherminotus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Cherminsaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Chilesaurus",
+  "unit": "bt_toqui",
+  "range": "148–146",
+  "width": 2
+ },
+ {
+  "genus": "Chitracephalus",
+  "unit": "bt_bernissart",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Chunerpeton",
+  "unit": "bt_daohugou_salamander",
+  "range": "165–160",
+  "width": 5
+ },
+ {
+  "genus": "Cimolopteryx",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Citipati",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Cnephasaurus",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Cnodontosaurus",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Coahuilasaurus",
+  "unit": "bt_cerro_pueblo",
+  "range": "74–72",
+  "width": 2
+ },
+ {
+  "genus": "Colepiocephale",
+  "unit": "bt_foremost",
+  "range": "80–77",
+  "width": 3
+ },
+ {
+  "genus": "Coloborhynchus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Coloradosphenodon",
+  "unit": "bt_loscolorados",
+  "range": "226–213",
+  "width": 13
+ },
+ {
+  "genus": "Comptonatus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Concavenator",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Conchoraptor",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Concornis",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Conicodontosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Coringasuchus",
+  "unit": "bt_alcantara",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Corythoraptor",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Craspedochelys",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Cratoavis",
+  "unit": "bt_crato",
+  "range": "120–115",
+  "width": 5
+ },
+ {
+  "genus": "Cretagama",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Crittendenceratops",
+  "unit": "bt_fort_crittenden",
+  "range": "76–72",
+  "width": 4
+ },
+ {
+  "genus": "Crusafontia",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Cryodrakon",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Cryoharamiya",
+  "unit": "bt_teete",
+  "range": "138–125",
+  "width": 13
+ },
+ {
+  "genus": "Cryolophosaurus",
+  "unit": "bt_mount_kirkpatrick",
+  "range": "194–188",
+  "width": 6
+ },
+ {
+  "genus": "Cryptarcus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Cryptobicuspidon",
+  "unit": "bt_quirico",
+  "range": "125–113",
+  "width": 12
+ },
+ {
+  "genus": "Ctenochasma",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Ctenomastax",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Cyclurasia",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Cycnorhamphus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Cyrtlatherium",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Dadadon",
+  "unit": "bt_isalo_ii",
+  "range": "241–227",
+  "width": 14
+ },
+ {
+  "genus": "Daemonosaurus",
+  "unit": "bt_chinle_apachean",
+  "range": "208–202",
+  "width": 6
+ },
+ {
+  "genus": "Dagasuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Dahalokely",
+  "unit": "bt_ambolafotsy",
+  "range": "94–89",
+  "width": 5
+ },
+ {
+  "genus": "Darchansaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Daspletosaurus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Deltadectes",
+  "unit": "bt_zbaszynek",
+  "range": "208–201",
+  "width": 7
+ },
+ {
+  "genus": "Deltasuchus",
+  "unit": "bt_lewisville",
+  "range": "96–94",
+  "width": 2
+ },
+ {
+  "genus": "Deltatheridium",
+  "unit": "bt_ukhaa_tolgod",
+  "range": "80–75",
+  "width": 5
+ },
+ {
+  "genus": "Deltatheroides",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Demandasaurus",
+  "unit": "bt_castrillo",
+  "range": "126–120",
+  "width": 6
+ },
+ {
+  "genus": "Desertiguana",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Dgkhansaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Diabloceratops",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ },
+ {
+  "genus": "Didelphodon",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Dineobellator",
+  "unit": "bt_ojo_alamo",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Dinevenator",
+  "unit": "bt_kirtland",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Diodorus",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Diuqin",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Djadochtatherium",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Dongoconodon",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Dongyangopelta",
+  "unit": "bt_jinhua",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Doolysaurus",
+  "unit": "bt_ilseongsan",
+  "range": "113–94",
+  "width": 19
+ },
+ {
+  "genus": "Dorygnathus",
+  "unit": "bt_holzmaden",
+  "range": "183–178",
+  "width": 5
+ },
+ {
+  "genus": "Dracochelys",
+  "unit": "bt_jung_tugulu",
+  "range": "130–119",
+  "width": 11
+ },
+ {
+  "genus": "Draconyx",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Drescheratherium",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Dryolestes",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Dunhuangia",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Dutuitosaurus",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Dynamosuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Dynamoterror",
+  "unit": "bt_menefee",
+  "range": "78–75",
+  "width": 3
+ },
+ {
+  "genus": "Ecprepaulax",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Edentosuchus",
+  "unit": "bt_jung_tugulu",
+  "range": "130–119",
+  "width": 11
+ },
+ {
+  "genus": "Edowa",
+  "unit": "bt_moreno_hill",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Effigia",
+  "unit": "bt_chinle_apachean",
+  "range": "208–202",
+  "width": 6
+ },
+ {
+  "genus": "Egoria",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Eichstaettisaurus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Eileanchelys",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Elkanemys",
+  "unit": "bt_portezuelo",
+  "range": "90–88",
+  "width": 2
+ },
+ {
+  "genus": "Elosuchus",
+  "unit": "bt_kemkem",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Elrhazosaurus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Emausaurus",
+  "unit": "bt_posidonia",
+  "range": "183–180",
+  "width": 3
+ },
+ {
+  "genus": "Emiliasaura",
+  "unit": "bt_mulichinco",
+  "range": "137–134",
+  "width": 3
+ },
+ {
+  "genus": "Endotherium",
+  "unit": "bt_shahai",
+  "range": "121–100",
+  "width": 21
+ },
+ {
+  "genus": "Enigmosaurus",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Eoalphadon",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ },
+ {
+  "genus": "Eoalulavis",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Eocarcharia",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Eodelphis",
+  "unit": "bt_judith_river",
+  "range": "78–75",
+  "width": 3
+ },
+ {
+  "genus": "Eodortoka",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Eomadtsoia",
+  "unit": "bt_lacolonia",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Eophis",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Eopinacosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Eoraptor",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Eoscapherpeton",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Eotyrannus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Eousdryosaurus",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Eoxanta",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Eozhelestes",
+  "unit": "bt_khodzhakul",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Epachthosaurus",
+  "unit": "bt_bajo_barreal",
+  "range": "96–91",
+  "width": 5
+ },
+ {
+  "genus": "Erdenetesaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Erketu",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Erliansaurus",
+  "unit": "bt_erlian",
+  "range": "96–90",
+  "width": 6
+ },
+ {
+  "genus": "Erlikosaurus",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Erpetosuchus",
+  "unit": "bt_elgin",
+  "range": "228–216",
+  "width": 12
+ },
+ {
+  "genus": "Erythrobaatar",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Estesia",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Euoplocephalus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Europejara",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Eurycephalosuchus",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Evgenavis",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Falcarius",
+  "unit": "bt_cedar_yellowcat",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Feitianius",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Ferenceratops",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Ferganasaurus",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Ferganobatrachus",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Ferganocephale",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Ferganodon",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Flaviagama",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Foskeia",
+  "unit": "bt_castrillo",
+  "range": "126–120",
+  "width": 6
+ },
+ {
+  "genus": "Foxemys",
+  "unit": "bt_marnes_auzas",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Foxemys",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Francemys",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Fujianvenator",
+  "unit": "bt_zhenghe",
+  "range": "150–148",
+  "width": 2
+ },
+ {
+  "genus": "Fukuipteryx",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Fukuiraptor",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Fukuisaurus",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Fukuititan",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Fukuivenator",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Fulgurotherium",
+  "unit": "bt_lightning_ridge",
+  "range": "100–95",
+  "width": 5
+ },
+ {
+  "genus": "Fumodelphodon",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Futalognkosaurus",
+  "unit": "bt_portezuelo",
+  "range": "90–88",
+  "width": 2
+ },
+ {
+  "genus": "Fylax",
+  "unit": "bt_figuerola",
+  "range": "67–66",
+  "width": 1
+ },
+ {
+  "genus": "Galgadraco",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Galianemys",
+  "unit": "bt_kemkem",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Galulatherium",
+  "unit": "bt_galula_namba",
+  "range": "74–71",
+  "width": 3
+ },
+ {
+  "genus": "Galveodon",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Gansus",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Garbina",
+  "unit": "bt_walloon",
+  "range": "168–160",
+  "width": 8
+ },
+ {
+  "genus": "Garudapterus",
+  "unit": "bt_sao_khua",
+  "range": "129–121",
+  "width": 8
+ },
+ {
+  "genus": "Garudimimus",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Garumbatitan",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Gehennachelys",
+  "unit": "bt_lewisville",
+  "range": "96–94",
+  "width": 2
+ },
+ {
+  "genus": "Geminiraptor",
+  "unit": "bt_cedar_yellowcat",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Gettyia",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Gigantoraptor",
+  "unit": "bt_erlian",
+  "range": "96–90",
+  "width": 6
+ },
+ {
+  "genus": "Gilchristosuchus",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Gilmoreosaurus",
+  "unit": "bt_erlian",
+  "range": "96–90",
+  "width": 6
+ },
+ {
+  "genus": "Gilmoreteius",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Glacialisaurus",
+  "unit": "bt_mount_kirkpatrick",
+  "range": "194–188",
+  "width": 6
+ },
+ {
+  "genus": "Gladidenagama",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Globaura",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gnathosaurus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Gobekko",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gobiapalone",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Gobiderma",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gobileon",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gobinatus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gobiops",
+  "unit": "bt_jung_tugulu",
+  "range": "130–119",
+  "width": 11
+ },
+ {
+  "genus": "Gobiosuchus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gobiotheriodon",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Gomphodontosuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Gondwanasuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Gongshuilong",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Gorgosaurus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Gracilibatrachus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Graciliceratops",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Gryphoceratops",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Gryposaurus",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Gspsaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Guaibasaurus",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Guemesia",
+  "unit": "bt_los_blanquitos",
+  "range": "75–70",
+  "width": 5
+ },
+ {
+  "genus": "Guimarotodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Guimarotodus",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Gurvansaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Gurvelus",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Hahnotherium",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Hainina",
+  "unit": "bt_tremp",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Halszkaraptor",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Hamipterus",
+  "unit": "bt_hami_shengjinkou",
+  "range": "125–115",
+  "width": 10
+ },
+ {
+  "genus": "Harenadraco",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Hatzegobatrachus",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Hatzegopteryx",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Heishanlestes",
+  "unit": "bt_shahai",
+  "range": "121–100",
+  "width": 21
+ },
+ {
+  "genus": "Heishanobaatar",
+  "unit": "bt_shahai",
+  "range": "121–100",
+  "width": 21
+ },
+ {
+  "genus": "Henkelodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Herrerasaurus",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Hesperonyx",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Heterodontosaurus",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Hintighernia",
+  "unit": "bt_cambridge_greensand",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Hoburogekko",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Hodzhakulia",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Hollanda",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Holoclemensia",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Hongkongochelys",
+  "unit": "bt_shangshaximiao",
+  "range": "161–155",
+  "width": 6
+ },
+ {
+  "genus": "Hoodootherium",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Horezmia",
+  "unit": "bt_khodzhakul",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Hovurlestes",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Hoyalacerta",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Hoyasemys",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Huasteconodon",
+  "unit": "bt_la_boca",
+  "range": "193–184",
+  "width": 9
+ },
+ {
+  "genus": "Huayracursor",
+  "unit": "bt_santo_domingo",
+  "range": "232–228",
+  "width": 4
+ },
+ {
+  "genus": "Hudiesaurus",
+  "unit": "bt_kalazha",
+  "range": "145–139",
+  "width": 6
+ },
+ {
+  "genus": "Huehuecanauhtlus",
+  "unit": "bt_cutzamala",
+  "range": "86–84",
+  "width": 2
+ },
+ {
+  "genus": "Hutegotherium",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Hylaeobatrachus",
+  "unit": "bt_bernissart",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Hylaeobatrachus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Hyotheridium",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Hypnovenator",
+  "unit": "bt_ohyamashimo",
+  "range": "112–106",
+  "width": 6
+ },
+ {
+  "genus": "Iaremys",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Iberobatrachus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Iberoccitanemys",
+  "unit": "bt_marnes_auzas",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Iberoccitanemys",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Iberodon",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Iberomesornis",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Iberospinus",
+  "unit": "bt_papo_seco",
+  "range": "126–121",
+  "width": 5
+ },
+ {
+  "genus": "Idiochelys",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Igai",
+  "unit": "bt_quseir",
+  "range": "84–72",
+  "width": 12
+ },
+ {
+  "genus": "Igua",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Iguanacolossus",
+  "unit": "bt_cedar_yellowcat",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Ikqaumishan",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Ilekia",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Imrankhanhero",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Inawentu",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Inbecetenanura",
+  "unit": "bt_inbeceten",
+  "range": "89–84",
+  "width": 5
+ },
+ {
+  "genus": "Indosaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Indosinosuchus",
+  "unit": "bt_phu_kradung",
+  "range": "150–132",
+  "width": 18
+ },
+ {
+  "genus": "Indosuchus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Induszalim",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Infernogallus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Infernolestes",
+  "unit": "bt_lakota",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Invictarx",
+  "unit": "bt_menefee",
+  "range": "78–75",
+  "width": 3
+ },
+ {
+  "genus": "Isalorhynchus",
+  "unit": "bt_isalo_ii",
+  "range": "241–227",
+  "width": 14
+ },
+ {
+  "genus": "Isasicursor",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Isisaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Isodontosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Istiodactylus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Istiorachis",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Itapeuasaurus",
+  "unit": "bt_alcantara",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Itasuchus",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Itatodon",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Iugomortiferum",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ },
+ {
+  "genus": "Ixalerpeton",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Iyuku",
+  "unit": "bt_kirkwood_za",
+  "range": "137–132",
+  "width": 5
+ },
+ {
+  "genus": "Jaculinykus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Jainemys",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Jainosaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Jaklapallisaurus",
+  "unit": "bt_maleri_upper",
+  "range": "220–208",
+  "width": 12
+ },
+ {
+  "genus": "Jeyawati",
+  "unit": "bt_moreno_hill",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Jimemys",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Jingiella",
+  "unit": "bt_dongxing",
+  "range": "155–149",
+  "width": 6
+ },
+ {
+  "genus": "Jinyunpelta",
+  "unit": "bt_jinhua",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Jiuquanornis",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Jiutaisaurus",
+  "unit": "bt_cn_yanliao_5",
+  "range": "100–66",
+  "width": 34
+ },
+ {
+  "genus": "Jucaraseps",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Juravenator",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Kallokibotion",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Kamptobaatar",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Kank",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Kansaignathus",
+  "unit": "bt_yalovach",
+  "range": "86–84",
+  "width": 2
+ },
+ {
+  "genus": "Kansajsuchus",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Karongasaurus",
+  "unit": "bt_dinosaur_beds",
+  "range": "122–113",
+  "width": 9
+ },
+ {
+  "genus": "Katepensaurus",
+  "unit": "bt_bajo_barreal",
+  "range": "96–91",
+  "width": 5
+ },
+ {
+  "genus": "Kelumapusaura",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Kemchugia",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Kennalestes",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Kerberosaurus",
+  "unit": "bt_udurchukan",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Kermackia",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Kermackodon",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Khaan",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Khanazeem",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Kharakhutulia",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Khargachelys",
+  "unit": "bt_quseir",
+  "range": "84–72",
+  "width": 12
+ },
+ {
+  "genus": "Khereidia",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Khetranisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Khoratosuchus",
+  "unit": "bt_khok_kruat",
+  "range": "121–112",
+  "width": 9
+ },
+ {
+  "genus": "Khorotherium",
+  "unit": "bt_teete",
+  "range": "138–125",
+  "width": 13
+ },
+ {
+  "genus": "Khulsanurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Kielanobaatar",
+  "unit": "bt_shahai",
+  "range": "121–100",
+  "width": 21
+ },
+ {
+  "genus": "Kielanodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Kielantherium",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Kileskus",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Kinesuchus",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Kiyatherium",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Kiyatriton",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Kokartus",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Kol",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Kongonaphon",
+  "unit": "bt_isalo_ii",
+  "range": "241–227",
+  "width": 14
+ },
+ {
+  "genus": "Kookne",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Koreanosaurus",
+  "unit": "bt_seonso",
+  "range": "84–80",
+  "width": 4
+ },
+ {
+  "genus": "Koshisaurus",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Kostensuchus",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Koumpiodontosuchus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Kranosaura",
+  "unit": "bt_maleri_upper",
+  "range": "220–208",
+  "width": 12
+ },
+ {
+  "genus": "Krebsotherium",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Krusatodon",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Kryptobaatar",
+  "unit": "bt_ukhaa_tolgod",
+  "range": "80–75",
+  "width": 5
+ },
+ {
+  "genus": "Kryptohadros",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Kryptops",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Kuehneodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Kulbeckia",
+  "unit": "bt_yalovach",
+  "range": "86–84",
+  "width": 2
+ },
+ {
+  "genus": "Kulgeriherpeton",
+  "unit": "bt_teete",
+  "range": "138–125",
+  "width": 13
+ },
+ {
+  "genus": "Kulindadromeus",
+  "unit": "bt_ukureyskaya",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Kunpengornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Kuru",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Kuruleufenia",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Kurupi",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Kuttycephalus",
+  "unit": "bt_maleri_upper",
+  "range": "220–208",
+  "width": 12
+ },
+ {
+  "genus": "Kyasuchus",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Labidiosuchus",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Labocania",
+  "unit": "bt_bocana_roja",
+  "range": "74–72",
+  "width": 2
+ },
+ {
+  "genus": "Laevisuchus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Laganosuchus",
+  "unit": "bt_kemkem",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Lamarqueavis",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Lamarquesaurus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Lametasaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Lamiasaura",
+  "unit": "bt_lance",
+  "range": "69–66",
+  "width": 3
+ },
+ {
+  "genus": "Lamplughsaura",
+  "unit": "bt_dharmaram_upper",
+  "range": "201–193",
+  "width": 8
+ },
+ {
+  "genus": "Lanceirosphenodon",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Lapampasaurus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Laquintasaura",
+  "unit": "bt_laquinta",
+  "range": "201–200",
+  "width": 1
+ },
+ {
+  "genus": "Lavocatisaurus",
+  "unit": "bt_rayoso",
+  "range": "125–115",
+  "width": 10
+ },
+ {
+  "genus": "Leptoceratops",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Leptopleuron",
+  "unit": "bt_elgin",
+  "range": "228–216",
+  "width": 12
+ },
+ {
+  "genus": "Leptorhynchos",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Leptosaurus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Lesothosaurus",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Leyesaurus",
+  "unit": "bt_canon_colorado",
+  "range": "199–190",
+  "width": 9
+ },
+ {
+  "genus": "Liaobaatar",
+  "unit": "bt_shahai",
+  "range": "121–100",
+  "width": 21
+ },
+ {
+  "genus": "Ligabueino",
+  "unit": "bt_la_amarga",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Linderochelys",
+  "unit": "bt_plottier",
+  "range": "90–85",
+  "width": 5
+ },
+ {
+  "genus": "Linyiornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Lirainosaurus",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Lisboasaurus",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Lisowicia",
+  "unit": "bt_zbaszynek",
+  "range": "208–201",
+  "width": 7
+ },
+ {
+  "genus": "Llukalkan",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Lohuecotitan",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Lomalatachelys",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Lonchognathosaurus",
+  "unit": "bt_jung_tugulu",
+  "range": "130–119",
+  "width": 11
+ },
+ {
+  "genus": "Losillasaurus",
+  "unit": "bt_villar_arzobispo",
+  "range": "155–143",
+  "width": 12
+ },
+ {
+  "genus": "Lourinhasaurus",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Lucianovenator",
+  "unit": "bt_quebrada_barro",
+  "range": "227–208",
+  "width": 19
+ },
+ {
+  "genus": "Ludodactylus",
+  "unit": "bt_santana",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Lurdusaurus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Lusitanisuchus",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Lusotitan",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Lutemys",
+  "unit": "bt_kaiparowits",
+  "range": "76–74",
+  "width": 2
+ },
+ {
+  "genus": "Lycorhinus",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Lythronax",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ },
+ {
+  "genus": "Maaradactylus",
+  "unit": "bt_romualdo",
+  "range": "115–108",
+  "width": 7
+ },
+ {
+  "genus": "Machairoceratops",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ },
+ {
+  "genus": "Macrocollum",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Maehary",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Maelestes",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Magallanodon",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Magnapaulia",
+  "unit": "bt_el_gallo",
+  "range": "76–72",
+  "width": 4
+ },
+ {
+  "genus": "Magnuviator",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Magyarosaurus",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Maip",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Majungasaurus",
+  "unit": "bt_maevarano",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Malawisaurus",
+  "unit": "bt_dinosaur_beds",
+  "range": "122–113",
+  "width": 9
+ },
+ {
+  "genus": "Malawisuchus",
+  "unit": "bt_dinosaur_beds",
+  "range": "122–113",
+  "width": 9
+ },
+ {
+  "genus": "Maleriraptor",
+  "unit": "bt_maleri_upper",
+  "range": "220–208",
+  "width": 12
+ },
+ {
+  "genus": "Mambachiton",
+  "unit": "bt_isalo_ii",
+  "range": "241–227",
+  "width": 14
+ },
+ {
+  "genus": "Mandschurosaurus",
+  "unit": "bt_cn_yanliao_5",
+  "range": "100–66",
+  "width": 34
+ },
+ {
+  "genus": "Mangasbaatar",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Mansourasaurus",
+  "unit": "bt_quseir",
+  "range": "84–72",
+  "width": 12
+ },
+ {
+  "genus": "Mantellisaurus",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Mantellisaurus",
+  "unit": "bt_vectis",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Mariliabatrachus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Marisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Marmorerpeton",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Masiakasaurus",
+  "unit": "bt_maevarano",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Mbiresaurus",
+  "unit": "bt_pebbly_arkose",
+  "range": "220–210",
+  "width": 10
+ },
+ {
+  "genus": "Megacauda",
+  "unit": "bt_haifanggou",
+  "range": "166–160",
+  "width": 6
+ },
+ {
+  "genus": "Meiconodon",
+  "unit": "bt_shahai",
+  "range": "121–100",
+  "width": 21
+ },
+ {
+  "genus": "Meketibolodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Meketichoffatia",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Menefeeceratops",
+  "unit": "bt_menefee",
+  "range": "78–75",
+  "width": 3
+ },
+ {
+  "genus": "Mengciusornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Menucocelsior",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Meyasaurus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Microsphenodon",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Microsuchus",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Mierasaurus",
+  "unit": "bt_cedar_yellowcat",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Mimeosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Minicynodon",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Minqaria",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Mirarce",
+  "unit": "bt_kaiparowits",
+  "range": "76–74",
+  "width": 2
+ },
+ {
+  "genus": "Mnyamawamtuka",
+  "unit": "bt_galula",
+  "range": "100–95",
+  "width": 5
+ },
+ {
+  "genus": "Mochlodon",
+  "unit": "bt_austro_hungarian",
+  "range": "86–80",
+  "width": 6
+ },
+ {
+  "genus": "Moghreberia",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Mongolochamops",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Mongolostegus",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Monobaatar",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Monocnemodon",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Montsecosuchus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Morelladon",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Morunasius",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Musankwa",
+  "unit": "bt_pebbly_arkose",
+  "range": "220–210",
+  "width": 10
+ },
+ {
+  "genus": "Mussaurus",
+  "unit": "bt_laguna_colorada",
+  "range": "215–205",
+  "width": 10
+ },
+ {
+  "genus": "Musturzabalsuchus",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Myrmecodaptria",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Nagatitan",
+  "unit": "bt_khok_kruat",
+  "range": "121–112",
+  "width": 9
+ },
+ {
+  "genus": "Naimanosaurus",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Nambalia",
+  "unit": "bt_maleri_upper",
+  "range": "220–208",
+  "width": 12
+ },
+ {
+  "genus": "Nanningosaurus",
+  "unit": "bt_cn_sich_5",
+  "range": "100–66",
+  "width": 34
+ },
+ {
+  "genus": "Nanolestes",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Nanotyrannus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Natovenator",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Navajoceratops",
+  "unit": "bt_kirtland",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Neimengornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Neimongosaurus",
+  "unit": "bt_erlian",
+  "range": "96–90",
+  "width": 6
+ },
+ {
+  "genus": "Neobohaiornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Neokotus",
+  "unit": "bt_quirico",
+  "range": "125–113",
+  "width": 12
+ },
+ {
+  "genus": "Neovenator",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Neuquenraptor",
+  "unit": "bt_portezuelo",
+  "range": "90–88",
+  "width": 2
+ },
+ {
+  "genus": "Nevadadromeus",
+  "unit": "bt_willow_tank",
+  "range": "100–96",
+  "width": 4
+ },
+ {
+  "genus": "Newtonsaurus",
+  "unit": "bt_lilstock",
+  "range": "208–201",
+  "width": 7
+ },
+ {
+  "genus": "Nhandumirim",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Nicksaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Nidophis",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Nigersaurus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Ninjatitan",
+  "unit": "bt_bajada_colorada",
+  "range": "140–134",
+  "width": 6
+ },
+ {
+  "genus": "Nipponopterus",
+  "unit": "bt_osoushinai",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Norellraptor",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Noripterus",
+  "unit": "bt_jung_tugulu",
+  "range": "130–119",
+  "width": 11
+ },
+ {
+  "genus": "Norisophis",
+  "unit": "bt_kemkem",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Normanniasaurus",
+  "unit": "bt_poudingue",
+  "range": "110–106",
+  "width": 4
+ },
+ {
+  "genus": "Nothronychus",
+  "unit": "bt_moreno_hill",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Notochampsa",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Notopolytheles",
+  "unit": "bt_lacolonia",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Notosphenos",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Nqwebasaurus",
+  "unit": "bt_kirkwood_za",
+  "range": "137–132",
+  "width": 5
+ },
+ {
+  "genus": "Nullotitan",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Obelignathus",
+  "unit": "bt_argiles_reptiles",
+  "range": "77–70",
+  "width": 7
+ },
+ {
+  "genus": "Ogresuchus",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Ojoceratops",
+  "unit": "bt_ojo_alamo",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Olindalacerta",
+  "unit": "bt_crato",
+  "range": "120–115",
+  "width": 5
+ },
+ {
+  "genus": "Olorotitan",
+  "unit": "bt_udurchukan",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Ondogurvel",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Ophiussasuchus",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Orkoraptor",
+  "unit": "bt_cerro_fortaleza",
+  "range": "76–70",
+  "width": 6
+ },
+ {
+  "genus": "Ornatops",
+  "unit": "bt_menefee",
+  "range": "78–75",
+  "width": 3
+ },
+ {
+  "genus": "Ornithopsis",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Ornithostoma",
+  "unit": "bt_cambridge_greensand",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Orthosuchus",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Oumtkoutia",
+  "unit": "bt_kemkem",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Ouranosaurus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Oviraptor",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Ovoo",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Oxalaia",
+  "unit": "bt_alcantara",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Oxiella",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Oxlestes",
+  "unit": "bt_khodzhakul",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Pabwehshi",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Pachagnathus",
+  "unit": "bt_quebrada_barro",
+  "range": "227–208",
+  "width": 19
+ },
+ {
+  "genus": "Pachycentrata",
+  "unit": "bt_inbeceten",
+  "range": "89–84",
+  "width": 5
+ },
+ {
+  "genus": "Pachycephalosaurus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Pachyvaranus",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Padillasaurus",
+  "unit": "bt_villa_leyva_dino",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Pakasuchus",
+  "unit": "bt_galula",
+  "range": "100–95",
+  "width": 5
+ },
+ {
+  "genus": "Pakisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Palaeomedusa",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Palaeoxanta",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Palaeoxonodon",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Paleochelco",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Paleoteius",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Paludititan",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Paludohadros",
+  "unit": "bt_wealden_dino",
+  "range": "135–128",
+  "width": 7
+ },
+ {
+  "genus": "Pamparaptor",
+  "unit": "bt_portezuelo",
+  "range": "90–88",
+  "width": 2
+ },
+ {
+  "genus": "Panamericansaurus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Pandoravenator",
+  "unit": "bt_canadon_calc",
+  "range": "160–150",
+  "width": 10
+ },
+ {
+  "genus": "Panoplosaurus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Parachelys",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Parachoffatia",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Paradiscoglossus",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Paradorsetisaurus",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Paragravemys",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Paralatonia",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Paralitherizinosaurus",
+  "unit": "bt_osoushinai",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Parameiva",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Paranthodon",
+  "unit": "bt_kirkwood_za",
+  "range": "137–132",
+  "width": 5
+ },
+ {
+  "genus": "Pararhabdodon",
+  "unit": "bt_talarn",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Parasuchus",
+  "unit": "bt_maleri_lower",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Parasuchus",
+  "unit": "bt_timezgadiouine",
+  "range": "237–227",
+  "width": 10
+ },
+ {
+  "genus": "Paravaranus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Parmeosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Parvicursor",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Pashtosaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Passumys",
+  "unit": "bt_lakota",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Patagomaia",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Patagoniophis",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Patagorhynchus",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Paulchoffatia",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Paulodon",
+  "unit": "bt_camarillas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Pedeticosaurus",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Pehuenchesuchus",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Peipehsuchus",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Peiropemys",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Peirosaurus",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Pelecanimimus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Pellegrinisaurus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Peltochelys",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Penemabuya",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Pentaceratops",
+  "unit": "bt_kirtland",
+  "range": "75–73",
+  "width": 2
+ },
+ {
+  "genus": "Petrobrasaurus",
+  "unit": "bt_plottier",
+  "range": "90–85",
+  "width": 5
+ },
+ {
+  "genus": "Petrustitan",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Phascolotherium",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Phosphatodraco",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Phosphatotitan",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Phrynosomimus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Picopsis",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Piksi",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Pilmatueia",
+  "unit": "bt_mulichinco",
+  "range": "137–134",
+  "width": 3
+ },
+ {
+  "genus": "Pinheirodon",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Pisanosaurus",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Plateosaurus",
+  "unit": "bt_trossingen",
+  "range": "214–204",
+  "width": 10
+ },
+ {
+  "genus": "Platychelys",
+  "unit": "bt_reuchenette",
+  "range": "157–149",
+  "width": 8
+ },
+ {
+  "genus": "Plesiochoffatia",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Pleurochayah",
+  "unit": "bt_lewisville",
+  "range": "96–94",
+  "width": 2
+ },
+ {
+  "genus": "Pleurodontagama",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Pleurosaurus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Polacanthus",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Polesinesuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Polrussia",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Polysternon",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Portellsaurus",
+  "unit": "bt_mirambell",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Portopinheirodon",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Portugalophis",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Potamotelses",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Pradhania",
+  "unit": "bt_dharmaram_upper",
+  "range": "201–193",
+  "width": 8
+ },
+ {
+  "genus": "Pricemys",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Primisuchus",
+  "unit": "bt_maleri_upper",
+  "range": "220–208",
+  "width": 12
+ },
+ {
+  "genus": "Priscagama",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Pristiguana",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Proalbionbaatar",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Prodenteia",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Prokennalestes",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Promastodonsaurus",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Proplatynotia",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Prosaurolophus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Prosiren",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Protathlitis",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Protohadros",
+  "unit": "bt_lewisville",
+  "range": "96–94",
+  "width": 2
+ },
+ {
+  "genus": "Proxestops",
+  "unit": "bt_aguja",
+  "range": "83–72",
+  "width": 11
+ },
+ {
+  "genus": "Pseudobolodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Pseudotherium",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Psittacosaurus",
+  "unit": "bt_cn_yanliao_4",
+  "range": "145–100",
+  "width": 45
+ },
+ {
+  "genus": "Pterodaustro",
+  "unit": "bt_lagarcito",
+  "range": "105–100",
+  "width": 5
+ },
+ {
+  "genus": "Pyramicephalosaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Pyroraptor",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Qaikshaheen",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Qianjiangsaurus",
+  "unit": "bt_cn_sich_5",
+  "range": "100–66",
+  "width": 34
+ },
+ {
+  "genus": "Qiliania",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Quaesitosaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Quilmesaurus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Qunkasaura",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Rahiolisaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Rahonavis",
+  "unit": "bt_maevarano",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Rajasaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Rapetosaurus",
+  "unit": "bt_maevarano",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Ratchasimasaurus",
+  "unit": "bt_khok_kruat",
+  "range": "121–112",
+  "width": 9
+ },
+ {
+  "genus": "Rauisuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Rayososaurus",
+  "unit": "bt_lohan_cura",
+  "range": "116–110",
+  "width": 6
+ },
+ {
+  "genus": "Renatodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Rewasaurus",
+  "unit": "bt_tiki",
+  "range": "228–216",
+  "width": 12
+ },
+ {
+  "genus": "Rhabdodon",
+  "unit": "bt_villalba",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Rhoetosaurus",
+  "unit": "bt_walloon",
+  "range": "168–160",
+  "width": 8
+ },
+ {
+  "genus": "Rhomaleopakhus",
+  "unit": "bt_kalazha",
+  "range": "145–139",
+  "width": 6
+ },
+ {
+  "genus": "Riojavenatrix",
+  "unit": "bt_enciso",
+  "range": "125–121",
+  "width": 4
+ },
+ {
+  "genus": "Rionegrochelys",
+  "unit": "bt_plottier",
+  "range": "90–85",
+  "width": 5
+ },
+ {
+  "genus": "Rionegrophis",
+  "unit": "bt_chorrillo",
+  "range": "72–68",
+  "width": 4
+ },
+ {
+  "genus": "Riparovenator",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Rocasaurus",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Rubeosaurus",
+  "unit": "bt_two_medicine",
+  "range": "80–74",
+  "width": 6
+ },
+ {
+  "genus": "Ruehleia",
+  "unit": "bt_trossingen",
+  "range": "214–204",
+  "width": 10
+ },
+ {
+  "genus": "Rugops",
+  "unit": "bt_echkar",
+  "range": "98–93",
+  "width": 5
+ },
+ {
+  "genus": "Rukwasuchus",
+  "unit": "bt_galula",
+  "range": "100–95",
+  "width": 5
+ },
+ {
+  "genus": "Rukwatitan",
+  "unit": "bt_galula",
+  "range": "100–95",
+  "width": 5
+ },
+ {
+  "genus": "Saichangurvel",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Saichania",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Saltopus",
+  "unit": "bt_elgin",
+  "range": "228–216",
+  "width": 12
+ },
+ {
+  "genus": "Samrukia",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Sanajeh",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Sangarotherium",
+  "unit": "bt_teete",
+  "range": "138–125",
+  "width": 13
+ },
+ {
+  "genus": "Saniwides",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Santacruzgnathus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Santanadactylus",
+  "unit": "bt_romualdo",
+  "range": "115–108",
+  "width": 7
+ },
+ {
+  "genus": "Saraikimasoom",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Saraikisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Sarcosaurus",
+  "unit": "bt_blue_lias",
+  "range": "201–199",
+  "width": 2
+ },
+ {
+  "genus": "Sasayamagnomus",
+  "unit": "bt_ohyamashimo",
+  "range": "112–106",
+  "width": 6
+ },
+ {
+  "genus": "Sasayamamylos",
+  "unit": "bt_ohyamashimo",
+  "range": "112–106",
+  "width": 6
+ },
+ {
+  "genus": "Saturnalia",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Saurillodon",
+  "unit": "bt_guimarota",
+  "range": "155–150",
+  "width": 5
+ },
+ {
+  "genus": "Saurornitholestes",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Saurosuchus",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Scalaridelphys",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Scandensia",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Schoenesmahl",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Schultzsuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Scipionyx",
+  "unit": "bt_pietraroja",
+  "range": "113–110",
+  "width": 3
+ },
+ {
+  "genus": "Scleromochlus",
+  "unit": "bt_elgin",
+  "range": "228–216",
+  "width": 12
+ },
+ {
+  "genus": "Scolomastax",
+  "unit": "bt_lewisville",
+  "range": "96–94",
+  "width": 2
+ },
+ {
+  "genus": "Scolosaurus",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Secernosaurus",
+  "unit": "bt_lago_colhue",
+  "range": "75–66",
+  "width": 9
+ },
+ {
+  "genus": "Selenemys",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Shamosaurus",
+  "unit": "bt_dzunbain",
+  "range": "120–110",
+  "width": 10
+ },
+ {
+  "genus": "Sheikhdzheilia",
+  "unit": "bt_khodzhakul",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Shestakovia",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Shingopana",
+  "unit": "bt_galula_namba",
+  "range": "74–71",
+  "width": 3
+ },
+ {
+  "genus": "Shinisauroides",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Shri",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Shuilingornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Shuvuuia",
+  "unit": "bt_ukhaa_tolgod",
+  "range": "80–75",
+  "width": 5
+ },
+ {
+  "genus": "Siamodon",
+  "unit": "bt_khok_kruat",
+  "range": "121–112",
+  "width": 9
+ },
+ {
+  "genus": "Siamraptor",
+  "unit": "bt_khok_kruat",
+  "range": "121–112",
+  "width": 9
+ },
+ {
+  "genus": "Sibirotitan",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Sichuanchelys",
+  "unit": "bt_shaximiao",
+  "range": "168–160",
+  "width": 8
+ },
+ {
+  "genus": "Siderops",
+  "unit": "bt_evergreen",
+  "range": "193–175",
+  "width": 18
+ },
+ {
+  "genus": "Sidersaura",
+  "unit": "bt_huincul",
+  "range": "99–94",
+  "width": 5
+ },
+ {
+  "genus": "Sierraceratops",
+  "unit": "bt_hall_lake",
+  "range": "74–72",
+  "width": 2
+ },
+ {
+  "genus": "Similiyanornis",
+  "unit": "bt_jiufotang",
+  "range": "120–118",
+  "width": 2
+ },
+ {
+  "genus": "Simonettoia",
+  "unit": "bt_forni",
+  "range": "216–210",
+  "width": 6
+ },
+ {
+  "genus": "Simosuchus",
+  "unit": "bt_maevarano",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Simurghia",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Sinocephale",
+  "unit": "bt_ulansuhai",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Sirindhorna",
+  "unit": "bt_khok_kruat",
+  "range": "121–112",
+  "width": 9
+ },
+ {
+  "genus": "Sloanbaatar",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Smok",
+  "unit": "bt_zbaszynek",
+  "range": "208–201",
+  "width": 7
+ },
+ {
+  "genus": "Solemys",
+  "unit": "bt_la_posa",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Solnhofia",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Soturnia",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Spalacotheroides",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Spathagnathus",
+  "unit": "bt_solnhofen_lagerstaette",
+  "range": "152–149",
+  "width": 3
+ },
+ {
+  "genus": "Sphagesaurus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Sphenosuchus",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Sphenotitan",
+  "unit": "bt_quebrada_barro",
+  "range": "227–208",
+  "width": 19
+ },
+ {
+  "genus": "Spicomellus",
+  "unit": "bt_el_mers",
+  "range": "168–161",
+  "width": 7
+ },
+ {
+  "genus": "Spinolestes",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Spinops",
+  "unit": "bt_oldman",
+  "range": "79–77",
+  "width": 2
+ },
+ {
+  "genus": "Stangerochampsa",
+  "unit": "bt_horseshoe_canyon",
+  "range": "73–68",
+  "width": 5
+ },
+ {
+  "genus": "Staurikosaurus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Stegoceras",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Stokesosaurus",
+  "unit": "bt_morrison_dino",
+  "range": "156–148",
+  "width": 8
+ },
+ {
+  "genus": "Stolokrosuchus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Stomatosuchus",
+  "unit": "bt_bahariya_dino",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Stratiotosuchus",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Stylidens",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Suchomimus",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Sulaimanisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Sulaimanisuchus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Suskityrannus",
+  "unit": "bt_moreno_hill",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Symmetrolestes",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Synorerpeton",
+  "unit": "bt_tremp",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Tachiraptor",
+  "unit": "bt_laquinta",
+  "range": "201–200",
+  "width": 1
+ },
+ {
+  "genus": "Tadzhikosuchus",
+  "unit": "bt_yalovach",
+  "range": "86–84",
+  "width": 2
+ },
+ {
+  "genus": "Tagaria",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Tagarosuchus",
+  "unit": "bt_ilek",
+  "range": "126–113",
+  "width": 13
+ },
+ {
+  "genus": "Tainrakuasuchus",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Talarurus",
+  "unit": "bt_bayan_shire",
+  "range": "96–89",
+  "width": 7
+ },
+ {
+  "genus": "Talenkauen",
+  "unit": "bt_los_alamitos",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Tamarro",
+  "unit": "bt_talarn",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Tambatitanis",
+  "unit": "bt_ohyamashimo",
+  "range": "112–106",
+  "width": 6
+ },
+ {
+  "genus": "Tameryraptor",
+  "unit": "bt_bahariya_dino",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Taquetochelys",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Tashkumyrodon",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Tashtykia",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Taytalura",
+  "unit": "bt_ischigualasto",
+  "range": "231–225",
+  "width": 6
+ },
+ {
+  "genus": "Tazoudasaurus",
+  "unit": "bt_toundoute",
+  "range": "183–174",
+  "width": 9
+ },
+ {
+  "genus": "Tchingisaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Tehuelchesaurus",
+  "unit": "bt_canadon_calc",
+  "range": "160–150",
+  "width": 10
+ },
+ {
+  "genus": "Telmasaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Telmatosaurus",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Temujinia",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Teneremys",
+  "unit": "bt_elrhaz",
+  "range": "115–110",
+  "width": 5
+ },
+ {
+  "genus": "Terminonaris",
+  "unit": "bt_blackleaf",
+  "range": "95–90",
+  "width": 5
+ },
+ {
+  "genus": "Tethydraco",
+  "unit": "bt_ouled_abdoun",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Tetrapodophis",
+  "unit": "bt_crato",
+  "range": "120–115",
+  "width": 5
+ },
+ {
+  "genus": "Texasetes",
+  "unit": "bt_pawpaw",
+  "range": "106–100",
+  "width": 6
+ },
+ {
+  "genus": "Teyumbaita",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Thanatosdrakon",
+  "unit": "bt_plottier",
+  "range": "90–85",
+  "width": 5
+ },
+ {
+  "genus": "Thanatotheristes",
+  "unit": "bt_foremost",
+  "range": "80–77",
+  "width": 3
+ },
+ {
+  "genus": "Therioherpeton",
+  "unit": "bt_santamaria",
+  "range": "233–228",
+  "width": 5
+ },
+ {
+  "genus": "Thescelosaurus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Thikarisuchus",
+  "unit": "bt_blackleaf",
+  "range": "95–90",
+  "width": 5
+ },
+ {
+  "genus": "Thoracosaurus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Thyreosaurus",
+  "unit": "bt_el_mers",
+  "range": "168–161",
+  "width": 7
+ },
+ {
+  "genus": "Tiamat",
+  "unit": "bt_acu",
+  "range": "113–100",
+  "width": 13
+ },
+ {
+  "genus": "Tietasaura",
+  "unit": "bt_marfim",
+  "range": "137–125",
+  "width": 12
+ },
+ {
+  "genus": "Tijubina",
+  "unit": "bt_crato",
+  "range": "120–115",
+  "width": 5
+ },
+ {
+  "genus": "Titanochampsa",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Titanosaurus",
+  "unit": "bt_lameta",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Tombaatar",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Torosaurus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Toxocheloides",
+  "unit": "bt_balabansai",
+  "range": "166–162",
+  "width": 4
+ },
+ {
+  "genus": "Transylvanosaurus",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Trapalcochelys",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Traukutitan",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Triceratops",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Tritylodontoides",
+  "unit": "bt_clarens",
+  "range": "200–190",
+  "width": 10
+ },
+ {
+  "genus": "Tromerosaurus",
+  "unit": "bt_oldman",
+  "range": "79–77",
+  "width": 2
+ },
+ {
+  "genus": "Troodon",
+  "unit": "bt_dinosaur_park",
+  "range": "77–74",
+  "width": 3
+ },
+ {
+  "genus": "Tuberocephalosaurus",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Tuebingosaurus",
+  "unit": "bt_trossingen",
+  "range": "214–204",
+  "width": 10
+ },
+ {
+  "genus": "Turiasaurus",
+  "unit": "bt_villar_arzobispo",
+  "range": "155–143",
+  "width": 12
+ },
+ {
+  "genus": "Tylocephale",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Tyrannomimus",
+  "unit": "bt_kitadani",
+  "range": "127–121",
+  "width": 6
+ },
+ {
+  "genus": "Tyrannosaurus",
+  "unit": "bt_hellcreek_dino",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Uberabasuchus",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Uberabatrachus",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Udanoceratops",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Ukhaatherium",
+  "unit": "bt_ukhaa_tolgod",
+  "range": "80–75",
+  "width": 5
+ },
+ {
+  "genus": "Uktenadactylus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Unasuchus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Unaysaurus",
+  "unit": "bt_caturrita",
+  "range": "225–216",
+  "width": 9
+ },
+ {
+  "genus": "Unenlagia",
+  "unit": "bt_portezuelo",
+  "range": "90–88",
+  "width": 2
+ },
+ {
+  "genus": "Unquillosaurus",
+  "unit": "bt_los_blanquitos",
+  "range": "75–70",
+  "width": 5
+ },
+ {
+  "genus": "Unwindia",
+  "unit": "bt_romualdo",
+  "range": "115–108",
+  "width": 7
+ },
+ {
+  "genus": "Uriash",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Urupia",
+  "unit": "bt_itat",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Utahgenys",
+  "unit": "bt_straight_cliffs",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Utetitan",
+  "unit": "bt_javelina",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Valdotriton",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Vallibonavenatrix",
+  "unit": "bt_morella",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Vectidromeus",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Vectipelta",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Vectiraptor",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Vegavis",
+  "unit": "bt_vega_bird",
+  "range": "68–66",
+  "width": 2
+ },
+ {
+  "genus": "Velociraptor",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Velocisaurus",
+  "unit": "bt_bajo_carpa",
+  "range": "88–83",
+  "width": 5
+ },
+ {
+  "genus": "Venkatasuchus",
+  "unit": "bt_dharmaram_lower",
+  "range": "217–206",
+  "width": 11
+ },
+ {
+  "genus": "Victoriaconodon",
+  "unit": "bt_la_boca",
+  "range": "193–184",
+  "width": 9
+ },
+ {
+  "genus": "Vincelestes",
+  "unit": "bt_la_amarga",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Viridomys",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Vitakridrinda",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Vitakrisaurus",
+  "unit": "bt_vitakri",
+  "range": "70–66",
+  "width": 4
+ },
+ {
+  "genus": "Wahasuchus",
+  "unit": "bt_quseir",
+  "range": "84–72",
+  "width": 12
+ },
+ {
+  "genus": "Waluchelys",
+  "unit": "bt_quebrada_barro",
+  "range": "227–208",
+  "width": 19
+ },
+ {
+  "genus": "Wannchampsus",
+  "unit": "bt_antlers",
+  "range": "119–110",
+  "width": 9
+ },
+ {
+  "genus": "Wareolestes",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Wealdenbatrachus",
+  "unit": "bt_las_hoyas",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Wesserpeton",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Wightia",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Willinakaqe",
+  "unit": "bt_allen",
+  "range": "73–66",
+  "width": 7
+ },
+ {
+  "genus": "Woodeatonia",
+  "unit": "bt_forest_marble",
+  "range": "168–165",
+  "width": 3
+ },
+ {
+  "genus": "Xenoceratops",
+  "unit": "bt_foremost",
+  "range": "80–77",
+  "width": 3
+ },
+ {
+  "genus": "Xenodontolacerta",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Xenotarsosaurus",
+  "unit": "bt_bajo_barreal",
+  "range": "96–91",
+  "width": 5
+ },
+ {
+  "genus": "Xenovenator",
+  "unit": "bt_cerro_pueblo",
+  "range": "74–72",
+  "width": 2
+ },
+ {
+  "genus": "Xihaina",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Yacarerani",
+  "unit": "bt_cajones",
+  "range": "92–86",
+  "width": 6
+ },
+ {
+  "genus": "Yamaceratops",
+  "unit": "bt_javkhlant",
+  "range": "86–84",
+  "width": 2
+ },
+ {
+  "genus": "Yamatosaurus",
+  "unit": "bt_kitaama",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Yaverlandia",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Yaverlestes",
+  "unit": "bt_wessex",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Yechilacerta",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Yelaphomte",
+  "unit": "bt_quebrada_barro",
+  "range": "227–208",
+  "width": 19
+ },
+ {
+  "genus": "Ypupiara",
+  "unit": "bt_marilia",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Yubaatar",
+  "unit": "bt_ganzhou_hekou",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Yuezhuornis",
+  "unit": "bt_nanyuan",
+  "range": "155–145",
+  "width": 10
+ },
+ {
+  "genus": "Yumenornis",
+  "unit": "bt_xiagou",
+  "range": "121–113",
+  "width": 8
+ },
+ {
+  "genus": "Yuraramirim",
+  "unit": "bt_adamantina",
+  "range": "90–80",
+  "width": 10
+ },
+ {
+  "genus": "Yurgovuchia",
+  "unit": "bt_cedar_yellowcat",
+  "range": "139–133",
+  "width": 6
+ },
+ {
+  "genus": "Zalmoxes",
+  "unit": "bt_hateg",
+  "range": "72–66",
+  "width": 6
+ },
+ {
+  "genus": "Zapalasaurus",
+  "unit": "bt_la_amarga",
+  "range": "130–125",
+  "width": 5
+ },
+ {
+  "genus": "Zapsalis",
+  "unit": "bt_milk_river",
+  "range": "84–83",
+  "width": 1
+ },
+ {
+  "genus": "Zapsosaurus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Zaraasuchus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Zavacephale",
+  "unit": "bt_khuren_dukh",
+  "range": "115–100",
+  "width": 15
+ },
+ {
+  "genus": "Zby",
+  "unit": "bt_lourinha",
+  "range": "152–148",
+  "width": 4
+ },
+ {
+  "genus": "Zhalmouzia",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Zhejiangosaurus",
+  "unit": "bt_jinhua",
+  "range": "100–94",
+  "width": 6
+ },
+ {
+  "genus": "Zholsuchus",
+  "unit": "bt_bostobe",
+  "range": "86–72",
+  "width": 14
+ },
+ {
+  "genus": "Zigongosaurus",
+  "unit": "bt_cn_sich_3",
+  "range": "163–145",
+  "width": 18
+ },
+ {
+  "genus": "Zofialestes",
+  "unit": "bt_baruungoyot",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Zosuchus",
+  "unit": "bt_djadochta",
+  "range": "75–71",
+  "width": 4
+ },
+ {
+  "genus": "Zuniceratops",
+  "unit": "bt_moreno_hill",
+  "range": "94–90",
+  "width": 4
+ },
+ {
+  "genus": "Zygiocuspis",
+  "unit": "bt_wahweap",
+  "range": "81–76",
+  "width": 5
+ }
+]

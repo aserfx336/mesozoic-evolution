@@ -1,0 +1,5719 @@
+{
+ "_doc": "生境判据（v2.174）：三级全过才算过。cell = 这一格；region = 这个区里符合期望的面积份额 >= 25%%（格数不足 4 时退化为「至少一整格」）；span = 整个年代区间每一片都过。气候按产地自己的锚点判（那是文献值），区的范围取最近的一帧（那是几何），两者在同一份格上算。失败三类：spot（格错区对）/ region（格对区错）/ regime（都错），都计入不符。",
+ "params": {
+  "share_min": 0.25,
+  "dev_soft": 0.15,
+  "slices": [
+   228,
+   215,
+   201,
+   183,
+   168,
+   152,
+   135,
+   120,
+   100,
+   85,
+   66
+  ],
+  "frames": [
+   228,
+   223,
+   218,
+   213,
+   208,
+   203,
+   198,
+   193,
+   188,
+   183,
+   178,
+   173,
+   168,
+   163,
+   158,
+   153,
+   148,
+   143,
+   138,
+   133,
+   128,
+   123,
+   118,
+   113,
+   108,
+   103,
+   98,
+   93,
+   88,
+   83,
+   78,
+   73,
+   68,
+   66
+  ]
+ },
+ "rows": [
+  {
+   "id": "bt_molteno",
+   "zh": "莫尔泰诺生物群（南非，晚三叠）",
+   "env": "humid",
+   "ma": 228,
+   "si": 0,
+   "frame": 0,
+   "frame_ma": 228,
+   "block": "karoo",
+   "deg": 2.4,
+   "how": "block",
+   "P": 800,
+   "biome": "暖温带混交林",
+   "T": 13.1,
+   "dry": 1,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    725,
+    778,
+    894,
+    1061,
+    1166
+   ],
+   "reg_compat": 4.0,
+   "reg_need": 1.76,
+   "share": 0.568,
+   "share_region": 0.782,
+   "n_t": 5,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_molteno",
+   "zh": "莫尔泰诺生物群（南非，晚三叠）",
+   "env": "humid",
+   "ma": 215,
+   "si": 1,
+   "frame": 3,
+   "frame_ma": 213,
+   "block": "karoo",
+   "deg": 2.4,
+   "how": "block",
+   "P": 868,
+   "biome": "暖温带混交林",
+   "T": 18.3,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    862,
+    891,
+    1039,
+    1086,
+    1206
+   ],
+   "reg_compat": 2.94,
+   "reg_need": 1.47,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "env": "humid",
+   "ma": 228,
+   "si": 0,
+   "frame": 0,
+   "frame_ma": 228,
+   "block": "dec",
+   "deg": 9.9,
+   "how": "block",
+   "P": 932,
+   "biome": "暖温带混交林",
+   "T": 17.1,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    725,
+    778,
+    894,
+    1061,
+    1166
+   ],
+   "reg_compat": 1.04,
+   "reg_need": 1.04,
+   "share": 1.0,
+   "share_region": 0.782,
+   "n_t": 1,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "env": "humid",
+   "ma": 215,
+   "si": 1,
+   "frame": 3,
+   "frame_ma": 213,
+   "block": "dec",
+   "deg": 8.9,
+   "how": "block",
+   "P": 904,
+   "biome": "暖温带混交林",
+   "T": 19.2,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    83,
+    467,
+    718,
+    976,
+    1091
+   ],
+   "reg_compat": 1.63,
+   "reg_need": 1.22,
+   "share": 0.333,
+   "share_region": 0.314,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "env": "humid",
+   "ma": 201,
+   "si": 2,
+   "frame": 5,
+   "frame_ma": 203,
+   "block": "dec",
+   "deg": 7.2,
+   "how": "block",
+   "P": 983,
+   "biome": "暖温带混交林",
+   "T": 18.9,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    219,
+    598,
+    820,
+    996,
+    1008
+   ],
+   "reg_compat": 1.0,
+   "reg_need": 0.77,
+   "share": 0.325,
+   "share_region": 0.167,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_chubut",
+   "zh": "丘布特植物群（巴塔哥尼亚，早侏罗）",
+   "env": "humid",
+   "ma": 183,
+   "si": 3,
+   "frame": 9,
+   "frame_ma": 183,
+   "block": "pata",
+   "deg": 2.5,
+   "how": "block",
+   "P": 1205,
+   "biome": "常绿阔叶林",
+   "T": 20.4,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    528,
+    528,
+    1120,
+    1205,
+    1239
+   ],
+   "reg_compat": 0.99,
+   "reg_need": 0.99,
+   "share": 0.385,
+   "share_region": 0.615,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_chubut",
+   "zh": "丘布特植物群（巴塔哥尼亚，早侏罗）",
+   "env": "humid",
+   "ma": 168,
+   "si": 4,
+   "frame": 12,
+   "frame_ma": 168,
+   "block": "pata",
+   "deg": 3.1,
+   "how": "block",
+   "P": 1077,
+   "biome": "常绿阔叶林",
+   "T": 20.1,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    492,
+    492,
+    635,
+    1077,
+    1077
+   ],
+   "reg_compat": 0.96,
+   "reg_need": 0.96,
+   "share": 0.278,
+   "share_region": 0.278,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_yuanmou",
+   "zh": "元谋植物群（云南，中侏罗）",
+   "env": "humid",
+   "ma": 168,
+   "si": 4,
+   "frame": 12,
+   "frame_ma": 168,
+   "block": "you",
+   "deg": 3.8,
+   "how": "block",
+   "P": 1201,
+   "biome": "常绿阔叶林",
+   "T": 22.1,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    611,
+    844,
+    1011,
+    1090,
+    1344
+   ],
+   "reg_compat": 0.61,
+   "reg_need": 0.47,
+   "share": 0.327,
+   "share_region": 0.474,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_yima",
+   "zh": "义马植物群（河南，中侏罗）",
+   "env": "humid",
+   "ma": 168,
+   "si": 4,
+   "frame": 12,
+   "frame_ma": 168,
+   "block": "ordos",
+   "deg": 3.1,
+   "how": "block",
+   "P": 1011,
+   "biome": "常绿阔叶林",
+   "T": 19.4,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    611,
+    844,
+    1011,
+    1090,
+    1344
+   ],
+   "reg_compat": 0.51,
+   "reg_need": 0.18,
+   "share": 0.69,
+   "share_region": 0.474,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_wealden_flora",
+   "zh": "威尔登植物群（英国，早白垩）",
+   "env": "semiarid",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "cent",
+   "deg": 6.2,
+   "how": "block",
+   "P": 886,
+   "biome": "半干旱疏林",
+   "T": 21.4,
+   "dry": 3,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    175,
+    523,
+    869,
+    907,
+    1440
+   ],
+   "reg_compat": 3.86,
+   "reg_need": 1.3,
+   "share": 0.74,
+   "share_region": 0.657,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_vega",
+   "zh": "维加岛植物群（南极半岛，最晚白垩）",
+   "env": "humid",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "pen",
+   "deg": 1.8,
+   "how": "block",
+   "P": 1191,
+   "biome": "暖温带混交林",
+   "T": 11.9,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-b",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    1120,
+    1126,
+    1158,
+    1191,
+    1235
+   ],
+   "reg_compat": 2.2,
+   "reg_need": 0.73,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_loscolorados",
+   "zh": "洛斯彩色生物群（阿根廷，晚三叠）",
+   "env": "semiarid",
+   "ma": 215,
+   "si": 1,
+   "frame": 3,
+   "frame_ma": 213,
+   "block": "pata",
+   "deg": 3.2,
+   "how": "block",
+   "P": 739,
+   "biome": "地中海灌丛",
+   "T": 22.5,
+   "dry": 5,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R09",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    330,
+    330,
+    696,
+    696,
+    703
+   ],
+   "reg_compat": 4.66,
+   "reg_need": 1.11,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_chinle",
+   "zh": "钦利组生物群（美国西南，晚三叠）",
+   "env": "semiarid",
+   "ma": 228,
+   "si": 0,
+   "frame": 0,
+   "frame_ma": 228,
+   "block": "wint_s",
+   "deg": 3.7,
+   "how": "block",
+   "P": 760,
+   "biome": "半干旱疏林",
+   "T": 27.0,
+   "dry": 5,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R16",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    380,
+    380,
+    760,
+    760,
+    760
+   ],
+   "reg_compat": 2.56,
+   "reg_need": 1.15,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_chinle",
+   "zh": "钦利组生物群（美国西南，晚三叠）",
+   "env": "semiarid",
+   "ma": 215,
+   "si": 1,
+   "frame": 3,
+   "frame_ma": 213,
+   "block": "wint_s",
+   "deg": 2.8,
+   "how": "block",
+   "P": 511,
+   "biome": "半干旱疏林",
+   "T": 27.1,
+   "dry": 8,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03-c",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    184,
+    387,
+    475,
+    646,
+    686
+   ],
+   "reg_compat": 7.97,
+   "reg_need": 1.99,
+   "share": 1.0,
+   "share_region": 0.882,
+   "n_t": 5,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_kayenta",
+   "zh": "卡延塔组生物群（美国西南，早侏罗）",
+   "env": "semiarid",
+   "ma": 183,
+   "si": 3,
+   "frame": 9,
+   "frame_ma": 183,
+   "block": "wint_s",
+   "deg": 2.9,
+   "how": "block",
+   "P": 397,
+   "biome": "半干旱疏林",
+   "T": 26.8,
+   "dry": 12,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    389,
+    444,
+    525,
+    736,
+    746
+   ],
+   "reg_compat": 7.11,
+   "reg_need": 2.27,
+   "share": 0.782,
+   "share_region": 0.788,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tendaguru_dino",
+   "zh": "坦达古鲁脊椎动物群（坦桑尼亚，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "tanz",
+   "deg": 4.0,
+   "how": "block",
+   "P": 859,
+   "biome": "半干旱疏林",
+   "T": 24.0,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-b",
+   "reg_zone": "亚热带·干",
+   "reg_Pq": [
+    271,
+    468,
+    614,
+    856,
+    1169
+   ],
+   "reg_compat": 6.76,
+   "reg_need": 1.69,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_morrison_dino",
+   "zh": "莫里森组脊椎动物群（美国西部，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "wint_s",
+   "deg": 4.1,
+   "how": "block",
+   "P": 474,
+   "biome": "半干旱疏林",
+   "T": 24.5,
+   "dry": 11,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    462,
+    779,
+    831,
+    917,
+    1312
+   ],
+   "reg_compat": 5.09,
+   "reg_need": 1.96,
+   "share": 0.649,
+   "share_region": 0.649,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_lourinha",
+   "zh": "洛里尼扬动物群（葡萄牙，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "iber",
+   "deg": 4.7,
+   "how": "block",
+   "P": 612,
+   "biome": "半干旱疏林",
+   "T": 26.0,
+   "dry": 6,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03-b-c",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    496,
+    527,
+    615,
+    682,
+    820
+   ],
+   "reg_compat": 1.65,
+   "reg_need": 0.83,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jiufotang",
+   "zh": "九佛堂组生物群（辽西，早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 3.3,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_djadochta",
+   "zh": "扎多赫塔组生物群（蒙古戈壁，晚白垩）",
+   "env": "arid",
+   "ma": 85,
+   "si": 9,
+   "frame": 29,
+   "frame_ma": 83,
+   "block": "mong",
+   "deg": 2.0,
+   "how": "block",
+   "P": 375,
+   "biome": "地中海灌丛",
+   "T": 21.6,
+   "dry": 7,
+   "wantP": [
+    0,
+    450
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    397,
+    702,
+    1044,
+    1316,
+    1417
+   ],
+   "reg_compat": 0.89,
+   "reg_need": 0.4,
+   "share": 0.551,
+   "share_region": 0.106,
+   "n_t": 7,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_hellcreek_dino",
+   "zh": "地狱溪组脊椎动物群（美国，最晚白垩）",
+   "env": "humid",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "wint_n",
+   "deg": 0.3,
+   "how": "block",
+   "P": 776,
+   "biome": "暖温带混交林",
+   "T": 16.5,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11-b",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    727,
+    776,
+    1204,
+    1258,
+    1258
+   ],
+   "reg_compat": 5.55,
+   "reg_need": 1.64,
+   "share": 0.847,
+   "share_region": 0.847,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_maevarano",
+   "zh": "马埃瓦拉诺生物群（马达加斯加，最晚白垩）",
+   "env": "wetland",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "mada",
+   "deg": 1.8,
+   "how": "block",
+   "P": 581,
+   "biome": "半干旱疏林",
+   "T": 24.0,
+   "dry": 6,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-d",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    581,
+    581,
+    667,
+    839,
+    839
+   ],
+   "reg_compat": 1.46,
+   "reg_need": 0.49,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_lameta",
+   "zh": "拉梅塔组生物群（印度，最晚白垩）",
+   "env": "semiarid",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "dec",
+   "deg": 4.1,
+   "how": "block",
+   "P": 705,
+   "biome": "半干旱疏林",
+   "T": 26.2,
+   "dry": 5,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-b",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    705,
+    705,
+    705,
+    705,
+    705
+   ],
+   "reg_compat": 0.9,
+   "reg_need": 0.9,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 1,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_bahariya_dino",
+   "zh": "巴哈里亚组脊椎动物群（埃及，晚白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "sahe",
+   "deg": 11.9,
+   "how": "block",
+   "P": 2037,
+   "biome": "热带雨林",
+   "T": 31.9,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R04-c",
+   "reg_zone": "热带·湿",
+   "reg_Pq": [
+    436,
+    1635,
+    1881,
+    2018,
+    2085
+   ],
+   "reg_compat": 8.21,
+   "reg_need": 2.36,
+   "share": 0.871,
+   "share_region": 0.871,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_kemkem",
+   "zh": "凯姆凯姆组生物群（摩洛哥，晚白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "magh",
+   "deg": 2.8,
+   "how": "block",
+   "P": 623,
+   "biome": "半干旱疏林",
+   "T": 30.1,
+   "dry": 7,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R04-c-c",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    600,
+    634,
+    694,
+    759,
+    759
+   ],
+   "reg_compat": 4.23,
+   "reg_need": 1.06,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_winton_dino",
+   "zh": "温顿组脊椎动物群（澳中，晚白垩）",
+   "env": "semiarid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "eaus",
+   "deg": 3.2,
+   "how": "block",
+   "P": 630,
+   "biome": "半干旱疏林",
+   "T": 14.8,
+   "dry": 2,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-c-c",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    597,
+    620,
+    852,
+    1006,
+    1194
+   ],
+   "reg_compat": 2.52,
+   "reg_need": 1.29,
+   "share": 0.487,
+   "share_region": 0.487,
+   "n_t": 7,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_insect",
+   "zh": "热河昆虫群（辽西，早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 3.7,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_myanmar_amber",
+   "zh": "缅甸琥珀生物群（森诺曼期）",
+   "env": "humid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "ebur",
+   "deg": 1.9,
+   "how": "block",
+   "P": 1060,
+   "biome": "热带季雨林",
+   "T": 30.5,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-b",
+   "reg_zone": "热带·半湿",
+   "reg_Pq": [
+    591,
+    656,
+    739,
+    875,
+    1092
+   ],
+   "reg_compat": 0.11,
+   "reg_need": 0.11,
+   "share": 0.333,
+   "share_region": 0.471,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_charophyte",
+   "zh": "轮藻组合（晚侏罗—早白垩）",
+   "env": "wetland",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "cent",
+   "deg": 4.7,
+   "how": "block",
+   "P": 886,
+   "biome": "半干旱疏林",
+   "T": 21.4,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    175,
+    523,
+    869,
+    907,
+    1440
+   ],
+   "reg_compat": 5.21,
+   "reg_need": 1.3,
+   "share": 1.0,
+   "share_region": 0.877,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_angiosperm_origin",
+   "zh": "被子植物早期记录（早白垩）",
+   "env": "humid",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "yanliao",
+   "deg": 0.6,
+   "how": "block",
+   "P": 1402,
+   "biome": "暖温带混交林",
+   "T": 15.1,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R02",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    634,
+    758,
+    1094,
+    1107,
+    1341
+   ],
+   "reg_compat": 1.29,
+   "reg_need": 0.32,
+   "share": 1.0,
+   "share_region": 0.805,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_angiosperm_origin",
+   "zh": "被子植物早期记录（早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 2.5,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_bird",
+   "zh": "热河鸟类（辽西，早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 4.0,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_mammal",
+   "zh": "热河哺乳动物（辽西，早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 4.0,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_angiosperm",
+   "zh": "热河被子植物（辽西，早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 4.0,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_fish",
+   "zh": "热河鱼类（辽西，早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 4.0,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.07,
+   "reg_need": 0.32,
+   "share": 0.831,
+   "share_region": 0.502,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_taphonomy",
+   "zh": "热河埋藏学（火山灰快速埋藏）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 4.0,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.29,
+   "reg_need": 0.32,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_morrison_plant",
+   "zh": "莫里森植物群（美国西部，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "wint_s",
+   "deg": 4.1,
+   "how": "block",
+   "P": 474,
+   "biome": "半干旱疏林",
+   "T": 24.5,
+   "dry": 11,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    462,
+    779,
+    831,
+    917,
+    1312
+   ],
+   "reg_compat": 5.09,
+   "reg_need": 1.96,
+   "share": 0.649,
+   "share_region": 0.649,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_morrison_paleosol",
+   "zh": "莫里森古土壤（钙质结核）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "wint_s",
+   "deg": 4.1,
+   "how": "block",
+   "P": 474,
+   "biome": "半干旱疏林",
+   "T": 24.5,
+   "dry": 11,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    462,
+    779,
+    831,
+    917,
+    1312
+   ],
+   "reg_compat": 5.09,
+   "reg_need": 1.96,
+   "share": 0.649,
+   "share_region": 0.649,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tendaguru_bonebed",
+   "zh": "坦达古鲁骨床（坦桑尼亚，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "tanz",
+   "deg": 4.0,
+   "how": "block",
+   "P": 859,
+   "biome": "半干旱疏林",
+   "T": 24.0,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-b",
+   "reg_zone": "亚热带·干",
+   "reg_Pq": [
+    271,
+    468,
+    614,
+    856,
+    1169
+   ],
+   "reg_compat": 6.76,
+   "reg_need": 1.69,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tendaguru_theropod",
+   "zh": "坦达古鲁兽脚类（东非，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "tanz",
+   "deg": 4.0,
+   "how": "block",
+   "P": 859,
+   "biome": "半干旱疏林",
+   "T": 24.0,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-b",
+   "reg_zone": "亚热带·干",
+   "reg_Pq": [
+    271,
+    468,
+    614,
+    856,
+    1169
+   ],
+   "reg_compat": 6.76,
+   "reg_need": 1.69,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_solnhofen_archaeopteryx",
+   "zh": "索伦霍芬始祖鸟（德国，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "cent",
+   "deg": 1.0,
+   "how": "block",
+   "P": 830,
+   "biome": "半干旱疏林",
+   "T": 24.2,
+   "dry": 4,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    606,
+    831,
+    1026,
+    1178,
+    1372
+   ],
+   "reg_compat": 4.7,
+   "reg_need": 1.18,
+   "share": 1.0,
+   "share_region": 0.936,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_solnhofen_lagerstaette",
+   "zh": "索伦霍芬潟湖（德国，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "cent",
+   "deg": 1.0,
+   "how": "block",
+   "P": 830,
+   "biome": "半干旱疏林",
+   "T": 24.2,
+   "dry": 4,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    606,
+    831,
+    1026,
+    1178,
+    1372
+   ],
+   "reg_compat": 2.35,
+   "reg_need": 1.18,
+   "share": 0.5,
+   "share_region": 0.435,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_kemkem_vertebrate",
+   "zh": "凯姆凯姆脊椎动物（摩洛哥，晚白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "magh",
+   "deg": 2.8,
+   "how": "block",
+   "P": 623,
+   "biome": "半干旱疏林",
+   "T": 30.1,
+   "dry": 7,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R04-c-c",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    600,
+    634,
+    694,
+    759,
+    759
+   ],
+   "reg_compat": 4.23,
+   "reg_need": 1.06,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_spinosaurus_aquatic",
+   "zh": "棘龙的水生适应（摩洛哥，晚白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "magh",
+   "deg": 2.8,
+   "how": "block",
+   "P": 623,
+   "biome": "半干旱疏林",
+   "T": 30.1,
+   "dry": 7,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R04-c-c",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    600,
+    634,
+    694,
+    759,
+    759
+   ],
+   "reg_compat": 4.23,
+   "reg_need": 1.06,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_hellcreek_plant",
+   "zh": "地狱溪植物群与孢粉（美国，最晚白垩）",
+   "env": "humid",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "wint_n",
+   "deg": 0.3,
+   "how": "block",
+   "P": 776,
+   "biome": "暖温带混交林",
+   "T": 16.5,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11-b",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    727,
+    776,
+    1204,
+    1258,
+    1258
+   ],
+   "reg_compat": 5.55,
+   "reg_need": 1.64,
+   "share": 0.847,
+   "share_region": 0.847,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tanis",
+   "zh": "塔尼斯化石层（美国，K-Pg 界线）",
+   "env": "wetland",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "wint_n",
+   "deg": 4.6,
+   "how": "block",
+   "P": 776,
+   "biome": "暖温带混交林",
+   "T": 16.5,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11-b",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    727,
+    776,
+    1204,
+    1258,
+    1258
+   ],
+   "reg_compat": 6.54,
+   "reg_need": 1.64,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_ischigualasto",
+   "zh": "伊斯基瓜拉斯托组（阿根廷，晚三叠）",
+   "env": "semiarid",
+   "ma": 228,
+   "si": 0,
+   "frame": 0,
+   "frame_ma": 228,
+   "block": "pata",
+   "deg": 2.3,
+   "how": "block",
+   "P": 838,
+   "biome": "地中海灌丛",
+   "T": 19.9,
+   "dry": 4,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R09",
+   "reg_zone": "亚热带·干",
+   "reg_Pq": [
+    143,
+    143,
+    489,
+    732,
+    838
+   ],
+   "reg_compat": 3.48,
+   "reg_need": 1.36,
+   "share": 0.64,
+   "share_region": 0.64,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_myanmar_ant",
+   "zh": "缅甸琥珀蚂蚁（森诺曼期）",
+   "env": "humid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "ebur",
+   "deg": 1.9,
+   "how": "block",
+   "P": 1060,
+   "biome": "热带季雨林",
+   "T": 30.5,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-b",
+   "reg_zone": "热带·半湿",
+   "reg_Pq": [
+    591,
+    656,
+    739,
+    875,
+    1092
+   ],
+   "reg_compat": 0.11,
+   "reg_need": 0.11,
+   "share": 0.333,
+   "share_region": 0.471,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_lourinha_turtle",
+   "zh": "洛里尼扬龟类与鳄类（葡萄牙，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "iber",
+   "deg": 4.7,
+   "how": "block",
+   "P": 612,
+   "biome": "半干旱疏林",
+   "T": 26.0,
+   "dry": 6,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03-b-c",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    496,
+    527,
+    615,
+    682,
+    820
+   ],
+   "reg_compat": 1.65,
+   "reg_need": 0.83,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tetori",
+   "zh": "手取生物群（日本，早白垩）",
+   "env": "wetland",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "tet",
+   "deg": 0.8,
+   "how": "block",
+   "P": 1217,
+   "biome": "暖温带混交林",
+   "T": 15.1,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R02",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    634,
+    758,
+    1094,
+    1107,
+    1341
+   ],
+   "reg_compat": 0.3,
+   "reg_need": 0.07,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_phu_kradung",
+   "zh": "普卡东组（泰国，早白垩）",
+   "env": "semiarid",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "khor",
+   "deg": 1.0,
+   "how": "block",
+   "P": 540,
+   "biome": "半干旱疏林",
+   "T": 23.9,
+   "dry": 8,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    586,
+    675,
+    853,
+    1068,
+    1257
+   ],
+   "reg_compat": 1.01,
+   "reg_need": 0.38,
+   "share": 0.667,
+   "share_region": 0.482,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_cedar_mountain",
+   "zh": "雪松山组（美国犹他，早白垩）",
+   "env": "semiarid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "wint_s",
+   "deg": 1.9,
+   "how": "block",
+   "P": 659,
+   "biome": "地中海灌丛",
+   "T": 22.8,
+   "dry": 5,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    503,
+    840,
+    1043,
+    1131,
+    1131
+   ],
+   "reg_compat": 2.55,
+   "reg_need": 1.88,
+   "share": 0.339,
+   "share_region": 0.339,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_cedar_mountain",
+   "zh": "雪松山组（美国犹他，早白垩）",
+   "env": "semiarid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "wint_s",
+   "deg": 2.5,
+   "how": "block",
+   "P": 689,
+   "biome": "热带旱季林",
+   "T": 26.2,
+   "dry": 6,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03-b",
+   "reg_zone": "热带·半湿",
+   "reg_Pq": [
+    588,
+    668,
+    762,
+    874,
+    1225
+   ],
+   "reg_compat": 3.76,
+   "reg_need": 2.3,
+   "share": 0.409,
+   "share_region": 0.409,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_anzu",
+   "zh": "安祖（美国南达科他，早白垩）",
+   "env": "humid",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "wint_n",
+   "deg": 4.6,
+   "how": "block",
+   "P": 776,
+   "biome": "暖温带混交林",
+   "T": 16.5,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R11-b",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    727,
+    776,
+    1204,
+    1258,
+    1258
+   ],
+   "reg_compat": 5.55,
+   "reg_need": 1.64,
+   "share": 0.847,
+   "share_region": 0.847,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_vega_bird",
+   "zh": "维加鸟（南极，最晚白垩）",
+   "env": "humid",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "pen",
+   "deg": 1.8,
+   "how": "block",
+   "P": 1191,
+   "biome": "暖温带混交林",
+   "T": 11.9,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-b",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    1120,
+    1126,
+    1158,
+    1191,
+    1235
+   ],
+   "reg_compat": 2.2,
+   "reg_need": 0.73,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_charophytes_cret",
+   "zh": "白垩纪轮藻与介形虫（欧洲）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "cent",
+   "deg": 4.1,
+   "how": "block",
+   "P": 1055,
+   "biome": "半干旱疏林",
+   "T": 22.4,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 4.78,
+   "reg_need": 1.19,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_charophytes_cret",
+   "zh": "白垩纪轮藻与介形虫（欧洲）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "cent",
+   "deg": 7.1,
+   "how": "block",
+   "P": 1244,
+   "biome": "热带季雨林",
+   "T": 26.1,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-d",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    177,
+    620,
+    756,
+    1093,
+    1262
+   ],
+   "reg_compat": 3.31,
+   "reg_need": 0.99,
+   "share": 1.0,
+   "share_region": 0.869,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_ostracod",
+   "zh": "介形虫 Cypridea 组合（全球，白垩纪）",
+   "env": "wetland",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "cent",
+   "deg": 7.4,
+   "how": "block",
+   "P": 886,
+   "biome": "半干旱疏林",
+   "T": 21.4,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    175,
+    523,
+    869,
+    907,
+    1440
+   ],
+   "reg_compat": 5.21,
+   "reg_need": 1.3,
+   "share": 1.0,
+   "share_region": 0.877,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_ostracod",
+   "zh": "介形虫 Cypridea 组合（全球，白垩纪）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "cent",
+   "deg": 6.0,
+   "how": "block",
+   "P": 1055,
+   "biome": "半干旱疏林",
+   "T": 22.4,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 4.78,
+   "reg_need": 1.19,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_ostracod",
+   "zh": "介形虫 Cypridea 组合（全球，白垩纪）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "cent",
+   "deg": 9.1,
+   "how": "block",
+   "P": 1244,
+   "biome": "热带季雨林",
+   "T": 26.1,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-d",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    177,
+    620,
+    756,
+    1093,
+    1262
+   ],
+   "reg_compat": 3.31,
+   "reg_need": 0.99,
+   "share": 1.0,
+   "share_region": 0.869,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_ostracod",
+   "zh": "介形虫 Cypridea 组合（全球，白垩纪）",
+   "env": "wetland",
+   "ma": 85,
+   "si": 9,
+   "frame": 29,
+   "frame_ma": 83,
+   "block": "cent",
+   "deg": 8.0,
+   "how": "block",
+   "P": 1370,
+   "biome": "常绿阔叶林",
+   "T": 23.0,
+   "dry": 2,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    397,
+    702,
+    1044,
+    1316,
+    1417
+   ],
+   "reg_compat": 5.31,
+   "reg_need": 1.33,
+   "share": 1.0,
+   "share_region": 0.982,
+   "n_t": 5,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_amber_iberia",
+   "zh": "伊比利亚琥珀（早白垩）",
+   "env": "humid",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "iber",
+   "deg": 4.6,
+   "how": "block",
+   "P": 812,
+   "biome": "热带季雨林",
+   "T": 24.8,
+   "dry": 5,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03-b-c",
+   "reg_zone": "亚热带·干",
+   "reg_Pq": [
+    616,
+    616,
+    821,
+    1387,
+    1387
+   ],
+   "reg_compat": 1.68,
+   "reg_need": 0.84,
+   "share": 1.0,
+   "share_region": 0.64,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_amber_charentes",
+   "zh": "法国夏朗德琥珀（森诺曼期）",
+   "env": "humid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "cent",
+   "deg": 9.0,
+   "how": "block",
+   "P": 1244,
+   "biome": "热带季雨林",
+   "T": 26.1,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-d",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    177,
+    620,
+    756,
+    1093,
+    1262
+   ],
+   "reg_compat": 2.15,
+   "reg_need": 0.99,
+   "share": 0.649,
+   "share_region": 0.451,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_korean_hammer",
+   "zh": "韩国晋州鸟足迹（早白垩）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "jiao",
+   "deg": 7.8,
+   "how": "block",
+   "P": 1523,
+   "biome": "常绿阔叶林",
+   "T": 19.2,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.29,
+   "reg_need": 0.32,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_eggs_china",
+   "zh": "中国白垩纪恐龙蛋（河南—广东）",
+   "env": "semiarid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "ordos",
+   "deg": 2.2,
+   "how": "block",
+   "P": 692,
+   "biome": "热带旱季林",
+   "T": 26.1,
+   "dry": 6,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-b",
+   "reg_zone": "热带·半湿",
+   "reg_Pq": [
+    591,
+    656,
+    739,
+    875,
+    1092
+   ],
+   "reg_compat": 0.2,
+   "reg_need": 0.2,
+   "share": 0.5,
+   "share_region": 0.495,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_eggs_china",
+   "zh": "中国白垩纪恐龙蛋（河南—广东）",
+   "env": "semiarid",
+   "ma": 85,
+   "si": 9,
+   "frame": 29,
+   "frame_ma": 83,
+   "block": "ordos",
+   "deg": 2.7,
+   "how": "block",
+   "P": 617,
+   "biome": "地中海灌丛",
+   "T": 24.6,
+   "dry": 6,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    397,
+    702,
+    1044,
+    1316,
+    1417
+   ],
+   "reg_compat": 0.62,
+   "reg_need": 0.34,
+   "share": 0.45,
+   "share_region": 0.397,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tracks_gobi",
+   "zh": "戈壁恐龙足迹（蒙古，早白垩）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "mong",
+   "deg": 1.9,
+   "how": "block",
+   "P": 770,
+   "biome": "半干旱疏林",
+   "T": 17.3,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R02",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    721,
+    756,
+    792,
+    1099,
+    1390
+   ],
+   "reg_compat": 1.64,
+   "reg_need": 0.41,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 7,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tracks_gobi",
+   "zh": "戈壁恐龙足迹（蒙古，早白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "mong",
+   "deg": 2.4,
+   "how": "block",
+   "P": 798,
+   "biome": "地中海灌丛",
+   "T": 23.2,
+   "dry": 4,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    651,
+    778,
+    1106,
+    1218,
+    1468
+   ],
+   "reg_compat": 1.48,
+   "reg_need": 0.37,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 7,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_lauraceae_amber",
+   "zh": "琥珀中的被子植物花（缅甸—波罗的海方向）",
+   "env": "humid",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "ebur",
+   "deg": 1.9,
+   "how": "block",
+   "P": 1060,
+   "biome": "热带季雨林",
+   "T": 30.5,
+   "dry": 0,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-b",
+   "reg_zone": "热带·半湿",
+   "reg_Pq": [
+    591,
+    656,
+    739,
+    875,
+    1092
+   ],
+   "reg_compat": 0.11,
+   "reg_need": 0.11,
+   "share": 0.333,
+   "share_region": 0.471,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_cerin",
+   "zh": "塞兰（法国，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "cent",
+   "deg": 4.0,
+   "how": "block",
+   "P": 830,
+   "biome": "半干旱疏林",
+   "T": 24.2,
+   "dry": 4,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    606,
+    831,
+    1026,
+    1178,
+    1372
+   ],
+   "reg_compat": 4.7,
+   "reg_need": 1.18,
+   "share": 1.0,
+   "share_region": 0.936,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_karatau",
+   "zh": "卡拉套（哈萨克斯坦，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "kaz",
+   "deg": 2.8,
+   "how": "block",
+   "P": 728,
+   "biome": "地中海灌丛",
+   "T": 21.4,
+   "dry": 5,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    606,
+    831,
+    1026,
+    1178,
+    1372
+   ],
+   "reg_compat": 3.38,
+   "reg_need": 0.93,
+   "share": 0.785,
+   "share_region": 0.936,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_shaximiao",
+   "zh": "沙溪庙组（四川自贡，中侏罗）",
+   "env": "semiarid",
+   "ma": 168,
+   "si": 4,
+   "frame": 12,
+   "frame_ma": 168,
+   "block": "sich",
+   "deg": 0.5,
+   "how": "block",
+   "P": 843,
+   "biome": "半干旱疏林",
+   "T": 21.6,
+   "dry": 0,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    611,
+    844,
+    1011,
+    1090,
+    1344
+   ],
+   "reg_compat": 0.63,
+   "reg_need": 0.47,
+   "share": 0.34,
+   "share_region": 0.428,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_lufeng",
+   "zh": "禄丰组（云南，早侏罗）",
+   "env": "semiarid",
+   "ma": 201,
+   "si": 2,
+   "frame": 5,
+   "frame_ma": 203,
+   "block": "you",
+   "deg": 0.6,
+   "how": "block",
+   "P": 899,
+   "biome": "半干旱疏林",
+   "T": 25.3,
+   "dry": 0,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    681,
+    827,
+    1001,
+    1169,
+    1339
+   ],
+   "reg_compat": 0.85,
+   "reg_need": 0.51,
+   "share": 0.42,
+   "share_region": 0.352,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_erlian",
+   "zh": "二连组（内蒙古，晚白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "mong",
+   "deg": 3.6,
+   "how": "block",
+   "P": 798,
+   "biome": "地中海灌丛",
+   "T": 23.2,
+   "dry": 4,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    651,
+    778,
+    1106,
+    1218,
+    1468
+   ],
+   "reg_compat": 1.48,
+   "reg_need": 0.37,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 7,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_erlian",
+   "zh": "二连组（内蒙古，晚白垩）",
+   "env": "wetland",
+   "ma": 85,
+   "si": 9,
+   "frame": 29,
+   "frame_ma": 83,
+   "block": "mong",
+   "deg": 4.2,
+   "how": "block",
+   "P": 375,
+   "biome": "地中海灌丛",
+   "T": 21.6,
+   "dry": 7,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    397,
+    702,
+    1044,
+    1316,
+    1417
+   ],
+   "reg_compat": 1.32,
+   "reg_need": 0.4,
+   "share": 0.816,
+   "share_region": 0.982,
+   "n_t": 7,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jiayin",
+   "zh": "嘉荫组（黑龙江，最晚白垩）",
+   "env": "wetland",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "beic",
+   "deg": 10.4,
+   "how": "block",
+   "P": 832,
+   "biome": "暖温带混交林",
+   "T": 17.3,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R02",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    589,
+    673,
+    884,
+    980,
+    1337
+   ],
+   "reg_compat": 1.12,
+   "reg_need": 0.28,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 5,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_isalo",
+   "zh": "伊萨洛组（马达加斯加，中侏罗）",
+   "env": "wetland",
+   "ma": 168,
+   "si": 4,
+   "frame": 12,
+   "frame_ma": 168,
+   "block": "mada",
+   "deg": 3.9,
+   "how": "block",
+   "P": 1032,
+   "biome": "地中海灌丛",
+   "T": 21.7,
+   "dry": 4,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-b",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    744,
+    744,
+    913,
+    913,
+    1032
+   ],
+   "reg_compat": 1.9,
+   "reg_need": 0.49,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_kota",
+   "zh": "科塔组（印度，早侏罗）",
+   "env": "wetland",
+   "ma": 183,
+   "si": 3,
+   "frame": 9,
+   "frame_ma": 183,
+   "block": "dec",
+   "deg": 0.9,
+   "how": "block",
+   "P": 631,
+   "biome": "半干旱疏林",
+   "T": 23.2,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    166,
+    518,
+    742,
+    891,
+    960
+   ],
+   "reg_compat": 2.92,
+   "reg_need": 0.73,
+   "share": 1.0,
+   "share_region": 0.876,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_wadi_milk",
+   "zh": "瓦迪米尔克组（苏丹，晚白垩）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "sahe",
+   "deg": 9.3,
+   "how": "block",
+   "P": 2037,
+   "biome": "热带雨林",
+   "T": 31.9,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R04-c",
+   "reg_zone": "热带·湿",
+   "reg_Pq": [
+    436,
+    1635,
+    1881,
+    2018,
+    2085
+   ],
+   "reg_compat": 8.21,
+   "reg_need": 2.36,
+   "share": 0.871,
+   "share_region": 0.871,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_broome_tracks",
+   "zh": "布鲁姆足迹（西澳，早白垩）",
+   "env": "wetland",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "waus",
+   "deg": 6.9,
+   "how": "block",
+   "P": 935,
+   "biome": "暖温带混交林",
+   "T": 15.8,
+   "dry": 2,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-c",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    938,
+    956,
+    1089,
+    1114,
+    1164
+   ],
+   "reg_compat": 4.52,
+   "reg_need": 1.13,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 5,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_cerro_barcino",
+   "zh": "巴希诺山组（阿根廷，白垩纪）",
+   "env": "wetland",
+   "ma": 100,
+   "si": 8,
+   "frame": 26,
+   "frame_ma": 98,
+   "block": "pata",
+   "deg": 1.6,
+   "how": "block",
+   "P": 1200,
+   "biome": "常绿阔叶林",
+   "T": 18.5,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R01-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    882,
+    882,
+    1182,
+    1197,
+    1197
+   ],
+   "reg_compat": 2.96,
+   "reg_need": 0.82,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "env": "humid",
+   "ma": 201,
+   "si": 2,
+   "frame": 5,
+   "frame_ma": 203,
+   "block": "kaz",
+   "deg": 3.5,
+   "how": "block",
+   "P": 911,
+   "biome": "暖温带混交林",
+   "T": 20.0,
+   "dry": 4,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R02",
+   "reg_zone": "暖温带·湿",
+   "reg_Pq": [
+    543,
+    572,
+    807,
+    913,
+    1190
+   ],
+   "reg_compat": 5.0,
+   "reg_need": 2.41,
+   "share": 0.52,
+   "share_region": 0.546,
+   "n_t": 5,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "env": "humid",
+   "ma": 183,
+   "si": 3,
+   "frame": 9,
+   "frame_ma": 183,
+   "block": "kaz",
+   "deg": 3.8,
+   "how": "block",
+   "P": 1112,
+   "biome": "常绿阔叶林",
+   "T": 22.2,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    602,
+    922,
+    1058,
+    1112,
+    1239
+   ],
+   "reg_compat": 3.72,
+   "reg_need": 1.02,
+   "share": 0.785,
+   "share_region": 0.508,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "env": "humid",
+   "ma": 168,
+   "si": 4,
+   "frame": 12,
+   "frame_ma": 168,
+   "block": "kaz",
+   "deg": 1.6,
+   "how": "block",
+   "P": 1065,
+   "biome": "常绿阔叶林",
+   "T": 20.0,
+   "dry": 3,
+   "wantP": [
+    750,
+    4000
+   ],
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    611,
+    844,
+    1011,
+    1090,
+    1344
+   ],
+   "reg_compat": 3.59,
+   "reg_need": 0.99,
+   "share": 0.785,
+   "share_region": 0.474,
+   "n_t": 3,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_tendaguru_plants",
+   "zh": "坦达古鲁植物群（坦桑尼亚，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "tanz",
+   "deg": 4.0,
+   "how": "block",
+   "P": 859,
+   "biome": "半干旱疏林",
+   "T": 24.0,
+   "dry": 0,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R05-b",
+   "reg_zone": "亚热带·干",
+   "reg_Pq": [
+    271,
+    468,
+    614,
+    856,
+    1169
+   ],
+   "reg_compat": 5.83,
+   "reg_need": 1.69,
+   "share": 0.863,
+   "share_region": 0.863,
+   "n_t": 6,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_wealden_dino",
+   "zh": "威尔登恐龙（英国—比利时，早白垩）",
+   "env": "semiarid",
+   "ma": 135,
+   "si": 6,
+   "frame": 19,
+   "frame_ma": 133,
+   "block": "cent",
+   "deg": 6.2,
+   "how": "block",
+   "P": 886,
+   "biome": "半干旱疏林",
+   "T": 21.4,
+   "dry": 3,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·半湿",
+   "reg_Pq": [
+    175,
+    523,
+    869,
+    907,
+    1440
+   ],
+   "reg_compat": 3.86,
+   "reg_need": 1.3,
+   "share": 0.74,
+   "share_region": 0.657,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_solnhofen_rhamphorhynchus",
+   "zh": "索伦霍芬翼龙（德国，晚侏罗）",
+   "env": "wetland",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "cent",
+   "deg": 1.0,
+   "how": "block",
+   "P": 830,
+   "biome": "半干旱疏林",
+   "T": 24.2,
+   "dry": 4,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "formation",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    606,
+    831,
+    1026,
+    1178,
+    1372
+   ],
+   "reg_compat": 4.7,
+   "reg_need": 1.18,
+   "share": 1.0,
+   "share_region": 0.936,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_crato",
+   "zh": "克拉图组（巴西阿拉里皮，早白垩）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "serg",
+   "deg": 2.7,
+   "how": "block",
+   "P": 2015,
+   "biome": "热带雨林",
+   "T": 28.8,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R04",
+   "reg_zone": "热带·湿",
+   "reg_Pq": [
+    677,
+    902,
+    1849,
+    1897,
+    2031
+   ],
+   "reg_compat": 1.1,
+   "reg_need": 0.55,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 2,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_solnhofen_plants",
+   "zh": "索伦霍芬植物群（德国，晚侏罗）",
+   "env": "semiarid",
+   "ma": 152,
+   "si": 5,
+   "frame": 15,
+   "frame_ma": 153,
+   "block": "cent",
+   "deg": 1.0,
+   "how": "block",
+   "P": 830,
+   "biome": "半干旱疏林",
+   "T": 24.2,
+   "dry": 4,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    606,
+    831,
+    1026,
+    1178,
+    1372
+   ],
+   "reg_compat": 2.35,
+   "reg_need": 1.18,
+   "share": 0.5,
+   "share_region": 0.435,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_montsec",
+   "zh": "蒙特塞克（西班牙，最晚白垩）",
+   "env": "wetland",
+   "ma": 66,
+   "si": 10,
+   "frame": 33,
+   "frame_ma": 66,
+   "block": "iber",
+   "deg": 4.5,
+   "how": "block",
+   "P": 957,
+   "biome": "半干旱疏林",
+   "T": 22.2,
+   "dry": 3,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b-c",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    577,
+    957,
+    1397,
+    1432,
+    1432
+   ],
+   "reg_compat": 3.93,
+   "reg_need": 0.98,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 4,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_brazil_bauru",
+   "zh": "包鲁群（巴西，晚白垩）",
+   "env": "semiarid",
+   "ma": 85,
+   "si": 9,
+   "frame": 29,
+   "frame_ma": 83,
+   "block": "para",
+   "deg": 13.9,
+   "how": "block",
+   "P": 393,
+   "biome": "半干旱疏林",
+   "T": 24.7,
+   "dry": 12,
+   "wantP": [
+    200,
+    900
+   ],
+   "want": [
+    "半干旱疏林",
+    "地中海灌丛",
+    "寒荒漠",
+    "干旱荒漠",
+    "热带旱季林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R03",
+   "reg_zone": "热带·干",
+   "reg_Pq": [
+    369,
+    389,
+    778,
+    815,
+    1769
+   ],
+   "reg_compat": 8.29,
+   "reg_need": 2.46,
+   "share": 0.842,
+   "share_region": 0.842,
+   "n_t": 9,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_jehol_lizard",
+   "zh": "热河蜥蜴与两栖类（辽西，早白垩）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 4.0,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.29,
+   "reg_need": 0.32,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  },
+  {
+   "id": "bt_chaoyang_eggs",
+   "zh": "朝阳蛋化石（辽西，早白垩）",
+   "env": "wetland",
+   "ma": 120,
+   "si": 7,
+   "frame": 22,
+   "frame_ma": 118,
+   "block": "yanliao",
+   "deg": 3.7,
+   "how": "block",
+   "P": 1429,
+   "biome": "暖温带混交林",
+   "T": 17.6,
+   "dry": 0,
+   "wantP": null,
+   "want": [
+    "冷温带湿润林",
+    "凉温带针叶林",
+    "半干旱疏林",
+    "地中海灌丛",
+    "常绿阔叶林",
+    "暖温带混交林",
+    "热带季雨林",
+    "热带雨林"
+   ],
+   "dev": 0.0,
+   "basis": "quote",
+   "cell_ok": true,
+   "ok_b": true,
+   "ok_p": true,
+   "reg_id": "R13-b",
+   "reg_zone": "亚热带·湿",
+   "reg_Pq": [
+    629,
+    950,
+    1075,
+    1225,
+    1518
+   ],
+   "reg_compat": 1.29,
+   "reg_need": 0.32,
+   "share": 1.0,
+   "share_region": 1.0,
+   "n_t": 8,
+   "reg_ok": true,
+   "ok": true
+  }
+ ],
+ "bad": [],
+ "loca": [
+  {
+   "id": "bt_molteno",
+   "zh": "莫尔泰诺生物群（南非，晚三叠）",
+   "env": "humid",
+   "ma": [
+    215,
+    228
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01"
+   ]
+  },
+  {
+   "id": "bt_damodar",
+   "zh": "达莫达尔生物群（印度，晚三叠—早侏罗）",
+   "env": "humid",
+   "ma": [
+    201,
+    228
+   ],
+   "n": 3,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01",
+    "R05"
+   ]
+  },
+  {
+   "id": "bt_chubut",
+   "zh": "丘布特植物群（巴塔哥尼亚，早侏罗）",
+   "env": "humid",
+   "ma": [
+    168,
+    183
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01-b"
+   ]
+  },
+  {
+   "id": "bt_yuanmou",
+   "zh": "元谋植物群（云南，中侏罗）",
+   "env": "humid",
+   "ma": [
+    168,
+    168
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_yima",
+   "zh": "义马植物群（河南，中侏罗）",
+   "env": "humid",
+   "ma": [
+    168,
+    168
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_wealden_flora",
+   "zh": "威尔登植物群（英国，早白垩）",
+   "env": "semiarid",
+   "ma": [
+    135,
+    135
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_vega",
+   "zh": "维加岛植物群（南极半岛，最晚白垩）",
+   "env": "humid",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01-b"
+   ]
+  },
+  {
+   "id": "bt_loscolorados",
+   "zh": "洛斯彩色生物群（阿根廷，晚三叠）",
+   "env": "semiarid",
+   "ma": [
+    215,
+    215
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R09"
+   ]
+  },
+  {
+   "id": "bt_chinle",
+   "zh": "钦利组生物群（美国西南，晚三叠）",
+   "env": "semiarid",
+   "ma": [
+    215,
+    228
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03-c",
+    "R16"
+   ]
+  },
+  {
+   "id": "bt_kayenta",
+   "zh": "卡延塔组生物群（美国西南，早侏罗）",
+   "env": "semiarid",
+   "ma": [
+    183,
+    183
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03"
+   ]
+  },
+  {
+   "id": "bt_tendaguru_dino",
+   "zh": "坦达古鲁脊椎动物群（坦桑尼亚，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-b"
+   ]
+  },
+  {
+   "id": "bt_morrison_dino",
+   "zh": "莫里森组脊椎动物群（美国西部，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11"
+   ]
+  },
+  {
+   "id": "bt_lourinha",
+   "zh": "洛里尼扬动物群（葡萄牙，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03-b-c"
+   ]
+  },
+  {
+   "id": "bt_jiufotang",
+   "zh": "九佛堂组生物群（辽西，早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_djadochta",
+   "zh": "扎多赫塔组生物群（蒙古戈壁，晚白垩）",
+   "env": "arid",
+   "ma": [
+    85,
+    85
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_hellcreek_dino",
+   "zh": "地狱溪组脊椎动物群（美国，最晚白垩）",
+   "env": "humid",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11-b"
+   ]
+  },
+  {
+   "id": "bt_maevarano",
+   "zh": "马埃瓦拉诺生物群（马达加斯加，最晚白垩）",
+   "env": "wetland",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-d"
+   ]
+  },
+  {
+   "id": "bt_lameta",
+   "zh": "拉梅塔组生物群（印度，最晚白垩）",
+   "env": "semiarid",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-b"
+   ]
+  },
+  {
+   "id": "bt_bahariya_dino",
+   "zh": "巴哈里亚组脊椎动物群（埃及，晚白垩）",
+   "env": "wetland",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R04-c"
+   ]
+  },
+  {
+   "id": "bt_kemkem",
+   "zh": "凯姆凯姆组生物群（摩洛哥，晚白垩）",
+   "env": "wetland",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R04-c-c"
+   ]
+  },
+  {
+   "id": "bt_winton_dino",
+   "zh": "温顿组脊椎动物群（澳中，晚白垩）",
+   "env": "semiarid",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01-c-c"
+   ]
+  },
+  {
+   "id": "bt_jehol_insect",
+   "zh": "热河昆虫群（辽西，早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_myanmar_amber",
+   "zh": "缅甸琥珀生物群（森诺曼期）",
+   "env": "humid",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b-b"
+   ]
+  },
+  {
+   "id": "bt_charophyte",
+   "zh": "轮藻组合（晚侏罗—早白垩）",
+   "env": "wetland",
+   "ma": [
+    135,
+    135
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_angiosperm_origin",
+   "zh": "被子植物早期记录（早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    135
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R02",
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_jehol_bird",
+   "zh": "热河鸟类（辽西，早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_jehol_mammal",
+   "zh": "热河哺乳动物（辽西，早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_jehol_angiosperm",
+   "zh": "热河被子植物（辽西，早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_jehol_fish",
+   "zh": "热河鱼类（辽西，早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_jehol_taphonomy",
+   "zh": "热河埋藏学（火山灰快速埋藏）",
+   "env": "wetland",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_morrison_plant",
+   "zh": "莫里森植物群（美国西部，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11"
+   ]
+  },
+  {
+   "id": "bt_morrison_paleosol",
+   "zh": "莫里森古土壤（钙质结核）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11"
+   ]
+  },
+  {
+   "id": "bt_tendaguru_bonebed",
+   "zh": "坦达古鲁骨床（坦桑尼亚，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-b"
+   ]
+  },
+  {
+   "id": "bt_tendaguru_theropod",
+   "zh": "坦达古鲁兽脚类（东非，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-b"
+   ]
+  },
+  {
+   "id": "bt_solnhofen_archaeopteryx",
+   "zh": "索伦霍芬始祖鸟（德国，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_solnhofen_lagerstaette",
+   "zh": "索伦霍芬潟湖（德国，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_kemkem_vertebrate",
+   "zh": "凯姆凯姆脊椎动物（摩洛哥，晚白垩）",
+   "env": "wetland",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R04-c-c"
+   ]
+  },
+  {
+   "id": "bt_spinosaurus_aquatic",
+   "zh": "棘龙的水生适应（摩洛哥，晚白垩）",
+   "env": "wetland",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R04-c-c"
+   ]
+  },
+  {
+   "id": "bt_hellcreek_plant",
+   "zh": "地狱溪植物群与孢粉（美国，最晚白垩）",
+   "env": "humid",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11-b"
+   ]
+  },
+  {
+   "id": "bt_tanis",
+   "zh": "塔尼斯化石层（美国，K-Pg 界线）",
+   "env": "wetland",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11-b"
+   ]
+  },
+  {
+   "id": "bt_ischigualasto",
+   "zh": "伊斯基瓜拉斯托组（阿根廷，晚三叠）",
+   "env": "semiarid",
+   "ma": [
+    228,
+    228
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R09"
+   ]
+  },
+  {
+   "id": "bt_myanmar_ant",
+   "zh": "缅甸琥珀蚂蚁（森诺曼期）",
+   "env": "humid",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b-b"
+   ]
+  },
+  {
+   "id": "bt_lourinha_turtle",
+   "zh": "洛里尼扬龟类与鳄类（葡萄牙，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03-b-c"
+   ]
+  },
+  {
+   "id": "bt_tetori",
+   "zh": "手取生物群（日本，早白垩）",
+   "env": "wetland",
+   "ma": [
+    135,
+    135
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R02"
+   ]
+  },
+  {
+   "id": "bt_phu_kradung",
+   "zh": "普卡东组（泰国，早白垩）",
+   "env": "semiarid",
+   "ma": [
+    135,
+    135
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_cedar_mountain",
+   "zh": "雪松山组（美国犹他，早白垩）",
+   "env": "semiarid",
+   "ma": [
+    100,
+    120
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03-b",
+    "R11"
+   ]
+  },
+  {
+   "id": "bt_anzu",
+   "zh": "安祖（美国南达科他，早白垩）",
+   "env": "humid",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R11-b"
+   ]
+  },
+  {
+   "id": "bt_vega_bird",
+   "zh": "维加鸟（南极，最晚白垩）",
+   "env": "humid",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01-b"
+   ]
+  },
+  {
+   "id": "bt_charophytes_cret",
+   "zh": "白垩纪轮藻与介形虫（欧洲）",
+   "env": "wetland",
+   "ma": [
+    100,
+    120
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b",
+    "R13-b-d"
+   ]
+  },
+  {
+   "id": "bt_ostracod",
+   "zh": "介形虫 Cypridea 组合（全球，白垩纪）",
+   "env": "wetland",
+   "ma": [
+    85,
+    135
+   ],
+   "n": 4,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13",
+    "R13-b",
+    "R13-b-d"
+   ]
+  },
+  {
+   "id": "bt_amber_iberia",
+   "zh": "伊比利亚琥珀（早白垩）",
+   "env": "humid",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03-b-c"
+   ]
+  },
+  {
+   "id": "bt_amber_charentes",
+   "zh": "法国夏朗德琥珀（森诺曼期）",
+   "env": "humid",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b-d"
+   ]
+  },
+  {
+   "id": "bt_korean_hammer",
+   "zh": "韩国晋州鸟足迹（早白垩）",
+   "env": "wetland",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_eggs_china",
+   "zh": "中国白垩纪恐龙蛋（河南—广东）",
+   "env": "semiarid",
+   "ma": [
+    85,
+    100
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b",
+    "R13-b-b"
+   ]
+  },
+  {
+   "id": "bt_tracks_gobi",
+   "zh": "戈壁恐龙足迹（蒙古，早白垩）",
+   "env": "wetland",
+   "ma": [
+    100,
+    120
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R02",
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_lauraceae_amber",
+   "zh": "琥珀中的被子植物花（缅甸—波罗的海方向）",
+   "env": "humid",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b-b"
+   ]
+  },
+  {
+   "id": "bt_cerin",
+   "zh": "塞兰（法国，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_karatau",
+   "zh": "卡拉套（哈萨克斯坦，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_shaximiao",
+   "zh": "沙溪庙组（四川自贡，中侏罗）",
+   "env": "semiarid",
+   "ma": [
+    168,
+    168
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_lufeng",
+   "zh": "禄丰组（云南，早侏罗）",
+   "env": "semiarid",
+   "ma": [
+    201,
+    201
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_erlian",
+   "zh": "二连组（内蒙古，晚白垩）",
+   "env": "wetland",
+   "ma": [
+    85,
+    100
+   ],
+   "n": 2,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_jiayin",
+   "zh": "嘉荫组（黑龙江，最晚白垩）",
+   "env": "wetland",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R02"
+   ]
+  },
+  {
+   "id": "bt_isalo",
+   "zh": "伊萨洛组（马达加斯加，中侏罗）",
+   "env": "wetland",
+   "ma": [
+    168,
+    168
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-b"
+   ]
+  },
+  {
+   "id": "bt_kota",
+   "zh": "科塔组（印度，早侏罗）",
+   "env": "wetland",
+   "ma": [
+    183,
+    183
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05"
+   ]
+  },
+  {
+   "id": "bt_wadi_milk",
+   "zh": "瓦迪米尔克组（苏丹，晚白垩）",
+   "env": "wetland",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R04-c"
+   ]
+  },
+  {
+   "id": "bt_broome_tracks",
+   "zh": "布鲁姆足迹（西澳，早白垩）",
+   "env": "wetland",
+   "ma": [
+    135,
+    135
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01-c"
+   ]
+  },
+  {
+   "id": "bt_cerro_barcino",
+   "zh": "巴希诺山组（阿根廷，白垩纪）",
+   "env": "wetland",
+   "ma": [
+    100,
+    100
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R01-b"
+   ]
+  },
+  {
+   "id": "bt_fergana",
+   "zh": "费尔干纳（中亚，早—中侏罗）",
+   "env": "humid",
+   "ma": [
+    168,
+    201
+   ],
+   "n": 3,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R02",
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_tendaguru_plants",
+   "zh": "坦达古鲁植物群（坦桑尼亚，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R05-b"
+   ]
+  },
+  {
+   "id": "bt_wealden_dino",
+   "zh": "威尔登恐龙（英国—比利时，早白垩）",
+   "env": "semiarid",
+   "ma": [
+    135,
+    135
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_solnhofen_rhamphorhynchus",
+   "zh": "索伦霍芬翼龙（德国，晚侏罗）",
+   "env": "wetland",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_crato",
+   "zh": "克拉图组（巴西阿拉里皮，早白垩）",
+   "env": "wetland",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R04"
+   ]
+  },
+  {
+   "id": "bt_solnhofen_plants",
+   "zh": "索伦霍芬植物群（德国，晚侏罗）",
+   "env": "semiarid",
+   "ma": [
+    152,
+    152
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13"
+   ]
+  },
+  {
+   "id": "bt_montsec",
+   "zh": "蒙特塞克（西班牙，最晚白垩）",
+   "env": "wetland",
+   "ma": [
+    66,
+    66
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b-c"
+   ]
+  },
+  {
+   "id": "bt_brazil_bauru",
+   "zh": "包鲁群（巴西，晚白垩）",
+   "env": "semiarid",
+   "ma": [
+    85,
+    85
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R03"
+   ]
+  },
+  {
+   "id": "bt_jehol_lizard",
+   "zh": "热河蜥蜴与两栖类（辽西，早白垩）",
+   "env": "wetland",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  },
+  {
+   "id": "bt_chaoyang_eggs",
+   "zh": "朝阳蛋化石（辽西，早白垩）",
+   "env": "wetland",
+   "ma": [
+    120,
+    120
+   ],
+   "n": 1,
+   "n_fail": 0,
+   "ok": true,
+   "regs": [
+    "R13-b"
+   ]
+  }
+ ]
+}
