@@ -1,0 +1,741 @@
+/* Mesozoic Evolution - Modular Overlay Styles (Strictly Scoped .meso-mod-*)
+ * Aesthetic: Holographic Moss-Green (#78e6be) / Dark BG (#070e11) / Warm Amber (#e0b164)
+ * Zero global resets or overrides of existing game CSS.
+ */
+
+/* Shared Compact Floating Dock */
+.meso-mod-dock {
+  position: fixed;
+  left: 14px;
+  top: 64px;
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
+}
+
+.meso-mod-dock-btn {
+  appearance: none;
+  border: 1px solid rgba(120, 230, 190, 0.28);
+  background: linear-gradient(180deg, rgba(13, 28, 30, 0.88), rgba(7, 14, 17, 0.92));
+  color: var(--ink, #eefaf4);
+  font-family: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(3, 12, 15, 0.55), inset 0 1px 0 rgba(120, 230, 190, 0.14);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.meso-mod-dock-btn:hover {
+  border-color: rgba(120, 230, 190, 0.72);
+  color: #f4fcf7;
+}
+
+.meso-mod-dock-btn.is-active {
+  border-color: rgba(224, 177, 100, 0.85);
+  color: var(--gold, #e0b164);
+}
+
+/* Shared Buttons inside Module Overlays */
+.meso-mod-btn {
+  appearance: none;
+  font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 6px 13px;
+  border-radius: 3px;
+  border: 1px solid rgba(120, 230, 190, 0.34);
+  background: rgba(12, 26, 29, 0.92);
+  color: var(--ink, #eefaf4);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.meso-mod-btn:hover {
+  border-color: rgba(120, 230, 190, 0.82);
+  color: #f4fcf7;
+}
+
+.meso-mod-btn-primary {
+  border-color: rgba(120, 230, 190, 0.78);
+  background: linear-gradient(180deg, rgba(44, 126, 102, 0.85), rgba(20, 72, 60, 0.92));
+  color: #f4fcf7;
+  box-shadow: inset 0 1px 0 rgba(198, 255, 240, 0.28);
+}
+
+.meso-mod-btn-primary:hover {
+  border-color: #78e6be;
+}
+
+.meso-mod-btn-ghost {
+  border-color: rgba(167, 196, 184, 0.24);
+  background: rgba(7, 14, 17, 0.65);
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-mod-btn-ghost:hover {
+  border-color: rgba(167, 196, 184, 0.56);
+  color: var(--ink, #eefaf4);
+}
+
+/* Interactive Tutorial Floating Hint Card */
+.meso-mod-tut {
+  position: fixed;
+  left: 14px;
+  bottom: 106px;
+  z-index: 22;
+  width: min(312px, calc(100vw - 28px));
+  padding: 12px 14px 11px;
+  box-sizing: border-box;
+  border: 1px solid rgba(120, 230, 190, 0.36);
+  border-radius: 4px;
+  background: linear-gradient(165deg, rgba(11, 26, 29, 0.94), rgba(7, 14, 17, 0.96));
+  color: var(--ink, #eefaf4);
+  font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
+  box-shadow: 0 10px 28px rgba(3, 12, 15, 0.68), 0 0 0 1px rgba(120, 230, 190, 0.12) inset;
+  display: none;
+  pointer-events: auto;
+}
+
+.meso-mod-tut::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #78e6be 30%, #e0b164 78%, transparent);
+  pointer-events: none;
+}
+
+.meso-mod-tut.is-open {
+  display: block;
+}
+
+.meso-mod-tut-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.meso-mod-tut-badge {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: #78e6be;
+  white-space: nowrap;
+}
+
+.meso-mod-tut-pips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.meso-mod-tut-pip {
+  display: block;
+  width: 12px;
+  height: 3px;
+  border-radius: 1px;
+  background: rgba(167, 196, 184, 0.24);
+}
+
+.meso-mod-tut-pip.is-done {
+  background: #78e6be;
+}
+
+.meso-mod-tut-pip.is-cur {
+  background: var(--gold, #e0b164);
+  box-shadow: 0 0 6px rgba(224, 177, 100, 0.65);
+}
+
+.meso-mod-tut-x {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--dim, #a7c4b8);
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.meso-mod-tut-x:hover {
+  color: var(--ink, #eefaf4);
+}
+
+.meso-mod-tut-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #f4fcf7;
+  margin-bottom: 4px;
+}
+
+.meso-mod-tut-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--dim, #a7c4b8);
+  margin-bottom: 10px;
+}
+
+.meso-mod-tut-acts {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Achievement Unlock Toast */
+.meso-mod-ach-toast-wrap {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  pointer-events: none;
+  width: min(360px, calc(100vw - 24px));
+  font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
+}
+
+.meso-mod-ach-toast {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  border: 1px solid rgba(224, 177, 100, 0.62);
+  border-radius: 4px;
+  background: linear-gradient(160deg, rgba(16, 28, 28, 0.96), rgba(7, 14, 17, 0.98));
+  box-shadow: 0 10px 28px rgba(3, 12, 15, 0.72), 0 0 18px rgba(120, 230, 190, 0.16);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.meso-mod-ach-toast-ic {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  border: 1px solid rgba(224, 177, 100, 0.55);
+  background: rgba(224, 177, 100, 0.12);
+  color: var(--gold, #e0b164);
+  font-size: 18px;
+}
+
+.meso-mod-ach-toast-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.meso-mod-ach-toast-k {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #78e6be;
+}
+
+.meso-mod-ach-toast-t {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--gold, #e0b164);
+  margin: 1px 0 2px;
+}
+
+.meso-mod-ach-toast-d {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--dim, #a7c4b8);
+}
+
+/* Shared Modal Backdrop & Sheet (Codex + Difficulty) */
+.meso-mod-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  background: rgba(3, 10, 13, 0.82);
+  font-family: var(--kw, "Zalando Sans", "LXGW WenKai", KaiTi, serif);
+  color: var(--ink, #eefaf4);
+}
+
+.meso-mod-modal-backdrop.is-open {
+  display: flex;
+}
+
+.meso-mod-sheet {
+  position: relative;
+  width: min(740px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(120, 230, 190, 0.34);
+  border-radius: 4px;
+  background: linear-gradient(170deg, rgba(11, 23, 27, 0.97), rgba(7, 14, 17, 0.98));
+  box-shadow: 0 20px 56px rgba(3, 12, 15, 0.85), inset 0 1px 0 rgba(120, 230, 190, 0.16);
+  overflow: hidden;
+}
+
+.meso-mod-diff {
+  width: min(560px, 100%);
+}
+
+.meso-mod-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid rgba(150, 232, 206, 0.18);
+  background: linear-gradient(90deg, rgba(120, 230, 190, 0.08), transparent 65%);
+}
+
+.meso-mod-kicker {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #78e6be;
+  margin-bottom: 2px;
+}
+
+.meso-mod-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #f4fcf7;
+}
+
+.meso-mod-close {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(150, 232, 206, 0.28);
+  border-radius: 3px;
+  background: rgba(7, 14, 17, 0.72);
+  color: var(--dim, #a7c4b8);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.meso-mod-close:hover {
+  border-color: rgba(120, 230, 190, 0.76);
+  color: #f4fcf7;
+}
+
+.meso-mod-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 18px 0;
+  border-bottom: 1px solid rgba(150, 232, 206, 0.16);
+}
+
+.meso-mod-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  color: var(--dim, #a7c4b8);
+  font-family: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  padding: 7px 14px 8px;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+
+.meso-mod-tab:hover {
+  color: var(--ink, #eefaf4);
+}
+
+.meso-mod-tab.is-on {
+  border-color: rgba(120, 230, 190, 0.34);
+  background: rgba(14, 32, 34, 0.92);
+  color: #78e6be;
+}
+
+.meso-mod-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 18px 16px;
+}
+
+.meso-mod-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 18px;
+  border-top: 1px solid rgba(150, 232, 206, 0.16);
+  background: rgba(5, 11, 14, 0.75);
+}
+
+.meso-mod-foot-note {
+  font-size: 11px;
+  color: var(--dim2, #6f8b80);
+}
+
+/* Codex Grids & Cards */
+.meso-mod-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.meso-mod-stat {
+  padding: 10px 12px;
+  border: 1px solid rgba(150, 232, 206, 0.18);
+  border-radius: 3px;
+  background: rgba(10, 22, 25, 0.72);
+}
+
+.meso-mod-stat-l {
+  font-size: 11px;
+  color: var(--dim, #a7c4b8);
+  margin-bottom: 4px;
+}
+
+.meso-mod-stat-v {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-sec-hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #78e6be;
+  margin: 12px 0 8px;
+}
+
+.meso-mod-sec-hd:first-child {
+  margin-top: 0;
+}
+
+.meso-mod-pill-gold {
+  font-style: normal;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(224, 177, 100, 0.45);
+  background: rgba(224, 177, 100, 0.12);
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meso-mod-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px;
+  border-radius: 3px;
+  border: 1px solid rgba(150, 232, 206, 0.18);
+  background: rgba(9, 18, 22, 0.72);
+  font-size: 12px;
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-mod-chip em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--dim2, #6f8b80);
+}
+
+.meso-mod-chip.is-on {
+  border-color: rgba(120, 230, 190, 0.45);
+  color: var(--ink, #eefaf4);
+}
+
+.meso-mod-chip.is-on em {
+  color: #78e6be;
+}
+
+.meso-mod-chip.is-gold {
+  border-color: rgba(224, 177, 100, 0.58);
+  color: #f4fcf7;
+}
+
+.meso-mod-chip.is-gold em {
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-tag-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meso-mod-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid rgba(120, 230, 190, 0.24);
+  background: rgba(120, 230, 190, 0.08);
+  color: var(--ink, #eefaf4);
+}
+
+.meso-mod-empty {
+  font-size: 12px;
+  color: var(--dim2, #6f8b80);
+}
+
+.meso-mod-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.meso-mod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meso-mod-card {
+  padding: 10px 12px;
+  border: 1px solid rgba(150, 232, 206, 0.16);
+  border-radius: 3px;
+  background: rgba(9, 19, 22, 0.72);
+}
+
+.meso-mod-card.is-unlocked {
+  border-color: rgba(224, 177, 100, 0.48);
+  background: linear-gradient(155deg, rgba(24, 34, 28, 0.85), rgba(9, 19, 22, 0.88));
+}
+
+.meso-mod-card.is-locked {
+  opacity: 0.72;
+}
+
+.meso-mod-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.meso-mod-card-t {
+  font-size: 13px;
+  font-weight: 500;
+  color: #f4fcf7;
+}
+
+.meso-mod-card.is-unlocked .meso-mod-card-t {
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-star-on {
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-star-off {
+  color: var(--dim2, #6f8b80);
+  opacity: 0.45;
+}
+
+.meso-mod-card-st {
+  font-size: 10.5px;
+  color: var(--dim2, #6f8b80);
+  white-space: nowrap;
+}
+
+.meso-mod-card.is-unlocked .meso-mod-card-st {
+  color: #78e6be;
+}
+
+.meso-mod-card-d {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--dim, #a7c4b8);
+}
+
+/* Difficulty Presets & Sandbox Sliders */
+.meso-mod-preset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.meso-mod-preset {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  padding: 10px 13px;
+  border: 1px solid rgba(150, 232, 206, 0.22);
+  border-radius: 3px;
+  background: rgba(9, 20, 24, 0.78);
+  color: var(--ink, #eefaf4);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.meso-mod-preset:hover {
+  border-color: rgba(120, 230, 190, 0.62);
+}
+
+.meso-mod-preset.is-on {
+  border-color: rgba(224, 177, 100, 0.78);
+  background: linear-gradient(155deg, rgba(24, 38, 34, 0.9), rgba(10, 22, 24, 0.92));
+}
+
+.meso-mod-preset-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.meso-mod-preset-top b {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #f4fcf7;
+}
+
+.meso-mod-preset.is-on .meso-mod-preset-top b {
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-preset-top span {
+  font-size: 11px;
+  color: #78e6be;
+}
+
+.meso-mod-preset-d {
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: var(--dim, #a7c4b8);
+}
+
+.meso-mod-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid rgba(150, 232, 206, 0.18);
+  border-radius: 3px;
+  background: rgba(8, 17, 20, 0.78);
+}
+
+.meso-mod-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meso-mod-slider-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--ink, #eefaf4);
+}
+
+.meso-mod-slider-hd b {
+  font-weight: 500;
+  color: var(--gold, #e0b164);
+}
+
+.meso-mod-range {
+  width: 100%;
+  accent-color: #78e6be;
+  cursor: pointer;
+}
+
+/* Narrow Screen Responsive (390px Mobile Viewport) */
+@media (max-width: 520px) {
+  .meso-mod-dock {
+    left: 10px;
+    top: 102px;
+    gap: 5px;
+  }
+
+  .meso-mod-dock-btn {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .meso-mod-tut {
+    left: 10px;
+    right: 10px;
+    bottom: 98px;
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  .meso-mod-modal-backdrop {
+    padding: 10px;
+  }
+
+  .meso-mod-sheet {
+    max-height: 90vh;
+  }
+
+  .meso-mod-hd {
+    padding: 12px 14px 10px;
+  }
+
+  .meso-mod-title {
+    font-size: 15px;
+  }
+
+  .meso-mod-tabs {
+    padding: 8px 10px 0;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .meso-mod-tab {
+    font-size: 11.5px;
+    padding: 6px 10px 7px;
+    white-space: nowrap;
+  }
+
+  .meso-mod-body {
+    padding: 12px 14px;
+  }
+
+  .meso-mod-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .meso-mod-ach-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .meso-mod-foot {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .meso-mod-foot-note {
+    width: 100%;
+  }
+}
