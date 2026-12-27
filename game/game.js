@@ -1086,139 +1086,133 @@ function regionOf(fi, id) {
   const f = FR[fi];
   if (!f) return null;
   let m = f._im;
-  if (!m) { m = f._im = new Map(); for (const r of f.regions) m.set(r.i, r); }
+  if (!m) {
+    m = f._im = new Map();
+    for (let j = 0; j < f.regions.length; j++) {
+      const r = f.regions[j];
+      r._j = j;
+      m.set(r.i, r);
+    }
+  }
   return m.get(id) || null;
 }
 
 // ═══════════════════════════════════════════════════════════
 // 地图：解码 + 相机 + 渲染
 // ═══════════════════════════════════════════════════════════
-const cv = $('#c'), cx = cv.getContext('2d');
-const base = document.createElement('canvas'), bx = base.getContext('2d');
+// ── 单层不透明 2D 战术全息地图引擎（方案 C，纯 CPU WebView 144Hz 优先）──
+// 34 帧底图由 tools/bake_holomap.py 离线 2× 超采样预烘焙为 WebP（window.MAPFRAMES）。
+// 运行时零 SDF、零 FBO 烘焙、零中间全图离屏画布、零透明叠加层：
+//   · 唯一不透明画布 #c（alpha:false），跳过 CPU 合成器逐像素 Alpha 混合；
+//   · 后台线程异步预解码为 ImageBitmap（最多常驻 3 帧），切帧只换位图引用，零主线程解码/flush 尖峰；
+//   · 拖动缩放与切帧直接对 #c 做一次九参数裁视口 drawImage，叠加视口裁剪后的批量矢量占领/可达层；
+//   · 静止零重绘（签名不变直接跳过）。
+const cv = $('#c');
+const cx = cv.getContext('2d', { alpha: false, desynchronized: true })
+  || cv.getContext('2d', { alpha: false })
+  || cv.getContext('2d');
+const GL_ON = false;
+const MF = (typeof window !== 'undefined' && window.MAPFRAMES) || null;
+const SEABASE = (MF && MF.seaBg) || '#061015';
+const CW = (MF && MF.w) || 1280;
+const CH = (MF && MF.h) || 640;
+let drawSig = '';
+// 占领区战术琥珀网格纹理（6×6 微网格，直接建在 #c 上，任意缩放保持锐利）
+let occPat = null;
+try {
+  const pc = document.createElement('canvas');
+  pc.width = 6; pc.height = 6;
+  const px2 = pc.getContext('2d');
+  if (px2) {
+    px2.fillStyle = 'rgba(235,166,52,0.34)';
+    px2.fillRect(0, 0, 6, 6);
+    px2.fillStyle = 'rgba(255,222,118,0.16)';
+    px2.fillRect(0, 0, 6, 1);
+    px2.fillRect(0, 0, 1, 6);
+    occPat = cx.createPattern(pc, 'repeat');
+  }
+} catch (e) {}
 
-// ── GPU 底图（方案 B，mapgl.js）────────────────────────────────────────
-// 有 WebGL 时底图整个交给 #gl：光照地形、分层海、云、岸线形变、区边界 / 占领填色 /
-// 扩张动画、选中白边、危机红罩都在着色器里画（每帧 2 次 draw call，拖动零路径重建）。
-// #c 只剩一层透明的文字标注（候选编号、份额），而且只在标注真的变了才重画。
-// `?gl=0`、无 WebGL、精度/纹理尺寸不够、上下文丢失 → 退回下面那套 Canvas2D 渲染器，永不白屏。
-const glCv = document.getElementById('gl');
-let GLM = null, GL_ON = false, lblSig = '';
-const LBL_C = new Map();        // `fi:j` → 区环质心（经纬度），标注每次重画都要用
-function demIndex(ma) {
-  const K = window.DEMTEX && window.DEMTEX.keys;
-  if (!K) return 0;
-  let b = 0;
-  for (let i = 1; i < K.length; i++) if (Math.abs(K[i] - ma) < Math.abs(K[b] - ma)) b = i;
-  return b;
-}
-function glState(fi, buf) {
-  buf.fill(0);
-  const F = FR[fi];
-  if (!F) return '';
-  let im = F._ij;
-  if (!im) { im = F._ij = new Map(); F.regions.forEach((r, j) => im.set(r.i, j)); }
-  const put = (id, ch, v) => { const j = im.get(id); if (j !== undefined && j < 127) buf[(j + 1) * 4 + ch] = v; };
-  if (S.phase === 'pick') for (const id of S.cands) put(id, 3, 255);
-  else if (S.phase === 'play' || S.phase === 'over') {
-    if (S.phase === 'play') for (const id of S.reachable) put(id, 1, 255);
-    for (const s of S.regions) put(s.id, 0, Math.max(1, Math.round((0.3 + 0.7 * s.share) * 255)));
+const mfCache = new Map();
+const mfOrder = [];
+function mfDrop(k) {
+  const oldEnt = mfCache.get(k);
+  mfCache.delete(k);
+  if (oldEnt && oldEnt.bmp && typeof oldEnt.bmp.close === 'function') {
+    try { oldEnt.bmp.close(); } catch (e) {}
   }
-  let h = 2166136261;
-  for (let i = 0; i < buf.length; i++) h = Math.imul(h ^ buf[i], 16777619);
-  return S.phase + h;
 }
-const GLHOST = {
-  view: () => ({ cLon: cam.x * 360 - 180, cLat: cam.y * 180 - 90, pd: PD(), W: Wd, H: Hd, k: cam.k }),
-  fi: () => S.fi,
-  maxFi: () => { let n = FR.length - 1; while (n > 0 && !(FR[n].ma >= END_MA)) n--; return n; },
-  hidden: () => !Wd || evoOpen,
-  frameData: fi => ensureGeo(fi).then(g => {
-    const F = FR[fi], n = F.regions.length;
-    const tint = new Uint8Array(n * 3), T = new Float32Array(n);
-    F.regions.forEach((r, j) => { tint.set(hex2rgb(tintOf(r)), j * 3); T[j] = r.T == null ? 20 : r.T; });
-    return { land: g.land, patches: g.patches || [], regions: g.regions,
-      seas: (F.wis || []).concat(F.sea || []), tint, T, dem: demIndex(F.ma) };
-  }),
-  state: glState,
-  selJ: fi => {
-    if (!S.sel || !FR[fi]) return 0;
-    const r = regionOf(fi, S.sel);
-    return r ? FR[fi].regions.indexOf(r) + 1 : 0;
-  },
-  // 所有呼吸 / 脉冲都很慢（≥260 ms 周期），走模块的 30 Hz 低频重画就够——不逼 GPU 跑满 60 Hz
-  fx: () => {
-    const now = performance.now();
-    const ph = (((now - selPulseT0) % 6000) + 6000) % 6000 / 6000;
-    return {
-      pulse: .5 + .5 * Math.sin(now / 380),
-      selA: S.sel ? 0.67 + 0.29 * Math.cos(ph * Math.PI * 2) : 0,
-      crisis: S.crisis ? 0.10 + 0.14 * (.5 + .5 * Math.sin(now / 260)) : 0,
-      anim: false, clouds: true,
-    };
-  },
-  onLost: () => glFallback(),
-};
-(function glInit() {
-  if (!glCv || !window.MapGL || /[?&]gl=0\b/.test(location.search)) { if (glCv) glCv.style.display = 'none'; return; }
-  try { GLM = window.MapGL.create(glCv, GLHOST); } catch (e) { console.warn('[mapgl]', e); GLM = null; }
-  GL_ON = !!(GLM && GLM.ok);
-  if (!GL_ON) glCv.style.display = 'none';
-  document.documentElement.classList.toggle('gl', GL_ON);
-  window.__gl = () => ({ on: GL_ON, ready: !!(GLM && GLM.ready()), busy: !!(GLM && GLM.busy()), w: GLM ? GLM.scale() : 0 });
-})();
-function glFallback() {
-  GL_ON = false; GLM = null;
-  document.documentElement.classList.remove('gl');
-  if (glCv) glCv.style.display = 'none';
-  loadMapTex();
-  try { resize(); } catch (e) {}
-}
-// GPU 模式下 #c 上只画标注；签名不变就整个跳过（拖动时每帧只是清屏 + 几行字）
-function drawLabels() {
-  const fi = S.fi, F = FR[fi], geo = GEO[fi];
-  let sig = cam.x + ',' + cam.y + ',' + cam.k + ',' + Wd + ',' + Hd + ',' + dpr + ',' + S.phase + ',' + fi + (geo ? 'g' : '');
-  const pick = S.phase === 'pick';
-  const shares = !pick && cam.k > .85 && (S.phase === 'play' || S.phase === 'over');
-  if (pick) sig += '|' + S.cands.join(',');
-  else if (shares) for (const s of S.regions) sig += '|' + s.id + ':' + (s.share >= 0.995 ? 'a' : Math.round(s.share * 100));
-  if (sig === lblSig) return;
-  lblSig = sig;
-  cx.setTransform(1, 0, 0, 1, 0, 0);
-  cx.clearRect(0, 0, cv.width, cv.height);
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (!geo || !F || (!pick && !shares)) return;
-  const cen = j => {
-    const key = fi + ':' + j;
-    let c = LBL_C.get(key);
-    if (!c) { const bs = geo.regions[j]; c = ringCentroid(bs && bs.length ? bs : regRings(fi, j)); LBL_C.set(key, c); }
-    return c;
-  };
-  if (pick) {
-    cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif'; cx.textAlign = 'center'; cx.textBaseline = 'top';
-    for (const id of S.cands) {
-      const r = regionOf(fi, id); if (!r) continue;
-      const [clon, clat] = cen(F.regions.indexOf(r));
-      const px = sx(clon), py = SY(clat);
-      cx.beginPath(); cx.arc(px, py, 6.5, 0, Math.PI * 2);
-      cx.strokeStyle = 'rgba(250,225,170,.55)'; cx.lineWidth = 1; cx.stroke();
-      cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2);
-      cx.fillStyle = 'rgba(250,225,170,.95)'; cx.fill();
-      cx.fillStyle = 'rgba(20,26,20,.75)'; cx.fillText(r.i, px + 1, py + 10);
-      cx.fillStyle = '#f5dfae'; cx.fillText(r.i, px, py + 9);
+function mfLoad(fi) {
+  if (!MF || !MF.frames || !MF.frames[fi] || typeof Image === 'undefined') return null;
+  let ent = mfCache.get(fi);
+  if (ent) return ent;
+  ent = { img: null, bmp: null, ready: false };
+  mfCache.set(fi, ent);
+  mfOrder.push(fi);
+  let guard = mfOrder.length;
+  while (mfOrder.length > 3 && guard-- > 0) {
+    const old = mfOrder[0];
+    if (old === S.fi || old === S.fi + 1) {
+      mfOrder.push(mfOrder.shift());
+    } else {
+      mfOrder.shift();
+      mfDrop(old);
     }
-    return;
   }
-  cx.font = '600 9px "Zalando Sans","LXGW WenKai",serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
-  cx.lineWidth = 2.6; cx.strokeStyle = 'rgba(7,14,17,.78)'; cx.fillStyle = '#f0e2c2';
-  for (const s of S.regions) {
-    const r = regionOf(fi, s.id); if (!r) continue;
-    const [clon, clat] = cen(F.regions.indexOf(r));
-    const px = sx(clon), py = SY(clat);
-    if (px < -40 || py < -20 || px > Wd + 40 || py > Hd + 20) continue;
-    const txt = s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%';
-    cx.strokeText(txt, px, py); cx.fillText(txt, px, py);
-  }
+  const im = new Image();
+  try { im.decoding = 'async'; } catch (e) {}
+  const commit = bmp => {
+    const src = bmp || im;
+    if (mfCache.get(fi) !== ent) {
+      if (bmp && bmp !== im && typeof bmp.close === 'function') {
+        try { bmp.close(); } catch (e) {}
+      }
+      return;
+    }
+    ent.img = src;
+    ent.bmp = (bmp && bmp !== im) ? bmp : null;
+    ent.ready = !!(src && (src.width || src.naturalWidth));
+    if (fi === S.fi) {
+      drawSig = '';
+      try { requestDraw(); } catch (e) {}
+    }
+  };
+  let decoded = false;
+  const done = () => {
+    if (decoded) return;
+    decoded = true;
+    if (mfCache.get(fi) !== ent) return;
+    if (typeof createImageBitmap === 'function') {
+      createImageBitmap(im).then(commit, () => commit(im));
+    } else {
+      commit(im);
+    }
+  };
+  im.onerror = () => {};
+  im.src = MF.frames[fi];
+  if (typeof im.decode === 'function') im.decode().then(done, () => { im.onload = done; if (im.complete) done(); });
+  else { im.onload = done; if (im.complete) done(); }
+  return ent;
 }
+function mfImg(fi) {
+  const ent = mfLoad(fi);
+  if (ent && ent.ready) return ent.img;
+  for (const [k, v] of mfCache) if (v.ready) return v.img;
+  return null;
+}
+const LBL_C = new Map();
+function regionCen(fi, j) {
+  const key = fi + ':' + j;
+  let c = LBL_C.get(key);
+  if (!c) {
+    const g = GEO[fi];
+    const bs = g && g.regions && g.regions[j];
+    c = ringCentroid(bs && bs.length ? bs : regRings(fi, j));
+    LBL_C.set(key, c);
+  }
+  return c;
+}
+window.__gl = () => ({ on: false, ready: !!mfImg(S.fi), busy: false, mode: 'holo2d', w: cv.width });
 // 区色画在单独的离屏层上，再整体半透明叠到底图。
 // 为什么不直接设 globalAlpha：两个区共享同一条边界时，边界像素会被合成两次
 // （颜色变深），整片大陆就会出现"深色网格"。离屏层里每个像素只合成一次。
@@ -1423,49 +1417,35 @@ window.__perfOn = PERF_ON;
 // 拖动时仍按 8.3 Mpx 全分辨率重画，软件光栅下 draw 56 ms。
 // 改成**像素预算**：交互期间后备画布压到 ≤ DRAG_PIX，与设备 dpr 无关；
 // 小屏/高 DPR 屏仍按原来的 1× 上限封顶（不比以前更糊）。
-const DRAG_PIX = 2.2e6;      // 交互期 canvas 后备像素上限（4K 8.3 Mpx → 0.52× ≈ 2.2 Mpx）
-const DRAG_DPR = 1;          // 交互期 dpr 上限（沿用，不高于 1×）
-const DPR_FULL = () => Math.min(window.devicePixelRatio || 1, 2);
+// 纯 CPU 合成 144Hz 像素预算：
+// 画布后备缓冲固定封顶在 ~0.72 Mpx（约 2.8 MB），彻底避免拖动手势起止时反复重建画布触发
+// 16ms 级同步内存重分配与布局重排；交互拖拽期间仅关闭双线性插值并隐藏 10° 细十字，
+// 松手 120 ms 后平滑恢复高清采样。
+const IDLE_PIX = 0.72e6;
+const DPR_FULL = () => {
+  const px = Math.max(1, (Wd || window.innerWidth || 1) * (Hd || window.innerHeight || 1));
+  return Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(IDLE_PIX / px));
+};
 let dprRestore = 0;
-let lowResActive = false;   // 当前是否处于「交互低清」态（纹理最近邻采样只在此时开）
+let lowResActive = false;
 
-function applyDpr(v) {
-  if (dpr === v) return;
-  dpr = v;
-  Wd = cv.clientWidth; Hd = cv.clientHeight;
-  cv.width = Math.round(Wd * dpr); cv.height = Math.round(Hd * dpr);
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  base.width = cv.width; base.height = cv.height;
-  bx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  paintBase(); draw();          // 改 canvas 尺寸会清空画布，必须立刻补画
-}
-function dragDpr() {
-  const px = Math.max(1, Wd * Hd);                     // CSS 像素面积
-  const byBudget = Math.sqrt(DRAG_PIX / px);           // 压到预算以内所需倍率
-  return Math.min(DRAG_DPR, DPR_FULL(), byBudget);
-}
 function lowResOn() {
-  if (GL_ON) return;            // GPU 底图：拖动不降分辨率（没有整屏 2D 重画可省）
   if (dprRestore) { clearTimeout(dprRestore); dprRestore = 0; }
-  const want = dragDpr();
-  if (dpr > want + 1e-6) applyDpr(want);
-  lowResActive = dpr < DPR_FULL() - 1e-6;
+  lowResActive = true;
 }
 function lowResOff(delay) {
-  if (GL_ON) return;
   if (dprRestore) clearTimeout(dprRestore);
   dprRestore = setTimeout(() => {
     dprRestore = 0;
     lowResActive = false;
-    applyDpr(DPR_FULL());
-  }, delay || 160);
+    drawSig = '';
+    requestDraw();
+  }, delay || 120);
 }
 const MAX_K = 18;
 // 最小缩放回到 0.6（能看到整张地图、四周留一点海）。
 // **横向不再循环**：只画一份，所以缩小时两侧露出的不是"第二块陆地"，而是海。
 const MIN_K = .6;
-// 陆地掩码自检（v2026.180）：默认关。它要 `getImageData` 回读一次，跨帧时同步等
-// GPU 把管线清空，手机上是几百毫秒的硬停顿。只在改地图数据时用 `?mapcheck` 打开。
 const MAP_CHECK = /[?&]mapcheck\b/.test(location.search);
 // 相机边界：推到极限时，地图仍占屏幕的 `EDGE_KEEP`（其余是空白/海）。
 // **这个口径与缩放无关**——任何倍率下都能推到这个状态，缩小也不会把镜头拽回中间。
@@ -1491,19 +1471,15 @@ function clampCam() {
 }
 const PD = () => baseScale() * cam.k;
 
-// 包一层，只为了把"这张底图是用哪个相机烘的"记下来。draw() 靠它自检。
-// 必须定义在 cam 之后、任何 paintBase() 调用之前（`paintBase()` 在模块初始化里就会调一次）。
+// 保留兼容入口：现在底图直接从预解码 ImageBitmap 绘制，调用 paintBase() 只标记重绘失效。
 const baseCam = { x: -1, y: -1, k: -1, dpr: -1 };
 function paintBase() {
-  const _t0 = performance.now();
-  paintBaseRaw();
-  window.__pbMs = +(performance.now() - _t0).toFixed(1);
-  baseCam.x = cam.x; baseCam.y = cam.y; baseCam.k = cam.k; baseCam.dpr = dpr;
+  drawSig = '';
 }
 // 投影：等距圆柱。cam.x/y 是视图中心（0–1 归一），cam.y=.5 时赤道在屏幕中线
 const sx = lon => (lon + 180 - cam.x * 360) * PD() + Wd / 2;
 const SY = lat => ((cam.y * 180 - 90) - lat) * PD() + Hd / 2;
-const invX = px => (px - Wd / 2) / PD() + cam.x * 360 - 180;   // 不再对 360 取模：地图有边界
+const invX = px => (px - Wd / 2) / PD() + cam.x * 360 - 180;
 const invY = py => (cam.y * 180 - 90) - (py - Hd / 2) / PD();
 
 // 右栏三块浮板的括号路径（v2026.170）：旧底栏栏位那套「内外两层 C 形括号」。
@@ -1539,24 +1515,22 @@ function rboxFrames() {
 function resize() {
   // 转屏/改窗口时按完整分辨率重建：拖动中的"降分辨率"状态一并作废
   if (dprRestore) { clearTimeout(dprRestore); dprRestore = 0; }
+  Wd = cv.clientWidth; Hd = cv.clientHeight;
   dpr = DPR_FULL();
   lowResActive = false;
-  Wd = cv.clientWidth; Hd = cv.clientHeight;
-  cv.width = Math.round(Wd * dpr); cv.height = Math.round(Hd * dpr);
+  cv.width = Math.max(1, Math.round(Wd * dpr));
+  cv.height = Math.max(1, Math.round(Hd * dpr));
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  // GPU 模式不用 2D 底图缓存：别白占一整屏的后备内存
-  base.width = GL_ON ? 1 : cv.width; base.height = GL_ON ? 1 : cv.height;
-  bx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  lblSig = '';
+  drawSig = '';
   if (cam.k < MIN_K) cam.k = MIN_K;
   clampCam();
-  paintBase(); draw();
+  draw();
   rboxFrames();
 }
 
 // canvas 里的文字用内嵌字体：字体解码完成后再重绘一次，避免首帧落到后备字体
 if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { lblSig = ''; paintBase(); draw(); });
+  document.fonts.ready.then(() => { drawSig = ''; draw(); });
 }
 
 // 画一条环。**遇到跨接缝就断开子路径**：等距圆柱上，相邻两点经度差 >180° 说明
@@ -1569,418 +1543,56 @@ if (document.fonts && document.fonts.ready) {
 // 看起来仍是一条无来由的长线。
 const CL = v => v < -180 ? -180 : v > 180 ? 180 : v;
 
-function pathRing(ctx, ring, dx) {
+function pathRingFast(ctx, ring, pd, ox, oy) {
   const n = ring.length;
   if (!n) return;
   let px = ring[0], broke = false;
-  ctx.moveTo(sx(CL(px) + dx), SY(ring[1]));
+  ctx.moveTo(CL(px) * pd + ox, oy - ring[1] * pd);
   for (let i = 2; i < n; i += 2) {
     const x = ring[i];
-    if (Math.abs(x - px) > 180) { ctx.moveTo(sx(CL(x) + dx), SY(ring[i + 1])); broke = true; }
-    else ctx.lineTo(sx(CL(x) + dx), SY(ring[i + 1]));
+    if (Math.abs(x - px) > 180) {
+      ctx.moveTo(CL(x) * pd + ox, oy - ring[i + 1] * pd);
+      broke = true;
+    } else {
+      ctx.lineTo(CL(x) * pd + ox, oy - ring[i + 1] * pd);
+    }
     px = x;
   }
   if (!broke) ctx.closePath();
 }
 
-// ── 底图贴图（地形 / 海洋）──────────────────────────────────────
-// 由 tools/gen_map_tex.py 生成，等距圆柱，与 sx()/SY() 同一套坐标。
-// 贴图只画一次进底图缓存，动画期不再碰。
-const TEX = { land: null, sea: null };
-const SEABASE = (window.MAPTEX && window.MAPTEX.seaBase) || '#133f61';
-// 主菜单按钮（v2026.410）：海水纹理写成 CSS 变量 --sea，index.html 的 #intro .mbtn::before 用它做亮色纹理
-if (window.MAPTEX && window.MAPTEX.sea && typeof document !== 'undefined')
-  document.documentElement.style.setProperty('--sea', 'url("' + window.MAPTEX.sea + '")');
-// GPU 模式不解码这两张大图（省内存与启动时间）；上下文丢失退回 2D 时再补载。
-let mapTexAsked = false;
-function loadMapTex() {
-  if (mapTexAsked) return;
-  mapTexAsked = true;
-  const M = window.MAPTEX;
-  // 无 DOM / 无 Image 的环境（冒烟桩、单元测试）直接跳过：底图退回平涂，
-  // 不影响任何逻辑，也不会让启动报错。
-  if (!M || typeof Image === 'undefined') return;
-  const mk = (u, key) => {
-    if (!u) return;
-    const im = new Image();
-    im.onload = () => { TEX[key] = im; landFi = -2; clearLandBuf(); try { paintBase(); draw(); } catch (e) {} };
-    im.src = u;
-  };
-  mk(M.land, 'land');
-  mk(M.sea, 'sea');
-}
-if (!GL_ON) loadMapTex();
-// 把等距圆柱贴图铺到当前视图上（经度要绕三份，画布是无限环绕的）
-function drawMapTex(ctx, img) {
-  const y0 = SY(90), hh = 180 * PD(), ww = 360 * PD();
-  const iw = img.width, ih = img.height;
-  for (const dx of DX0) {
-    const x = sx(-180 + dx);
-    if (x > Wd || x + ww < 0) continue;     // 副本完全在屏外就跳过
-    // v2026.363：**只画屏幕里那一条**。以前是整张 512×256 放大到 ww×hh 再交给合成器——
-    // k=4.4 时 ww≈1.1 万 px，软件光栅要按目标像素逐行算，实测 4K 下 draw 56ms。
-    // 现在先算和目标视口的交集，再按比例换算回源图矩形，九参数 drawImage 只贴可见部分。
-    // 几何上与原写法等价（同一套线性映射），只是把「屏外那部分」从光栅里拿掉了。
-    const sx0 = Math.max(0, -x), sx1 = Math.min(ww, Wd - x);
-    const sy0 = Math.max(0, -y0), sy1 = Math.min(hh, Hd - y0);
-    if (sx1 <= sx0 || sy1 <= sy0) continue;
-    ctx.drawImage(img,
-      sx0 / ww * iw, sy0 / hh * ih, (sx1 - sx0) / ww * iw, (sy1 - sy0) / hh * ih,
-      x + sx0, y0 + sy0, sx1 - sx0, sy1 - sy0);
-  }
+function bbInView(bb, lo0, lo1, la0, la1) {
+  if (!bb) return true;
+  if (bb[3] < la0 || bb[2] > la1) return false;
+  if (bb[0] < -180 || bb[1] > 180) return true;
+  return !(bb[1] < lo0 || bb[0] > lo1);
 }
 
-// 世界海图（v2026.364）：1536×1024 = 360°×240°（3×2 个 120° 瓦片），横竖都是整周期 →
-// 可以像旧瓦片那样向四周无限平铺。锚点与旧海面一致：左上角在 lon −180 / lat 90。
-function drawSeaTex(ctx, img) {
-  const _sm = ctx.imageSmoothingEnabled;
-  if (lowResActive) ctx.imageSmoothingEnabled = false;   // 2a：低清态最近邻（软件光栅省插值）
-  const pd = PD();
-  const WW = 360 * pd, HH = 240 * pd;       // 一张海图在屏幕上占多少 px
-  const iw = img.width, ih = img.height;
-  let x = sx(-180) % WW; if (x > 0) x -= WW;
-  let y = SY(90) % HH; if (y > 0) y -= HH;
-  for (; y < Hd; y += HH) {
-    const sy0 = Math.max(0, -y), sy1 = Math.min(HH, Hd - y);
-    if (sy1 <= sy0) continue;
-    for (let xx = x; xx < Wd; xx += WW) {
-      const sx0 = Math.max(0, -xx), sx1 = Math.min(WW, Wd - xx);
-      if (sx1 <= sx0) continue;
-      ctx.drawImage(img,
-        sx0 / WW * iw, sy0 / HH * ih, (sx1 - sx0) / WW * iw, (sy1 - sy0) / HH * ih,
-        xx + sx0, y + sy0, sx1 - sx0, sy1 - sy0);
-    }
-  }
-  ctx.imageSmoothingEnabled = _sm;
-}
+// ── 战术全息底图 + 零离屏直绘引擎（方案 C）──────────────────────────
+// 34 帧底图已由 tools/bake_holomap.py 离线烘焙为 WebP，运行时后台预解码为 ImageBitmap。
+// 拖动缩放与切帧直接对唯一不透明画布 #c 做一次九参数裁视口 drawImage，
+// 再叠加视口裁剪后的批量屏幕矢量（占领琥珀网格 / 可达青虚线 / 候选区 / 选中框），
+// 彻底消除软件 Skia 离屏画布 flush 尖峰，且任意倍率缩放边界保持矢量锐利。
+if (MF && MF.frames && MF.frames[0] && typeof document !== 'undefined')
+  document.documentElement.style.setProperty('--sea', 'url("' + MF.frames[0] + '")');
 
-// ── 区色层：世界坐标栅格，按帧缓存 ────────────────────────────
-// 为什么不在屏幕坐标里逐区画：每帧 47 个区 × 3 份经度副本 × (fill+stroke)，
-// 拖动时每次 pointermove 都要重来一遍，实测占底图重绘时间的 **一半以上**。
-// 区色只有 20% 不透明度，做成等距圆柱的一张位图后，缩放平移只剩一次 drawImage。
-// 只有换帧（`fi` 变了）才需要重建。
-const TW = 1024, TH = 512;
-const tintC = document.createElement('canvas');
-tintC.width = TW; tintC.height = TH;
-const tx2 = tintC.getContext('2d');
-let tintFi = -1;
-const TXp = lon => (lon + 180) / 360 * TW;
-const TYp = lat => (90 - lat) / 180 * TH;
-function tintRing(ctx, ring) {
-  // 同 pathRing：跨接缝断开，否则区色会顺着这条弦铺一条横贯全图的色带。
-  const n = ring.length;
-  if (!n) return;
-  let px = ring[0], broke = false;
-  ctx.moveTo(TXp(CL(px)), TYp(ring[1]));
-  for (let i = 2; i < n; i += 2) {
-    const x = ring[i];
-    if (Math.abs(x - px) > 180) { ctx.moveTo(TXp(CL(x)), TYp(ring[i + 1])); broke = true; }
-    else ctx.lineTo(TXp(CL(x)), TYp(ring[i + 1]));
-    px = x;
-  }
-  if (!broke) ctx.closePath();
-}
-function buildTint(fi) {
-  tx2.clearRect(0, 0, TW, TH);
-  const F = FR[fi], geo = GEO[fi];
-  if (!geo) { tintFi = -1; return; }        // 几何还没到时不要把它标记成"已建"
-  tintFi = fi;
-  F.regions.forEach((r, j) => {
-    const rings = geo.regions[j]; if (!rings || !rings.length) return;
-    const c = tintOf(r);
-    tx2.fillStyle = c; tx2.strokeStyle = c;
-    tx2.lineWidth = 1.2; tx2.lineJoin = 'round';
-    tx2.beginPath();
-    for (const ring of rings) tintRing(tx2, ring);
-    tx2.fill('nonzero');
-    tx2.stroke();
-  });
-  // 补丁（无格陆地）与所属区**同色同笔**：它本来就是那个区的地，只是区表里没有
-  // 它的 1° 气候格。以前只填不描，边上留一道比区色淡的抗锯齿缝，
-  // 放大看就是"这块地没算进去"。
-  if (geo.patches) {
-    F.regions.forEach((r, j) => {
-      const pr = geo.patches[j]; if (!pr || !pr.length) return;
-      const c = tintOf(r);
-      tx2.fillStyle = c; tx2.strokeStyle = c;
-      tx2.lineWidth = 1.2; tx2.lineJoin = 'round';
-      tx2.beginPath();
-      for (const ring of pr) tintRing(tx2, ring);
-      tx2.fill('nonzero');
-      tx2.stroke();
-    });
-  }
-  // 极地（v2026.421）：区色不再一刀切清掉——硬切会在 |lat|≈74° 留一道直线。
-  // 用 destination-out 让区色在 |lat| 58→80° 渐隐，与贴图的积雪渐变同段，
-  // 极地白不再被 22% 区色染绿/黄，分界也没有线。
-  tx2.save();
-  tx2.globalCompositeOperation = 'destination-out';
-  const yIn = TYp(80), yOut = TYp(58);
-  let g = tx2.createLinearGradient(0, yIn, 0, yOut);
-  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  tx2.fillStyle = g; tx2.fillRect(0, 0, TW, yOut);
-  g = tx2.createLinearGradient(0, TH - yIn, 0, TH - yOut);
-  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  tx2.fillStyle = g; tx2.fillRect(0, TH - yOut, TW, yOut + 1);
-  tx2.restore();
-}
+const OCC_STROKES = [
+  'rgba(255,222,116,0.40)',
+  'rgba(255,222,116,0.55)',
+  'rgba(255,222,116,0.70)',
+  'rgba(255,222,116,0.85)',
+  'rgba(255,222,116,1.00)',
+];
+const _occMat = (typeof DOMMatrix === 'function') ? new DOMMatrix() : null;
 
-const DX0 = [0];          // 取消横向循环后只剩原位一份（保留循环写法，改动面最小）
-// 经度副本裁剪。等距圆柱下每 360° 重复一份；k=1 时 360° 正好一屏，
-// 硬画三份等于把 2/3 的绘制丢在屏幕外——这是底图重绘最大的一笔浪费。
-// sx() 对 lon 单调递增，所以用两端点判断就够。
-function dxList(lonLo, lonHi, pad) {
-  pad = pad || 0;
-  const out = [];
-  for (const dx of DX0) {
-    if (sx(lonHi + dx) < -pad || sx(lonLo + dx) > Wd + pad) continue;
-    out.push(dx);
-  }
-  return out.length ? out : null;
-}
-// 点串的经纬包围盒（同一帧内多次使用，按 ring 缓存到 WeakMap）
-const BB_OF = new WeakMap();
-function ringBB(ring) {
-  let b = BB_OF.get(ring);
-  if (b) return b;
-  let lo = 1e9, hi = -1e9, a0 = 1e9, a1 = -1e9;
-  for (let q = 0; q < ring.length; q += 2) {
-    const x = ring[q], y = ring[q + 1];
-    if (x < lo) lo = x; if (x > hi) hi = x;
-    if (y < a0) a0 = y; if (y > a1) a1 = y;
-  }
-  b = lo <= hi ? [lo, hi, a0, a1] : null;
-  BB_OF.set(ring, b);
-  return b;
-}
-// 一条环在当前视图里要不要画（纬度出屏就不用）
-function ringOnScreen(bb, pad) {
-  if (!bb) return false;
-  pad = pad || 0;
-  return !(SY(bb[3]) > Hd + pad || SY(bb[2]) < -pad);
-}
-
-// ── 陆地合成层（世界坐标，按帧烘一次）──────────────────────────
-// 地形贴图是静态的，区色每帧才变。把两者先合成到一张 768×384 的图上，
-// 绘制时只贴一次，省掉「整屏 alpha 贴区色」那一步（实测 8 ms）。
-// 地形贴图按帧缓存（v2026.180）：`buildLand` 一次 ~150ms（贴大图 + 掩码合成 + 两次全图
-// drawImage），全部压在跨帧那一帧上——手机就是 1 秒完全冻结，用户报的「223 Ma 卡死」
-// 就是它。改成按 fi 缓存 + 空闲预建，把代价摊到跨帧之前的十几秒里。
-// 内存：每张 768×384×4 ≈ 1.2MB，只留 3 张（当前 + 预建 + 上一张）。
-const landBuf = {}, landOrder = [];
-function landSlot(fi) {
-  let cv = landBuf[fi];
-  if (!cv) {
-    cv = document.createElement('canvas');
-    // 512×256 而不是贴图原生的 768×384（v2026.181）：`buildLand` 的代价几乎全是
-    // 整图像素操作（3 次合成），像素量 -55% 就等于耗时 -55%。这张图是**背景**，
-    // 贴到屏幕时本来就要放大，肉眼几乎看不出差别。
-    cv.width = 512;
-    cv.height = 256;
-    landBuf[fi] = cv;
-    landOrder.push(fi);
-    while (landOrder.length > 3) {
-      const old = landOrder.shift();
-      if (old !== fi) delete landBuf[old];
-    }
-  }
-  return cv;
-}
-// 地形贴图是异步解码的：加载完成后必须把按帧缓存全部作废，否则画面上还是旧地形。
-function clearLandBuf() {
-  for (const k in landBuf) delete landBuf[k];
-  landOrder.length = 0;
-}
-// 预建下一帧的地形贴图（v2026.180）：跨帧时直接命中缓存，不再付那 150ms。
-// 延 1.2 秒再跑，避开跨帧那一刻本身；失败静默，最坏退回同步构建。
+// 预取下一帧的几何与 WebP 底图：切帧瞬间直接命中 ImageBitmap 缓存，零解码停顿
 function prefetchLand(fi) {
-  if (GL_ON) return;
   const n = fi + 1;
   if (n >= FR.length || !(FR[n].ma >= END_MA)) return;
-  ensureGeo(n).then(() => {
-    setTimeout(() => { try { if (!landBuf[n]) buildLand(n); } catch (e) {} }, 1200);
-  }).catch(() => {});
-}
-let landFi = -2;
-let maskC = null, mxc = null;      // 陆地掩码（世界坐标，按帧重建）
-let probeC = null, pxc = null;     // 掩码自检用的小画布（64×32）
-function buildLand(fi) {
-  landFi = fi;
-  const cv = landSlot(fi);
-  const ctx = cv.getContext('2d');
-  const W = cv.width, H = cv.height;
-  ctx.clearRect(0, 0, W, H);
-  if (TEX.land) ctx.drawImage(TEX.land, 0, 0, W, H);
-  else { ctx.fillStyle = '#6f8a6a'; ctx.fillRect(0, 0, W, H); }
-  if (tintFi !== fi) { const _t = performance.now(); buildTint(fi); window.__tintMs = +(performance.now() - _t).toFixed(1); }
-  ctx.globalAlpha = REGION_A;
-  ctx.drawImage(tintC, 0, 0, W, H);
-  ctx.globalAlpha = 1;
-  const geo = GEO[fi];
-  if (geo) {
-    const _tm = performance.now();
-    if (!maskC) { maskC = document.createElement('canvas'); mxc = maskC.getContext('2d'); }
-    if (maskC.width !== W || maskC.height !== H) { maskC.width = W; maskC.height = H; }
-    mxc.clearRect(0, 0, W, H);
-    mxc.fillStyle = '#fff';
-    const pLand = new Path2D();
-    for (const ring of geo.land) texRing(pLand, ring, W, H);
-    if (geo.patches) for (const pr of geo.patches) for (const ring of pr) texRing(pLand, ring, W, H);
-    mxc.fill(pLand);
-    if (geo.regions) {
-      const pReg = new Path2D();
-      for (const rr of geo.regions) for (const ring of rr) texRing(pReg, ring, W, H);
-      mxc.fill(pReg);
-    }
-    ctx.globalCompositeOperation = 'destination-in';
-    ctx.drawImage(maskC, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    window.__maskMs = +(performance.now() - _tm).toFixed(1);
-    if (MAP_CHECK) try {
-      if (typeof Image === 'undefined') throw 0;
-      if (!probeC) { probeC = document.createElement('canvas'); probeC.width = 64; probeC.height = 32; pxc = probeC.getContext('2d'); }
-      pxc.clearRect(0, 0, 64, 32);
-      pxc.drawImage(cv, 0, 0, 64, 32);
-      const d = pxc.getImageData(0, 0, 64, 32).data;
-      let hit = 0;
-      for (let i = 3; i < d.length; i += 4) if (d[i] > 16) hit++;
-      const cov = hit / 2048;
-      if (cov < 0.08 && cov > 0) console.warn('[map] 陆地掩码覆盖率异常低：' + (cov * 100).toFixed(1) + '%（应约 25–35%）');
-      if (cov === 0) console.warn('[map] 陆地掩码为空——地形层不会显示任何陆地');
-    } catch (e) {}
-  }
-}
-// 世界坐标（贴图空间）路径。**必须按目标画布的宽高换算**：
-// tintC 是 1024×512、landC 是 768×384，共用一套常数会把掩码画大 1.33 倍
-// （踩过：陆地整体放大、错位）。
-function texRing(ctx, ring, W, H) {
-  // 掩码同样要断开接缝：一条横贯全图的弦会把半张地图圈进陆地掩码里。
-  const kx = W / 360, ky = H / 180, n = ring.length;
-  if (!n) return;
-  let px = ring[0], broke = false;
-  ctx.moveTo((CL(px) + 180) * kx, (90 - ring[1]) * ky);
-  for (let i = 2; i < n; i += 2) {
-    const x = ring[i];
-    if (Math.abs(x - px) > 180) { ctx.moveTo((CL(x) + 180) * kx, (90 - ring[i + 1]) * ky); broke = true; }
-    else ctx.lineTo((CL(x) + 180) * kx, (90 - ring[i + 1]) * ky);
-    px = x;
-  }
-  if (!broke) ctx.closePath();
-}
-
-function paintBaseRaw() {
-  if (GL_ON || !bx || !Wd) return;
-  const fi = S.fi;
-  bx.save();
-  bx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  // 海：一张内嵌的世界海图（MAPTEX.sea，1536×1024 = 360°×240°，横竖都是整周期），
-  // 锚定在经度 −180、纬度 90，向四周平铺——和旧的瓦片海面视觉一致。
-  // v2026.364 起不再有运行时瓦片/预铺层/三档分支：和陆地一样走「裁视口 + 九参数 drawImage」，
-  // 缩放时不存在重铺、也不存在停手后 150 ms 的那次重建。
-  bx.clearRect(0, 0, Wd, Hd);
-  if (TEX.sea) drawSeaTex(bx, TEX.sea);
-  else { bx.fillStyle = SEABASE; bx.fillRect(0, 0, Wd, Hd); }
-  // 经纬网
-  bx.strokeStyle = 'rgba(120,160,180,.055)'; bx.lineWidth = .6;
-  for (let lon = -180; lon <= 180; lon += 30) {
-    bx.beginPath(); bx.moveTo(sx(lon), 0); bx.lineTo(sx(lon), Hd); bx.stroke();
-  }
-  for (let lat = -60; lat <= 60; lat += 30) {
-    bx.beginPath(); bx.moveTo(0, SY(lat)); bx.lineTo(Wd, SY(lat)); bx.stroke();
-  }
-  const geo = GEO[fi];
-  if (!geo) { bx.restore(); return; }
-  const F = FR[fi];
-  // 陆地底色：先用岸线环（geo.land）填一整层土地色。
-  // land 是「真岸线」，它圈住的地方才是陆地；区多边形（geo.regions）是
-  // 1° 归属图，比岸线粗糙，有些小陆块/陆架岛在岸线里有轮廓、在区表里却没有
-  // 区（数据里的 void / coast 单元）。以前只描 land 的边、不填 land 的面，
-  // 于是这些「无格陆地」就只剩一圈描边漂在海面上。先填一层陆底色，再在上面
-  // 叠区填充，描边自然就贴住陆地了。
-  // 陆地：把地形贴图按岸线裁出来。没有贴图时退回平涂（老样子），
-  // 所以贴图解码失败也只是"回到从前"，不会白屏。
-  // 岸线路径只建一次（Path2D），clip / 大陆架 / 辉光 / 冰 四处共用。
-  // 以前每处都重新 pathRing 一遍，拖动时（每次 pointermove 一次重绘）
-  // 光路径构建就是上万次 lineTo——这是另一个卡点。
-  const landPath = new Path2D();
-  for (const ring of geo.land) {
-    const bb = ringBB(ring);
-    if (!ringOnScreen(bb, 60)) continue;
-    const dxs = dxList(bb[0], bb[1], 60);
-    if (!dxs) continue;
-    for (const dx of dxs) pathRing(landPath, ring, dx);
-  }
-  // 地形 + 区色已经烘在同一张图上，**陆地轮廓也烘进它的 alpha 通道**（buildLand），
-  // 所以这里不再需要 clip——省掉整屏裁剪掩码（实测 3 ms）。
-  if (!landBuf[fi]) { const _t = performance.now(); buildLand(fi); window.__landMs = +(performance.now() - _t).toFixed(1); }
-  {
-    const _t = performance.now();
-    const _sm = bx.imageSmoothingEnabled;
-    if (lowResActive) bx.imageSmoothingEnabled = false;   // 2a：同上（只影响交互低清的那几帧）
-    drawMapTex(bx, landBuf[fi]);
-    bx.imageSmoothingEnabled = _sm;
-    window.__texMs = +(performance.now() - _t).toFixed(1);
-  }
-  // 区填充：**不透明填 + 同色描边**。
-  //
-  // 为什么不再用 globalAlpha=.88：
-  //   两个区的边是**同一条弧**（`tools/align_regions.py` 平面化重建保证了这点），
-  //   但 canvas 的抗锯齿让两侧覆盖度各自只有 ~50%，加起来还差一点点 —— 露出的
-  //   就是底下那层陆底色，看起来是一条比区色淡的细线，也就是"交界线不统一"。
-  //   alpha 小于 1 时更糟：相邻两区在边界像素上各叠一次，颜色被压深。
-  //
-  // 现在的做法是业界常规解法（同色描边 / stroke-expand）：
-  //   ① 把 .88 的透明度**预先混进颜色**（等价于原来叠在陆底色上的观感），
-  //      之后一律不透明，边界像素不会二次叠色；
-  //   ② 填完再沿同一条路径描一圈同色 1.4px 边，把两侧 AA 没盖满的那半像素
-  //      补上——细缝就此消失，而图上依旧不出现任何边界线（设计如此）。
-  // 冰：按**区的年均温**叠白，不烘进贴图。极地白已由地形贴图按纬度给出（|lat|≥76 纯白），
-  // 这里只兜住「低纬但异常冷」的区（v2026.420：改纯白、每降 1 ℃ 加 12%，-5 ℃ 起给满白）。
-  // 只在有区的地方叠（没有区的零散陆地就不上冰，避免"无名白块"）。
-  F.regions.forEach((r, j) => {
-    const rings = regRings(fi, j); if (!rings.length) return;
-    const T = r.T == null ? 20 : r.T;
-    if (T >= 4) return;
-    const bb = r._bb;
-    if (bb && !ringOnScreen(bb, 40)) return;
-    const dxs = bb ? dxList(bb[0], bb[1], 40) : null;
-    if (bb && !dxs) return;
-    const a = Math.min(1, (4 - T) * 0.12);
-    bx.save();
-    bx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
-    for (const dx of (dxs || DX0)) {
-      bx.beginPath();
-      for (const ring of rings) {
-        const rb = ringBB(ring);
-        if (!ringOnScreen(rb, 40)) continue;
-        pathRing(bx, ring, dx);
-      }
-      bx.fill('nonzero');
-    }
-    bx.restore();
-  });
-  // 陆表海（西部内陆海道）：按帧下发的走廊环，在区填充**之后**铺一层海色。
-  //
-  // 为什么单独一层而不是挖陆地：`geo.land` 与各区环都来自「今日 0 m 岸线旋转」，
-  // 结构上不可能有陆表海；把走廊当反向环塞进 land 又不可靠（陆地环在个别帧
-  // 互相重叠，绕数 −2 时一个洞抵不掉，且 shapely 输出绕向不保证）。
-  // 所以分两层下发：`wis`（西部内陆海道，按文献宽度手画，DEM 那条太窄）
-  // 与 `sea`（全球陆表海，由 `tools/carve_epeiric.py` 从 PaleoDEM 的浅海层
-  // 与陆地求交得到）。这里在区填完之后统一盖一层。区环同时已被挖掉，
-  // 不会露出「无主的区色」；这一层只负责把底下的陆地底色换成海。
-  const SEAS = (F.wis || []).concat(F.sea || []);
-  if (SEAS.length) {
-    for (const ring of SEAS) {
-      for (const dx of DX0) {
-        bx.beginPath(); pathRing(bx, ring, dx);
-        bx.fillStyle = '#15527c'; bx.fill('nonzero');
-        bx.strokeStyle = 'rgba(120,180,215,.28)'; bx.lineWidth = 1.1; bx.stroke();
-      }
-    }
-  }
-  // 海岸线勾线：不显示。区边界也不描线——设计上只填色（§3.42）。
-  // 上面那圈同色描边只为补像素，不承担"画边界"的职责。
-  bx.restore();
+  setTimeout(() => {
+    try { mfLoad(n); } catch (e) {}
+    ensureGeo(n).catch(() => {});
+  }, 1200);
 }
 
 function ringCentroid(rings) {
@@ -1990,7 +1602,6 @@ function ringCentroid(rings) {
 }
 
 let drawPending = false;
-// 选中白边呼吸的计时起点（v2026.430）：每次点选一个区都把相位重置到「最亮」
 let selPulseT0 = 0;
 function requestDraw() {
   if (drawPending) return;
@@ -2000,131 +1611,277 @@ function requestDraw() {
     if (!PERF_ON) { draw(); return; }
     const t = performance.now();
     draw();
-    // draw() 的 JS 侧耗时（不含浏览器光栅化）。这是 `step` 之外唯一该看的数。
     drawMs += (performance.now() - t - drawMs) * 0.25;
   });
 }
-// 拖拽 / 缩放 / ± 按钮里的旧调用点。**底图是否重建由 draw() 的 baseStale() 自检决定**，
-// 这里只负责请求一帧——`requestBase` 曾经在重构里被删掉、但 8 个调用点没删，
-// 于是每个拖拽帧都在 handler 里抛 `ReferenceError`（因为排在最后，看起来"没影响"，
-// 实际会吃掉后面本可以加的逻辑，也让控制台一直有异常）。
 function requestBase() { requestDraw(); }
 
-// 底图是在**某个相机状态**下烘的。draw() 每帧都按当前相机画描边，
-// 如果两步之间相机变了而底图没重建，就会出现"只有描边在动、底图钉住不动"。
-// 与其依赖每个改动 cam 的地方都记得调 requestBase()，不如每帧自检一次：
-// 只要相机和底图记录的不一致，就先补一次重绘。自愈，不靠自觉。
-function baseStale() {
-  return baseCam.x !== cam.x || baseCam.y !== cam.y || baseCam.k !== cam.k || baseCam.dpr !== dpr;
+// 屏幕空间经纬网与 10° 十字刻度：单次 beginPath/stroke，竖屏两极外无缝延续
+function drawTacticalGrid(ctx, pd) {
+  const lon0 = Math.floor(invX(0) / 30) * 30;
+  const lon1 = invX(Wd);
+  const lat0 = Math.floor(invY(Hd) / 30) * 30;
+  const lat1 = invY(0);
+  ctx.beginPath();
+  for (let lon = lon0; lon <= lon1; lon += 30) {
+    const x = Math.round(sx(lon)) + 0.5;
+    ctx.moveTo(x, 0); ctx.lineTo(x, Hd);
+  }
+  for (let lat = lat0; lat <= lat1; lat += 30) {
+    const y = Math.round(SY(lat)) + 0.5;
+    ctx.moveTo(0, y); ctx.lineTo(Wd, y);
+  }
+  ctx.strokeStyle = 'rgba(92,200,174,0.11)';
+  ctx.lineWidth = 0.8;
+  ctx.stroke();
+
+  if (!lowResActive && pd * 10 >= 28 && pd * 10 <= 360) {
+    const tl0 = Math.ceil(invX(0) / 10) * 10;
+    const ta0 = Math.ceil(invY(Hd) / 10) * 10;
+    ctx.beginPath();
+    for (let lon = tl0; lon <= lon1; lon += 10) {
+      const x = Math.round(sx(lon)) + 0.5;
+      for (let lat = ta0; lat <= lat1; lat += 10) {
+        const y = Math.round(SY(lat)) + 0.5;
+        ctx.moveTo(x - 2.5, y); ctx.lineTo(x + 2.5, y);
+        ctx.moveTo(x, y - 2.5); ctx.lineTo(x, y + 2.5);
+      }
+    }
+    ctx.strokeStyle = 'rgba(110,220,192,0.10)';
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+  }
 }
 
 function draw() {
-  if (!Wd) return;
-  if (GL_ON) { drawLabels(); return; }
-  if (baseStale()) paintBase();
-  cx.setTransform(1, 0, 0, 1, 0, 0);
-  cx.clearRect(0, 0, cv.width, cv.height);
-  cx.drawImage(base, 0, 0);
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!Wd || evoOpen) return;
   const fi = S.fi, F = FR[fi], geo = GEO[fi];
-  if (!geo) return;
-
-  // 开局时的候选高亮
-  if (S.phase === 'pick') {
-    const pulse = .5 + .5 * Math.sin(performance.now() / 380);
-    for (const r of F.regions) {
-      if (!S.cands.includes(r.i)) continue;
-      const j = F.regions.indexOf(r), rings = regRings(fi, j);
-      for (const dx of DX0) {
-        cx.beginPath(); for (const ring of rings) pathRing(cx, ring, dx);
-        cx.fillStyle = 'rgba(226,193,121,' + (0.20 + 0.16 * pulse) + ')'; cx.fill('nonzero');
-        cx.strokeStyle = 'rgba(245,215,150,' + (0.75 + 0.25 * pulse) + ')'; cx.lineWidth = 1.6; cx.stroke();
+  const im = mfImg(fi);
+  const pick = S.phase === 'pick';
+  const showShares = !pick && cam.k > .85 && (S.phase === 'play' || S.phase === 'over');
+  let stPart = fi + '|' + (im ? 1 : 0) + '|' + S.phase + '|' + (geo ? 1 : 0);
+  if (geo) {
+    if (pick) stPart += '|p:' + S.cands.join(',');
+    else {
+      if (S.phase === 'play' && S.reachable.length) stPart += '|r:' + S.reachable.join(',');
+      if (S.regions.length) {
+        stPart += '|o:';
+        for (let i = 0; i < S.regions.length; i++) {
+          const r = S.regions[i];
+          stPart += r.id + ':' + (showShares ? (r.share >= 0.995 ? 'a' : Math.round(r.share * 100)) : Math.round(r.share * 4)) + ',';
+        }
       }
-      const [clon, clat] = ringCentroid(rings);
-      const px = sx(clon), py = SY(clat);
-      cx.beginPath(); cx.arc(px, py, 4 + 3 * pulse, 0, Math.PI * 2);
-      cx.fillStyle = 'rgba(250,225,170,.95)'; cx.fill();
-      cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif'; cx.textAlign = 'center'; cx.textBaseline = 'top';
-      cx.fillStyle = 'rgba(20,26,20,.75)';
-      cx.fillText(r.i, px + 1, py + 8); cx.fillStyle = '#f5dfae'; cx.fillText(r.i, px, py + 7);
     }
+  }
+  const dSig = cam.x.toFixed(5) + ',' + cam.y.toFixed(5) + ',' + cam.k.toFixed(4) + ',' + Wd + ',' + Hd + ',' + dpr.toFixed(3) + ',' + (lowResActive ? 1 : 0) + '|' + stPart + '|' + (S.sel || '') + '|' + (S.crisis ? 1 : 0);
+  if (dSig === drawSig) return;
+  drawSig = dSig;
+  const _dt0 = performance.now();
+
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.imageSmoothingEnabled = !lowResActive;
+  const pd = PD();
+  const ox = (180 - cam.x * 360) * pd + Wd / 2;
+  const oy = (cam.y * 180 - 90) * pd + Hd / 2;
+  const x0 = -180 * pd + ox;
+  const y0 = oy - 90 * pd;
+  const ww = 360 * pd, hh = 180 * pd;
+
+  // 只填充世界矩形外部的黑曜石深海，世界内部直接由预解码 ImageBitmap 一次不透明覆盖
+  cx.fillStyle = SEABASE;
+  if (!im) {
+    cx.fillRect(0, 0, Wd, Hd);
+  } else {
+    if (y0 > 0) cx.fillRect(0, 0, Wd, Math.ceil(y0) + 1);
+    if (y0 + hh < Hd) cx.fillRect(0, Math.floor(y0 + hh), Wd, Hd - Math.floor(y0 + hh) + 1);
+    const topC = Math.max(0, Math.floor(y0));
+    const botC = Math.min(Hd, Math.ceil(y0 + hh));
+    if (botC > topC) {
+      if (x0 > 0) cx.fillRect(0, topC, Math.ceil(x0) + 1, botC - topC);
+      if (x0 + ww < Wd) cx.fillRect(Math.floor(x0 + ww), topC, Wd - Math.floor(x0 + ww) + 1, botC - topC);
+    }
+    const sx0 = Math.max(0, -x0), sx1 = Math.min(ww, Wd - x0);
+    const sy0 = Math.max(0, -y0), sy1 = Math.min(hh, Hd - y0);
+    if (sx1 > sx0 && sy1 > sy0) {
+      const iw = im.width || im.naturalWidth || CW;
+      const ih = im.height || im.naturalHeight || CH;
+      cx.drawImage(im,
+        sx0 / ww * iw, sy0 / hh * ih, (sx1 - sx0) / ww * iw, (sy1 - sy0) / hh * ih,
+        x0 + sx0, y0 + sy0, sx1 - sx0, sy1 - sy0);
+    }
+  }
+
+  drawTacticalGrid(cx, pd);
+
+  if (!geo || !F) {
+    window.__pbMs = 0;
+    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
     return;
   }
 
-  // 可达邻区虚线
-  if (S.phase === 'play') {
-    cx.save(); cx.setLineDash([4, 4]); cx.lineWidth = 0.8;
-    for (const rid of S.reachable) {
-      const r = regionOf(fi, rid); if (!r) continue;
-      const j = F.regions.indexOf(r), rings = regRings(fi, j);
-      const occupied = S.regions.some(x => x.id === rid);
-      // v2026.422：海面改亮蓝后，原先 0.45 / 0.22 的可达虚线几乎融进底色里（用户反馈「蓝色细线区域不明显」）。
-      // 提到 0.92 / 0.55——普通可达区接近实线感，仍略低于占区金色边（最高 1.0），层级不乱。
-      cx.strokeStyle = occupied ? 'rgba(150,200,175,.55)' : 'rgba(120,190,160,.92)';
-      for (const dx of DX0) {
-        cx.beginPath(); for (const ring of rings) pathRing(cx, ring, dx); cx.stroke();
+  const vLon0 = invX(0) - 2, vLon1 = invX(Wd) + 2;
+  const vLat0 = invY(Hd) - 2, vLat1 = invY(0) + 2;
+
+  if (pick) {
+    // 开局候选区：单次批量填充与描边
+    cx.beginPath();
+    let hasCand = false;
+    for (let k = 0; k < S.cands.length; k++) {
+      const r = regionOf(fi, S.cands[k]);
+      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (!rings.length) continue;
+      for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
+      hasCand = true;
+    }
+    if (hasCand) {
+      cx.lineJoin = 'round';
+      cx.fillStyle = 'rgba(235,178,68,0.30)';
+      cx.fill('nonzero');
+      cx.strokeStyle = 'rgba(255,224,130,0.92)';
+      cx.lineWidth = 1.6;
+      cx.stroke();
+    }
+    cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif';
+    cx.textAlign = 'center';
+    cx.textBaseline = 'top';
+    for (let k = 0; k < S.cands.length; k++) {
+      const r = regionOf(fi, S.cands[k]);
+      if (!r) continue;
+      const [clon, clat] = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      const px = clon * pd + ox, py = oy - clat * pd;
+      if (px < -40 || py < -30 || px > Wd + 40 || py > Hd + 30) continue;
+      cx.beginPath(); cx.arc(px, py, 6.5, 0, Math.PI * 2);
+      cx.strokeStyle = 'rgba(255,224,130,0.65)'; cx.lineWidth = 1; cx.stroke();
+      cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2);
+      cx.fillStyle = 'rgba(255,228,150,0.96)'; cx.fill();
+      cx.fillStyle = 'rgba(6,16,21,0.82)'; cx.fillText(r.i, px + 1, py + 10);
+      cx.fillStyle = '#f8e3b0'; cx.fillText(r.i, px, py + 9);
+    }
+    window.__pbMs = 0;
+    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
+    return;
+  }
+
+  // 可达邻区虚线（最多 2 次 stroke 批处理）
+  if (S.phase === 'play' && S.reachable.length) {
+    const occSet = new Set();
+    for (let i = 0; i < S.regions.length; i++) occSet.add(S.regions[i].id);
+    const newList = [], oldList = [];
+    for (let k = 0; k < S.reachable.length; k++) {
+      const rid = S.reachable[k];
+      const r = regionOf(fi, rid);
+      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (!rings.length) continue;
+      (occSet.has(rid) ? oldList : newList).push(rings);
+    }
+    if (newList.length || oldList.length) {
+      cx.save();
+      cx.setLineDash([4, 4]);
+      cx.lineWidth = 1.2;
+      if (newList.length) {
+        cx.beginPath();
+        for (let i = 0; i < newList.length; i++) {
+          for (const ring of newList[i]) pathRingFast(cx, ring, pd, ox, oy);
+        }
+        cx.strokeStyle = 'rgba(120,230,190,0.86)';
+        cx.stroke();
+      }
+      if (oldList.length) {
+        cx.beginPath();
+        for (let i = 0; i < oldList.length; i++) {
+          for (const ring of oldList[i]) pathRingFast(cx, ring, pd, ox, oy);
+        }
+        cx.strokeStyle = 'rgba(150,200,175,0.45)';
+        cx.stroke();
+      }
+      cx.restore();
+    }
+  }
+
+  // 占领区：单次批量琥珀战术网格填充 + 按份额分桶描边（最多 5 次 stroke）
+  if (S.regions.length) {
+    const buckets = [null, null, null, null, null];
+    let hasOcc = false;
+    cx.beginPath();
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const r = regionOf(fi, s.id);
+      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (!rings.length) continue;
+      for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
+      hasOcc = true;
+      const b = Math.max(0, Math.min(4, Math.round(s.share * 4)));
+      if (!buckets[b]) buckets[b] = [];
+      buckets[b].push(rings);
+    }
+    if (hasOcc) {
+      if (occPat && _occMat && typeof occPat.setTransform === 'function') {
+        _occMat.e = ((x0 % 6) + 6) % 6;
+        _occMat.f = ((y0 % 6) + 6) % 6;
+        try { occPat.setTransform(_occMat); } catch (e) {}
+      }
+      cx.fillStyle = occPat || 'rgba(235,166,52,0.34)';
+      cx.fill('nonzero');
+      cx.lineJoin = 'round';
+      cx.lineWidth = 1.45;
+      for (let b = 0; b < 5; b++) {
+        const list = buckets[b];
+        if (!list) continue;
+        cx.beginPath();
+        for (let i = 0; i < list.length; i++) {
+          for (const ring of list[i]) pathRingFast(cx, ring, pd, ox, oy);
+        }
+        cx.strokeStyle = OCC_STROKES[b];
+        cx.stroke();
       }
     }
-    cx.restore();
   }
 
-  // 占区
-  for (const s of S.regions) {
-    const r = regionOf(fi, s.id); if (!r) continue;
-    const j = F.regions.indexOf(r), rings = regRings(fi, j);
-    if (!rings.length) continue;
-    for (const dx of DX0) {
-      cx.beginPath(); for (const ring of rings) pathRing(cx, ring, dx);
-      cx.fillStyle = 'rgba(216,178,94,.20)'; cx.fill('nonzero');
-      // 份额只体现在**边界透明度**上（2026-12-01）。0.30 是地板：低份额区在
-      // 深色海面上仍留得住完整轮廓，不会被读成「这块地没主」。
-      cx.strokeStyle = 'rgba(226,193,121,' + (0.30 + 0.70 * s.share).toFixed(3) + ')';
-      cx.lineWidth = 0.9; cx.stroke();
-    }
-    // 质心只按**区环**算。把补丁也算进去会让标记被远处那座岛拽走半张地图。
-    // 2026-12-01：原来的「面积决定半径 + 黑底金弧」圆环整段删除——控制度是面数据，
-    // 画成点符号（靶心）既与地图学惯例相反，也会随缩放膨胀压住地形。
-    // 现在份额只走边界透明度（见上），这里只留数字。
-    const bs = geo.regions[j];
-    const [clon, clat] = ringCentroid(bs && bs.length ? bs : rings);
-    const px = sx(clon), py = SY(clat);
-    // 满份额不写"100%"：这个数字在一局里绝大多数时候都是满的，
-    // 写"独占"才是它真正想说的（这区没有和你抢同一口饭的东西）
-    if (cam.k > .85) {
-      const txt = s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%';
-      cx.font = '600 9px "Zalando Sans","LXGW WenKai",serif';
-      cx.textAlign = 'center'; cx.textBaseline = 'middle';
-      // 没有圆底了，用 2.6px 暗描边把字从金色填充里托出来（不新增任何形状）
-      cx.lineWidth = 2.6; cx.strokeStyle = 'rgba(7,14,17,.78)'; cx.strokeText(txt, px, py);
-      cx.fillStyle = '#f0e2c2'; cx.fillText(txt, px, py);
+  // 选中区锐利高光边（单区屏幕矢量，任意缩放清晰）
+  if (S.sel) {
+    const r = regionOf(fi, S.sel);
+    if (r && bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) {
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (rings.length) {
+        cx.beginPath();
+        for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
+        cx.strokeStyle = 'rgba(235,250,245,0.95)';
+        cx.lineWidth = 1.7;
+        cx.stroke();
+      }
     }
   }
 
-
-  // 受灾脉冲（v2026.119）：**一次全屏填充**。
-  // 旧写法每 120 ms 把整帧 56 个区的多边形逐个重建再填一遍——那是 263 条环、
-  // 5486 个点，每个 draw 重来一次，而它与「这一帧是哪个区」毫无关系，纯粹是
-  // 一层红色滤镜。现在只画一个矩形（1 次 fillRect，零路径构建）。
-  // 代价：海面也会被罩上同色。危机是全图事件，观感上反而更整；若要恢复
-  // 「只罩陆地」，把这行换回按区环填充即可（见 DESIGN-v2026.119）。
   if (S.crisis) {
-    const ph = .5 + .5 * Math.sin(performance.now() / 260);
-    cx.fillStyle = 'rgba(213,80,60,' + (0.10 + 0.14 * ph) + ')';
+    cx.fillStyle = 'rgba(213,80,60,0.14)';
     cx.fillRect(0, 0, Wd, Hd);
   }
 
-  // 选中（v2026.421）：白边呼吸循环——3 s 渐暗 → 3 s 渐亮，周期 6 s（余弦，起于最亮）。
-  // v2026.430：相位从 selPulseT0 起算——每点选一个区（openCard / openEco）都重置到最亮。
-  if (S.sel) {
-    const r = regionOf(fi, S.sel);
-    if (r) {
-      const j = F.regions.indexOf(r), rings = regRings(fi, j);
-      const ph = (((performance.now() - selPulseT0) % 6000) + 6000) % 6000 / 6000;   // 0..1 一个周期
-      const a = 0.67 + 0.29 * Math.cos(ph * Math.PI * 2);       // 亮 0.96 ↔ 暗 0.38
-      cx.beginPath(); for (const ring of rings) pathRing(cx, ring, 0);
-      cx.strokeStyle = 'rgba(235,245,240,' + a.toFixed(3) + ')'; cx.lineWidth = 1.4; cx.stroke();
+  // 占领区份额文字
+  if (showShares && S.regions.length) {
+    cx.font = '600 9px "Zalando Sans","LXGW WenKai",serif';
+    cx.textAlign = 'center';
+    cx.textBaseline = 'middle';
+    cx.lineWidth = 2.6;
+    cx.strokeStyle = 'rgba(6,16,21,0.85)';
+    cx.fillStyle = '#f6e5bc';
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const r = regionOf(fi, s.id);
+      if (!r) continue;
+      const [clon, clat] = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      const px = clon * pd + ox, py = oy - clat * pd;
+      if (px < -40 || py < -20 || px > Wd + 40 || py > Hd + 20) continue;
+      const txt = s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%';
+      cx.strokeText(txt, px, py);
+      cx.fillText(txt, px, py);
     }
   }
+  window.__pbMs = 0;
+  window.__drawMs = +(performance.now() - _dt0).toFixed(2);
 }
 
 // 命中：射线法。
@@ -4418,52 +4175,54 @@ function loop(now) {
     }
   }
 }
-let _cardRefT = 0;   // 区卡实时刷新的上一拍时间（v2026.409）
+let _cardRefT = 0;
+let _hudLoopT = 0;
 function frameStep(now) {
   const dtReal = Math.min(0.25, (now - lastT) / 1000 || 0);
   lastT = now;
   if (PERF_ON && dtReal > 0) frameMs += (dtReal * 1000 - frameMs) * 0.15;
-  tickNews(dtReal);                     // 新闻按真实秒冷却（v2026.290）
+  tickNews(dtReal);
   if (S.phase === 'play' && !S.paused) {
     simAcc += dtReal * S.speed * SPEED_X2;
     // 切走标签页再回来时别一口气补上百步（宁可慢，不要跳）
     if (simAcc > 0.5) simAcc = 0.5;
-    // 预算换步数：这台机器一步要 stepMs，一帧只给它 STEP_BUDGET_MS。
-    // 够走就按 1/60 的定步长走（口径与倍速无关）；不够就把步数压到预算内、
-    // 用更大的 dt 把同一段时间走完——**时间一秒不丢，只是积分变粗**。
-    const canDo = Math.max(1, Math.min(90, Math.floor(STEP_BUDGET_MS / Math.max(stepMs, 0.02))));
-    const need = Math.ceil(simAcc / SIM_STEP - 1e-9);
-    const t0 = performance.now();
-    if (need <= canDo) {
-      // 弹卡会把 S.paused 置真：这一帧立刻停下，别再补步。
-      // 否则同一帧里继续 advance，下一张卡会盖掉刚弹的这张（v2026.134）。
-      while (simAcc >= SIM_STEP) {
-        advance(SIM_STEP); simAcc -= SIM_STEP;
-        if (S.paused) { simAcc = 0; break; }
+    if (simAcc >= SIM_STEP) {
+      // 预算换步数：这台机器一步要 stepMs，一帧只给它 STEP_BUDGET_MS。
+      // 够走就按 1/60 的定步长走（口径与倍速无关）；不够就把步数压到预算内、
+      // 用更大的 dt 把同一段时间走完——**时间一秒不丢，只是积分变粗**。
+      const canDo = Math.max(1, Math.min(90, Math.floor(STEP_BUDGET_MS / Math.max(stepMs, 0.02))));
+      const need = Math.floor(simAcc / SIM_STEP);
+      const t0 = performance.now();
+      if (need <= canDo) {
+        // 弹卡会把 S.paused 置真：这一帧立刻停下，别再补步。
+        // 否则同一帧里继续 advance，下一张卡会盖掉刚弹的这张（v2026.134）。
+        while (simAcc >= SIM_STEP) {
+          advance(SIM_STEP); simAcc -= SIM_STEP;
+          if (S.paused) { simAcc = 0; break; }
+        }
+      } else {
+        const dt = Math.min(0.5, simAcc / canDo);
+        for (let k = 0; k < canDo; k++) {
+          advance(dt);
+          if (S.paused) break;
+        }
+        simAcc = 0;
       }
-    } else if (simAcc > 0) {
-      const dt = Math.min(0.5, simAcc / canDo);
-      for (let k = 0; k < canDo; k++) {
-        advance(dt);
-        if (S.paused) break;
-      }
-      simAcc = 0;
+      // 只跟踪「正常一步」的耗时：单帧抖动（GC、切帧重绘）不该把预算一路压低
+      const nRun = Math.max(1, Math.min(need, canDo));
+      stepMs += (Math.max(0.02, (performance.now() - t0) / nRun) - stepMs) * 0.20;
     }
-    // 只跟踪「正常一步」的耗时：单帧抖动（GC、切帧重绘）不该把预算一路压低
-    const nRun = Math.max(1, Math.min(need, canDo));
-    stepMs += (Math.max(0.02, (performance.now() - t0) / nRun) - stepMs) * 0.20;
   } else {
     simAcc = 0;
   }
   // 进化页整屏盖住地图且必处于暂停：主循环停掉 HUD 写入与地图重绘。
-  // 否则每帧 paintHUD 写 DOM + 每 120ms 重绘整张地图 canvas，会和画板滚动
-  // 抢样式重算与合成资源。买卖节点/关页各自会调 paintHUD，不依赖这里。
+  // 144Hz 下 HUD 与份额文字检查节流到 5 Hz（每 200 ms）；地图只在签名真的变化时重绘。
   if (!evoOpen) {
-    paintHUD();
-    // 区卡实时刷新（v2026.409）：运行中每 0.4 s 按最新数据重画一次（N、占比、兑现、
-    // 最小种群、竞争者、环境事件都跟着走）。暂停时不跑这个循环——手动暂停、完整生态页、
-    // 弹窗都会把 S.paused 置真，数据本来也不动。鼠标停在卡片按钮上时跳过这一拍，
-    // 免得 mousedown/mouseup 落在被换掉的两个节点上丢了点击。
+    if (now - _hudLoopT >= 200) {
+      _hudLoopT = now;
+      paintHUD();
+      if (S.phase === 'play' && !S.paused) requestDraw();
+    }
     if (S.phase === 'play' && !S.paused && S.sel &&
         $('#card').style.visibility === 'visible' &&
         now - _cardRefT >= 400 &&
@@ -4471,8 +4230,6 @@ function frameStep(now) {
       _cardRefT = now;
       try { openCard(S.sel); } catch (_) {}
     }
-    // 边界透明度与受灾脉冲要动，但底图不动：重绘节流到 8 Hz，省下来的全给时间推进
-    if (now - lastPaint > 120) { lastPaint = now; requestDraw(); }
   }
   perfTick(dtReal * 1000);
 }
@@ -4553,23 +4310,17 @@ function newsRecord(id, g, t) {
   NEWSX.log.unshift({ id, ma: S.ma, ep: newsEpochOf(S.ma), g, t });
   if (NEWSX.log.length > 60) NEWSX.log.pop();
 }
-// 滚动条本体在 v2026.175 就定稿了，这里只负责「塞一条进去」。
+// 静态新闻播报：去掉持续 144Hz 重合成整屏的跑马灯动画，点击整条可看完整新闻面板。
 function showNews(html) {
   const bar = document.getElementById('newsbar'), t = document.getElementById('newsText');
   if (!bar || !t || bar.classList.contains('on')) return false;
   t.innerHTML = html;
   bar.classList.add('on');
-  // 时长按元素总宽算，速度恒定 62 px/s（作者定：不封顶）。
-  const w = t.scrollWidth || 800;
-  t.style.animation = 'none';
-  void t.offsetWidth;
-  t.style.animation = 'newsroll ' + Math.max(9, w / 62).toFixed(1) + 's linear 1 forwards';
-  // 兜底清理：动画被暂停或页面切后台时 animationend 不会来，`.on` 会一直挂着，
-  // 之后每 3 秒重试一次永远走不到下一条。
   clearTimeout(t._clean);
-  t._clean = setTimeout(() => bar.classList.remove('on'),
-    (Math.max(9, w / 62) + 2) * 1000);
-  t.addEventListener('animationend', () => bar.classList.remove('on'), { once: true });
+  t._clean = setTimeout(() => {
+    bar.classList.remove('on');
+    t.innerHTML = '';
+  }, 11000);
   return true;
 }
 function tickNews(dtReal) {
@@ -4649,12 +4400,13 @@ function advance(dt) {
   const dtMa = Math.max(0, maPrev - ma);
   const fi = frameAt(ma);
   if (fi !== prevFi) {
-    // 跨帧：先切几何（异步），再在新帧上结算。几何没到时 draw() 自己会跳过，
-    // 不会画出半帧的图。
+    // 跨帧：几何与下一帧底图均已由 prefetchLand 提前异步解码，直接切换引用零卡顿
     S.fi = fi;
-    ensureGeo(fi).then(() => { landFi = -2; tintFi = -1; paintBase(); requestDraw(); }).catch(() => {});
-    // 预取下一帧。world 有 34 帧（228→66 Ma），这一局走完全程
-    // 之后的帧既没有 ptable 也没有内联几何，取了就是 404
+    mfLoad(fi);
+    drawSig = '';
+    if (!GEO[fi]) {
+      ensureGeo(fi).then(() => { drawSig = ''; requestDraw(); }).catch(() => {});
+    }
     prefetchLand(fi);
     settleFrame(fi);
     requestDraw();
@@ -6495,20 +6247,77 @@ function ecoPanelHTML(selRid) {
   return '<div class="ecowrap">' + radarSvg + '</div>';
 }
 
-function setW(el, w) { if (el && el._w !== w) { el._w = w; el.style.width = w; } }
+// 进度条改用 transform 位移（配合 CSS width:100% + overflow:hidden），避免修改 width 触发布局重排
+function setTlBar(el, frac, dir) {
+  if (!el) return;
+  const f = clamp(frac || 0, 0, 1);
+  const q = Math.round(f * 200);
+  if (el._q === q) return;
+  el._q = q;
+  const pct = ((1 - f) * 100 * dir).toFixed(1);
+  el.style.transform = 'translateX(' + pct + '%)';
+}
+// HUD 图标一次性离线着色（替代 SVG filter:url 与 brightness/invert 滤镜，避免纯 CPU 合成每帧跑滤镜）
+const HUD_TINT = {
+  news: '#cfe8dd', tl_prog: '#8fd6ad', tl_cris: '#f4b7a8',
+  tl_mid: '#ffffff', tl_pause: '#ffffff',
+  hud_pop: '#ffffff', hud_evo: '#ffffff', hud_civ: '#ffffff',
+};
+const HUD_IC = new Map();
+function setHudIcon(im, key) {
+  if (!im || !key) return;
+  const col = HUD_TINT[key];
+  if (!col || typeof Image === 'undefined') { im.src = nodePic(key); return; }
+  let ent = HUD_IC.get(key);
+  if (ent && ent.url) { if (im.src !== ent.url) im.src = ent.url; return; }
+  if (!ent) {
+    ent = { url: null, q: [] };
+    HUD_IC.set(key, ent);
+    const src = new Image();
+    src.onload = () => {
+      try {
+        const w = src.naturalWidth || 64, h = src.naturalHeight || 64;
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(src, 0, 0, w, h);
+        g.globalCompositeOperation = 'source-in';
+        g.fillStyle = col;
+        g.fillRect(0, 0, w, h);
+        ent.url = c.toDataURL('image/png');
+      } catch (e) { ent.url = nodePic(key); }
+      for (const el of ent.q) if (el._hk === key) el.src = ent.url;
+      ent.q.length = 0;
+    };
+    src.onerror = () => {
+      ent.url = nodePic(key);
+      for (const el of ent.q) if (el._hk === key) el.src = ent.url;
+      ent.q.length = 0;
+    };
+    src.src = nodePic(key);
+  }
+  im._hk = key;
+  ent.q.push(im);
+}
 function paintHUD() {
   const nowMs = performance.now();
   // 只有「随时间真的会动」的两块才走节流：区数·面积·繁盛度（跟着种群走）与
   // 进化角标的可买数（跟着 EP 走）。3 Hz 足够看清。
   const hudTick = nowMs - (paintHUD._t || 0) >= 320;
   if (hudTick) paintHUD._t = nowMs;
-  if (hudTick) setHTML($('#ma'), S.ma.toFixed(1) + '<small>Ma</small>');
+  if (hudTick) {
+    const maEl = $('#ma');
+    const maStr = S.ma.toFixed(1);
+    if (maEl && maEl.firstChild && maEl.firstChild.nodeType === 3) {
+      if (maEl.firstChild.nodeValue !== maStr) maEl.firstChild.nodeValue = maStr;
+    } else {
+      setHTML(maEl, maStr + '<small>Ma</small>');
+    }
+  }
   setTxt($('#per'), periodName(S.ma) + (epochName(S.ma) ? '  ' + epochName(S.ma) : ''));
   // 左槽＝「距下一个危机」的进度（v2026.379）：以上一场危机开演为 0 点，
   // 每开一场危机就清零重来；最后一场（K–Pg）之后没有下一场，直接给满。
   const pr = nextCrisisProg();
-  // 宽度只在肉眼可见地变了（≥0.1%）才写：每帧写 style 会让样式失效、整条重排重绘
-  setW($('#tlProg'), (pr * 100).toFixed(1) + '%');
+  setTlBar($('#tlProg'), pr, 1);
   setTxt($('#epv'), Math.floor(S.ep));
   const nv = fmtNSplit(totalN());
   setTxt($('#nnum'), nv[0]);
@@ -6522,7 +6331,7 @@ function paintHUD() {
   const epFrac = S.epAcc - Math.floor(S.epAcc);
   segFill($('#epbar'), epFrac);
   // 速率钉在「演化点」数字的右侧；「已用 xx 节点 xx」不在这条底栏重复。
-  setHTML($('#epline'), (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
+  setTxt($('#epline'), (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
   // 两个资源栏位（EP / 知识）随状态刷新
   const hasCiv = S.owned.has('文化累积');
   $('#rciv').classList.toggle('hide', !hasCiv);
@@ -6530,10 +6339,10 @@ function paintHUD() {
     setTxt($('#cval'), Math.floor(S.know));
     // 第三槽右侧是**知识获取速率**（不是折扣）：折扣只在买卖节点时才有意义，
     // 挂在首页底栏上是死的。与 `#epline` 同口径，乘速度倍率。
-    setHTML($('#cline'), (S.knowRate * S.speed * SPEED_X2).toFixed(2) + ' K/s');
+    setTxt($('#cline'), (S.knowRate * S.speed * SPEED_X2).toFixed(2) + ' K/s');
     segFill($('#cbar'), S.know / KNOW_GOAL);
   }
-  paintEvoSlots();
+  if (evoOpen) paintEvoSlots();
   // 选中区在这里算一次：生态面板的签名与「立地兑现」都要用它
   const selRid = (S.sel && regionOf(S.fi, S.sel)) ? S.sel
     : (S.regions && S.regions.length ? S.regions[0].id : null);
@@ -6544,7 +6353,7 @@ function paintHUD() {
   const fit = fitness();
   segFill($('#nbar'), fit);
   setTxt($('#fitline'), fmtPct(fit));
-  }   // hudTick
+  }
   // 事件计数
   // 倒计时显示的是**还剩多少秒实时**，不是仿真秒。仿真秒与倍速无关（档位只改
   // 每秒跑几步），所以必须除以当前速率 —— 否则 4× 档嘴上说「15 分」，实际
@@ -6559,7 +6368,7 @@ function paintHUD() {
   const crEl = $('#tlCris');
   if (S.crisis && S.crisisDur) {
     const u = clamp((S.t - S.crisisStart) / S.crisisDur, 0, 1);
-    setW(crEl, (u * 100).toFixed(1) + '%');
+    setTlBar(crEl, u, -1);
     const left = Math.max(0, S.crisisDur - (S.t - S.crisisStart));
     // 灾害进度（v2026.106）：时段是容器，玩家要能看出里面还剩几次环境灾变。
     const pl = S.crisis.plan || [];
@@ -6569,7 +6378,7 @@ function paintHUD() {
     setTxt($('#tlTxR'), crTx);
     setTip($('#tlIcR'), crTx);
   } else {
-    setW(crEl, '0%');
+    setTlBar(crEl, 0, -1);
     setTxt($('#tlTxR'), '');
     setTip($('#tlIcR'), '当前没有危机');
   }
@@ -6582,15 +6391,8 @@ function paintHUD() {
     if (mIc._pz !== pz) {
       mIc._pz = pz;
       mIc.classList.toggle('pause', pz);
-      mIc.firstElementChild.src = nodePic(pz ? 'tl_pause' : 'tl_mid');
+      setHudIcon(mIc.firstElementChild, pz ? 'tl_pause' : 'tl_mid');
     }
-  }
-  // 新闻栏跟着暂停（v2026.176）：CSS 动画不受仿真时钟影响，不手动停的话
-  // 弹卡暂停时字还在爬，看着像「时间没停」。只在状态翻转时写 style，不每帧赋值。
-  const nt = document.getElementById('newsText');
-  if (nt) {
-    const on = !(S.paused || S.phase !== 'play');
-    if (nt._run !== on) { nt._run = on; nt.style.animationPlayState = on ? 'running' : 'paused'; }
   }
 }
 function clock(sec) {
@@ -6982,16 +6784,14 @@ function priceOf(id) {
 
 // 进化页底栏的两个资源栏位（不带进度条），与 HUD 同口径（含倍速）。
 function paintEvoSlots() {
-  const ev = $('#evoEpVal'), er = $('#evoEpRate');
-  if (ev) ev.textContent = Math.floor(S.ep);
-  if (er) er.textContent = (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s';
+  setTxt($('#evoEpVal'), Math.floor(S.ep));
+  setTxt($('#evoEpRate'), (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
   const hasCiv = S.owned.has('文化累积');
   const rk = $('#evoResK');
   if (rk) rk.classList.toggle('hide', !hasCiv);
   if (hasCiv) {
-    const kv = $('#evoKVal'), kr = $('#evoKRate');
-    if (kv) kv.textContent = Math.floor(S.know);
-    if (kr) kr.textContent = (S.knowRate * S.speed * SPEED_X2).toFixed(2) + ' K/s';
+    setTxt($('#evoKVal'), Math.floor(S.know));
+    setTxt($('#evoKRate'), (S.knowRate * S.speed * SPEED_X2).toFixed(2) + ' K/s');
   }
 }
 
@@ -11396,15 +11196,17 @@ function applySave(d) {
   // 9) 镜头 + 底图：帧可能变了，缓存必须作废
   const cm = d.cam;
   if (cm) { cam.x = cm[0]; cam.y = cm[1]; cam.k = cm[2]; clampCam(); } else fitView();
-  landFi = -2; tintFi = -1; baseCam.k = -1;
+  drawSig = '';
+  mfLoad(S.fi);
 
   const ph = $('#pickhint'); if (ph) ph.remove();
   $('#intro').style.display = 'none';
   closeSettings();
   updateReach();
   ensureGeo(S.fi).then(() => {
-    landFi = -2; tintFi = -1; paintBase(); requestDraw(); paintHUD();
+    drawSig = ''; requestDraw(); paintHUD();
   }).catch(() => {});
+  prefetchLand(S.fi);
   paintHUD();
   requestDraw();
   if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(loop); }
@@ -11467,12 +11269,12 @@ function fitView() {
 
 // ── 启动 ──
 async function boot() {
+  mfLoad(0);
   resize();
-  // 底栏图标与新闻栏图标（v2026.175）：网页版直接用相对路径，单文件版从 window.__IMG 取 data URI。
-  // 三个 `<img>` 在 HTML 里已经写好 src，这里只是把单文件那一路补上。
+  // 底栏图标与新闻栏图标（v2026.175）：一次性预着色后赋值，省去每帧 SVG/CSS 滤镜合成
   document.querySelectorAll('[data-ic]').forEach(im => {
     const k = im.getAttribute('data-ic');
-    if (k) im.src = nodePic(k);
+    if (k) setHudIcon(im, k);
   });
   window.addEventListener('resize', resize);
   // 预览面板、侧栏开合都可能改动画布的 CSS 尺寸而不触发 window.resize；
@@ -11502,9 +11304,11 @@ async function boot() {
     throw e;
   }
   fitView();
-  paintBase(); draw();
-  // 预取下一帧
+  drawSig = '';
+  draw();
+  // 预取下一帧的几何与底图
   ensureGeo(1).catch(() => {});
+  mfLoad(1);
   bindMenu();
   S.phase = 'intro';
   paintHUD();
@@ -11619,9 +11423,9 @@ window.__doomEchoText = p => doomEchoBody(p);
 // 底栏体重读数的刷新入口（调试用）：改完 S.tier/S.trim 后手动重算一次
 // 端点统计（v2026.181）：环点数是解码内存与掩码路径的唯一大头，给个直接读数
 window.__texSize = () => ({
-  land: TEX.land ? [TEX.land.naturalWidth, TEX.land.naturalHeight] : null,
-  tint: [TW, TH],
-  mapTex: window.MAPTEX ? [window.MAPTEX.w, window.MAPTEX.h] : null
+  land: MF ? [CW, CH] : null,
+  tint: [CW, CH],
+  mapTex: MF ? [MF.w, MF.h] : null
 });
 window.__geoN = fi => {
   const g = GEO[fi];
@@ -12253,11 +12057,11 @@ window.__envreset = () => { Env.reset(); return 1; };
 window.__jump = ma => {
   if (S.phase !== 'play') return;
   S.t = tAt(ma); S.ma = ma; const fi = frameAt(ma);
-  // 和 advance() 里换帧走同一条路：几何是异步的，不先要几何就会画出"只有海"的一帧
-  // （调试时踩过：跳到 206 Ma 一片空白，误以为是渲染坏了）。
   if (fi !== S.fi) {
     S.fi = fi;
-    ensureGeo(fi).then(() => { paintBase(); requestDraw(); }).catch(() => {});
+    mfLoad(fi);
+    drawSig = '';
+    ensureGeo(fi).then(() => { drawSig = ''; requestDraw(); }).catch(() => {});
     settleFrame(fi);
     prefetchLand(fi);
   }
