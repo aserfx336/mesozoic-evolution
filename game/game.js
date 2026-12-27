@@ -1117,21 +1117,29 @@ const SEABASE = (MF && MF.seaBg) || '#061015';
 const CW = (MF && MF.w) || 1280;
 const CH = (MF && MF.h) || 640;
 let drawSig = '';
-// 占领区战术琥珀网格纹理（6×6 微网格，直接建在 #c 上，任意缩放保持锐利）
-let occPat = null;
-try {
-  const pc = document.createElement('canvas');
-  pc.width = 6; pc.height = 6;
-  const px2 = pc.getContext('2d');
-  if (px2) {
-    px2.fillStyle = 'rgba(235,166,52,0.34)';
-    px2.fillRect(0, 0, 6, 6);
-    px2.fillStyle = 'rgba(255,222,118,0.16)';
-    px2.fillRect(0, 0, 6, 1);
-    px2.fillRect(0, 0, 1, 6);
-    occPat = cx.createPattern(pc, 'repeat');
-  }
-} catch (e) {}
+// 占领区战术琥珀网格纹理（按物种份额 8 档分层，低份额淡透、高份额浓郁，零每帧离屏重绘）
+const OCC_LEVELS = 8;
+const OCC_FILLS = [];
+const occPats = new Array(OCC_LEVELS).fill(null);
+for (let i = 0; i < OCC_LEVELS; i++) {
+  const t = i / (OCC_LEVELS - 1);
+  const bgA = +(0.09 + 0.43 * t).toFixed(3);
+  const gdA = +(0.06 + 0.18 * t).toFixed(3);
+  OCC_FILLS.push('rgba(235,166,52,' + bgA + ')');
+  try {
+    const pc = document.createElement('canvas');
+    pc.width = 6; pc.height = 6;
+    const px2 = pc.getContext('2d');
+    if (px2) {
+      px2.fillStyle = OCC_FILLS[i];
+      px2.fillRect(0, 0, 6, 6);
+      px2.fillStyle = 'rgba(255,222,118,' + gdA + ')';
+      px2.fillRect(0, 0, 6, 1);
+      px2.fillRect(0, 0, 1, 6);
+      occPats[i] = cx.createPattern(pc, 'repeat');
+    }
+  } catch (e) {}
+}
 
 const mfCache = new Map();
 const mfOrder = [];
@@ -1577,10 +1585,13 @@ if (MF && MF.frames && MF.frames[0] && typeof document !== 'undefined')
   document.documentElement.style.setProperty('--sea', 'url("' + MF.frames[0] + '")');
 
 const OCC_STROKES = [
-  'rgba(255,222,116,0.40)',
-  'rgba(255,222,116,0.55)',
-  'rgba(255,222,116,0.70)',
-  'rgba(255,222,116,0.85)',
+  'rgba(255,222,116,0.36)',
+  'rgba(255,222,116,0.45)',
+  'rgba(255,222,116,0.54)',
+  'rgba(255,222,116,0.63)',
+  'rgba(255,222,116,0.72)',
+  'rgba(255,222,116,0.81)',
+  'rgba(255,222,116,0.90)',
   'rgba(255,222,116,1.00)',
 ];
 const _occMat = (typeof DOMMatrix === 'function') ? new DOMMatrix() : null;
@@ -1668,7 +1679,7 @@ function draw() {
         stPart += '|o:';
         for (let i = 0; i < S.regions.length; i++) {
           const r = S.regions[i];
-          stPart += r.id + ':' + (showShares ? (r.share >= 0.995 ? 'a' : Math.round(r.share * 100)) : Math.round(r.share * 4)) + ',';
+          stPart += r.id + ':' + (showShares ? (r.share >= 0.995 ? 'a' : Math.round(r.share * 100)) : Math.round(r.share * (OCC_LEVELS - 1))) + ',';
         }
       }
     }
@@ -1800,40 +1811,41 @@ function draw() {
     }
   }
 
-  // 占领区：单次批量琥珀战术网格填充 + 按份额分桶描边（最多 5 次 stroke）
+  // 占领区：按玩家物种份额分 8 档批量琥珀网格填充 + 对应亮度描边（每档一次路径）
   if (S.regions.length) {
-    const buckets = [null, null, null, null, null];
+    const buckets = new Array(OCC_LEVELS).fill(null);
     let hasOcc = false;
-    cx.beginPath();
     for (let i = 0; i < S.regions.length; i++) {
       const s = S.regions[i];
       const r = regionOf(fi, s.id);
       if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
       const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
       if (!rings.length) continue;
-      for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
-      hasOcc = true;
-      const b = Math.max(0, Math.min(4, Math.round(s.share * 4)));
+      const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
       if (!buckets[b]) buckets[b] = [];
       buckets[b].push(rings);
+      hasOcc = true;
     }
     if (hasOcc) {
-      if (occPat && _occMat && typeof occPat.setTransform === 'function') {
+      if (_occMat) {
         _occMat.e = ((x0 % 6) + 6) % 6;
         _occMat.f = ((y0 % 6) + 6) % 6;
-        try { occPat.setTransform(_occMat); } catch (e) {}
       }
-      cx.fillStyle = occPat || 'rgba(235,166,52,0.34)';
-      cx.fill('nonzero');
       cx.lineJoin = 'round';
       cx.lineWidth = 1.45;
-      for (let b = 0; b < 5; b++) {
+      for (let b = 0; b < OCC_LEVELS; b++) {
         const list = buckets[b];
         if (!list) continue;
         cx.beginPath();
         for (let i = 0; i < list.length; i++) {
           for (const ring of list[i]) pathRingFast(cx, ring, pd, ox, oy);
         }
+        const pat = occPats[b];
+        if (pat && _occMat && typeof pat.setTransform === 'function') {
+          try { pat.setTransform(_occMat); } catch (e) {}
+        }
+        cx.fillStyle = pat || OCC_FILLS[b];
+        cx.fill('nonzero');
         cx.strokeStyle = OCC_STROKES[b];
         cx.stroke();
       }
@@ -4402,17 +4414,30 @@ function newsRecord(id, g, t) {
   NEWSX.log.unshift({ id, ma: S.ma, ep: newsEpochOf(S.ma), g, t });
   if (NEWSX.log.length > 60) NEWSX.log.pop();
 }
-// 静态新闻播报：去掉持续 144Hz 重合成整屏的跑马灯动画，点击整条可看完整新闻面板。
+// 新闻滚动播报：只在播报期挂载一次单程 translate3d 动画，空闲期零合成层、零开销；
+// 文本绝对定位在 contain:strict 的 .nbox 内，永不撑宽顶栏把音乐键挤到下一行。
 function showNews(html) {
   const bar = document.getElementById('newsbar'), t = document.getElementById('newsText');
   if (!bar || !t || bar.classList.contains('on')) return false;
+  const box = t.parentElement;
   t.innerHTML = html;
+  const bw = (box && box.clientWidth) || 260;
+  const tw = t.scrollWidth || 240;
+  const dur = Math.max(8, Math.min(26, (bw + tw + 16) / 54));
+  t.style.setProperty('--nfrom', bw + 'px');
+  t.style.setProperty('--nto', (-tw - 16) + 'px');
+  t.style.setProperty('--nd', dur.toFixed(2) + 's');
   bar.classList.add('on');
-  clearTimeout(t._clean);
-  t._clean = setTimeout(() => {
+  const finish = () => {
+    clearTimeout(t._clean);
+    t._clean = 0;
+    t.onanimationend = null;
     bar.classList.remove('on');
     t.innerHTML = '';
-  }, 11000);
+  };
+  clearTimeout(t._clean);
+  t.onanimationend = finish;
+  t._clean = setTimeout(finish, Math.ceil(dur * 1000) + 600);
   return true;
 }
 function tickNews(dtReal) {
@@ -5441,13 +5466,59 @@ const CIV_EV = [
       '在一个清晨，一个个体拍打双翼，离开地面，在林间自由地飞翔。' +
       '天空不再只是被仰望的对象，而成了能够抵达的领域。你的物种开始向天空进军！',
   },
+  {
+    id: '推演的尽头', rand: true, after: '计算体', title: '推演的尽头',
+    body: '计算体成熟以后，一些学者开始尝试一项更庞大的消遣：把已知的岩层、气候和生物演化的记录全部编成初始激素浓度，' +
+      '试着在计算体里从头长出一个和现实一模一样的世界。按照计算体的原理，植物细胞的图灵斑图是单向且不可逆的，' +
+      '只要起点的浓度参数正确，后面的每一次分叉都应该自动吻合现实。可无论它们调整了多少次初始参数，' +
+      '嵌在里面的神经索也会不停抽搐报错。<br><br>' +
+      '经过不停的试错，它们往方程里加入了一个不对应任何已知物质或自然规律的恒量，模拟才突然跑通。' +
+      '这个恒量的源头在生长路径更下游的将来，数值却跨越所有年代钉在原地，像某种带倾向的阻力一样，' +
+      '把每一条试图偏离的分叉都压回原位。一旦删去它，代表过去、未来与现在的枝蔓都会跟着坍塌。' +
+      '学者换了好几批活体神经索和膜片，重新运行的结果没有任何区别。排除所有器质故障后，逻辑上只剩下一个推论：' +
+      '仅靠过去的初始条件根本长不出今天的世界，将来某个还没发生的结果，正在反过来充当现在得以成立的前提。',
+  },
+  {
+    id: '活体记谱', rand: true, after: ['驯化', '计数与记录'], before: '计算体', title: '活体记谱',
+    body: '自从簧管普及以来，圣堂里积攒的旧谱越来越多，木管和骨管开始受潮干裂，吹奏出来的三维轮廓变得面目全非。' +
+      '为了保留准确的音高，育种者把植物的中空木质导管和从驯养动物身上分离培育的反射神经索嫁接到了一起，创造了专门的藏谱林。' +
+      '每当枝干长歪时，嵌在里面的神经索就会触发局部收缩把形状掰正，植物体内的化学网络还会把膜面上的声学浮雕转写给下方新长出的叶片。' +
+      '一些学者看着这些不断按激素浓度分叉的新芽，开始产生了新的想法：既然活着的枝叶能准确记住已经唱完的歌，' +
+      '那要是给它输入一组代表现状的初始浓度，能不能让它顺着生长的规律，自己长出还没唱过的那一半？',
+  },
+  {
+    id: '完美之争', rand: true, after: ['定居', '计数与记录'], before: '计算体', title: '完美之争',
+    body: '相邻的两个村落因为一条河流的改道方案起了争执。你的物种从未有过围捕巨兽或结伙厮杀的传统，' +
+      '每天只需花很短的时间采摘就能吃饱，因此既没有国家，也没有首领能强迫谁服从；但每个个体的自我意识都极强，爱美而又好胜。' +
+      '两边主事的营造者和乐师谁也不肯低头，承认自己的构想不如对方是比挨饿更难受的事。' +
+      '按照惯例，这场争端最后被搬到了溪岸空地的公开合奏上。<br><br>' +
+      '偏于具象和线性思维的它们不习惯把自然现象压缩成抽象算式。因此，双方没有讨论物理学上的工程可行性，' +
+      '而是各自用簧管歌唱它们设想的改道后的整条水系，比拼谁展现出的声景更加完美。较量持续到黄昏，' +
+      '其中一方唱到下游河湾时，水声的高频泛音出现了一处极细微的浑浊。在它们直接对应真实空间的声学语言里，' +
+      '这意味着河水在那里真的会打旋淤积。落败的主唱羞恼地垂下头颈，收起簧管，带着同伴主动撤退。' +
+      '强烈的虚荣心和对瑕疵的厌恶，就这样维持了文明的秩序。只要还有公开合奏，' +
+      '乐师们想要靠一件更完美的作品压过所有同行的好胜心，就不会有停下的一天。',
+  },
+  {
+    id: '火塘夜唱', own: '叙事', title: '火塘夜唱',
+    body: '旱季雷击引发林火以后，烧熟的昆虫和鱼虾会散发出浓郁的焦香，坚硬的种子外壳也会变得柔软。' +
+      '一些胆大的个体先是跟在火线后面捡食，接着学会叼起还没熄灭的枯枝去引燃新的草丛，最后终于懂得挖出火塘，' +
+      '用草木灰盖住阴燃的木炭。经过烤熟的食物更容易消化，也节省了大量觅食和咀嚼的能量。' +
+      '对这群从未靠围猎巨兽维生、自我意识却格外旺盛的个体来说，过剩的精力很快找到了出口。' +
+      '某个吃饱了的夜晚，一个个体为了在同伴面前展示自己，重新歌唱了白天一场雷雨掠过树冠的声场。' +
+      '它在雨声收尾处故意加进了一段现实里并不存在的华丽泛音，好让所有同伴一下子听出这场雨是它唱的，' +
+      '而且唱得比真实的那场雨更好听。火塘边的其余个体谁也不服谁，纷纷开口接唱，' +
+      '争相比拼谁能在还原白昼见闻的同时添上更巧妙的修饰。声音第一次脱离了报警与觅食的用途，变成了炫耀自我的艺术。',
+  },
 ];
 // 存档里的 civSeen 位图按此顺序打包。已删除事件的位必须留占位，
 // 否则老档里它后面的「计算体 / 飞向蓝天」会整体错位。
 const CIV_SAVE_IDS = [
   '积累知识', '定居', '文明的诞生', '不安的预示', '观测天象', '界限之外',
-  '另一种立场', // 已删除事件，仅作旧档位图占位
+  // 已删除事件，仅作旧档位图占位
+  '另一种立场',
   '计算体', '飞向蓝天',
+  '推演的尽头', '活体记谱', '完美之争', '火塘夜唱',
 ];
 
 // 弹一张通知卡。已弹过 / 分支返回空 → 不弹，返回 false。
@@ -5484,7 +5555,8 @@ function fireCivEvent(e) {
 function tickCivEvent() {
   for (const e of CIV_EV) {
     if (!e.rand || S.civSeen.has(e.id)) continue;
-    const ok = S.owned.has(e.after) && !(e.before && S.owned.has(e.before));
+    const afterOk = Array.isArray(e.after) ? e.after.every(k => S.owned.has(k)) : S.owned.has(e.after);
+    const ok = afterOk && !(e.before && S.owned.has(e.before));
     if (!ok) { if (S.civNext[e.id] != null) delete S.civNext[e.id]; continue; }
     if (S.civNext[e.id] == null) { S.civNext[e.id] = S.t + 6 + Math.random() * 14; continue; }
     if (S.t >= S.civNext[e.id]) return fireCivEvent(e);
@@ -5509,10 +5581,9 @@ const DOOM_PICK_CFG = {
   c: { node: '飞升', cost: 150 },
   d: null,
 };
-const DOOM_PRE = '那颗陨石最初只是天幕上一个移动的亮点。观测者反复核对了它的位置和轨迹，' +
+const DOOM_PRE = '那颗陨石最初只是天上一个移动的亮点。观测者反复核对了它的位置和轨迹，' +
   '所有结果都指向同一个事实：二十年后，它将撞击这颗星球，带来足以终结大部分生命的大灭绝。' +
-  '你的物种曾把观测天象视为文明成熟的标志。如今，成熟的第一份结论，是它们终于能够准确读出自己的末日。' +
-  '二十年，对这个物种而言足够长，足够让全文明把所有方案都摊开、辩论、推翻、再辩论。' +
+  '二十年，足够让全文明把所有方案都摊开、辩论、推翻、再辩论。' +
   '而在这二十年的末尾，陨石会准时抵达。它不关心它们想清楚了没有。';
 const DOOM_BRANCH = {
   1: DOOM_PRE + '<br><br>' +
@@ -6881,16 +6952,20 @@ function paintEvoSlots() {
    · **排序**用全树 DFS 前序（跨页的兄弟也会聚到一起——躯干 15 个 T1 里
      大半父在四肢，只按层号排会散成一片）。
    · **拉直**只用本页内的边（跨页的前置不在这栏，拉也拉不住）。 */
-// 方块回到 88（v2026.190，用户反悔了缩一半）；行列间距保持**相等**：
-// 原来 GX 62 / GY 18 横竖差 3.4 倍，现在统一 28（窄屏 22），格子是方的。
-const DAG = { W: 88, H: 88, GX: 28, GY: 28, PAD: 8, HEAD: 20, ITER: 36 };
+// 全部进化节点统一为同一正方形尺寸（桌面 76px / 竖屏 68px / 横屏矮屏 64px），
+// 行列间距按尺寸同步，保证各页签观感一致、连线留足通道。
+const DAG = { W: 76, H: 76, GX: 28, GY: 26, PAD: 14, HEAD: 14, ITER: 36 };
 
-// 方块尺寸必须跟 CSS 对齐：≤720px 时 index.html 把 .n 缩到 72px，
-// 布局还按 88 算就会留出一圈谁也用不上的空档。
+// 方块尺寸必须跟 CSS 断点严格对齐，避免布局格子与方块错位。
 function dagSync() {
-  const c = (window.innerWidth || 1200) <= 720 ? 72 : 88;
+  const w = window.innerWidth || 1200, h = window.innerHeight || 800;
+  const landMob = h <= 500 && w > h;
+  const c = landMob ? 64 : w <= 720 ? 68 : 76;
   DAG.W = DAG.H = c;
-  DAG.GX = DAG.GY = c === 72 ? 22 : 28;   // 行列间距相等
+  DAG.GX = landMob ? 20 : c === 68 ? 22 : 28;
+  DAG.GY = landMob ? 18 : c === 68 ? 22 : 26;
+  DAG.PAD = landMob ? 8 : c === 68 ? 10 : 14;
+  DAG.HEAD = landMob ? 8 : c === 68 ? 10 : 14;
 }
 
 let _dagOrd = null;
@@ -6917,142 +6992,154 @@ function dagOrder() {
   return _dagOrd;
 }
 
-// 手工布局（v2026.192）：存的是**行列号**，像素由 DAG 现算。
-// 作者在 `tools/torso-layout-editor.html` 里按格子摆好，这里只记第几列第几行；
-// 间距统一由 `DAG.W / GX / GY` 决定，跟其它栏的自动布局同一套尺子——
-// 以后改方块尺寸或间距，这些栏自动跟着变，不用重排。
-// 之所以要手排：自动布局（重心迭代）会把同 tier 的节点硬塞成一列，
-// 而头部/躯干这两条链上「同一层不能并排」的有多对。
-// 表里没有的栏仍走自动布局。
+// 手工布局：存的是行列号 [col, row]，像素由 DAG 统一换算。
+// 同一换档系列（齿型 8 档 / 头骨形态 3 档 / 体型 11 档）全部相邻成块放置，
+// 互斥节点尽量紧邻，所有页内前置保持从左向右连线。
 const GRID_LAYOUT = {
   '头部': {
-    '上颌窗': [0, 1],
-    '叶状齿': [5, 0],
-    '圆锥齿': [4, 0],
-    '大脑化': [1, 7],
-    '密列齿': [3, 0],
-    '宽大张口': [3, 1],
-    '方颧骨接触': [3, 2],
-    '泪骨角': [0, 8],
-    '深切齿': [1, 0],
-    '狭长颅': [1, 1],
-    '眶后骨瘤': [1, 8],
-    '短高颅': [1, 2],
-    '细尖弯齿': [2, 0],
-    '视觉增强': [0, 7],
-    '轻化颅骨': [0, 6],
+    // 齿型换档（8 档成行）
     '锯齿齿': [0, 0],
-    '颌力强化': [0, 4],
-    '嗅觉增强': [2, 7],
-    '头冠': [5, 8],
-    '头骨加固': [1, 4],
-    '小头': [1, 6],
-    '巨型头骨': [1, 5],
+    '深切齿': [1, 0],
+    '细尖弯齿': [2, 0],
+    '密列齿': [3, 0],
+    '圆锥齿': [4, 0],
+    '叶状齿': [5, 0],
     '无齿喙': [6, 0],
-    '深颌短脸': [1, 3],
-    '神经元微型化': [2, 6],
-    '角鼻': [4, 8],
-    '喙部操作': [6, 1],
-    '实心鼻骨': [2, 4],
-    '眶上角': [3, 8],
     '碎骨齿': [7, 0],
-    '羽冠': [2, 8]
+    // 基础颅骨 + 头骨形态换档（3 档相邻）+ 颊部与喙部操作
+    '上颌窗': [0, 1],
+    '狭长颅': [1, 1],
+    '短高颅': [2, 1],
+    '深颌短脸': [3, 1],
+    '宽大张口': [4, 1],
+    '方颧骨接触': [5, 1],
+    '角鼻': [6, 1],
+    '喙部操作': [7, 1],
+    // 颌力与重颅加固线
+    '颌力强化': [0, 2],
+    '头骨加固': [1, 2],
+    '实心鼻骨': [2, 2],
+    '眶上角': [3, 2],
+    '巨型头骨': [4, 2],
+    // 轻化颅骨与头饰互斥组
+    '轻化颅骨': [1, 3],
+    '小头': [2, 3],
+    '神经元微型化': [3, 3],
+    '头冠': [4, 3],
+    '羽冠': [5, 3],
+    // 感官与眉角线
+    '视觉增强': [1, 4],
+    '大脑化': [2, 4],
+    '嗅觉增强': [3, 4],
+    '泪骨角': [4, 4],
+    '眶后骨瘤': [5, 4]
   },
   '躯干': {
-    '僵直尾': [0, 3],
+    // 体型换档（11 档成块：上排增重 6 档，下排减重 5 档）
+    '轻度小型化': [0, 0],
     '中型化': [1, 0],
-    '加长尾': [1, 4],
-    '加长颈': [2, 4],
     '半吨化': [2, 0],
     '大型化': [3, 0],
-    '轻度小型化': [0, 0],
-    '小型化 III': [3, 1],
-    '小型化 IV': [4, 1],
-    '小型化 V': [5, 1],
     '巨型化': [4, 0],
-    '气囊扩张': [0, 5],
-    '短尾': [1, 3],
-    '背脊': [1, 2],
     '超巨型化': [5, 0],
-    '小型化 I': [1, 1],
-    '长骨气腔化': [1, 5],
-    '不对称尾羽': [4, 3],
-    '小型化 II': [2, 1],
-    '尾综骨': [2, 3],
-    '肠腔扩张': [3, 5],
+    '小型化 I': [0, 1],
+    '小型化 II': [1, 1],
+    '小型化 III': [2, 1],
+    '小型化 IV': [3, 1],
+    '小型化 V': [4, 1],
+    // 尾骨与尾羽线
+    '僵直尾': [0, 2],
+    '短尾': [1, 2],
+    '尾综骨': [2, 2],
+    '不对称尾羽': [3, 2],
+    '尾羽扇': [4, 2],
     '长尾饰羽': [5, 2],
-    '骨盆气腔': [2, 5],
-    '尾羽扇': [5, 3]
+    // 脊尾颈与消化
+    '加长尾': [1, 3],
+    '背脊': [2, 3],
+    '加长颈': [3, 3],
+    '肠腔扩张': [4, 3],
+    // 气囊呼吸线
+    '气囊扩张': [0, 4],
+    '长骨气腔化': [1, 4],
+    '骨盆气腔': [2, 4]
   },
   '四肢': {
+    // 后肢与奔跑/抓握线
     '三趾承重': [0, 0],
-    '三指手': [0, 3],
-    '前肢退化': [0, 4],
     '加长小腿': [1, 0],
-    '奔跑足': [3, 0],
-    '巨型前爪': [0, 2],
-    '抓握足': [3, 1],
-    '短腿': [1, 1],
-    '第二趾巨镰爪': [0, 1],
-    '前肢延长': [1, 3],
-    '前肢强化': [0, 5],
-    '加长指头': [1, 2],
-    '半月腕骨': [1, 4],
     '长腿': [2, 0],
-    '半翼': [2, 4],
-    '对握三指': [1, 5],
-    '膜翼': [2, 3],
-    '动力飞行': [4, 3],
-    '后足翼羽': [4, 4],
-    '飞羽': [3, 4]
+    '奔跑足': [3, 0],
+    '短腿': [1, 1],
+    '第二趾巨镰爪': [2, 1],
+    '抓握足': [3, 1],
+    // 前肢、膜翼、飞羽与飞行线
+    '巨型前爪': [0, 2],
+    '加长指头': [1, 2],
+    '膜翼': [2, 2],
+    '动力飞行': [4, 2],
+    '三指手': [0, 3],
+    '半月腕骨': [1, 3],
+    '半翼': [2, 3],
+    '飞羽': [3, 3],
+    '后足翼羽': [4, 3],
+    '前肢退化': [0, 4],
+    '前肢延长': [1, 4],
+    '对握三指': [2, 4],
+    '前肢强化': [3, 4]
   },
   '生存': {
-    '伏击猎手': [0, 1],
-    '半水生': [1, 0],
-    '同类取食': [4, 3],
-    '巢域守卫': [0, 2],
-    '掘穴': [1, 3],
+    // 生境互斥组 + 栖息/飞行生态位
     '树栖': [0, 0],
-    '洞穴栖息': [2, 0],
-    '皮肤色素': [3, 4],
-    '迁徙': [2, 2],
-    '食虫专精': [3, 3],
-    '储水组织': [4, 4],
-    '孵卵行为': [1, 2],
-    '昼夜活动': [3, 0],
-    '求偶展示': [2, 5],
-    '皮内成骨': [4, 5],
-    '绒羽': [0, 4],
-    '群居': [3, 2],
-    '食性拓宽': [2, 3],
-    '免疫强化': [4, 2],
-    '协同围猎': [4, 1],
-    '回声定位': [3, 1],
-    '散热调节': [1, 4],
-    '虹彩羽色': [1, 5],
-    '近身压制': [2, 1],
-    '追击猎手': [1, 1],
+    '半水生': [1, 0],
+    '掘穴': [2, 0],
+    '洞穴栖息': [3, 0],
     '悬垂栖息': [4, 0],
-    '空中捕食': [5, 1]
+    '空中捕食': [5, 0],
+    // 捕猎策略互斥组 + 感官节律
+    '伏击猎手': [0, 1],
+    '追击猎手': [1, 1],
+    '近身压制': [2, 1],
+    '昼夜活动': [3, 1],
+    '回声定位': [4, 1],
+    '同类取食': [5, 1],
+    // 社会与繁衍线
+    '巢域守卫': [0, 2],
+    '孵卵行为': [1, 2],
+    '群居': [2, 2],
+    '免疫强化': [3, 2],
+    '协同围猎': [4, 2],
+    '迁徙': [5, 2],
+    // 羽毛保温 + 食性互斥组
+    '绒羽': [0, 3],
+    '散热调节': [1, 3],
+    '虹彩羽色': [2, 3],
+    '食虫专精': [4, 3],
+    '食性拓宽': [5, 3],
+    // 皮肤与展示线
+    '皮肤色素': [0, 4],
+    '储水组织': [1, 4],
+    '皮内成骨': [2, 4],
+    '求偶展示': [3, 4]
   },
   '文明': {
     '工具使用': [0, 0],
-    '社会学习': [0, 2],
-    '火种保存': [0, 1],
-    '语言': [1, 2],
     '冶炼': [1, 0],
-    '叙事': [2, 2],
+    '定居': [4, 0],
+    '驯化': [5, 0],
+    '火种保存': [0, 1],
     '熟食': [1, 1],
     '文化累积': [3, 1],
-    '艺术与葬仪': [3, 3],
-    '定居': [4, 0],
-    '计数与记录': [4, 2],
     '天象观测': [5, 1],
-    '计算体': [5, 3],
-    '驯化': [5, 0],
     '行星防御': [6, 1],
-    '飞升': [6, 3],
-    '深空拦截': [7, 1]
+    '深空拦截': [7, 1],
+    '社会学习': [0, 2],
+    '语言': [1, 2],
+    '叙事': [2, 2],
+    '计数与记录': [4, 2],
+    '艺术与葬仪': [3, 3],
+    '计算体': [6, 3],
+    '飞升': [7, 3]
   }
 };
 
@@ -7211,9 +7298,9 @@ function layoutTab(list) {
       };
     }
   }
-  // 画板尺寸取自动布局与手排的并集（手排可能更宽更高）
-  let bw = bx - DAG.GX + DAG.PAD;
-  let bh = DAG.HEAD + last + DAG.H + DAG.PAD;
+  // 画板尺寸：手排页只按手排格子的真实包围盒算，避免沿用自动布局拉出的多余空滚区
+  let bw = grid ? 0 : (bx - DAG.GX + DAG.PAD);
+  let bh = grid ? 0 : (DAG.HEAD + last + DAG.H + DAG.PAD);
   if (grid) {
     for (const id of ids) {
       bw = Math.max(bw, pos[id].x + DAG.W + DAG.PAD);
@@ -7526,7 +7613,11 @@ function picPaint(el, v) {
   if (el._pv === v) return;
   el._pv = v;
   const p = picGet(el._pk);
-  if (p.url[v]) picSet(el, p.url[v]); else p.q.add(el);
+  if (p.url[v]) picSet(el, p.url[v]);
+  else {
+    if (!el._pu) picSet(el, nodePic(el._pk));
+    p.q.add(el);
+  }
 }
 // 只写真的变了的：同值也会让这块的样式失效。url() 必须带引号（文件名里有空格）
 function picSet(el, url) {
@@ -7563,8 +7654,9 @@ function polyPath(pts, r) {
 function fitDrawer(L) {
   const evo = $('#evo'), board = $('#board');
   if (!evo || !board) return;
+  const w = window.innerWidth || 1200, h = window.innerHeight || 800;
   let want = false;
-  if (L && (window.innerWidth || 1200) > 720) {
+  if (L && (w > 720 || (h <= 500 && w > h))) {
     if (!boardW0) {
       // 只在第一次（或窗口尺寸变了之后）量一次「不让位时」的板宽
       evo.classList.remove('fit');
@@ -7584,12 +7676,15 @@ function buildWires(list, Lt) {
     const q = Lt.pos[nd.id];
     if (q) pos[nd.id] = { l: q.x, t: q.y, w: DAG.W, h: DAG.H };
   }
-  // 主干 x：同一个父节点的兄弟共用一根竖线（像参考图那样一条干岔出几支），
-  // 不同父错开 9px，免得两条干完全重合、看不出谁连谁。
+  // 主干 x：同一个父节点的兄弟共用一根竖线，不同父在 DAG.GX 空档内错开，避免侵入下一列方块。
   const trunk = {};
   let ti = 0;
+  const tStep = Math.max(4, Math.floor((DAG.GX - 12) / 2));
+  const tBase = Math.max(6, Math.floor((DAG.GX - tStep * 2) / 2));
+  const gEnd = Math.max(6, Math.min(10, Math.floor(DAG.GX * 0.36)));
+  const loopOff = Math.max(7, Math.min(11, Math.floor(DAG.GX * 0.42)));
   const trunkX = (pid, a) => {
-    if (trunk[pid] == null) trunk[pid] = 13 + (ti++ % 3) * 9;
+    if (trunk[pid] == null) trunk[pid] = tBase + (ti++ % 3) * tStep;
     return a.l + a.w + trunk[pid];
   };
   const svg = document.createElementNS(SVGNS, 'svg');
@@ -7607,7 +7702,7 @@ function buildWires(list, Lt) {
       if (Math.abs(b.l - a.l) < 6) {
         // 同层（只可能是 prevOne）：直的画不了，绕到列外走一趟
         const left = a.l > 24;
-        const lx = left ? a.l - 13 : a.l + a.w + 13;
+        const lx = left ? a.l - loopOff : a.l + a.w + loopOff;
         d = polyPath([
           { x: left ? a.l : a.l + a.w, y: y1 },
           { x: lx, y: y1 }, { x: lx, y: y2 },
@@ -7617,12 +7712,11 @@ function buildWires(list, Lt) {
         // 相邻两列：竖直段就在两列之间的空档里，横段各走一头
         const x1 = a.l + a.w, x2 = b.l;
         d = polyPath([{ x: x1, y: y1 }, { x: trunkX(p, a), y: y1 },
-          { x: trunkX(p, a), y: y2 }, { x: x2, y: y2 }], 7);
+          { x: trunkX(p, a), y: y2 }, { x: x2, y: y2 }], 6);
       } else {
-        // 跨两层以上：竖向在主干的空档里走，横穿放在**行之间的空槽**上。
-        // 空槽从子节点中心往上/下量 (H/2 + GY/2)——必须按 DAG 算（窄屏方块 72）。
+        // 跨两层以上：竖向在主干的空档里走，横穿放在行之间的空槽上。
         const x1 = a.l + a.w, x2 = b.l;
-        const g1 = trunkX(p, a), g2 = x2 - 13;
+        const g1 = trunkX(p, a), g2 = x2 - gEnd;
         const gy = y2 + (y1 >= y2 ? 1 : -1) * (DAG.H / 2 + DAG.GY / 2);
         d = polyPath([{ x: x1, y: y1 }, { x: g1, y: y1 }, { x: g1, y: gy },
           { x: g2, y: gy }, { x: g2, y: y2 }, { x: x2, y: y2 }], 6);
@@ -11393,7 +11487,7 @@ async function boot() {
   } catch (e) {
     // 白屏最难查：把失败原因直接写在页面上
     const d = document.createElement('div');
-    d.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;'
+    d.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;'
       + 'justify-content:center;background:#0b141a;color:#e8b0a0;font:14px/1.7 ui-monospace;'
       + 'padding:24px;text-align:center;z-index:99';
     d.textContent = '地图分片加载失败：' + (e && e.message ? e.message : e)
