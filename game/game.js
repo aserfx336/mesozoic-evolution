@@ -7375,6 +7375,7 @@ function nodeState(el, id) {
     (NODE_BG[id] ? ' picn' : '') + (nd.gate ? ' gate' : '') +
     (selNode === id ? ' sel' : '');
   if (el.className !== cls) el.className = cls;
+  if (el._pk) picPaint(el, own ? 'own' : cb.ok ? 'ink' : 'lock');
   const mut = S.mutGot.has(id);
   let bg = el._badge;
   if (mut && !bg) { bg = el._badge = document.createElement('span'); bg.className = 'badge'; bg.textContent = '变异'; el.appendChild(bg); }
@@ -7424,7 +7425,7 @@ function pageEntry(tab) {
   e = { page, L, els, paths: paths.list, tab };
   page._ent = e;
   PAGE_C.set(key, e);
-  // 建好就挂进画板、但藏着（.off：visibility:hidden + 0 尺寸）。挂着的元素浏览器会**保留
+  // 建好就挂进画板、但藏着（.off：平移到画板左侧屏外，见 CSS）。挂着的元素浏览器会**保留
   // 计算好的样式**——切页签时不用再为整页上百个元素（含伪元素）重算样式；display:none 或
   // 摘下 DOM 都会把样式丢掉，下次挂回来要全量重算（旧版切页签 40–60 ms 的大头）。
   page.classList.add('off');
@@ -7575,20 +7576,84 @@ function nodeEl(nd) {
   const len = [...nd.id].length;
   const fs = len >= 6 ? 10.5 : len >= 5 ? 11.5 : 12.5;
   el.innerHTML =
-    '<div class="ic' + (bgk ? ' pic' : '') + '"' +
-      // 用变量传图：直接写 background-image 会把 .ic 原有的米白渐变一起冲掉
-      // url() 必须带引号：文件名里有空格（`n_小型化 I.png`），裸写会被浏览器截断
-      (bgk ? " style=\"--pic:url('" + nodePic(bgk) + "')\"" : '') + '>' +
-      // 有图就不写字：文字浮层会把图盖住，而图本身就是这个节点的名字
-      (bgk ? '' : '<span class="lb" style="font-size:' + fs + 'px">' + nd.id + '</span>') +
+    '<div class="ic' + (bgk ? ' pic' : '') + '">' +
+      // 有图就不写字：文字浮层会把图盖住，而图本身就是这个节点的名字。
+      // 图是 .ic 最上层的背景图（CSS 变量 --pi，预着色的位图，见 picPaint），不再走 CSS mask。
+      (bgk ? ''
+           : '<span class="lb" style="font-size:' + fs + 'px">' + nd.id + '</span>') +
     '</div>' +
     // 右上角的价钱角标已删（v2026.196）：价钱在节点卡里，树上只留结构。
     // 「已拥有」靠 `.n.own` 的金框、「买不起」靠 `.n.lock` 的灰化，不再需要数字。
     (S.mutGot.has(nd.id) ? '<span class="badge">变异</span>' : '');
   el.title = el._tt = nd.id + '｜' + (nd.gain || '') + '（' + (own ? '已拥有' : cb.ok ? '可购买' : cb.why) + '）';
   el._badge = el.querySelector('.badge');
+  if (bgk) {
+    el._pk = bgk; el._ic = el.firstChild;
+    picPaint(el, own ? 'own' : cb.ok ? 'ink' : 'lock');
+  }
   el.onclick = () => { AudioFX.play('select'); selectNode(nd.id); };
   return el;
+}
+
+// ── 节点剪影：预着色位图（v2026.6xx，栅格化减负）──────────────────────
+// 旧写法：`.ic.pic::after{background:色; mask:url(png)}`。CSS mask 在 GPU 栅格化里
+// 每块要两次离屏 saveLayer，一页 30 来块就是 60 次渲染目标切换——2018 年手机上
+// 切页签首帧栅格化 100ms+，帧率掉到 27–30 的主因。现在剪影是 .ic 的一层普通背景图
+// （CSS 变量 --pi）：栅格化只剩「贴一张 156² 的小图」，也不再多出绝对定位的子元素/绘制层。
+// （试过每块一个 <canvas>：canvas 一律单独合成，每块一张 SharedImage，提交时 50–130ms，更糟；
+//   <img> 绝对定位又是每块多一个绘制层。）
+// 颜色与旧 CSS 逐一对应（不改色）：
+//   · 默认 / 可购买 → 墨绿 #18271f；锁定 → #0f1c19（旧版「墨绿 ×.62 整块半透明叠在进化页暗底上」
+//     的实测合成色）：开局空闲时把黑剪影染色、toBlob 成 blob URL（每图每色一次）；
+//   · 已拥有 → #050b0c，同样预着色；
+//   · 选中 → 纯白：CSS ::after + filter（同一时刻只有一块，一次离屏无所谓）。
+const PIC_TINT = { ink: '#18271f', lock: '#0f1c19', own: '#050b0c' };
+const PIC = new Map();          // 图名 → { url:{ink,lock,own}, q:Set<节点> }
+function picGet(k) {
+  let p = PIC.get(k);
+  if (p) return p;
+  p = { url: {}, q: new Set() };
+  PIC.set(k, p);
+  const fin = (v, url) => {
+    p.url[v] = url;
+    // 预解码：放进内存缓存（之后改 --pi 立即命中），并请求合成器提前解码（首帧栅格化少一次解码）
+    try { const im = new Image(); im.src = url; if (im.decode) im.decode().catch(() => {}); } catch (e) {}
+    for (const el of p.q) if (el._pv === v) { picSet(el, url); p.q.delete(el); }
+  };
+  const img = new Image();
+  img.onload = () => {
+    for (const v in PIC_TINT) {
+      try {
+        const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        // 离屏、只用一次：强制走 CPU，别为它建 GPU 画布资源
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(img, 0, 0);
+        x.globalCompositeOperation = 'source-in';
+        x.fillStyle = PIC_TINT[v];
+        x.fillRect(0, 0, w, h);
+        // toBlob 在后台线程编码；不支持时退回同步 dataURL
+        if (c.toBlob && window.URL && URL.createObjectURL)
+          c.toBlob(bl => fin(v, bl ? URL.createObjectURL(bl) : c.toDataURL()), 'image/png');
+        else fin(v, c.toDataURL());
+      } catch (e) { fin(v, nodePic(k)); }   // 跨源被污染（file:// 开发页）：退回原图（纯黑）
+    }
+  };
+  img.onerror = () => { for (const v in PIC_TINT) fin(v, nodePic(k)); };
+  img.src = nodePic(k);
+  return p;
+}
+function picPaint(el, v) {
+  if (el._pv === v) return;
+  el._pv = v;
+  const p = picGet(el._pk);
+  if (p.url[v]) picSet(el, p.url[v]); else p.q.add(el);
+}
+// 只写真的变了的：同值也会让这块的样式失效。url() 必须带引号（文件名里有空格）
+function picSet(el, url) {
+  if (el._pu === url) return;
+  el._pu = url;
+  el._ic.style.setProperty('--pi', "url('" + url + "')");
 }
 
 /* 直角折线 + 圆角。pts 是拐点序列，每个拐角用一段二次曲线收口；

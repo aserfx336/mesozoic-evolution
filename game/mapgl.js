@@ -325,7 +325,9 @@
     'uniform float u_m, u_pxTex, u_det, u_t, u_pulse, u_crisis, u_ovA, u_ovB, u_smooth, u_clouds, u_grid, u_pd;',
     'const vec2 GS = vec2(' + GW + '.,' + GH + '.);',
     'const float R = ' + SDF_R + '.;',
-    'const vec3 DEEP = vec3(.030,.085,.165), MID = vec3(.050,.165,.285), SHAL = vec3(.115,.355,.445);',
+    // 海色（v2026.6xx）：参照旧 2D 贴图的「深饱和蓝 + 斑驳暗纹」，比原来的青灰更深更蓝；
+    // 浅色只留在大陆架与岸边一小圈，开阔洋面与画布外的「世界之外」是同一种深海色。
+    'const vec3 DEEP = vec3(.060,.240,.390), MID = vec3(.080,.295,.450), SHAL = vec3(.170,.395,.490);',
     'float sdfAt(sampler2D g, vec2 uv){ return (texture2D(g, uv).r * 255. - 128.) / 127. * R; }',
     'float demZ(vec4 c, vec2 uv){ float e = (texture2D(u_dem, c.xy + uv * c.zw).r * 255. - 128.) / 1.6; return sign(e) * e * e; }',
     'vec4 stOf(sampler2D st, float id){ return texture2D(st, vec2((id + .5) / ' + ST_N + '., .5)); }',
@@ -344,11 +346,20 @@
     'void main(){',
     '  vec2 ll = v_ll;',
     '  vec2 uv = vec2((ll.x + 180.) / 360., (90. - ll.y) / 180.);',
-    '  vec4 nz = texture2D(u_noise, ll / 17.);',
-    '  vec3 col;',
-    '  if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) {',
-    '    col = DEEP * (.82 + .14 * nz.r);',
-    '  } else {',
+    // 噪声三层、尺度互不成整数比（17×11 / 旋转后的 5.3 / 59），叠起来几乎看不出 256² 平铺的周期
+    '  vec4 nz = texture2D(u_noise, ll / vec2(17., 11.));',
+    '  vec4 nb = texture2D(u_noise, vec2(ll.x * .8 - ll.y * .6, ll.x * .6 + ll.y * .8) / 5.3 + .31);',
+    '  float big = texture2D(u_noise, ll / vec2(47., 12.5) + .53).a;',
+    // 洋面斑驳：横向拉长的湍流暗纹（旧 2D 贴图的观感），明暗对比拉开
+    '  float mot = nz.r * .40 + nb.r * .14 + big * .46;',
+    '  float seaK = .58 + .78 * mot;',
+    '  vec3 deep = DEEP * seaK;',
+    '  vec3 col = deep;',
+    // 世界之外（竖屏时南北两极以外）：不再是另一种颜色——就是同一片深海，边缘 4° 内渐变过去
+    '  vec2 ex = max(vec2(0.), max(-uv, uv - 1.)) * vec2(360., 180.);',
+    '  float outW = clamp(max(ex.x, ex.y) / 4., 0., 1.);',
+    '  if (outW < 1.) {',
+    '    uv = clamp(uv, 0., 1.);',
     '    float s = sdfAt(u_geoA, uv);',
     '    float z = demZ(u_cellA, uv);',
     '    vec4 lc = texture2D(u_colA, uv);',
@@ -358,17 +369,26 @@
     '      lc = mix(lc, texture2D(u_colB, uv), u_m);',
     '    }',
     '    float land = clamp(s * u_pxTex + .5, 0., 1.);',
-    // 海：深度分层 + 近岸浅水（DEM 浅海 ∪ 岸线距离场）
-    '    vec3 sea = mix(DEEP, MID, smoothstep(-5200., -1600., z));',
-    '    float shelf = smoothstep(-1100., -40., z);',
-    '    float glow = exp(min(s, 0.) * .42);',
-    '    sea = mix(sea, SHAL, clamp(shelf * .5 + glow * .62, 0., 1.));',
-    '    sea = mix(sea, SHAL * 1.25, glow * glow * .35);',
-    '    sea *= .93 + .1 * nz.r;',
-    // 陆：烘好的光照地形 × 运行时细节（放大后才明显）
+    // 海：深度分层 + 近岸浅水（DEM 浅海 ∪ 岸线距离场）；开阔洋面（< -4200 m）就是 DEEP
+    // 深度只轻微提亮（太强会在洋中出现大片浅斑，竖屏时还会把世界带衬成一个亮矩形）；
+    // 靠近南北两极边缘 8° 内淡出，和画布外的深海无缝接上
+    '    float pe = smoothstep(0., 8., 90. - abs(ll.y));',
+    '    vec3 sea = mix(DEEP, MID, smoothstep(-3800., -800., z) * .7 * pe);',
+    '    float shelf = smoothstep(-900., -30., z);',
+    '    float glow = exp(min(s, 0.) * .85);',
+    '    sea = mix(sea, SHAL, clamp(shelf * .42 + glow * .45, 0., 1.));',
+    '    sea = mix(sea, SHAL * 1.18, glow * glow * .28);',
+    '    sea *= seaK;',
+    // 陆：烘好的光照地形 × 运行时细节（两层坡度噪声，放大后才明显）
     '    vec3 lcol = lc.rgb;',
-    '    vec2 g = nz.gb * 2. - 1.;',
-    '    lcol *= 1. + dot(g, vec2(-.62, .62)) * u_det * (.25 + lc.a * .9);',
+    '    vec2 g = (nz.gb * 2. - 1.) * .7 + (nb.gb * 2. - 1.) * .55;',
+    '    lcol *= 1. + dot(g, vec2(-.62, .62)) * (.25 + .75 * u_det) * (.30 + lc.a * .85);',
+    '    lcol *= .93 + .14 * nb.r;',
+    // 放大后再加一层更细的坡度 + 植被斑驳（只在陆上取样）
+    '    if (u_det > 0. && land > 0.) {',
+    '      vec4 nf = texture2D(u_noise, ll / 1.37 + .19);',
+    '      lcol *= 1. + (dot(nf.gb * 2. - 1., vec2(-.62, .62)) * (.20 + lc.a * .45) + (nf.r - .5) * .16) * u_det;',
+    '    }',
     '    col = mix(sea, lcol, land);',
     // 区：占领填色（带溶解扩张动画）、开局候选、可达微光
     '    float ov = 0.;',
@@ -395,21 +415,28 @@
     '      col = mix(col, vec3(.89, .76, .47), (.20 + .16 * u_pulse) * st.a * land);',
     '      col = mix(col, vec3(.47, .78, .66), .06 * st.g * (1. - occ) * land);',
     '    }',
+    '    col = mix(col, deep, outW);',
     '  }',
-    // 云：两层不同尺度/速度的噪声 + 偏移的云影；放大后渐隐
+    // 云（v2026.6xx）：原来两层同向同比例的大团块，竖屏一眼就能看出 118°×74° 的平铺重复。
+    // 现在：旋转 + 各向异性拉长的主层、用主层梯度做域扭曲的中层、细碎的第三层；
+    // 三层尺度互不成整数比，阈值收紧（覆盖更少、更薄），像瘟疫公司那种稀疏的丝缕。
     '  if (u_clouds > 0.) {',
-    '    vec2 cu = ll / vec2(118., 74.) + vec2(u_t * .0013, u_t * .0004);',
-    '    float c2 = texture2D(u_noise, cu * 2.3 + vec2(-u_t * .0026, u_t * .0007)).a;',
-    '    float c1 = texture2D(u_noise, cu).a;',
-    '    float cs = texture2D(u_noise, cu + vec2(-.010, .016)).a;',
-    '    float cl = smoothstep(.53, .92, c1 * .7 + c2 * .3);',
-    '    float sh = smoothstep(.53, .92, cs * .7 + c2 * .3);',
-    '    col *= 1. - .13 * sh * u_clouds;',
-    '    col = mix(col, vec3(.92, .94, .96), cl * .42 * u_clouds);',
+    '    vec2 w = vec2(u_t * .0011, u_t * .0003);',
+    '    vec2 p1 = vec2(ll.x * .92 + ll.y * .39, ll.y * .92 - ll.x * .39) / vec2(71., 37.) + w;',
+    '    vec4 q1 = texture2D(u_noise, p1);',
+    '    vec2 p2 = (ll + (q1.gb - .5) * 14.) / vec2(29., 17.) + w * 1.6 + .17;',
+    '    float c2 = texture2D(u_noise, p2).a;',
+    '    float c3 = texture2D(u_noise, ll / vec2(9.7, 6.1) + w * 2.7 + .71).r;',
+    // 超大尺度（≈160°）的覆盖率蒙版：有的洋面一大片晴空、有的地方云带成片，打破均匀撒点感
+    '    float cm = texture2D(u_noise, vec2(ll.x * .97 - ll.y * .24, ll.y * .97 + ll.x * .24) / vec2(163., 91.) + w * .4 + .41).a;',
+    '    float cv = q1.a * .58 + c2 * .36 + c3 * .06 + (cm - .5) * .70;',
+    '    float cl = smoothstep(.64, .98, cv);',
+    '    col *= 1. - .14 * smoothstep(.58, .94, cv) * u_clouds;',
+    '    col = mix(col, vec3(.88, .91, .93) * (.86 + .22 * c3), cl * .44 * u_clouds);',
     '  }',
     // 经纬网 30°
     '  vec2 gd = abs(fract(ll / 30. + .5) - .5) * 30. * u_pd;',
-    '  float gg = (1. - smoothstep(.35, 1.1, min(gd.x, gd.y))) * u_grid;',
+    '  float gg = (1. - smoothstep(.35, 1.1, min(gd.x, gd.y))) * u_grid * step(abs(ll.y), 88.);',
     '  col = mix(col, vec3(.55, .70, .80), gg);',
     '  col = mix(col, vec3(.835, .31, .235), u_crisis);',
     // 暗角（替代 DOM 上的 #vign 全屏叠层，省一层全屏合成）：椭圆 120%×92%，圆心 (50%,38%)
@@ -442,28 +469,40 @@
     '  vec2 dd = vec2(1. / 360., 1. / 180.);',
     '  float zr = max(demZ(uv + vec2(dd.x, 0.)), 0.), zl = max(demZ(uv - vec2(dd.x, 0.)), 0.);',
     '  float zs = max(demZ(uv + vec2(0., dd.y)), 0.), zn = max(demZ(uv - vec2(0., dd.y)), 0.);',
-    '  float ex = 85. / 222000.;',
+    // v2026.6xx 写实化：起伏夸张加大、阴影压得更暗；DEM 只有 ~1°/px，细部靠两层程序化坡度：
+    // 「脊状」一层（噪声值过 .5 处梯度翻向 → 沿等值线出山脊/沟谷，像侵蚀过的山体）+ 一层更细的。
+    '  float ex = 150. / 222000.;',
     '  vec3 n = normalize(vec3(-(zr - zl) * ex, (zs - zn) * ex, 1.));',  // y 轴朝北
     '  vec4 nz = texture2D(u_noise, ll / 6.5);',
-    '  float rough = .25 + smoothstep(150., 2200., zz);',
-    '  n = normalize(n + vec3(nz.g * 2. - 1., -(nz.b * 2. - 1.), 0.) * .22 * rough);',
-    '  vec3 L = normalize(vec3(-.62, .62, .55));',
+    '  vec4 nf = texture2D(u_noise, ll / 2.3 + .37);',
+    '  float rough = .18 + 1.25 * smoothstep(120., 2200., zz);',
+    '  vec2 gr = (nz.gb * 2. - 1.) * (nz.r > .5 ? -1. : 1.) + (nf.gb * 2. - 1.) * .55;',
+    '  n = normalize(n + vec3(gr.x, -gr.y, 0.) * .30 * rough);',
+    '  vec3 L = normalize(vec3(-.62, .62, .50));',
     '  float shade = dot(n, L) / L.z;',
-    '  shade = .50 + .56 * clamp(shade, 0., 1.4);',
+    '  shade = .26 + .76 * clamp(shade, 0., 1.6);',
+    // 谷地略暗（四邻均值高于自身 = 凹地），山体有体积
+    '  float cav = (zr + zl + zs + zn) * .25 - zz;',
+    '  shade *= 1. - clamp(cav / 900., -.12, .18);',
     '  vec4 fd = texture2D(u_field, uv);',
     '  float T = fd.a * 70. - 30.;',
-    '  vec3 c = pow(fd.rgb, vec3(.92)) * 1.22;',
+    // 底色：去饱和、压暗、偏橄榄（参照旧 2D 贴图：低地橄榄绿 → 高地黄褐 → 岩石灰褐 → 白雪）
+    '  vec3 c = fd.rgb;',
     '  float big = texture2D(u_noise, ll / 38.).r;',
-    '  c *= .9 + .2 * big;',
-    '  c = max(mix(vec3(dot(c, vec3(.3, .55, .15))), c, 1.28), 0.);',
-    '  float hi = smoothstep(700., 3000., zz + (nz.r - .5) * 500.);',
-    '  c = mix(c, vec3(.47, .43, .37), hi * .7);',
+    '  c *= .84 + .30 * big;',
+    '  c = max(mix(vec3(dot(c, vec3(.3, .55, .15))), c, .78), 0.);',
+    '  c *= vec3(.86, .88, .70);',
+    '  c *= .80 + .22 * nf.r;',                                  // 细碎植被斑驳
+    '  float hi = smoothstep(450., 2400., zz + (nz.r - .5) * 600.);',
+    '  vec3 rock = mix(vec3(.47, .40, .30), vec3(.36, .32, .27), nf.r);',
+    '  c = mix(c, rock, hi * .78);',
     '  float nn = texture2D(u_noise, ll / 9.).r;',
     '  float ice = smoothstep(3.5, -3.5, T + (nn - .5) * 7.);',
-    '  float snow = smoothstep(3000., 4600., zz + (nn - .5) * 900.) * smoothstep(20., 8., T);',
+    '  float snow = smoothstep(2600., 4300., zz + (nn - .5) * 900.) * smoothstep(20., 8., T);',
     '  float wh = max(ice, snow);',
-    '  c = mix(c, vec3(.88, .92, .95), wh);',
-    '  c *= mix(shade, .78 + .3 * shade, wh);',
+    '  c = mix(c, vec3(.86, .89, .93), wh);',
+    // 雪也要有起伏：阴影坡发灰蓝，向阳坡亮白
+    '  c *= mix(shade, .58 + .46 * shade, wh);',
     '  gl_FragColor = vec4(clamp(c, 0., 1.), clamp(zz / 4000., 0., 1.));',
     '}'].join('\n');
 
@@ -808,7 +847,7 @@
       gl.uniform1f(U.u_m, slotB ? m : 0);
       gl.uniform1f(U.u_pxTex, pd * 360 / GW);
       const k = v.k || 1;
-      gl.uniform1f(U.u_det, Math.min(1, Math.max(0, (k - 1.2) / 4)));
+      gl.uniform1f(U.u_det, Math.min(1, Math.max(0, (k - 1.2) / 3)));
       gl.uniform1f(U.u_t, now / 1000);
       gl.uniform1f(U.u_pulse, fx.pulse || 0);
       gl.uniform1f(U.u_crisis, fx.crisis || 0);
