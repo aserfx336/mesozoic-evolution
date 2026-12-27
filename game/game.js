@@ -2550,7 +2550,7 @@ function diseaseOf(owned, dens, out) {
   if (!owned) return 1;
   return diseaseInfo(owned, dens, out).fit;
 }
-function cellOf(fi, rid, tier, diet, body) {
+function cellOf(fi, rid, tier, diet, body, noEnv) {
   const F = PT_BY_MA[FR[fi].ma];
   if (!F) return null;
   const row = F.R[rid]; if (!row) return null;
@@ -2603,7 +2603,7 @@ function cellOf(fi, rid, tier, diet, body) {
   // 群落面板、选点预览各算一套口径。
   // 单元只有两个数：[平衡量, 容量]。第三个数（区里其它物种总量）删了——
   // 它被算出来却没有任何地方读，白占 0.96 MB。
-  let v = vegFitRid(fi, rid, body) * tempFit(rid, regOf(fi, rid), body && body.owned);
+  let v = vegFitRid(fi, rid, body) * tempFit(noEnv ? null : rid, regOf(fi, rid), body && body.owned);
   // 生境兑现（v2026.35）：会爬树/会下水/会滑翔，得看这块地有没有树、有水、有高度。
   // 乘在这里而不是 fitBonus：K、N、面板、选点预览读的是同一个数。
   v *= habFit(fi, rid, body);
@@ -2658,8 +2658,8 @@ function cellOf(fi, rid, tier, diet, body) {
   const bod = body || null;
   const df = diseaseOf(bod && bod.owned ? bod.owned : S.owned,
                        densityOf(rid, kBase * v),
-                       Env.disFor(rid, (bod && bod.diet) || S.diet,
-                                  (bod && bod.mass != null) ? bod.mass : massOf()));
+                       noEnv ? 0 : Env.disFor(rid, (bod && bod.diet) || S.diet,
+                                              (bod && bod.mass != null) ? bod.mass : massOf()));
   // 避险与病害同级：只动个体数，不动容量（v2026.32）。
   // **不要在这里压 `min(K, …)`**：ptable 的 N 与 K 是两个不同口径的数，实测
   // N/K 中位 2.88、66% 的格子 N > K（N 是「挤进去之后剩多少」，K 是「含玩家群落里
@@ -3437,7 +3437,7 @@ function preyCached(mm, m, jaw) {
 //   want*   —— 要哪几份；不要的那份连字段都不读（支系只要 B，面板只要 pr）
 function scanSpecies(rid, r, o) {
   const full = (r && r.sa) || [];
-  const m = o.m, wantB = !!o.wantB, wantPr = !!o.wantPr, wantPy = !!o.wantPy;
+  const m = o.m, wantB = !!o.wantB, wantPr = !!o.wantPr, wantPy = !!o.wantPy, bare = !!o.bare;
   const meDiet = S.diet || 'carn';
   // ① 竞争：体型段与「已被挤死」的判据。飞行/昼夜错峰已并入 myEco() 五轴。
   const lo = m / 4, hi = m * 10, dead = wantB ? (o.extinct || null) : null;
@@ -3455,15 +3455,15 @@ function scanSpecies(rid, r, o) {
   // 与「总份额 = Σ 通道值 × 该通道份额」对不上。
   const Bd = { meat: 0, plant: 0, fish: 0, insect: 0 };
   // ② 捕食
-  const sI = wantPr ? senseIdx() : 0, lI = wantPr ? locoIdx() : 0;
-  const pAqua = wantPr ? Math.min(1, Math.max(0, axSum(S.owned, 'aqua'))) : 0;
+  const sI = (wantPr && !bare) ? senseIdx() : 0, lI = (wantPr && !bare) ? locoIdx() : 0;
+  const pAqua = (wantPr && !bare) ? Math.min(1, Math.max(0, axSum(S.owned, 'aqua'))) : 0;
   let nCarn = 0, nHerb = 0, nBig = 0, nAmb = 0, nPur = 0, nPisc = 0, P = 0, P0 = 0, Ppisc = 0;
   // ③ 猎物
-  const jaw = wantPy ? jawIdx() : 0;                 // 咬合：放宽可食窗口的上沿
+  const jaw = (wantPy && !bare) ? jawIdx() : 0;
   // 武器（v2026.157，第四条落点 v2026.166）：扫描里喂两处——肉食猎物（preyScore）
   // 与防御（下面 up 的压力折减）。鱼食在 `cellOf` 的 fish 列、种间竞争在
   // `regionTarget` 的通道循环。与体型无关，旧的 /(1+m/1500) 已删。
-  const wpn = (wantPy || wantPr) ? weaponIdx() : 0;
+  const wpn = ((wantPy || wantPr) && !bare) ? weaponIdx() : 0;
   let S0 = 0, S1 = 0, S2 = 0;
 
   for (const e of full) {
@@ -3580,20 +3580,23 @@ function scanSpecies(rid, r, o) {
     let up = pEff > 0 ? Math.max(PRED_FLOOR, Math.exp(-PRED_K * pEff)) : 1;
     // 群居稀释只削「损失」：up 已经是 1 的区（没有捕食者）稀释无从谈起——
     // 这正是「雨林里成群没用」的来源。放在逃脱之后：群居改的是「能否锁定个体」。
-    if (up < 1) up = 1 - (1 - up) * groupDelta(r);
+    if (up < 1 && !bare) up = 1 - (1 - up) * groupDelta(r);
     pr = { down, up, ratio, nCarn, nHerb, nBig, nAmb, nPur, nPisc, P, P0, Ppisc, w: wpn };
   }
   // 总 B（给 rivalN / 面板）：按玩家四通道值加权，**但通道要先过 `compCh()` 的闸门**。
   // 没过闸门的通道权重是 0——「点了一格食性拓宽」不等于你要跟整个植食公会抢草吃。
-  const fB = compCh();
-  const B = Bd.meat * fB.meat + Bd.plant * fB.plant + Bd.fish * fB.fish + Bd.insect * fB.insect;
+  let B = 0;
+  if (wantB) {
+    const fB = compCh();
+    B = Bd.meat * fB.meat + Bd.plant * fB.plant + Bd.fish * fB.fish + Bd.insect * fB.insect;
+  }
   return { B, Bd, pr, sum: wantPy ? { S0, S1, S2, w: wpn, jaw } : null };
 }
 
 // ③ 的后处理：把原始和按 `down` 代入，得到猎物红利。
 // 拆出来是因为 `preyBonus` 允许从外面传 `pr`（面板/卡片那条路），而 `regionTarget`
 // 直接用扫描自己算出的 `pr`——两条路共用这一段，不会各自漂移。
-function preyScore(py, pr) {
+function preyScore(py, pr, bare) {
   if (!py) return 1.0;
   const down = pr ? pr.down : 1;
   const totalB = py.S0 - (1 - down) * py.S1;
@@ -3607,8 +3610,8 @@ function preyScore(py, pr) {
   // 武器是**攻击成功率**（Holling 的 a）：爪牙决定「抓住了没有」，作用于整条猎物通道。
   // **乘在 `min(PREY_CAP, base)` 之后**（v2026.157）：乘在 base 上会被封顶吃掉——
   // 100 Ma 的顶区实测只兑现 28~46%，越低 frac 反而越足额，方向是反的。
-  const base = PREY_K * frac * (PREY_BASE + PREY_GAIN * huntIdx());
-  return 1 + Math.min(PREY_CAP, base) * (1 + PREY_W_K * py.w);
+  const base = PREY_K * frac * (PREY_BASE + PREY_GAIN * (bare ? 0 : huntIdx()));
+  return 1 + Math.min(PREY_CAP, base) * (1 + PREY_W_K * (bare ? 0 : py.w));
 }
 
 function preyBonus(r, pr) {
@@ -3802,10 +3805,10 @@ function trySqueeze(s) {
 // 只是把 regionTarget 内部的局部量倒出来，**不参与任何结算**。
 let _TRACE = null;
 function regionTarget(rid, fi, noEnv) {
-  // noEnv（v2026.400）：只给繁盛度当分母用——去掉**临时 Env 因子**
-  // （kOf / liveOf / pressOf 一律按 1，焦土不判），算的是「正常年份这块地能养你多少」。
-  // 默认不传时三个因子照旧，行为与原来逐位相同。
-  const c = cellOf(fi, rid, S.tier, S.diet);
+  // noEnv（v2026.400）：只给繁盛度与 EP 速率基准当分母用——去掉**临时 Env 因子**
+  // （kOf / liveOf / pressOf / 临时温偏 / 疫情 / 植被退化一律按正常年份算，焦土不判），
+  // 算的是「正常年份这块地能养你多少」。默认不传时照旧，行为与原来逐位相同。
+  const c = cellOf(fi, rid, S.tier, S.diet, null, noEnv);
   if (!c) return { N: 0, B: 0 };
   const r = regionOf(fi, rid);
   const here = S.regions.find(x => x.id === rid);
@@ -3828,7 +3831,7 @@ function regionTarget(rid, fi, noEnv) {
   // 竞争者：只有群落里的同段肉食者。支系不再是物种（2026-11-30 改成存档点），
   // 不进这里，否则玩家的承载力会被一条不存在的旁支压住。
   // 分通道份额的**分母**：竞争者按环境事件折减（与旧 B 同口径）。
-  const envB = rid ? Env.kOf(rid, r) * Env.disK(rid) * Env.liveOf(rid) : 1;
+  const envB = (rid && !noEnv) ? Env.kOf(rid, r) * Env.disK(rid) * Env.liveOf(rid) : 1;
   // 捕食压力：猎物被你（和其它肉食者）吃掉一部分后，preyBonus 缩水；
   // 比你大一个量级的捕食者则直接压你的容量（`up`）。
   const pr = !sc ? null : (wiped ? PRED_ZERO : sc.pr);
@@ -3837,7 +3840,7 @@ function regionTarget(rid, fi, noEnv) {
   // 再乘一次会变成 tempFit²，见 v2026.39）。
   // 拆成具名局部量只为 `__trace` 能逐项读数；**乘法次序与原式一字不差**，
   // 浮点结果与写成一条表达式时逐位相同——别重排。
-  const fFit = fitBonus(), fVeg = vegMatch(r, rid);
+  const fFit = fitBonus(), fVeg = vegMatch(r, noEnv ? null : rid);
   const fK = noEnv ? 1 : Env.kOf(rid, r, S.owned), fUp = pr ? pr.up : 1;
   const fLive = noEnv ? 1 : Env.liveOf(rid), fPress = noEnv ? 1 : Env.pressOf(rid, meDiet, S.owned);
   const common = fFit * fVeg * pb * fK * fUp * fLive * fPress;
@@ -4080,16 +4083,100 @@ function ownedNodeCost() {
   _ownCostGen = AX_GEN; _ownCostVal = c;
   return c;
 }
-// v2026.399：EP 速率拆成三项——疆域（10·f^1.1，比旧 15·f^1.5 更平缓）、
-// 体型（mf，0–2）、构筑（0.7·√(节点成本/100)，封顶 1.8）。
-// 节点多但占地小的构筑流也能拿到回报；系数待全自动局重新标定。
-function epParts() {
-  const f = fracProd();
-  const area = 10 * Math.pow(f, 1.1);
-  const mass = massFactor();
-  const build = Math.min(1.8, 0.7 * Math.sqrt(ownedNodeCost() / 100));
-  const mult = 1 + area + mass + build;
-  return { f, area, mass, build, mult, rate: EP_BASE * mult };
+// 全裸参考体均衡量 N*_裸（EP 速率基准）：
+// 同一帧、同一块地、同一体型档下，不含任何节点的正常年份（noEnv）均衡量：
+//   fitBonus = 1，intakeMul = 1，vegMatch = 1，立地/生境增益全无；
+//   weaponIdx = 0，preyScore(bare) 中 hunt = 0 / w = 0 / jaw = 0，竞争加成 = 1；
+//   适温沿用玩家当前值（耐温性状在分子分母中抵消，不算密度增益）；
+//   食性数值 = 当前主食通道值 × 50%（其余通道为 0）。
+const EMPTY_OWNED = new Set();
+const CH2COL_BARE = { meat: 'carn', plant: 'herb', fish: 'pisc', insect: 'insect' };
+const EP_DELTA_CAP = 8;
+const EP_R_LO = 0.9;
+const EP_R_SPAN = 4.9;
+const EP_R_HALF = 4.0;
+
+function bareTarget(rid, fi) {
+  const F = PT_BY_MA[FR[fi].ma];
+  if (!F) return 0;
+  const row = F.R[rid];
+  if (!row) return 0;
+  const r = regionOf(fi, rid);
+  const k = clamp(S.tier - (PT.base || 0), 0, PT.mass.length - 1);
+  const ch = channelsOf(S.owned);
+  const staple = ch.staple || domChOf(ch, S.diet);
+  const fBare = (ch[staple] || 0) * 0.5;
+  if (!(fBare > 0)) return 0;
+  const colName = CH2COL_BARE[staple] || 'carn';
+  const col = row[k * DIET_TAGS.length + dietIdx(colName)];
+  if (!col) return 0;
+  let nCol = col[0];
+  if (staple === 'fish') {
+    const cc = row[k * DIET_TAGS.length + dietIdx('carn')];
+    if (cc && cc[0] > 0) nCol = Math.min(nCol, FISH_N_CAP * cc[0]);
+  }
+  const kCol = col[1] > 0 ? col[1] : nCol;
+  const here = S.regions.find(x => x.id === rid);
+  const useK = !!(here && here.ip);
+  let v = tempFit(null, r, S.owned);
+  if (colName === 'insect') {
+    const ax = LADDER_AX[S.tier];
+    let mul = insectFit(ax ? ax.kg : massOf());
+    const ci = k * DIET_TAGS.length + dietIdx('insect');
+    const cc = k * DIET_TAGS.length + dietIdx('carn');
+    if (row[ci] && row[cc] && row[ci][0] > 0 && row[cc][0] > 0)
+      mul = Math.min(mul, row[cc][0] / row[ci][0]);
+    v *= mul;
+  }
+  if (!(v > 0)) return 0;
+  const bareDf = useK ? 1 : diseaseInfo(EMPTY_OWNED, 0.55, 0).fit;
+  const base = (useK ? kCol : nCol) * v * bareDf;
+  if (!(base > 0)) return 0;
+  const wantPy = colName === 'carn';
+  const sc = r ? scanSpecies(rid, r, { m: massOf(), wantPr: true, wantPy, bare: true }) : null;
+  const pr = sc ? sc.pr : null;
+  const pb = sc ? preyScore(sc.sum, pr, true) : 1;
+  const fUp = pr ? pr.up : 1;
+  return fBare * base * pb * fUp;
+}
+
+// EP 速率只取决于「实际平均密度 ÷ 同体型全裸参考体的均衡密度」：
+//   δ = ΣN_i / ΣN*_裸,i（上限 φ = 8；若裸身养不活则基准按实际均衡量的 1/8 计）
+//   R = 0.9 + 4.9 × δ / (δ + 4.0)
+//   dEP/dt = 0.027 × R
+// 每 0.25 s 刷新并缓存一次，按 (fi, AX_GEN) 与区数变化失效。
+let _epC = { fi: -1, gen: -1, rn: -1, tier: -1, diet: '', t: -1, ms: -1, val: null };
+function epParts(force) {
+  const fi = S.fi;
+  const rn = S.regions ? S.regions.length : 0;
+  const nowMs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+  if (!force && _epC.val && _epC.fi === fi && _epC.gen === AX_GEN && _epC.rn === rn &&
+      _epC.tier === S.tier && _epC.diet === S.diet &&
+      Math.abs(S.t - _epC.t) < 0.25 && Math.abs(nowMs - _epC.ms) < 250) {
+    return _epC.val;
+  }
+  let sumN = 0, sumEq = 0, sumBare = 0;
+  if (S.regions && S.regions.length) {
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const eq = regionTarget(s.id, fi, true).N;
+      if (!(eq > 0)) continue;
+      let bare = bareTarget(s.id, fi);
+      if (!(bare > 0)) bare = eq / EP_DELTA_CAP;
+      sumN += s.N;
+      sumEq += eq;
+      sumBare += bare;
+    }
+  }
+  const deltaRaw = sumBare > 0 ? sumN / sumBare : 0;
+  const delta = clamp(deltaRaw, 0, EP_DELTA_CAP);
+  const occ = sumEq > 0 ? sumN / sumEq : 0;
+  const rel = sumBare > 0 ? sumEq / sumBare : 0;
+  const mult = EP_R_LO + EP_R_SPAN * delta / (delta + EP_R_HALF);
+  const rate = EP_BASE * mult;
+  const val = { delta, deltaRaw, occ, rel, sumN, sumEq, sumBare, mult, rate };
+  _epC = { fi, gen: AX_GEN, rn, tier: S.tier, diet: S.diet, t: S.t, ms: nowMs, val };
+  return val;
 }
 function totalN() { return S.regions.reduce((x, r) => x + r.N, 0); }
 
@@ -4102,6 +4189,11 @@ let lastT = 0, running = false, lastPaint = 0;
 // 要跑几步 —— 一局跑下来，时间轴上的刻度与倍速无关。
 const SIM_STEP = 1 / 60;
 const SPEED_X2 = 2;          // 整体加速 2 倍：档位 1× = 原来的 2×
+// 知识传递基准档位：知识传递 = 2.6 表示在 4× 倍速下每秒获得 2.6 个知识
+const KNOW_REF_SPEED = 4;
+function knowRateOf() {
+  return S.owned.has('文化累积') ? axSum(S.owned, 'know') / (KNOW_REF_SPEED * SPEED_X2) : 0;
+}
 let simAcc = 0;
 // 一帧在「推进时间」上最多花多少毫秒（v2026.28）。配合 stepMs 的实测值决定
 // 这一帧能跑几步；跑不完就**放大步长**把同一段时间走完，而不是攒到下一帧。
@@ -4411,34 +4503,17 @@ function advance(dt) {
     settleFrame(fi);
     requestDraw();
   }
-  // EP：占据的地盘大小（fracProd）× 体型回报（高风险高回报，加法项）。
-  // 地盘项 = 有效疆域（份额对数加权，见 heldW）× 采食效率 √tempFit（见 fracProd），再套 ^1.5 凸函数：
-  // 疆域低时几乎不涨（开局铺地收益小），疆域拉高后速率陡增（后期成长感强）。
-  // 注意三层不要混：份额→权重是**凹**的（越往上涨得越慢）、出带的温度折减是**线性**的、
-  // f→EP 是**凸**的（^1.5）。前者管「占满值多少」，最后那层管「扩张的复利」。
-  // 原来 √fracHeld 是凹函数、早熟——铺到 25% 地就贡献一半速率，后期没盼头。
-  // 体型项只奖不罚、非负钳上限（massFactor≤2），大体型环境一变就灭绝，
-  // 该有更多 EP 补偿；小体型靠地盘这一条腿吃饭（§3.33 / §3.35）。
+  // EP 速率只取决于「实际平均密度 ÷ 同体型全裸参考体的均衡密度」（见 epParts）：
   // ep 恒为整数：持续收入是小数，先累进 epAcc，攒满 1 点才计入 ep，零头不丢。
-  // 同时把当前速率缓存到 S.epRate，HUD 的 EP 进度条拿它显示「每秒赚多少」。
-  // 地质年代下限已删（v2026.62，理由见 `EP_FLOOR` 原位置的注释）：
-  // 现在 `epRate` 就是这一条，没有保底，也没有按年代给的补偿。
-  // 系数 15（v2026.83，原 12）：份额权重换成对数之后 Σa·w 整体缩水，
-  // 这里补回 1.25×，让整局 EP 总量与改动前持平（早期 +12%、后期 −8% 的残余见 DESIGN-v2026.83）。
-  // v2026.84：地盘项改读 `fracProd()`（多乘一次 √tempFit）。带内 √1=1，所以「待在
-  // 舒适带里」的玩家一位不变；出带的区才按比例掉——极地裸身直接是 0。
-  const epRaw = epParts().rate;
-  S.epRate = epRaw;
+  // 同时把当前速率缓存到 S.epRate，HUD 显示 S.epRate × 速度档 × SPEED_X2。
+  S.epRate = epParts().rate;
   S.epAcc += S.epRate * dt;
   const epWhole = Math.floor(S.epAcc);
   if (epWhole > 0) { S.ep += epWhole; S.epAcc -= epWhole; }
-  // 知识跟着 EP 收入走；定居/驯化/艺术与葬仪各加一档——知识不是一个人的，
-  // 群体结构越密，传得越快。没有「文化累积」时 K 恒为 0。
-  if (S.owned.has('文化累积')) {
-    // v2026.241：知识速率**直接等于 Σknow**——不再乘 EP 速率，不再叠
-    // civN / 定居 / 驯化 / 艺术那一套 kMul。轴值本身就是速率（点/秒）。
-    // 前提仍是「文化累积」：没有这条节点，知识不增长。
-    S.knowRate = axSum(S.owned, 'know');
+  // 知识速率：前提是拥有「文化累积」；知识传递 = x 表示在 4× 倍速下每秒获得 x 个知识，
+  // 因此内部仿真秒速率为 Σknow / (4 × SPEED_X2)，与倍速解耦（每局总量恒定）。
+  S.knowRate = knowRateOf();
+  if (S.knowRate > 0) {
     S.know += S.knowRate * dt;
     // 累计量只增不减：把知识花在工程上不会让人「忘掉」怎么用火。
     S.knowAll += S.knowRate * dt;
@@ -6330,6 +6405,8 @@ function paintHUD() {
   // 涨满一格 +1 EP 再回零——玩家能直接看到 EP 在涨，而不是一个静态的累积数。
   const epFrac = S.epAcc - Math.floor(S.epAcc);
   segFill($('#epbar'), epFrac);
+  if (S.phase === 'play' && S.regions && S.regions.length) S.epRate = epParts().rate;
+  S.knowRate = knowRateOf();
   // 速率钉在「演化点」数字的右侧；「已用 xx 节点 xx」不在这条底栏重复。
   setTxt($('#epline'), (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
   // 两个资源栏位（EP / 知识）随状态刷新
@@ -6784,6 +6861,8 @@ function priceOf(id) {
 
 // 进化页底栏的两个资源栏位（不带进度条），与 HUD 同口径（含倍速）。
 function paintEvoSlots() {
+  if (S.phase === 'play' && S.regions && S.regions.length) S.epRate = epParts().rate;
+  S.knowRate = knowRateOf();
   setTxt($('#evoEpVal'), Math.floor(S.ep));
   setTxt($('#evoEpRate'), (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
   const hasCiv = S.owned.has('文化累积');
@@ -8034,11 +8113,12 @@ function overviewEl() {
       '<div class="ovrow"><span class="k">支系</span><span class="v">' +
         (S.branches ? S.branches.length : 0) + ' 条</span></div>' +
       (function () {
-        const ep = epParts();
-        return '<div class="ovrow"><span class="k">EP 速率</span><span class="v">基础 ' +
-          EP_BASE.toFixed(3) + ' × (1 + 疆域 ' + ep.area.toFixed(1) + ' + 体型 ' +
-          ep.mass.toFixed(1) + ' + 构筑 ' + ep.build.toFixed(1) + ') = ' +
-          ep.rate.toFixed(2) + ' EP/s</span></div>';
+        const ep = epParts(true);
+        const disp = ep.rate * S.speed * SPEED_X2;
+        return '<div class="ovrow"><span class="k">EP 速率</span><span class="v">' +
+          disp.toFixed(2) + ' EP/s（基础 ' + EP_BASE.toFixed(3) + ' × ' + ep.mult.toFixed(2) +
+          '，δ ' + ep.delta.toFixed(2) + '，占位 ' + Math.round(ep.occ * 100) + '%，裸身 ×' +
+          ep.rel.toFixed(2) + '）</span></div>';
       })() +
     '</div>' +
     '<div class="ovsil"><canvas id="ovSil" width="960" height="597" aria-label="物种剪影"></canvas></div>' +
@@ -8332,7 +8412,8 @@ function selectNode(id) {
           ? '<button class="btn" disabled>起点体型</button>'
           : '<button class="btn" id="dSell"' + (sellBlock(id) ? ' disabled' : '') + '>' +
             (sellBlock(id) ? '不能手动退化' :
-              (S.mutGot.has(id) ? '退化（不返 EP）' : '退化（退 80%）')) + '</button>')
+              (S.mutGot.has(id) ? (nd.kCost ? '退化（不返知识）' : '退化（不返 EP）') :
+                (nd.kCost ? '退化（退 80% 知识）' : '退化（退 80%）'))) + '</button>')
       : '<button class="btn primary" id="dBuy"' + (cb.ok ? '' : ' disabled') + '>' +
         (cb.ok ? (cb.replace
           ? '替换 ' + costText(id, cb.kCost || cb.price)
@@ -8348,6 +8429,13 @@ function selectNode(id) {
     d.classList.remove('on');
     selNode = null; paintNodeStates();
   };
+}
+
+function refundText(epBack, kBack) {
+  const parts = [];
+  if (epBack > 0) parts.push(Math.floor(epBack) + ' EP');
+  if (kBack > 0) parts.push(Math.floor(kBack) + ' 知识');
+  return parts.length ? parts.join('、') : '0 EP';
 }
 
 function buyNode(id, force) {
@@ -8389,21 +8477,23 @@ function buyNode(id, force) {
       S.tier = t; S.trim = 0; bumpAx();
       // 跨档是原位换体型：这些区从现在起按「原位容量」结算，不按入侵容量
       for (const s of S.regions) s.ip = true;
-      // 级联退掉门控失效的节点（连同下游），退回 80% EP
+      // 级联退掉门控失效的节点（连同下游），按原购买币种退回 80%（知识节点退知识，其余退 EP）
       if (gate && gate.size) {
-        let back = 0;
+        let epBack = 0, kBack = 0;
         const names = [];
         for (const gid of gate) {
           S.owned.delete(gid); bumpAx();
           names.push(gid);
           // 变异所得不退款：跨档撞掉一个白拿的性状，不该变成收入
           if (S.mutGot.has(gid)) { S.mutGot.delete(gid); S.mutN = Math.max(0, S.mutN - 1); }
-          else back += priceOf(gid) * 0.8;
+          else if (NODES[gid] && NODES[gid].kCost) kBack += NODES[gid].kCost * 0.8;
+          else epBack += priceOf(gid) * 0.8;
         }
-        S.ep += back; S.spent = Math.max(0, S.spent - back);
+        if (epBack > 0) { S.ep += epBack; S.spent = Math.max(0, S.spent - epBack); }
+        if (kBack > 0) { S.know += kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - kBack); }
         if (names.length) {
           toast('体型变化，<b>' + names.join('、') + '</b> 不再适用，一并退化。' +
-            '<small>返还 ' + Math.floor(back) + ' EP</small>', '');
+            '<small>返还 ' + refundText(epBack, kBack) + '</small>', '');
           log('跨档级联退化：' + names.join('、'));
         }
       }
@@ -8513,17 +8603,19 @@ function sellNode(id) {
     S.spent = Math.max(0, S.spent - refund);
     // 级联退掉门控失效的节点
     if (gate.size) {
-      let back = 0; const names = [];
+      let epBack = 0, kBack = 0; const names = [];
       for (const gid of gate) {
         if (gid === id) continue;
         S.owned.delete(gid); names.push(gid); bumpAx();
         if (S.mutGot.has(gid)) { S.mutGot.delete(gid); S.mutN = Math.max(0, S.mutN - 1); }
-        else back += priceOf(gid) * 0.8;
+        else if (NODES[gid] && NODES[gid].kCost) kBack += NODES[gid].kCost * 0.8;
+        else epBack += priceOf(gid) * 0.8;
       }
-      S.ep += back; S.spent = Math.max(0, S.spent - back);
+      if (epBack > 0) { S.ep += epBack; S.spent = Math.max(0, S.spent - epBack); }
+      if (kBack > 0) { S.know += kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - kBack); }
       if (names.length) {
         toast('体型改变，<b>' + names.join('、') + '</b> 不再适用，一并退化。' +
-          '<small>返还 ' + Math.floor(back) + ' EP</small>', '');
+          '<small>返还 ' + refundText(epBack, kBack) + '</small>', '');
         log('退化体型档级联：' + names.join('、'));
       }
     }
@@ -8559,17 +8651,20 @@ function sellNode(id) {
       }
     }
   }
-  let back = 0;
+  let epBack = 0, kBack = 0;
   const mut = [];
   for (const d of drop) {
     S.owned.delete(d); bumpAx();
-    // 变异所得是白拿的，退化只还「身份」，不还 EP（否则就是刷 EP 的机器）
+    // 变异所得是白拿的，退化只还「身份」，不还费用（否则就是刷资源的机器）
     if (S.mutGot.has(d)) { S.mutGot.delete(d); S.mutN = Math.max(0, S.mutN - 1); mut.push(d); }
-    else back += priceOf(d) * 0.8;
+    else if (NODES[d] && NODES[d].kCost) kBack += NODES[d].kCost * 0.8;
+    else epBack += priceOf(d) * 0.8;
   }
-  S.ep += back; S.spent = Math.max(0, S.spent - back);
+  if (epBack > 0) { S.ep += epBack; S.spent = Math.max(0, S.spent - epBack); }
+  if (kBack > 0) { S.know += kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - kBack); }
   recomputeDiet();
-  toast('退化 ' + [...drop].join('、') + '，退回 ' + Math.floor(back) + ' EP。' +
+  const backTxt = (epBack > 0 || kBack > 0) ? refundText(epBack, kBack) : (nd.kCost ? '0 知识' : '0 EP');
+  toast('退化 ' + [...drop].join('、') + '，退回 ' + backTxt + '。' +
     (mut.length ? '<small>其中' + mut.join('、') + '通过变异得到，不返还 EP。</small>' : ''), '');
   for (const s of S.regions) {
     const tg = regionTarget(s.id, S.fi);
@@ -8863,7 +8958,10 @@ function openCard(rid) {
   // 右栏两个方块在卡片上方。卡片高度上限写在 CSS，不读 getBoundingClientRect()。
   const _t2 = performance.now();
   U.el.style.visibility = 'visible';
-  if ($('#cExp')) $('#cExp').onclick = () => { AudioFX.play('confirm'); expand(rid, cost); };
+  if ($('#cExp')) $('#cExp').onclick = () => {
+    AudioFX.play(S.ep < cost ? 'close' : 'confirm');
+    expand(rid, cost);
+  };
   if ($('#cRet')) $('#cRet').onclick = () => { AudioFX.play('cancel'); retract(rid); };
   $('#cEco').onclick = () => openEco(rid);
   const _t3 = performance.now();
@@ -11826,13 +11924,15 @@ window.__four = rid0 => {
            hab: +habFit(S.fi, rid).toFixed(3),
            prey: +preyBonus(r, pr).toFixed(3), parts: preyParts(r, pr) };
 };
-// 知识通道自检（v2026.241）：速率直接等于 Σknow，前提是有「文化累积」。
+// 知识通道自检：知识传递 = x 表示在 4× 倍速下每秒获得 x 个知识，前提是有「文化累积」。
 window.__know = () => {
   const kSum = axSum(S.owned, 'know');
   return { gated: S.owned.has('文化累积'), knowSum: +kSum.toFixed(3),
-           rate: +S.knowRate.toFixed(3),
+           rate: +S.knowRate.toFixed(4),
+           rate4x: +(S.knowRate * KNOW_REF_SPEED * SPEED_X2).toFixed(3),
            know: Math.floor(S.know), knowAll: Math.floor(S.knowAll) };
 };
+window.__ep = () => epParts(true);
 // 诊断：温度适性。`__temp()` 给适温带 + 每个区的 T 与兑现率；`__temp('R11')` 只看一区。
 window.__temp = rid => {
   const b = tempBand();
@@ -11973,14 +12073,14 @@ window.__dis = rid0 => {
            up: +predationOf(rid, regionOf(S.fi, rid)).up.toFixed(3) };
 };
 window.__buy = id => { S.ep += 200; buyNode(id); };
-// 退化自检：返回退款额与「变异数」的前后变化（变异所得退 0 EP）。
+// 退化自检：返回退款额与「变异数」的前后变化（知识节点退知识，变异所得退 0）。
 window.__sell = id => {
   const why = sellBlock(id);
   if (why) return { ok: false, why };
-  const ep0 = S.ep;
+  const ep0 = S.ep, k0 = S.know;
   sellNode(id);
-  return { ok: true, refund: +(S.ep - ep0).toFixed(2), owned: S.owned.size,
-           mut: S.mutGot.size, mutN: S.mutN, has: S.owned.has(id) };
+  return { ok: true, refund: +(S.ep - ep0).toFixed(2), kRefund: +(S.know - k0).toFixed(2),
+           owned: S.owned.size, mut: S.mutGot.size, mutN: S.mutN, has: S.owned.has(id) };
 };
 // 变异自检：把某节点标成「变异所得」（跳过随机抽签），用来验退化。
 window.__canMut = id => canMutate(id);
