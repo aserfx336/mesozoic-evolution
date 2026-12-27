@@ -1398,49 +1398,72 @@ input[type=range]{font-family:inherit}
   mask-image:radial-gradient(120% 92% at 50% 46%,#000 38%,transparent 100%)}
 
 /* ── 顶栏标签页（纯 CSS 切角金属板，无图片）────────────────────────
-   外层 .etab 负责顶/侧/底及下两角 45° 金属框，切角用固定像素 --cut，
-   宽度任意拉伸时切角保持 45° 不变形；内层 ::before 内缩 --bw 并按
-   calc(--cut - --bw * 0.586) 保持斜边与直边等厚。选中态切为暗金金属板。 */
+   上下界限与左侧关闭键 #evoX 严格对齐；底左右 45° 切角用固定像素 --cut，
+   宽度任意拉伸时切角不变形。边框上半（顶横线 + 两竖边）取 #evoX 亮括号同色，
+   下半（底横线 + 两切角边）取 #evoX 暗边框同色，硬分界无渐变；
+   内填充渐变起点/终点与 #evoX 完全一致；选中态切为同结构暗金。 */
 .evotabs{position:relative;z-index:4;display:flex;align-items:stretch;gap:0;
   padding:14px 22px 4px 66px;flex-wrap:nowrap;justify-content:flex-start;
   overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:0}
 .evotabs::-webkit-scrollbar{display:none}
 .etab{position:relative;isolation:isolate;z-index:1;flex:1 1 0;min-width:0;
-  --cut:11px;--bw:2px;--bt:3px;
-  --tb-top:#86a195;--tb-mid:#6e867c;--tb-bot:#4e5a57;
-  --tg1:#111415;--tg2:#1b2021;--tg3:#282e2f;--tg4:#242b2b;
-  height:38px;margin:0;padding:1px 14px 0;cursor:pointer;
+  --cut:11px;--bw:2px;
+  --tb-hi:rgba(178,220,204,.7);--tb-lo:rgba(190,204,200,.30);
+  height:34px;margin:0;padding:0 14px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;white-space:nowrap;
-  color:#b4edd6;font:500 12px/1 var(--serif);letter-spacing:.18em;text-indent:.18em;
-  text-shadow:0 1px 1px rgba(0,0,0,.8);
+  color:#cfe8dd;font:500 12px/1 var(--serif);letter-spacing:.18em;text-indent:.18em;
+  text-shadow:0 1px 1px rgba(0,0,0,.75);
   border:0;border-radius:0;box-shadow:none;transition:none;font-family:var(--serif);
-  background:linear-gradient(180deg,var(--tb-top) 0%,var(--tb-mid) 56%,var(--tb-bot) 100%);
+  background-image:
+    linear-gradient(180deg,
+      var(--tb-hi) 0%,
+      var(--tb-hi) calc(100% - var(--cut)),
+      transparent calc(100% - var(--cut)),
+      transparent 100%),
+    linear-gradient(var(--tb-lo),var(--tb-lo)),
+    linear-gradient(180deg,#141b1c 0%,#1b2626 46%,#243835 62%,#162020 100%);
   -webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
           clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.etab+.etab{margin-left:-2px}
 .etab::before{content:"";position:absolute;
-  top:var(--bt);right:var(--bw);bottom:var(--bw);left:var(--bw);
+  top:var(--bw);right:var(--bw);bottom:var(--bw);left:var(--bw);
   z-index:-1;pointer-events:none;
   --icut:calc(var(--cut) - var(--bw) * .586);
   -webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - var(--icut)),calc(100% - var(--icut)) 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
           clip-path:polygon(0 0,100% 0,100% calc(100% - var(--icut)),calc(100% - var(--icut)) 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
-  background:
-    linear-gradient(180deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.26) 4px,transparent 10px),
-    linear-gradient(126deg,transparent 0 24%,rgba(190,224,210,.048) 32%,transparent 41%,rgba(190,224,210,.032) 63%,transparent 75%),
-    linear-gradient(180deg,var(--tg1) 0%,var(--tg2) 38%,var(--tg3) 84%,var(--tg4) 100%)}
-.etab:hover{z-index:2;color:#d6faeb;
-  --tb-top:#9db9ac;--tb-mid:#7e998e;--tb-bot:#5c6d68;
-  --tg1:#151d1e;--tg2:#202b2b;--tg3:#2e3b3a;--tg4:#273332}
-/* 选中态：切换为与主界面暂停键/主菜单按下态同源的暗金金属板 */
+  background-image:
+    radial-gradient(62% 74% at 50% 48%,rgba(120,230,190,.17),transparent 72%),
+    linear-gradient(180deg,#141b1c 0%,#1b2626 46%,#243835 62%,#162020 100%)}
+.etab:hover{z-index:2;color:#e8fff4;
+  --tb-hi:rgba(196,236,220,.88);--tb-lo:rgba(200,224,214,.52);
+  background-image:
+    linear-gradient(180deg,
+      var(--tb-hi) 0%,
+      var(--tb-hi) calc(100% - var(--cut)),
+      transparent calc(100% - var(--cut)),
+      transparent 100%),
+    linear-gradient(var(--tb-lo),var(--tb-lo)),
+    linear-gradient(180deg,#161f20 0%,#1e2b2b 46%,#283e3a 62%,#182424 100%)}
+.etab:hover::before{
+  background-image:
+    radial-gradient(62% 74% at 50% 48%,rgba(120,230,190,.22),transparent 72%),
+    linear-gradient(180deg,#161f20 0%,#1e2b2b 46%,#283e3a 62%,#182424 100%)}
+/* 选中态：切换为与顶栏暂停键金态同源的暗金配色，边框同样上下硬分色 */
 .etab.on{z-index:3;color:#f6d79c;
   text-shadow:0 0 8px rgba(224,177,100,.36),0 1px 1px rgba(0,0,0,.85);
-  --tb-top:#f0ce8e;--tb-mid:#c9984c;--tb-bot:#8a642c;
-  --tg1:#1c150b;--tg2:#2d2212;--tg3:#403017;--tg4:#342612}
+  --tb-hi:rgba(240,206,142,.95);--tb-lo:rgba(224,177,100,.38);
+  background-image:
+    linear-gradient(180deg,
+      var(--tb-hi) 0%,
+      var(--tb-hi) calc(100% - var(--cut)),
+      transparent calc(100% - var(--cut)),
+      transparent 100%),
+    linear-gradient(var(--tb-lo),var(--tb-lo)),
+    linear-gradient(180deg,#1c1710 0%,#2b2214 46%,#3a2c17 62%,#221a0f 100%)}
 .etab.on::before{
-  background:
-    linear-gradient(180deg,rgba(0,0,0,.60) 0,rgba(0,0,0,.20) 4px,transparent 10px),
-    radial-gradient(66% 84% at 50% 48%,rgba(224,177,100,.26),transparent 74%),
-    linear-gradient(126deg,transparent 0 24%,rgba(246,215,156,.075) 32%,transparent 41%,rgba(246,215,156,.048) 63%,transparent 75%),
-    linear-gradient(180deg,var(--tg1) 0%,var(--tg2) 38%,var(--tg3) 84%,var(--tg4) 100%)}
+  background-image:
+    radial-gradient(62% 74% at 50% 48%,rgba(224,177,100,.26),transparent 72%),
+    linear-gradient(180deg,#1c1710 0%,#2b2214 46%,#3a2c17 62%,#221a0f 100%)}
 .etab .n{font:500 8px var(--mono);letter-spacing:.08em;opacity:.62;margin-left:6px}
 .etab.on .n{opacity:.88}
 /* v2026.4xx：关闭键统一成顶栏方钮（.kbtn）同款——1px 描边、左右括号臂、
@@ -1666,7 +1689,7 @@ input[type=range]{font-family:inherit}
 
 @media (max-width:860px){
   .evotabs{padding:12px 12px 4px 56px}
-  .etab{height:34px;--cut:9px;--bw:2px;--bt:2.5px;padding:1px 10px 0;font-size:11px;letter-spacing:.1em;text-indent:.1em}
+  .etab{height:32px;--cut:10px;--bw:2px;padding:0 10px;font-size:11px;letter-spacing:.1em;text-indent:.1em}
   #evoX{top:12px;left:12px;width:32px;height:32px}
   .evostage{grid-template-columns:1fr;padding:8px 10px}
   #drawer{position:absolute;left:10px;right:10px;bottom:8px;max-height:56%;
@@ -1775,7 +1798,7 @@ input[type=range]{font-family:inherit}
   .evotabs{padding:10px 10px 4px 48px;flex-wrap:nowrap;overflow-x:auto;
     justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .evotabs::-webkit-scrollbar{display:none}
-  .etab{height:32px;--cut:8px;--bw:2px;--bt:2.5px;padding:1px 11px 0;
+  .etab{height:30px;--cut:9px;--bw:2px;padding:0 11px;
     font-size:10.5px;letter-spacing:.08em;text-indent:.08em;flex:0 0 auto;min-width:78px}
   .etab .n{display:none}
   .ex{position:absolute;top:10px;right:10px;width:28px;height:28px;font-size:13px;--arm:6px}
@@ -1881,8 +1904,9 @@ input[type=range]{font-family:inherit}
 
   /* 横屏进化屏：顶栏/底栏收紧，右侧抽屉固定为侧栏不盖树 */
   .evotabs{padding:5px 10px 2px 42px}
-  .etab{height:28px;--cut:7px;--bw:1.5px;--bt:2px;padding:1px 8px 0;
+  .etab{height:26px;--cut:8px;--bw:1.5px;padding:0 8px;
     font-size:10px;letter-spacing:.08em;text-indent:.08em;flex:1 1 0;min-width:0}
+  .etab+.etab{margin-left:-1.5px}
   #evoX{top:5px;left:8px;width:26px;height:26px;font-size:12px;--arm:6px}
   .evostage{padding:4px 10px;grid-template-columns:1fr 240px;gap:8px}
   #evo.fit .evostage{grid-template-columns:1fr}
