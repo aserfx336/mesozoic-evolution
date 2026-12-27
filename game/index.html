@@ -1409,6 +1409,7 @@ input[type=range]{font-family:inherit}
 .etab{position:relative;isolation:isolate;z-index:1;flex:1 1 0;min-width:0;
   --cut:11px;--bw:2px;
   --tb-hi:rgba(178,220,204,.7);--tb-lo:rgba(190,204,200,.30);
+  --tg1:#141b1c;--tg2:#1b2626;--tg3:#243835;--tg4:#213330;
   height:34px;margin:0;padding:0 14px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;white-space:nowrap;
   color:#cfe8dd;font:500 12px/1 var(--serif);letter-spacing:.18em;text-indent:.18em;
@@ -1432,10 +1433,12 @@ input[type=range]{font-family:inherit}
   -webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - var(--icut)),calc(100% - var(--icut)) 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
           clip-path:polygon(0 0,100% 0,100% calc(100% - var(--icut)),calc(100% - var(--icut)) 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
   background-image:
-    radial-gradient(62% 74% at 50% 48%,rgba(120,230,190,.17),transparent 72%),
-    linear-gradient(180deg,#141b1c 0%,#1b2626 46%,#243835 62%,#162020 100%)}
+    linear-gradient(180deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.26) 4px,transparent 10px),
+    linear-gradient(126deg,transparent 0%,transparent 24%,rgba(190,224,210,.048) 32%,transparent 41%,rgba(190,224,210,.032) 63%,transparent 75%),
+    linear-gradient(180deg,var(--tg1) 0%,var(--tg2) 38%,var(--tg3) 84%,var(--tg4) 100%)}
 .etab:hover{z-index:2;color:#e8fff4;
   --tb-hi:rgba(196,236,220,.88);--tb-lo:rgba(200,224,214,.52);
+  --tg1:#161f20;--tg2:#1e2b2b;--tg3:#283e3a;--tg4:#253835;
   background-image:
     linear-gradient(180deg,
       var(--tb-hi) 0%,
@@ -1444,14 +1447,11 @@ input[type=range]{font-family:inherit}
       transparent 100%),
     linear-gradient(var(--tb-lo),var(--tb-lo)),
     linear-gradient(180deg,#161f20 0%,#1e2b2b 46%,#283e3a 62%,#182424 100%)}
-.etab:hover::before{
-  background-image:
-    radial-gradient(62% 74% at 50% 48%,rgba(120,230,190,.22),transparent 72%),
-    linear-gradient(180deg,#161f20 0%,#1e2b2b 46%,#283e3a 62%,#182424 100%)}
 /* 选中态：切换为与顶栏暂停键金态同源的暗金配色，边框同样上下硬分色 */
 .etab.on{z-index:3;color:#f6d79c;
   text-shadow:0 0 8px rgba(224,177,100,.36),0 1px 1px rgba(0,0,0,.85);
   --tb-hi:rgba(240,206,142,.95);--tb-lo:rgba(224,177,100,.38);
+  --tg1:#1c1710;--tg2:#2b2214;--tg3:#3a2c17;--tg4:#322614;
   background-image:
     linear-gradient(180deg,
       var(--tb-hi) 0%,
@@ -1462,8 +1462,10 @@ input[type=range]{font-family:inherit}
     linear-gradient(180deg,#1c1710 0%,#2b2214 46%,#3a2c17 62%,#221a0f 100%)}
 .etab.on::before{
   background-image:
-    radial-gradient(62% 74% at 50% 48%,rgba(224,177,100,.26),transparent 72%),
-    linear-gradient(180deg,#1c1710 0%,#2b2214 46%,#3a2c17 62%,#221a0f 100%)}
+    linear-gradient(180deg,rgba(0,0,0,.60) 0,rgba(0,0,0,.20) 4px,transparent 10px),
+    radial-gradient(66% 84% at 50% 48%,rgba(224,177,100,.26),transparent 74%),
+    linear-gradient(126deg,transparent 0%,transparent 24%,rgba(246,215,156,.075) 32%,transparent 41%,rgba(246,215,156,.048) 63%,transparent 75%),
+    linear-gradient(180deg,var(--tg1) 0%,var(--tg2) 38%,var(--tg3) 84%,var(--tg4) 100%)}
 .etab .n{font:500 8px var(--mono);letter-spacing:.08em;opacity:.62;margin-left:6px}
 .etab.on .n{opacity:.88}
 /* v2026.4xx：关闭键统一成顶栏方钮（.kbtn）同款——1px 描边、左右括号臂、
