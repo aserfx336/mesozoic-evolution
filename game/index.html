@@ -1397,37 +1397,52 @@ input[type=range]{font-family:inherit}
   -webkit-mask-image:radial-gradient(120% 92% at 50% 46%,#000 38%,transparent 100%);
   mask-image:radial-gradient(120% 92% at 50% 46%,#000 38%,transparent 100%)}
 
-/* ── 顶栏标签页（v2026.125）────────────────────────────
-   整行一条 1px 暗基线；选中页盖上去，底边换 2px 亮线（--ui-edge）。
-   选中页的底子＝竖渐变（上暗下亮）+ 4px 横线纹理（越往下越白）。
-   不折行：6 个页签在桌面约 520px，窄屏本来就横向滚动。 */
-.evotabs{position:relative;z-index:4;display:flex;align-items:flex-end;gap:0;
-  padding:16px 22px 0 66px;flex-wrap:nowrap;justify-content:flex-start;
-  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
-  border-bottom:1px solid rgba(150,232,206,.18)}
+/* ── 顶栏标签页（纯 CSS 切角金属板，无图片）────────────────────────
+   外层 .etab 负责顶/侧/底及下两角 45° 金属框，切角用固定像素 --cut，
+   宽度任意拉伸时切角保持 45° 不变形；内层 ::before 内缩 --bw 并按
+   calc(--cut - --bw * 0.586) 保持斜边与直边等厚。选中态切为暗金金属板。 */
+.evotabs{position:relative;z-index:4;display:flex;align-items:stretch;gap:0;
+  padding:14px 22px 4px 66px;flex-wrap:nowrap;justify-content:flex-start;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:0}
 .evotabs::-webkit-scrollbar{display:none}
-/* 每个页签都留 2px 透明下边框：选中只换颜色，高度不变、字基线不跳 */
-.etab{position:relative;flex:1 1 0;margin-bottom:-1px;padding:8px 12px 7px;cursor:pointer;
-  color:#7f9b93;font:500 11px var(--serif);letter-spacing:.18em;text-indent:.18em;
-  border:1px solid transparent;border-bottom:2px solid transparent;
-  background:transparent;transition:none;clip-path:none;font-family:var(--serif)}
-.etab:hover{color:#d9efe4;border-color:transparent;
-  border-bottom-color:rgba(143,214,173,.22)}
-.etab.on{color:#d8f7e6;
-  background-image:linear-gradient(180deg,#0a191b 0%,#12312c 55%,#2a5647 100%);
-  border-color:rgba(150,232,206,.16);
-  border-bottom-color:var(--ui-edge);
-  box-shadow:none}
-/* 选中页纹理：与按钮同一套，遮罩把 alpha 从顶部 .04 推到底部 .35 */
-.etab.on::before{content:"";position:absolute;top:1px;right:1px;bottom:1px;left:1px;pointer-events:none;
-  background-image:repeating-linear-gradient(180deg,var(--ui-scr) 0 1px,transparent 1px 3px);
-  background-position:0 100%;
-  background-repeat:repeat;
-  opacity:.38;
-  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.32) 45%,rgba(0,0,0,.64));
-          mask-image:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.32) 45%,rgba(0,0,0,.64))}
+.etab{position:relative;isolation:isolate;z-index:1;flex:1 1 0;min-width:0;
+  --cut:11px;--bw:2px;--bt:3px;
+  --tb-top:#86a195;--tb-mid:#6e867c;--tb-bot:#4e5a57;
+  --tg1:#111415;--tg2:#1b2021;--tg3:#282e2f;--tg4:#242b2b;
+  height:38px;margin:0;padding:1px 14px 0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  color:#b4edd6;font:500 12px/1 var(--serif);letter-spacing:.18em;text-indent:.18em;
+  text-shadow:0 1px 1px rgba(0,0,0,.8);
+  border:0;border-radius:0;box-shadow:none;transition:none;font-family:var(--serif);
+  background:linear-gradient(180deg,var(--tb-top) 0%,var(--tb-mid) 56%,var(--tb-bot) 100%);
+  -webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+          clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)))}
+.etab::before{content:"";position:absolute;
+  top:var(--bt);right:var(--bw);bottom:var(--bw);left:var(--bw);
+  z-index:-1;pointer-events:none;
+  --icut:calc(var(--cut) - var(--bw) * .586);
+  -webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - var(--icut)),calc(100% - var(--icut)) 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
+          clip-path:polygon(0 0,100% 0,100% calc(100% - var(--icut)),calc(100% - var(--icut)) 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.74) 0,rgba(0,0,0,.26) 4px,transparent 10px),
+    linear-gradient(126deg,transparent 0 24%,rgba(190,224,210,.048) 32%,transparent 41%,rgba(190,224,210,.032) 63%,transparent 75%),
+    linear-gradient(180deg,var(--tg1) 0%,var(--tg2) 38%,var(--tg3) 84%,var(--tg4) 100%)}
+.etab:hover{z-index:2;color:#d6faeb;
+  --tb-top:#9db9ac;--tb-mid:#7e998e;--tb-bot:#5c6d68;
+  --tg1:#151d1e;--tg2:#202b2b;--tg3:#2e3b3a;--tg4:#273332}
+/* 选中态：切换为与主界面暂停键/主菜单按下态同源的暗金金属板 */
+.etab.on{z-index:3;color:#f6d79c;
+  text-shadow:0 0 8px rgba(224,177,100,.36),0 1px 1px rgba(0,0,0,.85);
+  --tb-top:#f0ce8e;--tb-mid:#c9984c;--tb-bot:#8a642c;
+  --tg1:#1c150b;--tg2:#2d2212;--tg3:#403017;--tg4:#342612}
+.etab.on::before{
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.60) 0,rgba(0,0,0,.20) 4px,transparent 10px),
+    radial-gradient(66% 84% at 50% 48%,rgba(224,177,100,.26),transparent 74%),
+    linear-gradient(126deg,transparent 0 24%,rgba(246,215,156,.075) 32%,transparent 41%,rgba(246,215,156,.048) 63%,transparent 75%),
+    linear-gradient(180deg,var(--tg1) 0%,var(--tg2) 38%,var(--tg3) 84%,var(--tg4) 100%)}
 .etab .n{font:500 8px var(--mono);letter-spacing:.08em;opacity:.62;margin-left:6px}
-.etab.on .n{opacity:.8}
+.etab.on .n{opacity:.88}
 /* v2026.4xx：关闭键统一成顶栏方钮（.kbtn）同款——1px 描边、左右括号臂、
    径向青光 + 四段纵向渐变底；各自尺寸不变，只保证宽高相等。 */
 .ex{position:absolute;top:16px;right:22px;z-index:6;margin:0;padding:0;
@@ -1449,8 +1464,8 @@ input[type=range]{font-family:inherit}
     linear-gradient(180deg,#161f20 0%,#1e2b2b 46%,#283e3a 62%,#182424 100%)}
 /* 弹层左上角的同款关闭键（右定位改左定位） */
 .ex.left{left:12px;right:auto}
-/* 进化界面的关闭键：左上角。页签已右对齐，左端空出来给它。 */
-#evoX{left:22px;right:auto}
+/* 进化界面的关闭键：左上角，与顶栏标签上沿齐平。 */
+#evoX{top:14px;left:22px;right:auto;width:34px;height:34px}
 /* 头带里的关闭键（时间线，v2026.130）：挂在 h2 内部、绝对定位在右端并垂直居中。
    h2 自己是 `position:sticky; top:0`，所以列表滚到头带下面时，**标题与关闭键一起停住**，
    不会随内容跑掉，也不会浮在内容之上（它就是头带的一部分）。 */
@@ -1650,8 +1665,9 @@ input[type=range]{font-family:inherit}
 /* v2026.117：.chip / .chips 随「判定条件」卡一起删掉了（已无使用者） */
 
 @media (max-width:860px){
-  .evotabs{padding:14px 12px 0 60px}
-  .etab{padding:7px 9px 6px;font-size:10.5px;letter-spacing:.1em}
+  .evotabs{padding:12px 12px 4px 56px}
+  .etab{height:34px;--cut:9px;--bw:2px;--bt:2.5px;padding:1px 10px 0;font-size:11px;letter-spacing:.1em;text-indent:.1em}
+  #evoX{top:12px;left:12px;width:32px;height:32px}
   .evostage{grid-template-columns:1fr;padding:8px 10px}
   #drawer{position:absolute;left:10px;right:10px;bottom:8px;max-height:56%;
     border:1px solid rgba(178,244,220,.42)}
@@ -1756,15 +1772,15 @@ input[type=range]{font-family:inherit}
   #toasts{bottom:96px}
 
   /* 进化屏 */
-  .evotabs{padding:10px 10px 0 58px;flex-wrap:nowrap;overflow-x:auto;
+  .evotabs{padding:10px 10px 4px 48px;flex-wrap:nowrap;overflow-x:auto;
     justify-content:flex-start;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .evotabs::-webkit-scrollbar{display:none}
-  .etab{padding:6px 9px 5px;font-size:10.5px;letter-spacing:.06em;text-indent:0;
-    flex:0 0 auto;clip-path:none}
+  .etab{height:32px;--cut:8px;--bw:2px;--bt:2.5px;padding:1px 11px 0;
+    font-size:10.5px;letter-spacing:.08em;text-indent:.08em;flex:0 0 auto;min-width:78px}
   .etab .n{display:none}
   .ex{position:absolute;top:10px;right:10px;width:28px;height:28px;font-size:13px;--arm:6px}
   #newspX{left:8px;right:auto}
-  #evoX{left:10px;right:auto}
+  #evoX{top:10px;left:10px;right:auto;width:30px;height:30px}
   .evostage{padding:8px 8px 4px}
   #board{padding:2px 2px 18px;touch-action:none}
   /* 窄屏列距加大：以前 16px 时三个方块几乎贴在一起，跨列的前置虚线糊成一团 */
@@ -1864,9 +1880,10 @@ input[type=range]{font-family:inherit}
   #ecoline{font-size:8.5px}
 
   /* 横屏进化屏：顶栏/底栏收紧，右侧抽屉固定为侧栏不盖树 */
-  .evotabs{padding:5px 10px 0 44px}
-  .etab{padding:5px 8px 4px;font-size:10px;letter-spacing:.08em}
-  #evoX{top:4px;left:8px;width:26px;height:26px;font-size:12px;--arm:6px}
+  .evotabs{padding:5px 10px 2px 42px}
+  .etab{height:28px;--cut:7px;--bw:1.5px;--bt:2px;padding:1px 8px 0;
+    font-size:10px;letter-spacing:.08em;text-indent:.08em;flex:1 1 0;min-width:0}
+  #evoX{top:5px;left:8px;width:26px;height:26px;font-size:12px;--arm:6px}
   .evostage{padding:4px 10px;grid-template-columns:1fr 240px;gap:8px}
   #evo.fit .evostage{grid-template-columns:1fr}
   #drawer{position:relative;left:auto;right:auto;top:auto;bottom:auto;max-height:none;width:auto}
