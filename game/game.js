@@ -73,10 +73,19 @@ const AudioFX = (() => {
   // 解锁后一次性解码全部音效（9 段共约 400 KB，几十毫秒）。
   // **必须预解码**：边点边 decode 的话，解码完成时手势上下文已经过去了，
   // iOS/Safari 会把这次 start() 静默丢弃——听感上就是"第一次点没声音"。
+  // 每个空闲片只解一段（atob + 拷贝是同步的）：9 段挤在一次回调里，手机上是一次 30ms+ 的掉帧。
   function preload() {
     if (preloading || !ctx) return;
     preloading = true;
-    Object.keys(window.SFX || {}).forEach(k => decode(k).catch(() => {}));
+    const keys = Object.keys(window.SFX || {});
+    const ric = window.requestIdleCallback || (f => setTimeout(f, 60));
+    const next = () => {
+      const k = keys.shift();
+      if (k === undefined) return;
+      decode(k).catch(() => {});
+      if (keys.length) ric(next, { timeout: 1500 });
+    };
+    next();
   }
   function play(name, vol = 1, debounce = true) {
     if (muted || !window.SFX || !window.SFX[name]) return;
@@ -1086,6 +1095,130 @@ function regionOf(fi, id) {
 // ═══════════════════════════════════════════════════════════
 const cv = $('#c'), cx = cv.getContext('2d');
 const base = document.createElement('canvas'), bx = base.getContext('2d');
+
+// ── GPU 底图（方案 B，mapgl.js）────────────────────────────────────────
+// 有 WebGL 时底图整个交给 #gl：光照地形、分层海、云、岸线形变、区边界 / 占领填色 /
+// 扩张动画、选中白边、危机红罩都在着色器里画（每帧 2 次 draw call，拖动零路径重建）。
+// #c 只剩一层透明的文字标注（候选编号、份额），而且只在标注真的变了才重画。
+// `?gl=0`、无 WebGL、精度/纹理尺寸不够、上下文丢失 → 退回下面那套 Canvas2D 渲染器，永不白屏。
+const glCv = document.getElementById('gl');
+let GLM = null, GL_ON = false, lblSig = '';
+const LBL_C = new Map();        // `fi:j` → 区环质心（经纬度），标注每次重画都要用
+function demIndex(ma) {
+  const K = window.DEMTEX && window.DEMTEX.keys;
+  if (!K) return 0;
+  let b = 0;
+  for (let i = 1; i < K.length; i++) if (Math.abs(K[i] - ma) < Math.abs(K[b] - ma)) b = i;
+  return b;
+}
+function glState(fi, buf) {
+  buf.fill(0);
+  const F = FR[fi];
+  if (!F) return '';
+  let im = F._ij;
+  if (!im) { im = F._ij = new Map(); F.regions.forEach((r, j) => im.set(r.i, j)); }
+  const put = (id, ch, v) => { const j = im.get(id); if (j !== undefined && j < 127) buf[(j + 1) * 4 + ch] = v; };
+  if (S.phase === 'pick') for (const id of S.cands) put(id, 3, 255);
+  else if (S.phase === 'play' || S.phase === 'over') {
+    if (S.phase === 'play') for (const id of S.reachable) put(id, 1, 255);
+    for (const s of S.regions) put(s.id, 0, Math.max(1, Math.round((0.3 + 0.7 * s.share) * 255)));
+  }
+  let h = 2166136261;
+  for (let i = 0; i < buf.length; i++) h = Math.imul(h ^ buf[i], 16777619);
+  return S.phase + h;
+}
+const GLHOST = {
+  view: () => ({ cLon: cam.x * 360 - 180, cLat: cam.y * 180 - 90, pd: PD(), W: Wd, H: Hd, k: cam.k }),
+  fi: () => S.fi,
+  maxFi: () => { let n = FR.length - 1; while (n > 0 && !(FR[n].ma >= END_MA)) n--; return n; },
+  hidden: () => !Wd || evoOpen,
+  frameData: fi => ensureGeo(fi).then(g => {
+    const F = FR[fi], n = F.regions.length;
+    const tint = new Uint8Array(n * 3), T = new Float32Array(n);
+    F.regions.forEach((r, j) => { tint.set(hex2rgb(tintOf(r)), j * 3); T[j] = r.T == null ? 20 : r.T; });
+    return { land: g.land, patches: g.patches || [], regions: g.regions,
+      seas: (F.wis || []).concat(F.sea || []), tint, T, dem: demIndex(F.ma) };
+  }),
+  state: glState,
+  selJ: fi => {
+    if (!S.sel || !FR[fi]) return 0;
+    const r = regionOf(fi, S.sel);
+    return r ? FR[fi].regions.indexOf(r) + 1 : 0;
+  },
+  // 所有呼吸 / 脉冲都很慢（≥260 ms 周期），走模块的 30 Hz 低频重画就够——不逼 GPU 跑满 60 Hz
+  fx: () => {
+    const now = performance.now();
+    const ph = (((now - selPulseT0) % 6000) + 6000) % 6000 / 6000;
+    return {
+      pulse: .5 + .5 * Math.sin(now / 380),
+      selA: S.sel ? 0.67 + 0.29 * Math.cos(ph * Math.PI * 2) : 0,
+      crisis: S.crisis ? 0.10 + 0.14 * (.5 + .5 * Math.sin(now / 260)) : 0,
+      anim: false, clouds: true,
+    };
+  },
+  onLost: () => glFallback(),
+};
+(function glInit() {
+  if (!glCv || !window.MapGL || /[?&]gl=0\b/.test(location.search)) { if (glCv) glCv.style.display = 'none'; return; }
+  try { GLM = window.MapGL.create(glCv, GLHOST); } catch (e) { console.warn('[mapgl]', e); GLM = null; }
+  GL_ON = !!(GLM && GLM.ok);
+  if (!GL_ON) glCv.style.display = 'none';
+  document.documentElement.classList.toggle('gl', GL_ON);
+  window.__gl = () => ({ on: GL_ON, ready: !!(GLM && GLM.ready()), busy: !!(GLM && GLM.busy()), w: GLM ? GLM.scale() : 0 });
+})();
+function glFallback() {
+  GL_ON = false; GLM = null;
+  document.documentElement.classList.remove('gl');
+  if (glCv) glCv.style.display = 'none';
+  loadMapTex();
+  try { resize(); } catch (e) {}
+}
+// GPU 模式下 #c 上只画标注；签名不变就整个跳过（拖动时每帧只是清屏 + 几行字）
+function drawLabels() {
+  const fi = S.fi, F = FR[fi], geo = GEO[fi];
+  let sig = cam.x + ',' + cam.y + ',' + cam.k + ',' + Wd + ',' + Hd + ',' + dpr + ',' + S.phase + ',' + fi + (geo ? 'g' : '');
+  const pick = S.phase === 'pick';
+  const shares = !pick && cam.k > .85 && (S.phase === 'play' || S.phase === 'over');
+  if (pick) sig += '|' + S.cands.join(',');
+  else if (shares) for (const s of S.regions) sig += '|' + s.id + ':' + (s.share >= 0.995 ? 'a' : Math.round(s.share * 100));
+  if (sig === lblSig) return;
+  lblSig = sig;
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!geo || !F || (!pick && !shares)) return;
+  const cen = j => {
+    const key = fi + ':' + j;
+    let c = LBL_C.get(key);
+    if (!c) { const bs = geo.regions[j]; c = ringCentroid(bs && bs.length ? bs : regRings(fi, j)); LBL_C.set(key, c); }
+    return c;
+  };
+  if (pick) {
+    cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif'; cx.textAlign = 'center'; cx.textBaseline = 'top';
+    for (const id of S.cands) {
+      const r = regionOf(fi, id); if (!r) continue;
+      const [clon, clat] = cen(F.regions.indexOf(r));
+      const px = sx(clon), py = SY(clat);
+      cx.beginPath(); cx.arc(px, py, 6.5, 0, Math.PI * 2);
+      cx.strokeStyle = 'rgba(250,225,170,.55)'; cx.lineWidth = 1; cx.stroke();
+      cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2);
+      cx.fillStyle = 'rgba(250,225,170,.95)'; cx.fill();
+      cx.fillStyle = 'rgba(20,26,20,.75)'; cx.fillText(r.i, px + 1, py + 10);
+      cx.fillStyle = '#f5dfae'; cx.fillText(r.i, px, py + 9);
+    }
+    return;
+  }
+  cx.font = '600 9px "Zalando Sans","LXGW WenKai",serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.lineWidth = 2.6; cx.strokeStyle = 'rgba(7,14,17,.78)'; cx.fillStyle = '#f0e2c2';
+  for (const s of S.regions) {
+    const r = regionOf(fi, s.id); if (!r) continue;
+    const [clon, clat] = cen(F.regions.indexOf(r));
+    const px = sx(clon), py = SY(clat);
+    if (px < -40 || py < -20 || px > Wd + 40 || py > Hd + 20) continue;
+    const txt = s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%';
+    cx.strokeText(txt, px, py); cx.fillText(txt, px, py);
+  }
+}
 // 区色画在单独的离屏层上，再整体半透明叠到底图。
 // 为什么不直接设 globalAlpha：两个区共享同一条边界时，边界像素会被合成两次
 // （颜色变深），整片大陆就会出现"深色网格"。离屏层里每个像素只合成一次。
@@ -1312,12 +1445,14 @@ function dragDpr() {
   return Math.min(DRAG_DPR, DPR_FULL(), byBudget);
 }
 function lowResOn() {
+  if (GL_ON) return;            // GPU 底图：拖动不降分辨率（没有整屏 2D 重画可省）
   if (dprRestore) { clearTimeout(dprRestore); dprRestore = 0; }
   const want = dragDpr();
   if (dpr > want + 1e-6) applyDpr(want);
   lowResActive = dpr < DPR_FULL() - 1e-6;
 }
 function lowResOff(delay) {
+  if (GL_ON) return;
   if (dprRestore) clearTimeout(dprRestore);
   dprRestore = setTimeout(() => {
     dprRestore = 0;
@@ -1409,8 +1544,10 @@ function resize() {
   Wd = cv.clientWidth; Hd = cv.clientHeight;
   cv.width = Math.round(Wd * dpr); cv.height = Math.round(Hd * dpr);
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  base.width = cv.width; base.height = cv.height;
+  // GPU 模式不用 2D 底图缓存：别白占一整屏的后备内存
+  base.width = GL_ON ? 1 : cv.width; base.height = GL_ON ? 1 : cv.height;
   bx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  lblSig = '';
   if (cam.k < MIN_K) cam.k = MIN_K;
   clampCam();
   paintBase(); draw();
@@ -1419,7 +1556,7 @@ function resize() {
 
 // canvas 里的文字用内嵌字体：字体解码完成后再重绘一次，避免首帧落到后备字体
 if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { paintBase(); draw(); });
+  document.fonts.ready.then(() => { lblSig = ''; paintBase(); draw(); });
 }
 
 // 画一条环。**遇到跨接缝就断开子路径**：等距圆柱上，相邻两点经度差 >180° 说明
@@ -1454,7 +1591,11 @@ const SEABASE = (window.MAPTEX && window.MAPTEX.seaBase) || '#133f61';
 // 主菜单按钮（v2026.410）：海水纹理写成 CSS 变量 --sea，index.html 的 #intro .mbtn::before 用它做亮色纹理
 if (window.MAPTEX && window.MAPTEX.sea && typeof document !== 'undefined')
   document.documentElement.style.setProperty('--sea', 'url("' + window.MAPTEX.sea + '")');
-(function loadMapTex() {
+// GPU 模式不解码这两张大图（省内存与启动时间）；上下文丢失退回 2D 时再补载。
+let mapTexAsked = false;
+function loadMapTex() {
+  if (mapTexAsked) return;
+  mapTexAsked = true;
   const M = window.MAPTEX;
   // 无 DOM / 无 Image 的环境（冒烟桩、单元测试）直接跳过：底图退回平涂，
   // 不影响任何逻辑，也不会让启动报错。
@@ -1467,7 +1608,8 @@ if (window.MAPTEX && window.MAPTEX.sea && typeof document !== 'undefined')
   };
   mk(M.land, 'land');
   mk(M.sea, 'sea');
-})();
+}
+if (!GL_ON) loadMapTex();
 // 把等距圆柱贴图铺到当前视图上（经度要绕三份，画布是无限环绕的）
 function drawMapTex(ctx, img) {
   const y0 = SY(90), hh = 180 * PD(), ww = 360 * PD();
@@ -1652,6 +1794,7 @@ function clearLandBuf() {
 // 预建下一帧的地形贴图（v2026.180）：跨帧时直接命中缓存，不再付那 150ms。
 // 延 1.2 秒再跑，避开跨帧那一刻本身；失败静默，最坏退回同步构建。
 function prefetchLand(fi) {
+  if (GL_ON) return;
   const n = fi + 1;
   if (n >= FR.length || !(FR[n].ma >= END_MA)) return;
   ensureGeo(n).then(() => {
@@ -1726,7 +1869,7 @@ function texRing(ctx, ring, W, H) {
 }
 
 function paintBaseRaw() {
-  if (!bx || !Wd) return;
+  if (GL_ON || !bx || !Wd) return;
   const fi = S.fi;
   bx.save();
   bx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1877,6 +2020,7 @@ function baseStale() {
 
 function draw() {
   if (!Wd) return;
+  if (GL_ON) { drawLabels(); return; }
   if (baseStale()) paintBase();
   cx.setTransform(1, 0, 0, 1, 0, 0);
   cx.clearRect(0, 0, cv.width, cv.height);
@@ -6351,6 +6495,7 @@ function ecoPanelHTML(selRid) {
   return '<div class="ecowrap">' + radarSvg + '</div>';
 }
 
+function setW(el, w) { if (el && el._w !== w) { el._w = w; el.style.width = w; } }
 function paintHUD() {
   const nowMs = performance.now();
   // 只有「随时间真的会动」的两块才走节流：区数·面积·繁盛度（跟着种群走）与
@@ -6362,7 +6507,8 @@ function paintHUD() {
   // 左槽＝「距下一个危机」的进度（v2026.379）：以上一场危机开演为 0 点，
   // 每开一场危机就清零重来；最后一场（K–Pg）之后没有下一场，直接给满。
   const pr = nextCrisisProg();
-  $('#tlProg').style.width = (pr * 100).toFixed(2) + '%';
+  // 宽度只在肉眼可见地变了（≥0.1%）才写：每帧写 style 会让样式失效、整条重排重绘
+  setW($('#tlProg'), (pr * 100).toFixed(1) + '%');
   setTxt($('#epv'), Math.floor(S.ep));
   const nv = fmtNSplit(totalN());
   setTxt($('#nnum'), nv[0]);
@@ -6370,7 +6516,7 @@ function paintHUD() {
   setTxt($('#epval'), Math.floor(S.ep));
   // 物种数槽的进度条＝**繁盛度**（v2026.402）：与右侧那个百分数同口径（`fitness()`），
   // 不再用「种群 ÷ 1.2 亿」——那个比例对大体型永远打不满，也跟过得好不好无关。
-  segFill($('#nbar'), fitness());
+  // 繁盛度条跟着 hudTick 走（fitness() 要逐区算目标值，每帧算是浪费），见下
   // EP 进度条：显示「攒到下一个 EP 点」的实时进度（epAcc 的小数部分），
   // 涨满一格 +1 EP 再回零——玩家能直接看到 EP 在涨，而不是一个静态的累积数。
   const epFrac = S.epAcc - Math.floor(S.epAcc);
@@ -6395,7 +6541,9 @@ function paintHUD() {
   // v2026.382：右栏「疆域」那块（#statline：N 区 · 面积 · N 条后路）连 HTML 一起删了，
   // 面积搬去物种概览的「领地」行、后路数在概览「支系」行，这里只剩繁盛度读数。
   // 繁盛度读数（v2026.381）：只写百分数，排版同 `#epline`，颜色同 `#nbar`。
-  setTxt($('#fitline'), fmtPct(fitness()));
+  const fit = fitness();
+  segFill($('#nbar'), fit);
+  setTxt($('#fitline'), fmtPct(fit));
   }   // hudTick
   // 事件计数
   // 倒计时显示的是**还剩多少秒实时**，不是仿真秒。仿真秒与倍速无关（档位只改
@@ -6411,7 +6559,7 @@ function paintHUD() {
   const crEl = $('#tlCris');
   if (S.crisis && S.crisisDur) {
     const u = clamp((S.t - S.crisisStart) / S.crisisDur, 0, 1);
-    crEl.style.width = (u * 100).toFixed(2) + '%';
+    setW(crEl, (u * 100).toFixed(1) + '%');
     const left = Math.max(0, S.crisisDur - (S.t - S.crisisStart));
     // 灾害进度（v2026.106）：时段是容器，玩家要能看出里面还剩几次环境灾变。
     const pl = S.crisis.plan || [];
@@ -6421,7 +6569,7 @@ function paintHUD() {
     setTxt($('#tlTxR'), crTx);
     setTip($('#tlIcR'), crTx);
   } else {
-    crEl.style.width = '0%';
+    setW(crEl, '0%');
     setTxt($('#tlTxR'), '');
     setTip($('#tlIcR'), '当前没有危机');
   }
@@ -7214,63 +7362,136 @@ function layoutTab(list) {
 function paintNodeStates() {
   const bd = $('#board');
   if (!bd) return;
-  bd.querySelectorAll('.n').forEach(el => {
-    const id = el.dataset.id, nd = NODES[id];
-    if (!nd) return;
-    const own = S.owned.has(id), cb = canBuy(id);
-    el.className = 'n' + (own ? ' own' : cb.ok ? ' buy' : ' lock') +
-      (NODE_BG[id] ? ' picn' : '') + (nd.gate ? ' gate' : '') +
-      (selNode === id ? ' sel' : '');
-  });
+  const page = bd.querySelector('.page.dag:not(.off)');
+  if (page && page._ent) { pageStates(page._ent); return; }
+  bd.querySelectorAll('.n').forEach(el => nodeState(el, el.dataset.id));
+}
+// 单个方块的状态：类名 / 变异角标 / 悬停说明。只写真的变了的（写同值也会让样式失效）。
+function nodeState(el, id) {
+  const nd = NODES[id];
+  if (!nd) return;
+  const own = S.owned.has(id), cb = canBuy(id);
+  const cls = 'n' + (own ? ' own' : cb.ok ? ' buy' : ' lock') +
+    (NODE_BG[id] ? ' picn' : '') + (nd.gate ? ' gate' : '') +
+    (selNode === id ? ' sel' : '');
+  if (el.className !== cls) el.className = cls;
+  const mut = S.mutGot.has(id);
+  let bg = el._badge;
+  if (mut && !bg) { bg = el._badge = document.createElement('span'); bg.className = 'badge'; bg.textContent = '变异'; el.appendChild(bg); }
+  else if (!mut && bg) { bg.remove(); el._badge = null; }
+  const tt = id + '｜' + (nd.gain || '') + '（' + (own ? '已拥有' : cb.ok ? '可购买' : cb.why) + '）';
+  if (el._tt !== tt) { el._tt = tt; el.title = tt; }
 }
 
-// 壳：保住滚动位置。`_renderTree` 第一步就是 board.innerHTML=''，清空瞬间 scrollHeight
-// 归零，浏览器把 scrollLeft/Top 钳到 0——新内容填回去也回不到原处（窄屏必现）。
-// 切标签那处本来就要回左上，它会在调用后再显式写 0，顺序上盖得住。
+// ── 进化页缓存（v2026.5xx，性能）──────────────────────────────────────
+// 旧版每次开页 / 切页签都 `board.innerHTML=''` 再盖整页节点、下一帧再逐个
+// getBoundingClientRect 量位置画连线：DOM 重建 + 两三次强制同步布局 + 整页首帧栅格化，
+// 2018 年的手机上一下掉到 30 帧。现在：
+//   · 每个页签（按方块尺寸分档）只建一次 DOM，之后切换只是换挂载 + 改类名；
+//   · 连线直接用 layoutTab 算好的坐标（方块尺寸 = DAG.W/H，与 CSS 对齐），零布局读取，
+//     SVG 放在页内、跟着页一起缓存，状态变化只切 `hot` 类；
+//   · 「让不让出右栏」用缓存的板宽判断，不再每次读 offsetWidth / clientWidth；
+//   · 空闲时把各页预先建好（requestIdleCallback），第一次打开也不卡。
+const PAGE_C = new Map();      // `${tab}|${DAG.W}` → { page, L, els, paths, tab }
+let boardW0 = 0;               // #board 不让位时的内容宽（窗口尺寸变了就作废）
+function tabNodes(tab) {
+  return TREE.nodes.filter(n => n.col === tab)
+    .sort((a, b) => a.tier - b.tier || (a.id < b.id ? -1 : 1));
+}
+function pageEntry(tab) {
+  dagSync();
+  const key = tab + '|' + DAG.W;
+  let e = PAGE_C.get(key);
+  if (e) return e;
+  const list = tabNodes(tab);
+  if (!list.length) return null;
+  const page = document.createElement('div');
+  page.className = 'page dag';
+  const L = layoutTab(list);
+  page.style.width = L.w + 'px';
+  page.style.height = L.h + 'px';
+  // 层标（T00 / T01 …）已删（v2026.328，作者要求）：层号仍在节点卡的 tag 里。
+  const paths = buildWires(list, L);
+  if (paths.svg) page.appendChild(paths.svg);
+  const els = [];
+  for (const nd of list) {
+    const el = nodeEl(nd);
+    el.style.left = L.pos[nd.id].x + 'px';
+    el.style.top = L.pos[nd.id].y + 'px';
+    page.appendChild(el);
+    els.push(el);
+  }
+  e = { page, L, els, paths: paths.list, tab };
+  page._ent = e;
+  PAGE_C.set(key, e);
+  // 建好就挂进画板、但藏着（.off：visibility:hidden + 0 尺寸）。挂着的元素浏览器会**保留
+  // 计算好的样式**——切页签时不用再为整页上百个元素（含伪元素）重算样式；display:none 或
+  // 摘下 DOM 都会把样式丢掉，下次挂回来要全量重算（旧版切页签 40–60 ms 的大头）。
+  page.classList.add('off');
+  const bd = $('#board');
+  if (bd) bd.appendChild(page);
+  return e;
+}
+function pageStates(e) {
+  for (const el of e.els) nodeState(el, el.dataset.id);
+  for (const w of e.paths) {
+    const hot = S.owned.has(w.id) && S.owned.has(w.p);
+    if (hot !== w.hot) { w.hot = hot; w.el.setAttribute('class', (w.alt ? 'alt' : '') + (hot ? ' hot' : '')); }
+  }
+}
+// 空闲预建：开局后把各页签的 DOM 先建好（只建不挂，几十毫秒一页，分散到空闲片里）
+function prebuildPages() {
+  const tabs = [...document.querySelectorAll('#evotabs .etab')].map(b => b.dataset.tab).filter(t => t && t !== 'overview');
+  const ric = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 200));
+  // 一个空闲片只做一件事：① 概览页剪影（2D 画布首绘，不排版）② 进化页外壳排版
+  // ③ 每个页签建 DOM + 排版 ④ 挂上当前页签再排一次。整页一次排完在手机上是一次 60ms+ 的卡顿。
+  const lay = () => { if (!evoOpen) void $('#evo').offsetWidth; };
+  const jobs = [
+    () => { if (!evoOpen) overviewEl(); },
+    lay,
+    ...tabs.map(t => () => { const e = pageEntry(t); if (e) lay(); }),
+    () => { if (!evoOpen) { renderTree(); lay(); } },
+  ];
+  const step = () => {
+    const f = jobs.shift();
+    if (!f) return;
+    try { f(); } catch (e) {}
+    if (jobs.length) ric(step, { timeout: 1200 });
+  };
+  ric(step, { timeout: 1200 });
+}
+
+// 壳：保住滚动位置（换挂载时 scrollHeight 会瞬间变，浏览器会把滚动钳回去）。
+// 切标签那处本来就要回左上，它会在调用后再显式写 0。
 function renderTree() {
   const board = $('#board');
   if (!board) return;
   const sl = board.scrollLeft, st = board.scrollTop;
   _renderTree();
-  board.scrollLeft = sl; board.scrollTop = st;
+  if (sl || st) { board.scrollLeft = sl; board.scrollTop = st; }
 }
 
 function _renderTree() {
   const board = $('#board');
   if (!board) return;
-  board.innerHTML = '';
   document.querySelectorAll('#evotabs .etab').forEach(b =>
     b.classList.toggle('on', b.dataset.tab === evoTab));
   paintEvoSlots();
-  if (evoTab === 'overview') { board.appendChild(overviewEl()); return; }
-
-  const list = TREE.nodes.filter(n => n.col === evoTab)
-    .sort((a, b) => a.tier - b.tier || (a.id < b.id ? -1 : 1));
-  // 前置在别的页时，把它当「幽灵」一起画出来：否则像「文明」这种新栏只有一个方块，
-  // 玩家看不出它是从「大脑化」或「小头」过来的（连线只画 prev，跨页本来就没有）。
-  // 只在这一页还很空的时候补（新开的「文明」栏只有一两个节点）。
-  // 成熟页面（生存 27 个）补进去会混入一堆别的部位的方块，反而更乱。
-  if (!list.length) { board.appendChild(emptyTab()); return; }
-  // 每一栏只画自己的节点。跨栏前置（洞穴栖息、大脑化、群居…）不搬进来——
-  // 那些属于别的部位，混在本栏会让人以为它们也是文明节点。前置要怎么看，见节点卡的「前置」段。
-  const show = list;
-  const page = document.createElement('div');
-  page.className = 'page dag';
-  const L = layoutTab(show);
-  page.style.width = L.w + 'px';
-  page.style.height = L.h + 'px';
-  // 层标（T00 / T01 …）已删（v2026.328，作者要求）：那一行浮在顶上，和节点图标挤在一起，
-  // 读起来像网格坐标而不是信息。层号仍然在节点卡的 tag 里（`T` + nd.tier），
-  // `layoutTab` 也照旧按层算 x，只是不再画这排字。
-  for (const nd of show) {
-    const el = nodeEl(nd);
-    el.style.left = L.pos[nd.id].x + 'px';
-    el.style.top = L.pos[nd.id].y + 'px';
-    page.appendChild(el);
+  if (evoTab === 'overview') { mountBoard(board, overviewEl()); fitDrawer(null); return; }
+  const e = pageEntry(evoTab);
+  if (!e) { mountBoard(board, emptyTab()); fitDrawer(null); return; }
+  pageStates(e);
+  mountBoard(board, e.page);
+  fitDrawer(e.L);
+}
+function mountBoard(board, el) {
+  for (const c of [...board.children]) {
+    if (c === el) continue;
+    if (c._ent) { if (!c.classList.contains('off')) c.classList.add('off'); }   // 缓存页：藏起来
+    else board.removeChild(c);                                                  // 概览 / 空栏：摘掉
   }
-  board.appendChild(page);
-  // 先判「要不要让出右栏」，再画线：让位会改板子宽度，连线按新宽度截。
-  requestAnimationFrame(() => { fitDrawer(); drawWires(); });
+  if (el.parentNode !== board) board.appendChild(el);
+  if (el.classList.contains('off')) el.classList.remove('off');
 }
 
 // 空栏：这一列还没有节点时，别留一片空白让人以为坏了。
@@ -7364,7 +7585,8 @@ function nodeEl(nd) {
     // 右上角的价钱角标已删（v2026.196）：价钱在节点卡里，树上只留结构。
     // 「已拥有」靠 `.n.own` 的金框、「买不起」靠 `.n.lock` 的灰化，不再需要数字。
     (S.mutGot.has(nd.id) ? '<span class="badge">变异</span>' : '');
-  el.title = nd.id + '｜' + (nd.gain || '') + '（' + (own ? '已拥有' : cb.ok ? '可购买' : cb.why) + '）';
+  el.title = el._tt = nd.id + '｜' + (nd.gain || '') + '（' + (own ? '已拥有' : cb.ok ? '可购买' : cb.why) + '）';
+  el._badge = el.querySelector('.badge');
   el.onclick = () => { AudioFX.play('select'); selectNode(nd.id); };
   return el;
 }
@@ -7394,34 +7616,30 @@ function polyPath(pts, r) {
 // 为什么不让图标缩小：8 列 × 88 是这批剪影的辨识下限，缩到 60 就认不出头骨了。
 // 让位是**无损**的——抽屉本来就只在选中节点时才需要，让出去之后它变成浮层，
 // 选中时盖在右侧，关掉就还给树。判定只看一次：页面宽 + 板子左右 padding。
-function fitDrawer() {
+function fitDrawer(L) {
   const evo = $('#evo'), board = $('#board');
-  const page = board && board.querySelector('.page.dag');
-  if (!evo) return;
-  evo.classList.remove('fit');
-  if (!page || (window.innerWidth || 1200) <= 720) return;
-  const need = page.offsetWidth + 12;      // 板子 padding：左 4 右 8
-  if (need > board.clientWidth) evo.classList.add('fit');
+  if (!evo || !board) return;
+  let want = false;
+  if (L && (window.innerWidth || 1200) > 720) {
+    if (!boardW0) {
+      // 只在第一次（或窗口尺寸变了之后）量一次「不让位时」的板宽
+      evo.classList.remove('fit');
+      boardW0 = board.clientWidth;
+    }
+    want = boardW0 > 0 && L.w + 12 > boardW0;      // 板子 padding：左 4 右 8
+  }
+  if (evo.classList.contains('fit') !== want) evo.classList.toggle('fit', want);
 }
 
-function drawWires() {
-  if (!evoOpen || evoTab === 'overview') return;
-  const board = $('#board'), page = board && board.querySelector('.page');
-  if (!page) return;
-  const old = board.querySelector('#wires');
-  if (old) old.remove();
-  const br = board.getBoundingClientRect();
+// 连线：坐标全部来自 layoutTab（页内坐标），方块尺寸 = DAG.W × DAG.H。
+// 不读任何布局；SVG 是页的第一个子元素（画在方块下面），随页缓存。
+function buildWires(list, Lt) {
+  const out = { svg: null, list: [] };
   const pos = {};
-  page.querySelectorAll('.n').forEach(el => {
-    const r = el.getBoundingClientRect();
-    pos[el.dataset.id] = {
-      l: r.left - br.left + board.scrollLeft,
-      t: r.top - br.top + board.scrollTop,
-      w: r.width, h: r.height
-    };
-  });
-  const svg = document.createElementNS(SVGNS, 'svg');
-  svg.id = 'wires';
+  for (const nd of list) {
+    const q = Lt.pos[nd.id];
+    if (q) pos[nd.id] = { l: q.x, t: q.y, w: DAG.W, h: DAG.H };
+  }
   // 主干 x：同一个父节点的兄弟共用一根竖线（像参考图那样一条干岔出几支），
   // 不同父错开 9px，免得两条干完全重合、看不出谁连谁。
   const trunk = {};
@@ -7430,12 +7648,12 @@ function drawWires() {
     if (trunk[pid] == null) trunk[pid] = 13 + (ti++ % 3) * 9;
     return a.l + a.w + trunk[pid];
   };
-  let n = 0;
+  const svg = document.createElementNS(SVGNS, 'svg');
+  svg.id = 'wires';
   for (const id in pos) {
     const nd = NODES[id];
     if (!nd) continue;
-    // prev = 与（实线）；prevOne = 或（虚线）。或关系以前一条线都不画，
-    // 跨页补了幽灵节点之后必须区分，否则看不出「两个前置二选一」。
+    // prev = 与（实线）；prevOne = 或（虚线）。
     const links = [...(nd.prev || []).map(p => [p, 0]), ...(nd.prevOne || []).map(p => [p, 1])];
     for (const [p, alt] of links) {
       const a = pos[p], b = pos[id];
@@ -7457,33 +7675,31 @@ function drawWires() {
         d = polyPath([{ x: x1, y: y1 }, { x: trunkX(p, a), y: y1 },
           { x: trunkX(p, a), y: y2 }, { x: x2, y: y2 }], 7);
       } else {
-        // 跨两层以上：不能直接横切过去（会压到中间列的方块）。
-        // 竖向在主干的空档里走，横穿放在**行之间的空槽**上——所有节点都吸附在同一行网格，
-        // 所以「上/下相邻两行之间」在任何一列都是空的。
+        // 跨两层以上：竖向在主干的空档里走，横穿放在**行之间的空槽**上。
+        // 空槽从子节点中心往上/下量 (H/2 + GY/2)——必须按 DAG 算（窄屏方块 72）。
         const x1 = a.l + a.w, x2 = b.l;
         const g1 = trunkX(p, a), g2 = x2 - 13;
-        // 空槽在「上下相邻两行之间」：从子节点中心往上/下量 (H/2 + GY/2)。
-        // **必须按 DAG 算**，不能写死 53——窄屏方块缩到 72、行距 86，写死就会压到隔壁行。
         const gy = y2 + (y1 >= y2 ? 1 : -1) * (DAG.H / 2 + DAG.GY / 2);
         d = polyPath([{ x: x1, y: y1 }, { x: g1, y: y1 }, { x: g1, y: gy },
           { x: g2, y: gy }, { x: g2, y: y2 }, { x: x2, y: y2 }], 6);
       }
       const path = document.createElementNS(SVGNS, 'path');
       path.setAttribute('d', d);
-      let cls = alt ? 'alt' : '';
-      if (S.owned.has(id) && S.owned.has(p)) cls += ' hot';
-      if (cls.trim()) path.setAttribute('class', cls.trim());
+      if (alt) path.setAttribute('class', 'alt');
       svg.appendChild(path);
-      n++;
+      out.list.push({ el: path, id, p, alt, hot: false });
     }
   }
-  if (!n) return;
-  svg.setAttribute('width', board.scrollWidth);
-  svg.setAttribute('height', board.scrollHeight);
-  svg.style.width = board.scrollWidth + 'px';
-  svg.style.height = board.scrollHeight + 'px';
-  board.appendChild(svg);
+  if (!out.list.length) return out;
+  svg.setAttribute('width', Lt.w);
+  svg.setAttribute('height', Lt.h);
+  svg.style.width = Lt.w + 'px';
+  svg.style.height = Lt.h + 'px';
+  out.svg = svg;
+  return out;
 }
+// 旧调用点兼容：连线已随页缓存，这里只同步一次状态
+function drawWires() { paintNodeStates(); }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    物种剪影（v2026.393）：物种概览第一张卡右侧的拼接剪影
@@ -7761,15 +7977,13 @@ const DINO = (function () {
     return path;
   }
   const SIL_FILL = '#04090a', SIL_RIM = '#9fd8c2', SIL_RIM_R = 3.2;
-  const SIL = { mask: null, mctx: null, fill: null, fctx: null, ring: null, rctx: null, w: 0, h: 0 };
+  const SIL = { mask: null, mctx: null, w: 0, h: 0 };
   function ensureCanvases(w, h) {
     if (!SIL.mask) {
       SIL.mask = document.createElement('canvas'); SIL.mctx = SIL.mask.getContext('2d');
-      SIL.fill = document.createElement('canvas'); SIL.fctx = SIL.fill.getContext('2d');
-      SIL.ring = document.createElement('canvas'); SIL.rctx = SIL.ring.getContext('2d');
     }
     if (SIL.w !== w || SIL.h !== h) {
-      for (const k of ['mask', 'fill', 'ring']) { SIL[k].width = w; SIL[k].height = h; }
+      SIL.mask.width = w; SIL.mask.height = h;
       SIL.w = w; SIL.h = h;
     }
   }
@@ -7791,7 +8005,7 @@ const DINO = (function () {
     const sc = Math.min(W * (1 - pad * 2) / (maxX - minX), H * (1 - pad * 2) / (maxY - minY));
     const ox = W / 2 - (minX + maxX) / 2 * sc, oy = H / 2 - (minY + maxY) / 2 * sc;
     ensureCanvases(W, H);
-    const m = SIL.mctx, f = SIL.fctx, r = SIL.rctx;
+    const m = SIL.mctx;
     m.setTransform(1, 0, 0, 1, 0, 0);
     m.globalCompositeOperation = 'source-over';
     m.clearRect(0, 0, W, H);
@@ -7799,6 +8013,18 @@ const DINO = (function () {
     // 用 lighter 叠加：相邻区域的公共边各有 ~50% 抗锯齿，普通 source-over 叠加只有 75% 不透明，
     // 会让底下的轮廓层透出来变成「内部细线」；alpha 相加后并集边缘正好 100%，内部无缝。
     m.globalCompositeOperation = 'lighter';
+    // 轮廓层与蒙版同一批路径一起画（v2026.5xx）：旧版把 960×597 的蒙版按 16 个方向各贴一次
+    // 来「外扩」，16 次整画布 drawImage 是打开概览页最贵的一步（手机上上百毫秒）。
+    // 现在直接用 2R 宽、圆角连接的描边做外扩——几何上就是半径 R 的圆盘膨胀，边缘更圆滑。
+    // 内部接缝无所谓：轮廓层整个垫在（无缝的）填充层下面，只在外边界露出 R 宽的一圈。
+    // 轮廓直接画进目标画布（v2026.5xx 二改）：原来另起 ring / fill 两张 960×597 的中间画布再
+    // drawImage 叠回来，三次整画布贴图 + 三次清屏；现在只剩蒙版一张中间层、贴一次。
+    const r = canvas.getContext('2d');
+    r.setTransform(1, 0, 0, 1, 0, 0);
+    r.globalCompositeOperation = 'source-over';
+    r.clearRect(0, 0, W, H);
+    r.fillStyle = SIL_RIM; r.strokeStyle = SIL_RIM;
+    r.lineWidth = SIL_RIM_R * 2; r.lineJoin = 'round'; r.lineCap = 'round';
     for (const it of items) {
       const tr = it.tr;
       const mapFn = (x, y) => {
@@ -7807,35 +8033,19 @@ const DINO = (function () {
       };
       for (const pcs of partRegionPieces(it.cls)) {
         if (!pcs.length) continue;
-        try { m.fill(regionPath(pcs, mapFn), 'nonzero'); } catch (_) {}
+        try {
+          const pth = regionPath(pcs, mapFn);
+          m.fill(pth, 'nonzero');
+          r.fill(pth, 'nonzero'); r.stroke(pth);
+        } catch (_) {}
       }
     }
-    // 填充层：蒙版染纯黑
-    f.setTransform(1, 0, 0, 1, 0, 0);
-    f.globalCompositeOperation = 'source-over';
-    f.clearRect(0, 0, W, H);
-    f.drawImage(SIL.mask, 0, 0);
-    f.globalCompositeOperation = 'source-in';
-    f.fillStyle = SIL_FILL;
-    f.fillRect(0, 0, W, H);
-    f.globalCompositeOperation = 'source-over';
-    // 轮廓层：蒙版外扩后染浅色（垫在填充层下面，只在外边界露出）
-    r.setTransform(1, 0, 0, 1, 0, 0);
-    r.globalCompositeOperation = 'source-over';
-    r.clearRect(0, 0, W, H);
-    for (let i = 0; i < 16; i++) {
-      const ang = i / 16 * Math.PI * 2;
-      r.drawImage(SIL.mask, Math.round(Math.cos(ang) * SIL_RIM_R), Math.round(Math.sin(ang) * SIL_RIM_R));
-    }
-    r.globalCompositeOperation = 'source-in';
-    r.fillStyle = SIL_RIM;
-    r.fillRect(0, 0, W, H);
-    r.globalCompositeOperation = 'source-over';
-    const c = canvas.getContext('2d');
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, W, H);
-    c.drawImage(SIL.ring, 0, 0);
-    c.drawImage(SIL.fill, 0, 0);
+    // 蒙版就地染成剪影色（source-in 只留下蒙版覆盖处），盖在轮廓上：外边界露出 R 宽的一圈
+    m.globalCompositeOperation = 'source-in';
+    m.fillStyle = SIL_FILL;
+    m.fillRect(0, 0, W, H);
+    m.globalCompositeOperation = 'source-over';
+    r.drawImage(SIL.mask, 0, 0);
   }
   function renderFor(canvas, tier, owned) { render(canvas, assemble(tier, owned)); }
   function describe(tier, owned) {
@@ -7921,6 +8131,7 @@ function otherBarsHTML() {
   }
   return h + '</div></div></div>';
 }
+const OV_SIL = { key: '', cv: null }, OV_LAST = { html: '', el: null };
 function overviewEl() {
   const box = document.createElement('div');
   box.className = 'ov';
@@ -7937,7 +8148,7 @@ function overviewEl() {
   // 体重门槛显示**最紧的那一条**：定到亚科就写亚科的区间，别只写科的
   const mr = (fc.rule && (fc.rule.min != null || fc.rule.max != null)) ? fc.rule : fc.fam;
   const thr = mr ? massRangeText(mr) : '';
-  box.innerHTML =
+  const html =
     // v2026.393：第一张卡改两列——左信息 / 右物种剪影（点进概览才渲染一次，不进主循环）
     // v2026.395 文案按工作簿「文案模板」：标题只显示 fc.name；英文副标题只显示 fc.latin（空则留空）；
     // 进度行改为「拥有 X / 119 个节点。」；未定科命名 {parent}（未定科）、文案 {parent}的一支。
@@ -7983,9 +8194,19 @@ function overviewEl() {
     '<div class="ovcard"><h3>其他轴</h3><div class="en">OTHER AXES</div>' +
       '<p class="capf">没有列进上面两张卡片的演化轴；条满＝该轴的点数已买全。</p>' +
       otherBarsHTML() + '</div>';
+  // 内容没变（关了再开、切回概览）就把上次那棵 DOM 原样挂回去：零解析、零重排
+  if (OV_LAST.el && OV_LAST.html === html) return OV_LAST.el;
+  box.innerHTML = html;
+  OV_LAST.html = html; OV_LAST.el = box;
+  // 剪影画布按「体型档 + 已拥有节点版本」缓存（v2026.5xx）：960×597 的拼接剪影
+  // 每次进概览都重画，是打开进化页那一下的大头之一；没变就直接把上次那张画布挂回去。
   const silCv = box.querySelector('#ovSil');
   if (silCv) {
-    try { DINO.renderFor(silCv, S.tier, S.owned); } catch (_) {}
+    const key = S.tier + '|' + AX_GEN + '|' + S.owned.size;
+    if (OV_SIL.cv && OV_SIL.key === key) silCv.replaceWith(OV_SIL.cv);
+    else {
+      try { DINO.renderFor(silCv, S.tier, S.owned); OV_SIL.cv = silCv; OV_SIL.key = key; } catch (_) {}
+    }
   }
   return box;
 }
@@ -10482,6 +10703,8 @@ $('#newsp').onclick = e => { if (e.target && e.target.id === 'newsp') closeNewsP
 })();
 $('#evoX').onclick = closeEvo;
 $('#evoSave').onclick = () => { AudioFX.play('hover'); closeEvo(); };
+// 空闲时预建各页签 DOM，并把（隐藏着的）进化页先排好版——第一次打开就不用现排
+setTimeout(() => { try { prebuildPages(); } catch (e) {} }, 2500);
 document.querySelectorAll('#evotabs .etab').forEach(b => {
   b.onclick = () => {
     if (evoTab === b.dataset.tab) return;
@@ -10495,9 +10718,9 @@ document.querySelectorAll('#evotabs .etab').forEach(b => {
 // 跨过 720px 断点时方块会从 88 缩到 72（CSS 媒体查询），布局必须重排——
 // 只重画连线的话，DAG 里还是旧尺寸，线会整体偏半格。
 window.addEventListener('resize', () => {
+  boardW0 = 0;
   if (!evoOpen) return;
-  const c = (window.innerWidth || 1200) <= 720 ? 72 : 88;
-  if (c !== DAG.W) renderTree(); else { fitDrawer(); drawWires(); }
+  renderTree();          // 跨 720px 断点时 pageEntry 会按新尺寸取（或新建）另一档缓存
 });
 // 进化画板：手指按住空白/方块都能推着画板走（横向看后面的世代，纵向看下面的节点）
 (function () {

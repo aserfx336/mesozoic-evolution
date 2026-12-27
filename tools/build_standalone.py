@@ -30,7 +30,7 @@ def main():
 
     # 1) 数据脚本 → 内联
     blob = []
-    for name in ('world', 'tree', 'events', 'ptable', 'music', 'maptex', 'news', 'parts'):
+    for name in ('world', 'tree', 'events', 'ptable', 'music', 'maptex', 'news', 'parts', 'demtex'):
         p = os.path.join(PLAY, 'data', name + '.js')
         if not os.path.exists(p):        # music.js 由 tools/pack_music.py 生成，可能还没跑
             assert name == 'music', '缺少 data/%s.js' % name
@@ -82,10 +82,18 @@ def main():
     ), 1)
     assert '__B64[name]' in game, '单文件注入失败'
 
-    # 4) 换掉四个 <script src>
+    # 3.5) WebGL 地图渲染器（mapgl.js）→ 内联在 game.js 前面
+    mapgl = read(os.path.join(PLAY, 'mapgl.js'))
+    assert '</script' not in mapgl, 'mapgl.js 里出现 </script，内联会截断'
+    tag = '<script src="mapgl.js"></script>'
+    assert html.count(tag) == 1, 'index.html 里找不到唯一的 mapgl.js 标签'
+    html = re.sub(r'<script src="mapgl\.js"></script>\s*', '', html)
+
+    # 4) 换掉 <script src>
     html = re.sub(r'<script src="data/[a-z]+\.js"></script>\s*', '', html)
     html = html.replace('<script src="game.js"></script>',
                         '<script>' + data_js + '</script>\n<script>' + maps_js +
+                        '</script>\n<script>' + mapgl +
                         '</script>\n\n<script>' + game + '</script>')
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

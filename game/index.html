@@ -20,6 +20,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   font-family:"Zalando Sans",system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
   font-size:14px;-webkit-font-smoothing:antialiased}
 #c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:#081526}
 #c.drag{cursor:grabbing}
 #c.hot{cursor:pointer}
 .hide{display:none!important}
@@ -444,9 +445,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   background-position:0.3536px 0.3536px,right 0.3536px top 0.3536px,right 0.3536px bottom 0.3536px,left 0.3536px bottom 0.3536px}
 
 /* ── 覆盖层：进化树 ──────────────────────────────────── */
-#evo{position:absolute;inset:0;z-index:20;background:rgba(6,10,14,.985);display:none;
-  grid-template-rows:auto 1fr auto}
-#evo.on{display:grid}
+/* v2026.5xx：关着时不再 display:none——那样每次打开都要从零做整页样式 + 布局
+   （2018 年手机上开页那一下掉到 30 帧的大头）。改成 visibility:hidden：不画、不参与命中，
+   但样式与布局一直保留（开局空闲时预排一次），打开只是「显示出来」。
+   不用 content-visibility:hidden——它会把子树的样式计算也跳过，预排就白做了。 */
+#evo{position:absolute;inset:0;z-index:20;background:rgba(6,10,14,.985);display:grid;
+  grid-template-rows:auto 1fr auto;visibility:hidden;pointer-events:none}
+#evo.on{visibility:visible;pointer-events:auto}
 #evohd{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
 #evohd .t{font-size:13px;color:var(--dim)}
 #evohd .ep{margin-left:auto;font-size:13px;color:#dcc0ef}
@@ -889,7 +894,7 @@ body.view-dino .mnk{display:none}
 #pickhint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:7;
   background:rgba(12,20,26,.86);border:1px solid rgba(216,178,94,.45);color:#efd9a8;
   padding:7px 14px;border-radius:9px;font-size:12.5px;pointer-events:none;
-  backdrop-filter:blur(4px);animation:breathe 2.6s ease-in-out infinite}
+  animation:breathe 2.6s ease-in-out infinite}
 @media (max-width:720px){
   #res{gap:10px}
   /* v2026.168：槽宽写死，框线走百分比，720 档只缩字号 */
@@ -956,6 +961,8 @@ input[type=range]{font-family:inherit}
   background:radial-gradient(120% 92% at 50% 38%,transparent 38%,rgba(3,12,14,.62) 100%)}
 #scan{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.42;
   background:repeating-linear-gradient(0deg,rgba(200,255,236,.026) 0 1px,transparent 1px 3px)}
+/* WebGL 地图：暗角画进着色器；扫描线亮度约 1%，手机高 DPR 上几乎看不见却要多合成一整屏，直接关掉 */
+html.gl #vign,html.gl #scan{display:none}
 .hruler{position:absolute;left:17px;top:150px;width:1px;height:180px;z-index:4;pointer-events:none;
   background:repeating-linear-gradient(180deg,rgba(170,240,216,.34) 0 1px,transparent 1px 6px)}
 .hruler::after{content:"";position:absolute;left:-2px;top:0;width:5px;height:1px;
@@ -1498,6 +1505,8 @@ input[type=range]{font-family:inherit}
    x 由层号算、y 由父子关系拉直（JS 里排好），所以节点是绝对定位的。 */
 .page{position:relative;z-index:1;min-width:min-content}
 .page.dag .n{position:absolute}
+/* 缓存着的其它页签：挂在 DOM 里保住样式，但不画、不占滚动范围、不参与命中 */
+.page.off{position:absolute;left:0;top:0;width:0!important;height:0!important;min-width:0;overflow:hidden;visibility:hidden;pointer-events:none}
 #wires{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;
   /* 自成合成层：否则滚动时这张整页大小的 SVG 会按 tile 反复矢量栅格化，
      进化页下滑帧率骤降（实测 headless：20~25fps；提层后 130~140fps）。
@@ -1509,7 +1518,8 @@ input[type=range]{font-family:inherit}
 /* 或关系（prevOne）用虚线。跨栏的前置不画——那一栏里没有它的方块 */
 #wires path.alt{stroke-dasharray:3 4;stroke:rgba(170,240,216,.45)}
 
-.n{position:relative;width:88px;cursor:pointer;transition:.15s}
+/* 只过渡不透明度：`transition:.15s`（=all）会让每次改类名都给整组属性建过渡 */
+.n{position:relative;width:88px;cursor:pointer;transition:opacity .15s}
 .n .ic{position:relative;width:88px;height:88px;display:grid;place-items:center;
   padding:4px;border-radius:2px;overflow:hidden;
   background:linear-gradient(180deg,#fbfaf2 0%,#f0ece0 60%,#e3e0d1 100%);
@@ -1536,7 +1546,7 @@ input[type=range]{font-family:inherit}
 /* 有图的节点锁定态别按文字那套压：剪影本来就不如字「响」，.44 + 灰化之后
    只剩一团影子，认不出画的是什么。只降不透明度、保留墨绿色。 */
 .n.lock.picn{opacity:.62}
-.n.lock.picn .ic{filter:none}
+.n.lock.picn .ic{filter:none;background:linear-gradient(180deg,#fbfaf2 0%,#f0ece0 60%,#e3e0d1 100%)}
 .n:hover .ic{box-shadow:0 0 0 1px rgba(200,255,238,.7),0 0 22px -4px rgba(150,255,215,.8)}
 .n.own .ic{border-color:rgba(150,96,28,.65);
   box-shadow:0 0 0 2px rgba(224,177,100,.9),0 0 22px -4px rgba(224,177,100,.75),
@@ -1553,7 +1563,9 @@ input[type=range]{font-family:inherit}
 .n.own .ic.pic::after{background:#050b0c}
 .n.buy .ic{box-shadow:0 0 0 1px rgba(143,214,173,.65),0 0 20px -6px rgba(143,214,173,.95)}
 .n.lock{opacity:.44}
-.n.lock .ic{filter:grayscale(.5) brightness(.92)}
+/* 锁定态的灰化直接写成颜色，不用 filter：每个方块一个 filter 就是一张离屏合成面（手机上很贵）。
+   这组渐变 = 原米白底 grayscale(.5) brightness(.92) 的近似值。 */
+.n.lock .ic{background:linear-gradient(180deg,#e6e5df 0%,#dcd9cf 60%,#cfcdc2 100%)}
 .n.lock .ic .lb{color:#4f5f56}
 .n.sel .ic{box-shadow:0 0 0 2px #f2fff9,0 0 26px -2px rgba(220,255,238,.9);
   /* 从中心往外：荧光绿 → 荧光蓝 → 蓝。写的是「中心在前的 radial」，所以顺序读作
@@ -2020,6 +2032,7 @@ input[type=range]{font-family:inherit}
 </defs></svg>
 
 <noscript><div id="nojs-tip" style="position:fixed;left:0;right:0;top:0;z-index:99999;padding:16px;background:#5a2a22;color:#ffd9cf;font:14px/1.7 sans-serif;text-align:center">这个页面需要 JavaScript 才能运行。<br>请用 Chrome / Edge / Safari 等浏览器打开，或在查看器设置里开启 JavaScript。</div></noscript>
+<canvas id="gl"></canvas>
 <canvas id="c"></canvas>
 <div id="vign"></div>
 <div id="scan"></div>
@@ -2342,6 +2355,8 @@ input[type=range]{font-family:inherit}
 <script src="data/maptex.js"></script>
 <script src="data/news.js"></script>
 <script src="data/parts.js"></script>
+<script src="data/demtex.js"></script>
+<script src="mapgl.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
