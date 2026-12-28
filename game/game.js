@@ -6408,6 +6408,8 @@ const HUD_TINT = {
   news: '#cfe8dd', tl_prog: '#8fd6ad', tl_cris: '#f4b7a8',
   tl_mid: '#ffffff', tl_pause: '#ffffff',
   hud_pop: '#ffffff', hud_evo: '#ffffff', hud_civ: '#ffffff',
+  eco_you: '#f0ce8e', eco_climate: '#a9e8d0', eco_veg: '#a9e8d0',
+  eco_biota: '#a9e8d0', eco_season: '#a9e8d0', eco_min: '#a9e8d0', k_env: '#a9e8d0',
 };
 const HUD_IC = new Map();
 function setHudIcon(im, key) {
@@ -9131,100 +9133,171 @@ function scatEsc(t) {
   return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+const ECO_VEG_COL = {
+  '密林': '#2f7d64', '森林': '#498f6f', '疏林': '#6fa676',
+  '灌丛': '#8d9b62', '草原': '#b09d5c', '荒漠': '#9c7d55',
+};
+const ECO_VEG_ALT = ['#4e8fa0', '#5b9a72', '#a88d58', '#688c6e'];
+let ecoBioTab = 'scat';
+let ecoLastItems = [];
+
 function ecoScatter(items) {
   const pts = items.filter(e => e.n > 0 && e.mass > 0);
   if (!pts.length) return '';
-  const W = 404, H = 232, ml = 42, mr = 10, mt = 12, mb = 30;
+  const W = 356, H = 136, ml = 34, mr = 10, mt = 10, mb = 22;
   const iw = W - ml - mr, ih = H - mt - mb;
   let x0 = Math.min(...pts.map(e => Math.log10(e.mass)));
   let x1 = Math.max(...pts.map(e => Math.log10(e.mass)));
   let y0 = Math.min(...pts.map(e => Math.log10(e.n)));
   let y1 = Math.max(...pts.map(e => Math.log10(e.n)));
-  const pad = 0.22;
+  const pad = 0.28;
   if (x1 - x0 < 0.9) { const c = (x0 + x1) / 2; x0 = c - 0.45; x1 = c + 0.45; }
   if (y1 - y0 < 0.9) { const c = (y0 + y1) / 2; y0 = c - 0.45; y1 = c + 0.45; }
   x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
   const X = v => ml + (Math.log10(v) - x0) / (x1 - x0) * iw;
   const Y = v => mt + (y1 - Math.log10(v)) / (y1 - y0) * ih;
 
-  let g = '<svg class="ecoscat" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="群落二维分布">';
-  // 网格与刻度：按数量级取格，跨度大时隔一格标一次——
-  // 6 个数量级全标会挤成一团（"1000.0 万"和"1.0 亿"叠在一起）。
-  const stepX = Math.max(1, Math.ceil((x1 - x0) / 7));
-  const stepY = Math.max(1, Math.ceil((y1 - y0) / 5));
-  // 个体数的刻度要短：1000 万写成"1000万"，1 亿写成"1亿"，否则一串零没处放
+  let g = '<div class="eco-scatbox"><div class="eco-scattip" id="ecoScatTip"></div>' +
+    '<svg class="ecoscat" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="群落二维分布">';
+  const stepX = Math.max(1, Math.ceil((x1 - x0) / 5));
+  const stepY = Math.max(1, Math.ceil((y1 - y0) / 4));
   const cntTick = v => v >= 1e8 ? (v / 1e8).toFixed(0) + '亿'
     : v >= 1e4 ? Math.round(v / 1e4) + '万' : String(Math.round(v));
   for (let k = Math.ceil(x0 / stepX) * stepX; k <= Math.floor(x1); k += stepX) {
     const px = ml + (k - x0) / (x1 - x0) * iw;
     g += '<line x1="' + px.toFixed(1) + '" y1="' + mt + '" x2="' + px.toFixed(1) +
-      '" y2="' + (H - mb) + '" stroke="rgba(150,190,175,.13)"/>' +
-      '<text class="sct" x="' + px.toFixed(1) + '" y="' + (H - mb + 11) +
+      '" y2="' + (H - mb) + '" stroke="rgba(150,190,175,.12)"/>' +
+      '<text class="sct" x="' + px.toFixed(1) + '" y="' + (H - mb + 10) +
       '" text-anchor="middle">' + massWord(Math.pow(10, k)) + '</text>';
   }
   for (let k = Math.ceil(y0 / stepY) * stepY; k <= Math.floor(y1); k += stepY) {
     const py = mt + (y1 - k) / (y1 - y0) * ih;
     g += '<line x1="' + ml + '" y1="' + py.toFixed(1) + '" x2="' + (W - mr) +
-      '" y2="' + py.toFixed(1) + '" stroke="rgba(150,190,175,.13)"/>' +
-      '<text class="sct" x="' + (ml - 5) + '" y="' + (py + 3).toFixed(1) +
+      '" y2="' + py.toFixed(1) + '" stroke="rgba(150,190,175,.12)"/>' +
+      '<text class="sct" x="' + (ml - 4) + '" y="' + (py + 3).toFixed(1) +
       '" text-anchor="end">' + cntTick(Math.pow(10, k)) + '</text>';
   }
-  // 轴名
-  g += '<text class="sct ax" x="' + (ml + iw / 2).toFixed(0) + '" y="' + (H - 3) +
-    '" text-anchor="middle">体重（对数）</text>';
-  const ym = (mt + (H - mb) / 2).toFixed(0);
-  g += '<text class="sct ax" x="10" y="' + ym + '" text-anchor="middle" transform="rotate(-90 10 ' +
-    ym + ')">个体数（对数）</text>';
+  g += '<text class="sct ax" x="' + (ml + iw / 2).toFixed(0) + '" y="' + (H - 2) +
+    '" text-anchor="middle">体重（对数） / 圆面积 = 生物量份额</text>';
 
   // 大圆先画，小圆压在上面——否则一个 40% 的圆会把旁边几个小物种全盖掉
-  const body = pts.slice().sort((a, b) => b.share - a.share);
-  for (const e of body) {
+  const body = pts.map((e, i) => ({ e, idx: items.indexOf(e) })).sort((a, b) => b.e.share - a.e.share);
+  for (const row of body) {
+    const e = row.e;
     const cx = X(e.mass), cy = Y(e.n);
-    const rr = (e.me ? 5 : 2.6) + 10 * Math.sqrt(Math.max(0, e.share));
+    const rr = (e.me ? 4.5 : 2.5) + 9 * Math.sqrt(Math.max(0, e.share));
     const col = dietRGB(e.diet, e.mix);
     const rel = REL_RGB[e.kind];
-    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
-      '" fill="' + ringOf(col) + '" fill-opacity="' + (e.gone ? 0.25 : 0.88) + '">' +
-      '<title>' + scatEsc(e.nm) + '　' + e.tag + '　' + bigN(e.n) + ' 只　' +
+    g += '<circle class="spdot" data-idx="' + row.idx + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) +
+      '" r="' + rr.toFixed(1) + '" fill="' + ringOf(col) + '" fill-opacity="' + (e.gone ? 0.25 : 0.88) + '">' +
+      '<title>' + scatEsc(e.dispNm || e.nm) + '  ' + e.tag + '  ' + bigN(e.n) + ' 只  ' +
       (e.share * 100).toFixed(1) + '%</title></circle>';
     if (rel) {
       const rs = ringOf(rel);
-      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
-        '" fill="none" stroke="' + rs + '" stroke-opacity=".22" stroke-width="5.5"/>';
-      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
+      g += '<circle pointer-events="none" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
+        '" fill="none" stroke="' + rs + '" stroke-opacity=".22" stroke-width="4.5"/>' +
+        '<circle pointer-events="none" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
         '" fill="none" stroke="' + rs + '" stroke-opacity=".95" stroke-width="1.4"/>';
     } else if (e.kind === 'branch') {
-      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
+      g += '<circle pointer-events="none" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
         '" fill="none" stroke="rgba(159,212,212,.85)" stroke-width="1.3" stroke-dasharray="2 2"/>';
     } else if (e.me) {
-      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
-        '" fill="none" stroke="#f4f8f5" stroke-width="2"/>';
-      g += '<text class="sct me" x="' + (cx + rr + 4).toFixed(1) + '" y="' + (cy + 3).toFixed(1) +
-        '">你</text>';
+      g += '<circle pointer-events="none" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
+        '" fill="none" stroke="#f4f8f5" stroke-width="1.9"/>' +
+        '<text class="sct me" x="' + (cx + rr + 4).toFixed(1) + '" y="' + (cy + 3).toFixed(1) + '">你</text>';
     } else {
-      g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
-        '" fill="none" stroke="rgba(220,240,232,.18)" stroke-width="1"/>';
+      g += '<circle pointer-events="none" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + rr.toFixed(1) +
+        '" fill="none" stroke="rgba(220,240,232,.22)" stroke-width="1"/>';
     }
   }
-  return g + '</svg>';
+  return g + '</svg></div>';
 }
 
-// 群落清单的一行：只有名字与标签。生物量不再画横条——它已经由散点的半径表达了，
-// 同一份数字画两遍只会让右边那列挤成一堵墙。
-function ecoSpRow(name, tag, cls) {
-  return '<div class="ecorow ' + (cls || '') + '"><span class="nm">' + name + '</span>' +
-    (tag ? '<span class="tg">' + tag + '</span>' : '') + '</div>';
+function ecoSecHd(title, meta, ic) {
+  return '<div class="eco-shd">' +
+    (ic ? '<img data-ic="' + ic + '" alt="">' : '') +
+    '<span class="ttl">' + title + '</span>' +
+    '<svg class="kink" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true">' +
+      '<polyline points="0,1 8,7 120,7" fill="none" stroke="rgba(178,220,204,.35)" stroke-width="1"/>' +
+      '<circle cx="0" cy="1" r="1.5" fill="rgba(178,220,204,.75)"/>' +
+    '</svg>' +
+    (meta ? '<span class="meta">' + meta + '</span>' : '') +
+  '</div>';
 }
 
-function ecoSection(k, body) {
-  return '<div class="ecosec"><div class="k">' + k + '</div>' + body + '</div>';
+function ecoTempGauge(r, tEco, tb, tf, ecoTag) {
+  const minT = Math.min(-10, Math.floor((Math.min(tEco, r.T, tb.lo - 6) - 4) / 10) * 10);
+  const maxT = Math.max(40, Math.ceil((Math.max(tEco, r.T, tb.hi) + 4) / 10) * 10);
+  const span = Math.max(10, maxT - minT);
+  const pct = t => Math.max(0, Math.min(100, (t - minT) / span * 100));
+  const coldEdge = pct(tb.lo - 6);
+  const bL = pct(tb.lo), bW = Math.max(4, pct(tb.hi) - bL);
+  const curP = pct(tEco), baseP = pct(r.T);
+  const dT = tEco - r.T;
+  const verCls = tf >= 0.999 ? 'ok' : tf > 0.65 ? 'mid' : 'bad';
+  const verTxt = tf <= 0 ? '低于临界 ×0' : tf >= 0.999 ? '在带内 ×1.00' : '兑现 ×' + tf.toFixed(2);
+  const nCls = tf >= 0.999 ? 'ok' : tf < 0.65 ? 'bad' : '';
+  const shift = Math.abs(dT) >= 0.05
+    ? '<div class="eco-temp-base" style="left:' + baseP.toFixed(1) + '%" title="灾前基础 ' + r.T.toFixed(1) + ' °C"></div>' +
+      '<div class="eco-temp-shift" style="left:' + Math.min(baseP, curP).toFixed(1) + '%;width:' + Math.abs(curP - baseP).toFixed(1) + '%"></div>'
+    : '';
+  const ticks = [];
+  const step = span <= 55 ? 10 : 20;
+  for (let t = minT; t <= maxT; t += step) ticks.push('<span>' + t + (t === maxT ? '°C' : '°') + '</span>');
+  return '<div class="eco-temp">' +
+    '<div class="eco-temp-top">' +
+      '<div><span style="color:var(--dim);font-size:10px;margin-right:4px">当前年均</span>' +
+        '<span class="cur">' + tEco.toFixed(1) + ' °C</span>' + ecoTag(dT, 1) + '</div>' +
+      '<span class="ver ' + verCls + '">' + verTxt + '</span>' +
+    '</div>' +
+    '<div class="eco-temp-rail" title="绿框 = 适温带 ' + tb.lo.toFixed(0) + '–' + tb.hi.toFixed(0) + ' ℃，指针 = 本区年均 ' + tEco.toFixed(1) + ' ℃">' +
+      '<div class="eco-temp-cold" style="width:' + coldEdge.toFixed(1) + '%"></div>' +
+      '<div class="eco-temp-band" style="left:' + bL.toFixed(1) + '%;width:' + bW.toFixed(1) + '%">' +
+        '<span class="eco-temp-blbl">' + (bW >= 26 ? '适温 ' : '') + tb.lo.toFixed(0) + '–' + tb.hi.toFixed(0) + '°</span>' +
+      '</div>' +
+      shift +
+      '<div class="eco-temp-needle ' + nCls + '" style="left:' + curP.toFixed(1) + '%"></div>' +
+    '</div>' +
+    '<div class="eco-temp-scale">' + ticks.join('') + '</div>' +
+  '</div>';
 }
-function ecoBarRow(name, frac, val, cls, tag) {
-  const w = Math.max(0, Math.min(100, frac * 100));
-  return '<div class="ecorow ' + (cls || '') + '"><span class="nm">' + name + '</span>' +
-    (tag ? '<span class="tg">' + tag + '</span>' : '') +
-    '<span class="tr"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
-    '<span class="vv">' + val + '</span></div>';
+
+function ecoDryPips(dry) {
+  let out = '<span class="eco-pips" title="旱季 ' + dry + ' / 12 月">';
+  for (let i = 0; i < 12; i++) {
+    const on = i < dry;
+    out += '<i class="' + (on ? (dry >= 8 ? 'on hot' : 'on') : '') + '"></i>';
+  }
+  return out + '</span>';
+}
+
+function ecoFormulaHTML(r) {
+  return '<div class="eco-popcard">' +
+    '<div class="eco-pophd"><b>灾害计算公式与 7 项抗性轴</b>' +
+      '<button type="button" class="eco-popx" data-ecopop="close">关闭 ×</button></div>' +
+    '<div class="eco-axes">' +
+      '<span>resist <b>' + axSum(S.owned, 'resist').toFixed(2) + '</b></span>' +
+      '<span>掘穴 <b>' + axSum(S.owned, 'fossor').toFixed(2) + '</b></span>' +
+      '<span>半水生 <b>' + axSum(S.owned, 'aqua').toFixed(2) + '</b></span>' +
+      '<span>树栖 <b>' + axSum(S.owned, 'arbor').toFixed(2) + '</b></span>' +
+      '<span>夜行 <b>' + axSum(S.owned, 'noct').toFixed(2) + '</b></span>' +
+      '<span>滑翔 <b>' + axSum(S.owned, 'glide').toFixed(2) + '</b></span>' +
+      '<span>代谢 <b>' + axSum(S.owned, 'metab').toFixed(2) + '</b></span>' +
+    '</div>' +
+    '<p class="note"><b>灾害计算</b><br>' +
+      '每条直接杀伤分 = 事件强度 × 通道振幅 × 你的修正，四条各自封顶 95%；<br>' +
+      '毒物 = 强度×0.42×营养级（植 0.35／虫 0.42／杂 0.75／鱼 1.00／肉 1.30）×(1+半水生×0.6)×(1−解毒)<br>' +
+      '粉尘 = 强度×0.54×(0.60+0.90×代谢)×(1−遮蔽)  |  紫外 = 强度×0.48×(1−遮蔽)<br>' +
+      '野火 = 强度×0.47×可燃性×(1−逃避)，可燃性看本区植被盖度（0.35 附近最易燃）<br>' +
+      '合计 = 1−(1−毒)(1−粉)(1−紫)(1−火)，再由 resist 轴按比例还回（每点 47%，封顶 80%）<br>' +
+      '温度／面积／植被 改的是地块产出（承载力 k），不吃上面这些轴。</p>' +
+    '<p class="note" style="margin-bottom:0"><b>怎么减免</b><br>' +
+      '毒物 — resist 轴解毒（每点 1.7）＋低代谢（−代谢×0.8）；半水生反而 +60%<br>' +
+      '粉尘 — 掘穴 ×1.2、半水生 ×0.6（合起来封顶 72%）<br>' +
+      '紫外 — 掘穴 ×1.0、树栖 ×0.7、夜行 ×0.55、半水生 ×0.35（封顶 78%）<br>' +
+      '野火 — 半水生 ×1.3、掘穴 ×0.95、滑翔 ×1.2；树栖 −0.25（封顶 85%）<br>' +
+      '危机硬杀伤另有「躲进避难所」：损失 ×(1 − ' + Math.round(r.fr * 100) + '%)，需洞穴栖息／掘穴／半水生。</p>' +
+  '</div>';
 }
 
 function ecoHTML(rid) {
@@ -9239,330 +9312,356 @@ function ecoHTML(rid) {
   const sp = (r.sa || []);
   const bmAll = sp.reduce((a, e) => a + e[1] * (e[2] || 1), 0) + (mine ? mine.N * m0 : 0);
   const pct = v => bmAll > 0 ? v / bmAll : 0;
-  let h = '';
 
-  // ① 面积与归属
-  // v2026.114：判死线换成「参考密度 × 面积 ÷ rMvp」，所以面板必须把**算式摊开**——
-  // 玩家看到的不再是一个凭空的数字，而是「你这块地有多大、你这副身体的中位密度是多少、
-  // 打折打了几成」。倍数是**当前存量 ÷ 最小可维持只数**：< 1 就是残群，正在倒计时。
-  h += ecoSection('面积与归属',
-    (function () {
-      const rmE = rMvp(S.owned);
-      const lineE = mvpOf(r.a, S.owned, rmE);
-      const nNow = mine ? mine.N : 0;
-      const rat = lineE > 0 ? nNow / lineE : 0;
-      const ratTxt = rat >= 100 ? Math.round(rat) : rat >= 10 ? rat.toFixed(1) : rat.toFixed(2);
-      // v2026.391l：显示**基础面积**（灾前 r.a），危机偏移仍由后面的 ecoTag 标出
-      return '<div class="ecokv">基础面积 <b>' + r.a.toFixed(2) + '</b> Mkm²' + ecoTag(aEco - r.a, 2) +
-        '　占陆地 <b>' + (100 * r.a / land).toFixed(1) + '%</b><br>' +
-        '你 <b>' + fmtN(nNow) + '</b> 只　最小可维持 <b>' + fmtN(lineE) + '</b> 只' +
-        (rmE > 1.01 ? '<span style="color:var(--dim2)">（繁殖率让它低了 ' +
-          Math.round((1 - 1 / rmE) * 100) + '%）</span>' : '') +
-        // 未占领的区不报密度/残群：0 只不是残群，也不该常驻红字。
-        (mine
-          ? '　' + (rat < 1
-            ? '<span style="color:var(--red)">密度 ' + ratTxt + '×　残群' +
-              (mine.lowT ? '，' + Math.max(0, ALLEE_MYR - mine.lowT).toFixed(1) +
-              ' Myr 后绝迹' : '') + '</span>'
-            : '密度 <b>' + ratTxt + '×</b>')
-          : '') + '<br>' +
-        (r.te ? r.te : '') + (r.isl ? '　 　另有属岛' : '') + '</div>';
-    })());
-
-  // ② 气候
+  // ── 公共核心指标（供舱室1横幅/KPI与舱室2共用） ──
+  const rmE = rMvp(S.owned);
+  const lineE = mvpOf(r.a, S.owned, rmE);
+  const nNow = mine ? mine.N : 0;
+  const rat = lineE > 0 ? nNow / lineE : 0;
+  const ratTxt = rat >= 100 ? Math.round(rat) : rat >= 10 ? rat.toFixed(1) : rat.toFixed(2);
   const tb = tempBand(), tf = tempFit(rid, r);
-  // v2026.391l：显示**基础年均**（r.T），后面的 ecoTag 标出危机偏移；适温行仍用当前温度 tEco 算兑现。
-  h += ecoSection('气候',
-    '<div class="ecokv">基础年均 <b>' + r.T.toFixed(1) + ' °C</b>' + ecoTag(tEco - r.T, 1) + '　年降水 <b>' + Math.round(r.P) +
-    ' mm</b><br>干燥度 AI <b>' + r.ai.toFixed(2) + '</b>　旱季 <b>' + r.dry +
-    ' / 12</b> 月</div>' +
-    '<div class="ecokv" style="margin-top:3px">适温带 <b>' + tb.lo.toFixed(0) + '–' + tb.hi.toFixed(0) + ' ℃</b>　' +
-    (tf <= 0
-      ? '<span style="color:var(--red)">本区 ' + tEco.toFixed(1) + ' ℃ 低于临界低温，养不住你</span>'
-      : tf >= 0.999
-      ? '<span style="color:var(--green)">本区 ' + tEco.toFixed(1) + ' ℃ 在带内</span>'
-      : '<span style="color:var(--red)">本区 ' + tEco.toFixed(1) + ' ℃ → 兑现 ×' + tf.toFixed(2) + '</span>') +
-    '</div>');
+  const ev = Env.of(rid);
+  const diet = S.diet || 'carn';
+  const pKill = Env.pressParts(rid, diet, S.owned);
+  const killLoss = pKill ? Env.pressLoss(rid, diet, S.owned) : 0;
+  const kk = Env.kOf(rid, r, S.owned);
 
-  // ②.2 环境（v2026.391j）：从气候里拆出来单独一栏——当前数值 + 怎么算 + 怎么减免。
-  // 数值全部读 Env 的真实通道（pressParts / pressOf / kOf），公式直接对着 Env 里的常量写，
-  // 改常量时这段文案要跟着改。
-  h += ecoSection('环境', (function () {
-    const ev = Env.of(rid);
-    const diet = S.diet || 'carn';
-    const p = Env.pressParts(rid, diet, S.owned);
-    const sgn = v => (v > 0 ? '+' : '');
-    const pc = v => Math.round(v * 100) + '%';
-    const NM = { tox: '毒物', ash: '粉尘', uv: '紫外', fire: '野火' };
-    let o = '';
-    if (ev) {
-      const parts = [];
-      if (ev.temp) parts.push('温度 ' + sgn(ev.temp) + ev.temp.toFixed(1) + ' ℃');
-      if (ev.sea) parts.push('面积 ' + Math.round((Env.areaMul(rid, r) - 1) * 100) + '%');
-      if (ev.veg) parts.push('植被 ' + sgn(ev.veg) + Math.round(ev.veg * 100) + '%');
-      if (ev.dis) parts.push('疫情 ' + Math.round(ev.dis * 100) + '%');
-      if (parts.length) o += '<div class="ecokv">本区事件：' + parts.join('　') + '</div>';
-    }
-    if (p) {
-      const bits = [];
-      for (const k of ['tox', 'ash', 'uv', 'fire']) {
-        if (p[k] > 0.0005) bits.push(NM[k] + ' <b>−' + pc(p[k]) + '</b>');
-      }
-      const loss = Env.pressLoss(rid, diet, S.owned);
-      o += '<div class="ecokv" style="margin-top:3px">四条直接杀伤（对你）：' + bits.join('　') + '<br>' +
-        '合计 <b style="color:var(--red)">−' + pc(loss) + '</b>　存活 ×' + (1 - loss).toFixed(2) +
-        '<span style="color:var(--dim2)">（已含 resist 轴减免）</span></div>';
-    } else if (!ev) {
-      o += '<div class="ecokv">本区此刻没有环境事件。</div>';
-    }
-    const kk = Env.kOf(rid, r, S.owned);
-    if (ev && kk < 0.999) {
-      o += '<div class="ecokv" style="margin-top:2px">承载力 <b>×' + kk.toFixed(2) + '</b>' +
-        '<span style="color:var(--dim2)">（温度／面积／植被 改的是地块产出）</span></div>';
-    }
-    return o;
-  })());
+  const cD = cellOf(S.fi, rid, S.tier, S.diet);
+  const dens = densityOf(rid, cD ? cD.K : 0);
+  const disIn = Env.disFor(rid, S.diet, m0);
+  const di = diseaseInfo(S.owned, dens, disIn);
+  const lvl = di.fit >= 0.97 ? '几乎无病害' : di.fit >= 0.9 ? '轻度' : di.fit >= 0.82 ? '中度' : '重度';
+  const hRaw = Env.disOf(rid), hMul = hRaw > 0 ? disIn / hRaw : 1;
+  const risk = riskMul(S.owned);
+  const totalN = di.fit * risk;
+  const totalPct = Math.round((totalN - 1) * 100);
+  const vm = (r.bi || []).length ? vegMatch(r, rid) : 1;
 
-  // ②.4 滑翔的前后平衡（v2026.98）：只有长了后肢翼才有这个低头力矩，
-  // 没买就整段不出现。配平不足时滑翔与生态位都被打折，必须让玩家看得见来源。
+  // ── 舱室 1：气候状态（方案 B 状态横幅 + 3列KPI + 适温刻度条 + 2×2 气候网格 + 血统/数据） ──
+  let banCls = '', banTxt = '';
+  if (mine && rat < 1) {
+    banCls = 'crit';
+    banTxt = '残群  密度 ' + ratTxt + '×' +
+      (mine.lowT ? '  ' + Math.max(0, ALLEE_MYR - mine.lowT).toFixed(1) + ' Myr 后绝迹' : '');
+  } else if (killLoss >= 0.25 || di.fit < 0.75) {
+    banCls = 'crit';
+    banTxt = '灾变重压  存活 ×' + (1 - killLoss).toFixed(2) + '  病害 ' + lvl;
+  } else if (tf <= 0) {
+    banCls = 'crit';
+    banTxt = '低于临界低温  养不住你的物种';
+  } else if (tf < 0.99 || vm < 0.8) {
+    banCls = 'warn';
+    banTxt = '局部受限  温适 ×' + tf.toFixed(2) + '  生态位 ×' + vm.toFixed(2);
+  } else if (!mine) {
+    banCls = '';
+    banTxt = '适宜扩张  温适 ×' + tf.toFixed(2) + '  生态位 ×' + vm.toFixed(2);
+  } else {
+    banCls = '';
+    banTxt = '适宜栖息  密度 ' + ratTxt + '×  生态位 ×' + vm.toFixed(2);
+  }
+
+  const reproTip = rmE > 1.01 ? ' title="繁殖率让最小可维持降低 ' + Math.round((1 - 1 / rmE) * 100) + '%"' : '';
+  const kpi3Html = '<div class="eco-kpi3">' +
+    '<div class="c" title="基础面积 ' + r.a.toFixed(2) + ' Mkm²，占陆地 ' + (100 * r.a / land).toFixed(1) + '%">' +
+      '<span class="k">面积 / 陆地占比</span>' +
+      '<span class="v">' + r.a.toFixed(1) + 'M' + ecoTag(aEco - r.a, 2) + ' / ' + (100 * r.a / land).toFixed(1) + '%</span>' +
+    '</div>' +
+    '<div class="c"' + reproTip + '>' +
+      '<span class="k">你的种群 / 维持线</span>' +
+      '<span class="v ' + (mine ? (rat < 1 ? 'red' : 'gold') : '') + '">' +
+        (mine ? fmtN(nNow) : '0') + ' / ' + fmtN(lineE) + '</span>' +
+    '</div>' +
+    '<div class="c">' +
+      '<span class="k">密度倍率</span>' +
+      '<span class="v ' + (mine ? (rat < 1 ? 'red' : 'ok') : '') + '">' + (mine ? ratTxt + '×' : '未占领') + '</span>' +
+    '</div>' +
+  '</div>';
+
+  const climGridHtml = '<div class="eco-m22">' +
+    '<div class="cell"><span class="k">年降水</span><span class="v">' + Math.round(r.P) + ' mm</span></div>' +
+    '<div class="cell"><span class="k">干燥度 AI</span><span class="v">' + r.ai.toFixed(2) + '</span></div>' +
+    '<div class="cell"><span class="k">旱季 ' + r.dry + '/12月</span>' + ecoDryPips(r.dry) + '</div>' +
+    '<div class="cell"><span class="k">留居θ / 避难所</span><span class="v">' + r.sea.toFixed(2) + ' / ' + Math.round(r.fr * 100) + '%</span></div>' +
+  '</div>';
+
+  const linTxt = (r.si || []).length ? '下帧分成 ' + r.si.join('、') : '下帧保持整区';
+  const srcTxt = r.src === 'fossil' ? '化石 ' + r.nf + ' 属' : '模型类比';
+  const bay1 = '<div class="eco-bay"><div class="eco-rail">气候状态</div><div class="eco-bay-in">' +
+    '<div class="eco-banner ' + banCls + '" title="' + scatEsc(banTxt) + '">' + banTxt + '</div>' +
+    kpi3Html +
+    ecoTempGauge(r, tEco, tb, tf, ecoTag) +
+    climGridHtml +
+    '<div class="eco-foot"><span>血统：<b>' + linTxt + '</b></span><span>数据：<b>' + srcTxt + '</b></span></div>' +
+  '</div></div>';
+
+  // ── 舱室 2：环境植被（4通道直接杀伤 + 病害/避险 + 滑翔配平 + 灾算弹窗入口 + 植被堆叠条） ──
+  const sgn = v => (v > 0 ? '+' : '');
+  const pc = v => Math.round(v * 100) + '%';
+  const evParts = [];
+  if (ev) {
+    if (ev.temp) evParts.push('温度 ' + sgn(ev.temp) + ev.temp.toFixed(1) + ' ℃');
+    if (ev.sea) evParts.push('面积 ' + Math.round((Env.areaMul(rid, r) - 1) * 100) + '%');
+    if (ev.veg) evParts.push('植被 ' + sgn(ev.veg) + Math.round(ev.veg * 100) + '%');
+    if (ev.dis) evParts.push('疫情 ' + Math.round(ev.dis * 100) + '%');
+  }
+  const evBar = evParts.length
+    ? '<div class="eco-evtags">' + evParts.map(t => '<span>' + t + '</span>').join('') +
+      (kk < 0.999 ? '<span>承载力 ×' + kk.toFixed(2) + '</span>' : '') + '</div>'
+    : '<div class="eco-subnote">本区此刻无活跃环境事件  承载力 <b style="color:#cfe8dd">×' + kk.toFixed(2) + '</b></div>';
+
+  const chList = [
+    { k: 'tox', n: '毒物' }, { k: 'ash', n: '粉尘' },
+    { k: 'uv', n: '紫外' }, { k: 'fire', n: '野火' }
+  ];
+  const g4Html = '<div class="eco-g4">' + chList.map(c => {
+    const v = pKill && pKill[c.k] > 0.0005 ? pKill[c.k] : 0;
+    return '<div class="c' + (v > 0 ? ' hit' : '') + '"><span class="ek">' + c.n + '</span>' +
+      '<span class="ev">' + (v > 0 ? '−' + pc(v) : '0%') + '</span></div>';
+  }).join('') + '</div>';
+
+  const disSrc = [];
+  if (ownHas(S.owned, '同类取食')) disSrc.push('同类取食 +' + DIS_CANNIBAL.toFixed(2));
+  if (ownHas(S.owned, '群居')) disSrc.push('群居 +' + DIS_SOCIAL.toFixed(2));
+  if (ownHas(S.owned, '绒羽')) disSrc.push('绒羽 +' + DIS_DOWN.toFixed(2));
+  disSrc.push('密度 ' + dens.toFixed(2) + ' → +' + (DIS_DENS * dens).toFixed(2));
+  let outNote = '';
+  if (di.out > 0.01) {
+    outNote = '  疫情 ' + Math.round(di.out * 100) + '%（抵消 ' + Math.round(di.res * 100) + '%，半衰 30s）';
+  } else if (hRaw > 0.01) {
+    outNote = '  <span style="color:var(--green)">疫情 ' + Math.round(hRaw * 100) + '%：' +
+      (hMul <= 0 ? '不感染你这一类' : '仅偶然宿主（三成）') + '</span>';
+  }
+  const barW = Math.max(4, Math.min(100, totalN * 100));
+  const disBar = '<div class="eco-bar' + (totalPct < 0 ? ' red' : '') + '">' +
+    '<div class="wash" style="width:' + barW.toFixed(1) + '%"></div>' +
+    '<div class="row"><span class="lbl">病害 ' + lvl + '（压 ' + di.D.toFixed(2) + ' / 抗 ' + di.res.toFixed(2) +
+      (di.out > 0.01 ? ' / 疫' + Math.round(di.out * 100) + '%' : '') + '）<span style="white-space:nowrap">避险 ×' + risk.toFixed(2) + '</span></span>' +
+      '<span class="val">×' + totalN.toFixed(2) + ' (' + (totalPct > 0 ? '+' : '') + totalPct + '%)</span></div>' +
+    '<div class="trk"><div class="ln" style="width:' + barW.toFixed(1) + '%"></div></div>' +
+  '</div>' +
+  '<div class="eco-subnote">来源：' + disSrc.join(' / ') + outNote + '</div>';
+
+  let glideHtml = '';
   if (S.owned.has('后足翼羽')) {
-    const p = pitchOf();
-    h += ecoSection('滑翔的前后平衡',
-      '<div class="ecokv">尾巴力臂 <b>' + p.arm.toFixed(2) + '</b>　尾扇 <b>' + p.fan.toFixed(2) +
-      '</b>　尾端配重 <b>' + p.ballast.toFixed(2) + '</b><br>' +
-      '配平 <b>' + p.mul.toFixed(2) + '×</b>（需求线 ' + p.need.toFixed(2) + '）' +
-      (p.mul < 0.995
-        ? '<span style="color:var(--red)">　力臂不够：滑翔按 ×' + p.mul.toFixed(2) + ' 折算</span>'
-        : '<span style="color:var(--green)">　够用</span>') +
-      '</div>');
+    const gp = pitchOf();
+    glideHtml = '<div class="eco-glide"><span>滑翔配平（需 ' + gp.need.toFixed(2) + '）</span>' +
+      '<span>尾臂 <b>' + gp.arm.toFixed(2) + '</b> 尾扇 <b>' + gp.fan.toFixed(2) + '</b> 配平 <b style="color:' +
+      (gp.mul < 0.995 ? '#e8a596' : '#9fe0bd') + '">×' + gp.mul.toFixed(2) + '</b></span></div>';
   }
 
-  // ②.5 病害
-  // 这是两条「只压个体数、不压地块容量」的通道之一（另一条是 v2026.32 的避险）：
-  // 份额会掉，绝对数也掉。
-  // 玩家要能看见它从哪来（群居 / 绒羽 / 密度）与怎么被抵（resist）。
-  // v2026.405：`同类取食` 的 resist 从 −0.4 收到 −0.1，它重新回到 D（DIS_CANNIBAL = 0.30），
-  // 所以这里要把它列进来源；v2026.394 删掉的那行 DIS_CANNIBAL 引用随常量一起加回。
-  {
-    const cD = cellOf(S.fi, rid, S.tier, S.diet);
-    const dens = densityOf(rid, cD ? cD.K : 0);
-    const disIn = Env.disFor(rid, S.diet, massOf());
-    const di = diseaseInfo(S.owned, dens, disIn);
-    const src = [];
-    if (ownHas(S.owned, '同类取食')) src.push('同类取食 +' + DIS_CANNIBAL.toFixed(2));
-    if (ownHas(S.owned, '群居')) src.push('群居 +' + DIS_SOCIAL.toFixed(2));
-    if (ownHas(S.owned, '绒羽')) src.push('绒羽 +' + DIS_DOWN.toFixed(2));
-    src.push('密度项 ' + dens.toFixed(2) + ' → +' + (DIS_DENS * dens).toFixed(2));
-    const lvl = di.fit >= 0.97 ? '几乎无病害' : di.fit >= 0.9 ? '轻度' : di.fit >= 0.82 ? '中度' : '重度';
-    const hRaw = Env.disOf(rid), hMul = hRaw > 0 ? disIn / hRaw : 1;
-    const risk = riskMul(S.owned);
-    const totalN = di.fit * risk;
-    const totalPct = Math.round((totalN - 1) * 100);
-    const outTxt = di.out > 0.01
-      ? '<br>疫情 <b>' + Math.round(di.out * 100) + '%</b>：抵抗抵消 ' +
-        Math.round(di.res * 100) + '%，半衰期 30 秒（会自行消退）'
-      : (hRaw > 0.01
-        ? '<br>疫情 <b>' + Math.round(hRaw * 100) + '%</b>，但<span style="color:var(--green)">' +
-          (hMul <= 0 ? '这场病不感染你这一类' : '你只是偶然宿主（三成强度）') + '</span>'
-        : '');
-    h += ecoSection('病害',
-      '<div class="ecokv">传染压力 <b>' + di.D.toFixed(2) + '</b>（' + src.join('　') + '）<br>' +
-      '抵抗 <b>' + di.res.toFixed(2) + '</b>（Σresist ×' + DIS_RES_W.toFixed(2) + '）　' +
-      '常驻病害 <b>×' + di.chronic.toFixed(2) + '</b>' +
-      (di.out > 0.01 ? ' × 疫情 <b>×' + di.outFit.toFixed(2) + '</b>' : '') +
-      ' = 病害 <b>×' + di.fit.toFixed(2) + '</b>（' + lvl + '）' +
-      outTxt +
-      '<br>避险 <b>×' + risk.toFixed(2) + '</b>　病害与避险只乘个体数 → 本区你的个体数 <b style="color:' +
-      (totalPct < 0 ? 'var(--red)' : 'var(--green)') + '">×' + totalN.toFixed(2) +
-      '（' + (totalPct > 0 ? '+' : '') + totalPct + '%）</b></div>');
-  }
-
-  // ③ 季节
-  h += ecoSection('季节与避难所',
-    '<div class="ecokv">留居容量 θ <b>' + r.sea.toFixed(2) + '</b>　避难所占 <b>' +
-    Math.round(r.fr * 100) + '%</b></div>' +
-    '</div>');
-
-  // ④ 植被
+  let vegHtml = '';
   if ((r.bi || []).length) {
-    const cover = vegCoverOf(r, rid);
-    // v2026.391l：标题与植被面积改显**基础覆盖度**（灾前），灾期折减另用 degr 标出
     const cover0 = vegCoverOf(r);
     const vegType = cover0 >= 0.7 ? '密林' : cover0 >= 0.45 ? '森林' : cover0 >= 0.2 ? '疏林/灌丛' : cover0 >= 0.08 ? '草原' : '荒漠';
-    // 生态位-植被契合提示：玩家的树栖/长颈/捕食策略与本地植被的匹配
-    const vm = vegMatch(r, rid);
-    const ev4 = Env.of(rid);
-    const degr = ev4 && ev4.veg ? '　<span style="color:var(--red)">灾期退化 ' +
-      Math.round(ev4.veg * 100) + '%</span>' : '';
-    const matchTxt = vm >= 1.05 ? '很合你的生态位' : vm >= 0.95 ? '与你的生态位相称' : vm <= 0.7 ? '不太适合你的生态位' : '尚可';
-    h += ecoSection('植被构成   基础覆盖度 ' + Math.round(cover0 * 100) + '%（' + vegType + '）' + degr,
-      '<div class="ecokv">基础植被面积 <b>' + (r.a * cover0).toFixed(2) + '</b> Mkm²' +
-      '<span style="color:var(--dim2)">（陆地 ' + r.a.toFixed(2) + ' × 基础覆盖度）</span><br>' +
-      '生态位契合 <span style="color:var(--gold)">×' + vm.toFixed(2) + '（' + matchTxt + '）</span>' +
-      '　立地兑现 <b>×' + vegFitRid(S.fi, rid).toFixed(2) + '</b>' +
-      '<span style="color:var(--dim2)">（身体构型，乘 N/K）</span></div>' +
-      (r.bi || []).map(x => {
-        const v = VEG_COVER[x[0]];
-        const t = v ? v.t : '';
-        return ecoBarRow(x[0], x[1], Math.round(x[1] * 100) + '%', '', t ? t : undefined);
-      }).join(''));
+    const vFit = vegFitRid(S.fi, rid);
+    const degr = ev && ev.veg ? ' <span style="color:#e8a596">退' + Math.round(ev.veg * 100) + '%</span>' : '';
+    const stackSegs = [];
+    const legSegs = [];
+    (r.bi || []).forEach((x, idx) => {
+      const v = VEG_COVER[x[0]];
+      const col = (v && ECO_VEG_COL[v.t]) || ECO_VEG_ALT[idx % ECO_VEG_ALT.length];
+      const pctW = Math.max(1, Math.round(x[1] * 100));
+      stackSegs.push('<i style="width:' + pctW + '%;background:' + col + '" title="' + scatEsc(x[0]) + ' ' + pctW + '%"></i>');
+      legSegs.push('<span><em style="background:' + col + '"></em>' + scatEsc(x[0]) + ' <b>' + pctW + '%</b></span>');
+    });
+    vegHtml = '<div style="margin-top:auto">' +
+      ecoSecHd('植被 ' + Math.round(cover0 * 100) + '% ' + vegType,
+        '契×' + vm.toFixed(2) + ' 立×' + vFit.toFixed(2) + degr, 'eco_veg') +
+      '<div class="eco-vegstack" style="margin:4px 0 3px">' + stackSegs.join('') + '</div>' +
+      '<div class="eco-vegleg">' + legSegs.join('') +
+        '<span style="color:var(--dim2);margin-left:auto">' + (r.a * cover0).toFixed(2) + ' Mkm²</span></div>' +
+    '</div>';
   }
 
-  // ⑤ 群落
-  if (sp.length) {
+  const envMeta = killLoss > 0.0005
+    ? '直杀 −' + pc(killLoss) + '  存活 ×' + (1 - killLoss).toFixed(2)
+    : '个体数 ×' + totalN.toFixed(2);
+  const bay2 = '<div class="eco-bay"><div class="eco-rail">环境植被</div><div class="eco-bay-in">' +
+    ecoSecHd('环境杀伤与病害', envMeta, 'k_env') +
+    evBar + g4Html + disBar + glideHtml +
+    '<button type="button" class="eco-fbtn" data-ecopop="open">查看灾害计算公式与 7 项抗性轴 ↗</button>' +
+    vegHtml +
+  '</div></div>';
+
+  // ── 舱室 3：群落体型（散点 / 物种清单 / 7档体型谱 3态切换 + 2×2 捕食摘要） ──
+  const items = [];
+  let prdHtml = '';
+  let preyCut = 0;
+  if (sp.length || mine) {
     const dead = mine ? (mine.extinct || new Set()) : new Set();
-    // 本区捕食压力：肉食者（含你自己）把猎物压下去多少、大型捕食者把你压下去多少
     const prd = predationOf(rid, r);
-    // 散点与清单共用同一份判定，避免两处口径不一。
-    // 通道闸门算一次、循环里复用（`compOvOf` 每次调用都会重建权重对象）。
     const cwList = compCh();
-    const items = [];
     for (const e of sp) {
       const nm = e[0];
-      // 群落只数也要吃环境事件：干旱/海侵/变冷对全群落一视同仁（与 rivalN 同一口径），
-      // 否则卡片上写着「植被 −22%」而邻居一只不少，玩家会当成纯显示。
       const em = e[2] || 1, dt = e[3] || 'herb';
-      // 猎物（植食/食虫）还要再被吃掉一部分——这就是捕食对野生物种数量的影响。
       const eaten = (dt === 'herb' || dt === 'insect') ? prd.down : 1;
       const N = e[1] * Env.kOf(rid, r) * Env.liveOf(rid) * eaten * Env.disK(rid) *
-                Env.pressOf(rid, dt, null);       // 直接杀伤按该物种自己的食性（v2026.107）
+                Env.pressOf(rid, dt, null);
       const ov = compOvOf(dt, cwList);
       const gone = dead.has(nm);
-      // 捕食关系（§3.42）：玩家食肉/食鱼，且对方落在你的取食窗口里 → 对方是猎物。
-      // 猎物不看食性重叠——肉食恐龙吃更小的植食恐龙，正是最经典的捕食。
-      // **v2026.22 起与 `preyBonus` 共用 `preyPref`**：硬阈 0.25 倍改成偏好曲线，
-      // 阈值取 0.35（≈0.12~0.55 倍体重算猎物），这样清单的「猎物／吃你」标签与
-      // 结算用的是同一把尺子，不会再出现「卡片说它是猎物、数值里不算」。
       const isPrey = S.diet !== 'herb' && em <= m0 * 0.6;
-      // 反向：威胁权重过了 0.35（≈1.65 倍体重）且是动物食性 → 你会进它的食谱。
       const isPred = !isPrey && (dt === 'carn' || dt === 'omni') && predW(em / m0) >= 0.35;
-      // 抢饭：食性重叠、体型同档（既吃不掉你，也不是你能吃的）。
       const isRival = !isPrey && !isPred && ov > 0;
       const kind = gone ? '' : (isPrey ? 'prey' : (isPred ? 'pred' : (isRival ? 'rival' : '')));
-      const adv = isPrey ? ' 猎物' : isPred ? ' 吃你' : (ov > 0 ? (em >= m0 * 10 ? ' 压你' : ' 抢饭') : '');
+      const adv = gone ? '已挤死' : (isPrey ? '猎物' : isPred ? '吃你' : (ov > 0 ? (em >= m0 * 10 ? '压你' : '抢饭') : ''));
+      const z = zhOf(nm);
+      const la = (window.WORLD && WORLD.sci && WORLD.sci[nm]) || nm;
       items.push({
-        nm: nm, n: N, mass: em, diet: dt, share: pct(N * em), kind: kind, gone: gone,
-        me: false, tag: massWord(em) + ' ' + dietWord(dt) + (gone ? ' 已挤死' : adv),
+        nm, dispNm: z !== nm ? z : nm, sciNm: z !== nm ? la : (la !== nm ? la : ''),
+        n: N, mass: em, diet: dt, share: pct(N * em), kind, gone, me: false, adv,
+        tag: massWord(em) + ' ' + dietWord(dt) + (adv ? ' ' + adv : ''),
       });
     }
     if (mine) {
       items.push({
-        nm: '你（' + tierId() + '）', n: mine.N, mass: m0, diet: S.diet,
-        share: pct(mine.N * m0), kind: 'me', gone: false, me: true, mix: S.dietMix,
+        nm: '你（' + tierId() + '）', dispNm: '你（' + tierId() + '）', sciNm: '',
+        n: mine.N, mass: m0, diet: S.diet, share: pct(mine.N * m0),
+        kind: 'me', gone: false, me: true, mix: S.dietMix, adv: '你',
         tag: massWord(m0) + ' ' + dietWord(S.diet),
       });
     }
-
-    let rows = '';
-    const ordered = items.slice().sort((a, b) => (a.me ? -1 : b.me ? 1 : b.share - a.share));
-    for (const it of ordered) {
-      let nm;
-      if (it.me) nm = '<b class="zh"><span style="color:#e6c579">' + it.nm + '</span></b><i></i>';
-      else if (it.kind === 'branch') nm = '<b class="zh"><span style="color:#9fd4d4">' + it.nm + '</span></b><i></i>';
-      else nm = (it.gone ? '<span style="opacity:.4">' : '') + sciName(it.nm) + (it.gone ? '</span>' : '');
-      const cls = it.me ? 'me' : (it.gone ? 'dead' : it.kind);
-      rows += ecoSpRow(nm, it.tag, cls);
-    }
-
-    // 群落摘要（v2026.407）：改成用户指定的五行格式，一项一行——
-    //   肉食/杂食 5、草食 11
-    //   草食/虫食数量 -36%
-    //   捕食者 2：伏击型 1、追击型 0、水中 1
-    //   猎物 -0%
-    //   捕食压力 1.1　你的平衡数量 ×0.88
-    // 「捕食者」= 够得着你的陆上肉食者（伏击 + 追击）与鱼食者之和，水中单列。
-    // 「猎物」= 其它捕食者把猎物吃掉后，你这份猎获红利（preyBonus−1）相对无捕食时
-    // 的折减；没有可吃猎物 / 无捕食者时为 0，也照用户要求写成「-0%」。
     const nPred = (prd.nAmb || 0) + (prd.nPur || 0) + (prd.nPisc || 0);
     const pbNow = preyBonus(r, prd), pbBase = preyBonus(r, null);
-    const preyCut = pbBase > 1.0001
-      ? Math.max(0, Math.round((pbBase - pbNow) / (pbBase - 1) * 100)) : 0;
-    h += ecoSection('群落（' + items.length + ' 种）',
-      '<div class="ecokv">肉食/杂食 <b>' + prd.nCarn + '</b>、草食 <b>' + prd.nHerb + '</b>' +
-      '<br>草食/虫食数量 <b style="color:var(--red)">' +
-      Math.round((prd.down - 1) * 100) + '%</b>' +
-      '<br>捕食者 <b>' + nPred + '</b>：伏击型 ' + (prd.nAmb || 0) +
-      '、追击型 ' + (prd.nPur || 0) + '、水中 ' +
-      '<b style="color:var(--blue)">' + (prd.nPisc || 0) + '</b>' +
-      '<br>猎物 <b style="color:var(--red)">-' + preyCut + '%</b>' +
-      '<br>捕食压力 <b style="color:var(--red)">' + prd.P.toFixed(1) +
-      '</b>　你的平衡数量 <b style="color:var(--red)">×' + prd.up.toFixed(2) + '</b>' +
-      '</div>' +
-      
-      ecoScatter(items) +
-      '<div class="slegend">' +
+    preyCut = pbBase > 1.0001 ? Math.max(0, Math.round((pbBase - pbNow) / (pbBase - 1) * 100)) : 0;
+    prdHtml = '<div class="eco-m22">' +
+      '<div class="cell"><span class="k">肉杂 / 草食</span><span class="v">' + prd.nCarn + ' / ' + prd.nHerb + '</span></div>' +
+      '<div class="cell"><span class="k">草虫被捕</span><span class="v" style="color:#e8a596">' + Math.round((prd.down - 1) * 100) + '%</span></div>' +
+      '<div class="cell"><span class="k">捕食者 ' + nPred + '</span><span class="v" style="font-size:10px">伏' + (prd.nAmb || 0) + ' 追' + (prd.nPur || 0) + ' <span style="color:var(--blue)">水' + (prd.nPisc || 0) + '</span></span></div>' +
+      '<div class="cell"><span class="k">捕食压 / 平衡</span><span class="v" style="color:#e8a596">' + prd.P.toFixed(1) + ' / ×' + prd.up.toFixed(2) + '</span></div>' +
+    '</div>';
+  }
+  ecoLastItems = items;
+
+  const scatPane = (items.length
+    ? ecoScatter(items) +
+      '<div class="eco-sleg">' +
         '<span><i style="background:rgb(110,178,122)"></i>草食</span>' +
         '<span><i style="background:rgb(205,88,74)"></i>肉食</span>' +
         '<span><i style="background:rgb(214,178,74)"></i>虫食</span>' +
         '<span><i style="background:rgb(88,150,214)"></i>鱼食</span>' +
         '<span><i style="background:rgb(160,148,114)"></i>杂食</span>' +
-      '</div>' +
-      '<div class="slegend ring">' +
-        '<span><i style="border-color:rgb(120,200,130)"></i>你的猎物</span>' +
-        '<span><i style="border-color:rgb(214,96,78)"></i>竞争</span>' +
-        '<span><i style="border-color:rgb(230,190,80)"></i>会捕食你</span>' +
-        '<span><i style="border-color:rgba(220,240,232,.5)"></i>无直接关系</span>' +
-      '</div>' +
-      rows);
-  }
+        '<span style="margin-left:auto"><i class="r" style="border-color:rgb(120,200,130)"></i>猎物</span>' +
+        '<span><i class="r" style="border-color:rgb(214,96,78)"></i>竞争</span>' +
+        '<span><i class="r" style="border-color:rgb(230,190,80)"></i>吃你</span>' +
+      '</div>'
+    : '<div class="eco-subnote" style="padding:20px 0;text-align:center">本区当前无野生群落数据</div>') + prdHtml;
 
-  // ⑥ 体型谱
+  const ordered = items.slice().sort((a, b) => (a.me ? -1 : b.me ? 1 : b.share - a.share));
+  const listPane = prdHtml + '<div class="eco-spscroll"><div class="eco-spgrid">' +
+    ordered.map(it => {
+      const col = ringOf(dietRGB(it.diet, it.mix));
+      const cls = it.me ? 'me' : (it.gone ? 'dead' : it.kind);
+      return '<div class="eco-sp ' + cls + '" title="' + scatEsc(it.dispNm + (it.sciNm ? ' ' + it.sciNm : '') + '  ' + bigN(it.n) + '只  ' + (it.share * 100).toFixed(1) + '%') + '">' +
+        '<span class="dot" style="background:' + col + '"></span>' +
+        '<div class="nm"><b class="zh">' + scatEsc(it.dispNm) + '</b>' +
+          (it.sciNm ? '<i>' + scatEsc(it.sciNm) + '</i>' : '') + '</div>' +
+        '<div class="tg">' + massWord(it.mass) + ' ' + dietWord(it.diet) +
+          (it.adv ? '<b>' + it.adv + '</b>' : '') + '</div>' +
+      '</div>';
+    }).join('') + '</div></div>';
+
   const bb = r.bb || [];
   const mx = Math.max(1, ...bb.map(v => Math.log10(1 + v)));
-  if (bb.length) {
-    const meBin = bucketOf(m0);
-    h += ecoSection('体型谱（各体重段的个体数）',
-      bb.map((v, i) => ecoBarRow(BIN_LAB[i] + ' kg',
-        Math.log10(1 + v) / mx, bigN(v), i === meBin ? 'me' : '')).join(''));
+  const meBin = bucketOf(m0);
+  const histPane = prdHtml +
+    (bb.length
+      ? '<div class="eco-hist7">' + bb.map((v, i) => {
+          const hh = v > 0 ? Math.max(8, Math.round(Math.log10(1 + v) / mx * 100)) : 2;
+          return '<div class="eco-hcol' + (i === meBin ? ' me' : '') + '" title="' + BIN_LAB[i] + ' kg：' + bigN(v) + ' 只">' +
+            '<span class="eco-hval">' + (v > 0 ? bigN(v) : '0') + '</span>' +
+            '<div class="eco-hbw"><div class="eco-hbar" style="height:' + hh + '%"></div></div>' +
+            '<span class="eco-hlbl">' + BIN_LAB[i] + '</span>' +
+          '</div>';
+        }).join('') + '</div>'
+      : '<div class="eco-subnote">暂无体型谱数据</div>') +
+    '<div class="eco-subnote" style="margin-top:2px">你的体型 <b style="color:#f0ce8e">' + massWord(m0) +
+      '</b>（第 ' + (meBin + 1) + ' 档）  猎物折减 <b style="color:#e8a596">−' + preyCut + '%</b></div>';
+
+  const bay3 = '<div class="eco-bay"><div class="eco-rail">群落体型</div><div class="eco-bay-in">' +
+    '<div class="eco-stabs">' +
+      '<div class="grp">' +
+        '<button type="button" data-ecotab="scat" class="' + (ecoBioTab === 'scat' ? 'on' : '') + '">二维散点 (' + items.length + ')</button>' +
+        '<button type="button" data-ecotab="list" class="' + (ecoBioTab === 'list' ? 'on' : '') + '">物种清单</button>' +
+        '<button type="button" data-ecotab="hist" class="' + (ecoBioTab === 'hist' ? 'on' : '') + '">7档体型谱</button>' +
+      '</div>' +
+      '<span class="hint">猎物 −' + preyCut + '%</span>' +
+    '</div>' +
+    '<div data-ecopane="scat" style="display:' + (ecoBioTab === 'scat' ? 'flex' : 'none') + ';flex-direction:column;gap:5px">' + scatPane + '</div>' +
+    '<div data-ecopane="list" style="display:' + (ecoBioTab === 'list' ? 'flex' : 'none') + ';flex-direction:column;gap:5px">' + listPane + '</div>' +
+    '<div data-ecopane="hist" style="display:' + (ecoBioTab === 'hist' ? 'flex' : 'none') + ';flex-direction:column;gap:5px">' + histPane + '</div>' +
+  '</div></div>';
+
+  // ── 舱室 4：邻区走廊（2列可点跳转芯片） ──
+  const nb = nbRows(rid);
+  const nbHtml = nb.length
+    ? '<div class="eco-nbscroll"><div class="eco-nbgrid">' + nb.map(x => {
+        const cls = x.st === 'own' ? 'own' : x.st === 'reach' ? 'ok' : 'no';
+        const st = x.st === 'own' ? '你的' : x.st === 'reach' ? '可扩' : '差' + Math.round(x.g - cap);
+        const gap = x.g <= 2 ? '接壤' : Math.round(x.g) + 'km';
+        return '<button type="button" class="eco-nb ' + cls + '" data-econb="' + scatEsc(x.nid) + '" title="点击切至 ' + scatEsc(x.nid) + '（' + gapWord(x.g) + '）">' +
+          '<div><span class="id">' + scatEsc(x.nid) + '</span><span class="gap">' + gap + '</span></div>' +
+          '<span class="st">' + st + '</span></button>';
+      }).join('') + '</div></div>'
+    : '<div class="eco-subnote">当前无可达或相邻板块</div>';
+
+  const bay4 = '<div class="eco-bay"><div class="eco-rail">邻区走廊</div><div class="eco-bay-in">' +
+    ecoSecHd('邻区 (' + nb.length + ')', '上限 ' + Math.round(cap) + 'km', 'eco_season') +
+    nbHtml +
+  '</div></div>';
+
+  return '<div class="eco-dock">' + bay1 + bay2 + bay3 + bay4 + '</div>';
+}
+
+function bindEcoInteractions(r) {
+  const body = $('#ecobody');
+  const pop = $('#ecopop');
+  body.querySelectorAll('[data-ic]').forEach(im => setHudIcon(im, im.getAttribute('data-ic')));
+  body.querySelectorAll('[data-ecotab]').forEach(btn => {
+    btn.onclick = () => {
+      ecoBioTab = btn.getAttribute('data-ecotab') || 'scat';
+      body.querySelectorAll('[data-ecotab]').forEach(b => b.classList.toggle('on', b.getAttribute('data-ecotab') === ecoBioTab));
+      body.querySelectorAll('[data-ecopane]').forEach(p => {
+        p.style.display = p.getAttribute('data-ecopane') === ecoBioTab ? 'flex' : 'none';
+      });
+    };
+  });
+  body.querySelectorAll('[data-econb]').forEach(btn => {
+    btn.onclick = () => {
+      const nid = btn.getAttribute('data-econb');
+      if (nid) { AudioFX.play('hover'); openEco(nid); }
+    };
+  });
+  const fbtn = body.querySelector('[data-ecopop="open"]');
+  if (fbtn && pop) {
+    fbtn.onclick = () => {
+      pop.innerHTML = ecoFormulaHTML(r);
+      pop.classList.add('on');
+      pop.setAttribute('aria-hidden', 'false');
+      const cx = pop.querySelector('[data-ecopop="close"]');
+      if (cx) cx.onclick = () => { pop.classList.remove('on'); pop.setAttribute('aria-hidden', 'true'); };
+    };
+    pop.onclick = e => {
+      if (e.target === pop) { pop.classList.remove('on'); pop.setAttribute('aria-hidden', 'true'); }
+    };
   }
-
-  // ⑦ 邻区：全部列出，包括过不去的
-  const rows = nbRows(rid);
-  if (rows.length) {
-    let tb = '';
-    for (const x of rows) {
-      const cls = x.st === 'own' ? 'own' : x.st === 'reach' ? 'ok' : 'no';
-      const st = x.st === 'own' ? '你的' : x.st === 'reach' ? '可扩张' : '差 ' + Math.round(x.g - cap) + ' km';
-      tb += '<tr><td class="' + cls + '">' + x.nid + '</td><td>' + gapWord(x.g) +
-        '<td class="r">' + st + '</td></tr>';
-    }
-    h += ecoSection('邻区（' + rows.length + '）　上限 ' + Math.round(cap) + ' km',
-      '<table class="nbt">' + tb + '</table>');
+  const tip = body.querySelector('#ecoScatTip');
+  if (tip) {
+    const showTip = idx => {
+      const it = ecoLastItems[idx];
+      if (!it) { tip.classList.remove('on'); return; }
+      tip.innerHTML = '<b>' + scatEsc(it.dispNm) + '</b>' +
+        (it.sciNm ? ' <i style="color:var(--dim)">' + scatEsc(it.sciNm) + '</i>' : '') +
+        '<br>' + massWord(it.mass) + ' / ' + bigN(it.n) + '只 / ' + (it.share * 100).toFixed(1) + '% / ' +
+        dietWord(it.diet) + (it.adv ? ' ' + it.adv : '');
+      tip.classList.add('on');
+    };
+    body.querySelectorAll('.spdot').forEach(c => {
+      const idx = parseInt(c.getAttribute('data-idx'), 10);
+      c.onmouseenter = () => showTip(idx);
+      c.onmouseleave = () => tip.classList.remove('on');
+      c.onclick = () => showTip(idx);
+    });
   }
-
-  // ⑧ 血统
-  if ((r.si || []).length) {
-    h += ecoSection('血统',
-      '<div class="ecokv">下一片分成 <b>' + r.si.join('、') + '</b></div>');
-  }
-
-  // ⑨ 数据
-  h += ecoSection('数据',
-    '<div class="ecokv">' + (r.src === 'fossil' ? '化石记录：本区这一帧有 <b>' + r.nf + '</b> 个属' : '模型类比（这一帧没有可用的化石产地）') + '</div>');
-
-  // ⑩ 灾害计算（v2026.392：从「环境」段移到面板末尾，原小标题「怎么算」改名）
-  h += '<div class="ecosec"><div class="note" style="margin-top:0"><b style="color:#a9c6b9">灾害计算</b><br>' +
-    '· 每条直接杀伤分 = 事件强度 × 通道振幅 × 你的修正，四条各自封顶 95%；<br>' +
-    '· 毒物 = 强度×0.42×营养级（植 0.35／虫 0.42／杂 0.75／鱼 1.00／肉 1.30）×(1+半水生×0.6)×(1−解毒)<br>' +
-    '· 粉尘 = 强度×0.54×(0.60+0.90×代谢)×(1−遮蔽)　· 紫外 = 强度×0.48×(1−遮蔽)<br>' +
-    '· 野火 = 强度×0.47×可燃性×(1−逃避)　可燃性看本区植被盖度（0.35 附近最易燃）<br>' +
-    '· 合计 = 1−(1−毒)(1−粉)(1−紫)(1−火)，再由 resist 轴按比例还回（每点 47%，封顶 80%）<br>' +
-    '· 温度／面积／植被 改的是地块产出（承载力 k），不吃上面这些轴。</div>' +
-    '<div class="note" style="margin-top:4px"><b style="color:#a9c6b9">怎么减免</b><br>' +
-    '· 毒物 — resist 轴解毒（每点 1.7）＋低代谢（−代谢×0.8）；半水生反而 +60%<br>' +
-    '· 粉尘 — 掘穴 ×1.2、半水生 ×0.6（合起来封顶 72%）<br>' +
-    '· 紫外 — 掘穴 ×1.0、树栖 ×0.7、夜行 ×0.55、半水生 ×0.35（封顶 78%）<br>' +
-    '· 野火 — 半水生 ×1.3、掘穴 ×0.95、滑翔 ×1.2；树栖 −0.25（封顶 85%）<br>' +
-    '· 危机里的硬杀伤另有「躲进避难所」：损失 ×(1 − 本区避难所%)，需 洞穴栖息／掘穴／半水生<br>' +
-    '你的轴：resist ' + axSum(S.owned, 'resist').toFixed(2) +
-    ' · 掘穴 ' + axSum(S.owned, 'fossor').toFixed(2) +
-    ' · 半水生 ' + axSum(S.owned, 'aqua').toFixed(2) +
-    ' · 树栖 ' + axSum(S.owned, 'arbor').toFixed(2) +
-    ' · 夜行 ' + axSum(S.owned, 'noct').toFixed(2) +
-    ' · 滑翔 ' + axSum(S.owned, 'glide').toFixed(2) +
-    ' · 代谢 ' + axSum(S.owned, 'metab').toFixed(2) + '</div></div>';
-
-  return h;
 }
 
 function openEco(rid) {
@@ -9577,16 +9676,26 @@ function openEco(rid) {
   S.sel = rid;
   selPulseT0 = performance.now();
   requestDraw();
-  $('#ecotitle').textContent = rid + '   ' + r.b;
-  $('#ecosub').textContent = S.ma.toFixed(1) + ' Ma   ' + periodName(S.ma) +
-    (epochName(S.ma) ? '  ' + epochName(S.ma) : '') +
-    '　 　' + (S.regions.some(x => x.id === rid) ? '你的区' : '未占领');
+  const isOwned = S.regions.some(x => x.id === rid);
+  $('#ecotitle').textContent = rid + '  ' + r.b;
+  const bd = $('#ecobadge');
+  if (bd) {
+    bd.textContent = isOwned ? '你的辖区' : '未占领';
+    bd.className = 'eco-badge' + (isOwned ? '' : ' unowned');
+  }
+  $('#ecosub').textContent = S.ma.toFixed(1) + ' Ma  ' + periodName(S.ma) +
+    (epochName(S.ma) ? ' ' + epochName(S.ma) : '') +
+    (r.te ? '  |  ' + r.te : '') + (r.isl ? '  含属岛' : '');
+  const pop = $('#ecopop');
+  if (pop) { pop.classList.remove('on'); pop.setAttribute('aria-hidden', 'true'); }
   // 先开、再填：正文生成哪怕抛异常，面板也已经在了，错误会显示在里面，
   // 而不是「点了没反应」。
   $('#eco').classList.add('on');
+  document.body.classList.add('eco-on');
   try {
     $('#ecobody').innerHTML = ecoHTML(rid);
     $('#ecobody').scrollTop = 0;   // v2026.409：从 A 区切到 B 区时回到正文顶部
+    bindEcoInteractions(r);
   } catch (err) {
     $('#ecobody').innerHTML = '<div style="padding:12px 14px;font-size:12px;line-height:1.8;' +
       'color:#e8a596">这一页生成失败：<b>' + String(err && err.message || err) + '</b><br>' +
@@ -9597,9 +9706,17 @@ function openEco(rid) {
   if (!S.paused) { S.pauseBy = 'eco'; setPaused(true); }
   else if (!S.pauseBy) { S.pauseBy = 'eco'; }
 }
-function closeEco() {
+function closeEco(force) {
   if (!$('#eco').classList.contains('on')) return;
+  const pop = $('#ecopop');
+  if (!force && pop && pop.classList.contains('on')) {
+    pop.classList.remove('on');
+    pop.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  if (pop) { pop.classList.remove('on'); pop.setAttribute('aria-hidden', 'true'); }
   $('#eco').classList.remove('on');
+  document.body.classList.remove('eco-on');
   // v2026.424：选中态只在生态页开着时保留；关页后白边随选中一起退掉
   if (S.sel) { S.sel = null; try { paintHUD(); } catch (_) {} requestDraw(); }
   if (S.pauseBy === 'eco') { S.pauseBy = null; setPaused(false); }
@@ -10747,7 +10864,7 @@ document.addEventListener('keydown', e => {
   };
 })();
 $('#evoBtn').onclick = () => { AudioFX.play('hover'); openEvo(); };
-$('#ecoX').onclick = closeEco;
+$('#ecoX').onclick = () => closeEco(true);
 $('#newspX').onclick = closeNewsPanel;
 $('#newsp').onclick = e => { if (e.target && e.target.id === 'newsp') closeNewsPanel(); };
 (function bindNewsBar() {
