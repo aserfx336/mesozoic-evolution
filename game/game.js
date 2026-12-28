@@ -10884,6 +10884,7 @@ $('#pauseBtn').onclick = () => { setPaused(!S.paused); };
 // 打开时暂停，并记下开之前是不是已经暂停——关闭只还原自己那一次，
 // 不能把玩家手动按的暂停顺手解掉。「返回主界面」直接重载页面：本局不保留，存档还没接。
 let setPrevPaused = false;
+let codexFromSettings = false;
 const settingsOpen = () => $('#setp').classList.contains('on');
 // 帧率角标固定钉在 left:22/top:74，正好压在设置面板的「继续」上。
 // 面板开着的那一会儿把它藏起来，关上再放回——不销毁节点，切回来不用重建。
@@ -10902,11 +10903,16 @@ function openSettings() {
     sb.disabled = !canSave();
     sb.title = canSave() ? '把这一局写进本地存档' : '先把眼前的选择答完';
   }
-  $('#setp').classList.add('on');
+  const p = $('#setp');
+  p.style.visibility = '';
+  p.classList.add('on');
 }
 function closeSettings() {
   if (!settingsOpen()) return;
-  $('#setp').classList.remove('on');
+  const p = $('#setp');
+  p.classList.remove('on');
+  p.style.visibility = '';
+  codexFromSettings = false;
   showPerfHud(true);
   if (!setPrevPaused && S.paused && S.pauseBy === 'settings') setPaused(false);
   setPrevPaused = false;
@@ -10917,6 +10923,12 @@ $('#setBtn').onclick = () => {
 };
 $('#setX').onclick = () => { AudioFX.play('close'); closeSettings(); };
 $('#setGo').onclick = () => { AudioFX.play('close'); closeSettings(); };
+if ($('#setCodex')) $('#setCodex').onclick = () => {
+  AudioFX.play('select');
+  codexFromSettings = true;
+  $('#setp').style.visibility = 'hidden';
+  openCodex();
+};
 // 三个槽的视图（v2026.311）。放在面板里而不是 `#modal`——`canSave()` 会判
 // 「有弹窗就不许存」，用弹窗做选槽界面等于自己把自己锁死。
 function setView(v) {
@@ -11666,6 +11678,11 @@ function closeCodex() {
   if (el) {
     el.classList.remove('on');
     el.setAttribute('aria-hidden', 'true');
+  }
+  if (codexFromSettings) {
+    codexFromSettings = false;
+    const p = $('#setp');
+    if (p && p.classList.contains('on')) p.style.visibility = '';
   }
 }
 
