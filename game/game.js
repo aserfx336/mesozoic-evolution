@@ -6412,15 +6412,16 @@ const HUD_TINT = {
   eco_biota: '#a9e8d0', eco_season: '#a9e8d0', eco_min: '#a9e8d0', k_env: '#a9e8d0',
 };
 const HUD_IC = new Map();
-function setHudIcon(im, key) {
+function setHudIcon(im, key, color) {
   if (!im || !key) return;
-  const col = HUD_TINT[key];
+  const col = color || HUD_TINT[key];
   if (!col || typeof Image === 'undefined') { im.src = nodePic(key); return; }
-  let ent = HUD_IC.get(key);
+  const ck = color ? (key + '|' + col) : key;
+  let ent = HUD_IC.get(ck);
   if (ent && ent.url) { if (im.src !== ent.url) im.src = ent.url; return; }
   if (!ent) {
     ent = { url: null, q: [] };
-    HUD_IC.set(key, ent);
+    HUD_IC.set(ck, ent);
     const src = new Image();
     src.onload = () => {
       try {
@@ -6433,17 +6434,17 @@ function setHudIcon(im, key) {
         g.fillRect(0, 0, w, h);
         ent.url = c.toDataURL('image/png');
       } catch (e) { ent.url = nodePic(key); }
-      for (const el of ent.q) if (el._hk === key) el.src = ent.url;
+      for (const el of ent.q) if (el._hk === ck) el.src = ent.url;
       ent.q.length = 0;
     };
     src.onerror = () => {
       ent.url = nodePic(key);
-      for (const el of ent.q) if (el._hk === key) el.src = ent.url;
+      for (const el of ent.q) if (el._hk === ck) el.src = ent.url;
       ent.q.length = 0;
     };
     src.src = nodePic(key);
   }
-  im._hk = key;
+  im._hk = ck;
   ent.q.push(im);
 }
 function paintHUD() {
@@ -7443,6 +7444,8 @@ function renderTree() {
 function _renderTree() {
   const board = $('#board');
   if (!board) return;
+  const evoEl = $('#evo');
+  if (evoEl) evoEl.classList.toggle('ovmode', evoTab === 'overview');
   document.querySelectorAll('#evotabs .etab').forEach(b =>
     b.classList.toggle('on', b.dataset.tab === evoTab));
   paintEvoSlots();
@@ -8172,6 +8175,95 @@ function otherBarsHTML() {
   return h + '</div></div></div>';
 }
 const OV_SIL = { key: '', cv: null }, OV_LAST = { html: '', el: null };
+function ovSecHTML(title) {
+  return '<div class="ovc-sec"><span class="ttl">' + title + '</span>' +
+    '<svg class="kink" preserveAspectRatio="none" viewBox="0 0 100 9">' +
+    '<polyline points="0,1 6,8 100,8" fill="none" stroke="rgba(178,220,204,.34)" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+    '</svg></div>';
+}
+function ovBarHTML(lbl, val, out, pct, tone) {
+  const p = clamp(pct, 0, 100).toFixed(1);
+  return '<div class="ovc-bar' + (tone ? ' ' + tone : '') + '">' +
+    '<div class="wash" style="width:' + p + '%"></div>' +
+    '<div class="row">' +
+      '<span class="lbl">' + lbl + '</span>' +
+      '<span class="rhs">' +
+        (val ? '<span class="val">' + val + '</span>' : '') +
+        (out ? '<span class="out">' + out + '</span>' : '') +
+      '</span>' +
+    '</div>' +
+    '<div class="track"><div class="line" style="width:' + p + '%"></div></div>' +
+  '</div>';
+}
+function ovTempBandHTML() {
+  const tb = tempBand(S.owned);
+  const MIN = -10, MAX = 38, SPAN = MAX - MIN;
+  const pos = t => clamp(((t - MIN) / SPAN) * 100, 0, 100).toFixed(2);
+  const pLo = pos(tb.lo), p15 = pos(TEMP_LO), p25 = pos(TEMP_HI);
+  const pCt = pos(tb.lo - TEMP_CTMIN), pFrost = pos(TEMP_CHILL_T - tb.cold);
+  const wCold = Math.max(0, ((TEMP_LO - tb.lo) / SPAN) * 100).toFixed(2);
+  const wBase = (((TEMP_HI - TEMP_LO) / SPAN) * 100).toFixed(2);
+  const wHot = Math.max(0, ((tb.hi - TEMP_HI) / SPAN) * 100).toFixed(2);
+  return '<div class="ovc-tband">' +
+    '<div class="ovc-tband-top">' +
+      '<span class="ovc-tband-ttl"><img class="ovc-ic sm" data-ovk="eco_climate" data-ovc="#93daf5" alt="">适宜温带</span>' +
+      '<span class="ovc-tband-range">' + tb.lo.toFixed(1) + ' ~ ' + tb.hi.toFixed(1) + ' ℃</span>' +
+    '</div>' +
+    '<div class="ovc-tband-track">' +
+      '<div class="ovc-tband-ct" style="left:' + pCt + '%" title="临界低温"></div>' +
+      '<div class="ovc-tband-frost" style="left:' + pFrost + '%" title="霜线"></div>' +
+      (tb.cold > 0 ? '<div class="ovc-tband-cold" style="left:' + pLo + '%;width:' + wCold + '%"></div>' : '') +
+      '<div class="ovc-tband-base" style="left:' + p15 + '%;width:' + wBase + '%"></div>' +
+      (tb.hot > 0 ? '<div class="ovc-tband-hot" style="left:' + p25 + '%;width:' + wHot + '%"></div>' : '') +
+    '</div>' +
+    '<div class="ovc-tband-ticks">' +
+      '<span class="l" style="left:0%">-10℃</span>' +
+      '<span style="left:' + pos(5) + '%">5℃</span>' +
+      '<span style="left:' + pos(15) + '%">15℃</span>' +
+      '<span style="left:' + pos(25) + '%">25℃</span>' +
+      '<span class="r" style="left:100%">38℃</span>' +
+    '</div>' +
+  '</div>';
+}
+function ovRadarHTML(m) {
+  const eq = myEco();
+  const EN = ['水生', '树栖', '穴居', '滑翔', '夜行'];
+  const EC = ['#5fb3d4', '#7fc46a', '#c9a06a', '#b58fd8', '#8c93c9'];
+  const CX = 134, CY = 84, R = 48, LR = 64;
+  const ang = i => (-90 + i * 72) * Math.PI / 180;
+  const pt = (i, r) => (CX + Math.cos(ang(i)) * r).toFixed(1) + ',' + (CY + Math.sin(ang(i)) * r).toFixed(1);
+  let grid = '';
+  for (const f of [0.25, 0.5, 0.75, 1]) {
+    grid += '<polygon points="' + [0, 1, 2, 3, 4].map(i => pt(i, R * f)).join(' ') +
+      '" fill="none" stroke="rgba(178,220,204,' + (f === 1 ? '.32' : '.14') + ')" stroke-width="1"/>';
+  }
+  for (let i = 0; i < 5; i++) {
+    grid += '<line x1="' + CX + '" y1="' + CY + '" x2="' + (CX + Math.cos(ang(i)) * R).toFixed(1) +
+      '" y2="' + (CY + Math.sin(ang(i)) * R).toFixed(1) + '" stroke="rgba(178,220,204,.14)" stroke-width="1"/>';
+  }
+  const poly = eq.map((v, i) => pt(i, R * clamp(v, 0, 1))).join(' ');
+  let labs = '';
+  eq.forEach((v, i) => {
+    const a = ang(i);
+    const lx = CX + Math.cos(a) * LR, ly = CY + Math.sin(a) * LR + 4;
+    const anc = lx < CX - 4 ? 'end' : lx > CX + 4 ? 'start' : 'middle';
+    labs += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anc +
+      '" font-size="11" font-family="ui-monospace,Consolas,monospace">' +
+      '<tspan fill="' + EC[i] + '" font-weight="600">' + EN[i] + '</tspan>' +
+      '<tspan fill="#d5eae1" dx="3">' + clamp(v, 0, 1).toFixed(2) + '</tspan></text>';
+  });
+  const heavy = m > 50;
+  return '<div class="ovc-radar-pane">' +
+    '<svg class="ovc-radar-svg" viewBox="0 0 268 164" role="img" aria-label="生态位五轴雷达图">' +
+      grid +
+      '<polygon points="' + poly + '" fill="rgba(120,230,190,.22)" stroke="#88f0ca" stroke-width="1.6" stroke-linejoin="round"/>' +
+      labs +
+    '</svg>' +
+    '<div class="ovc-radar-note' + (heavy ? ' warn' : '') + '">' +
+      (heavy ? '当前体重 >50kg：树栖与滑翔不生效' : '树栖与滑翔 ≤50kg 生效中') +
+    '</div>' +
+  '</div>';
+}
 function overviewEl() {
   const box = document.createElement('div');
   box.className = 'ov';
@@ -8179,68 +8271,126 @@ function overviewEl() {
   const fc = familyOf();
   const m = massOf();
   const dietLine = dietOverviewText();
-  // v2026.117：删掉「判定条件 / DIAGNOSIS」整张卡（作者要求）。它列的是科的 need/any
-  // 与未定科时的六个支系标记，概览页从此只留「科名 + 体重 + EP + 疆域」四项。
-  // `FAM_ASSIGN` 随之删除——它只服务于那张卡。
-  // 未定科**不再给任何提示**（v2026.102d）：原来的「再补 A、B 就是 X科」与
-  // 「体重还差一点才到 X」都删了——概览页只报现状，不替玩家点下一步。
-  // `nearestFamily()` 留在代码里只给 `__nearest()` 探针用，不再上界面。
-  // 体重门槛显示**最紧的那一条**：定到亚科就写亚科的区间，别只写科的
   const mr = (fc.rule && (fc.rule.min != null || fc.rule.max != null)) ? fc.rule : fc.fam;
   const thr = mr ? massRangeText(mr) : '';
-  const html =
-    // v2026.393：第一张卡改两列——左信息 / 右物种剪影（点进概览才渲染一次，不进主循环）
-    // v2026.395 文案按工作簿「文案模板」：标题只显示 fc.name；英文副标题只显示 fc.latin（空则留空）；
-    // 进度行改为「拥有 X / 119 个节点。」；未定科命名 {parent}（未定科）、文案 {parent}的一支。
-    '<div class="ovcard"><div class="ovhead"><div class="ovinfo"><h3>' + fc.name + '</h3><div class="en">' +
-      (fc.latin || '') + '</div>' +
-      '<p>' + (fc.text ? fmtEco(fc.text) + '<br>' : '') +
-        '拥有 <b>' + got + '</b> / ' + total + ' 个节点。</p>' +
-      // v2026.381：四个小标题从英文改成中文，并补一行「支系」＝当前后路数量。
-      '<div class="ovrow"><span class="k">体型</span><span class="v">' +
-        m.toFixed(m < 10 ? 2 : 0) + ' kg' + (thr ? '（' + thr + '）' : '') + '  ' + tierId() + '</span></div>' +
-      '<div class="ovrow"><span class="k">食性</span><span class="v">' +
-        dietLine + '</span></div>' +
-      '<div class="ovrow"><span class="k">演化点</span><span class="v">' +
-        Math.floor(S.ep) + ' EP（已用 ' + Math.floor(S.spent) + '）</span></div>' +
-      '<div class="ovrow"><span class="k">疆域</span><span class="v">' +
-        (S.regions ? S.regions.length : 0) + ' 个区' +
+  const tierKey = NODE_BG[tierId()] || 'n_轻度小型化';
+  const spd = S.speed || 1;
+  const ep = epParts(true);
+  const epDisp = ep.rate * spd * SPEED_X2;
+
+  const fp = fitParts();
+  const fb = fitBonus();
+  const fitRaw = fp.eat * fp.get / fp.pay;
+  const jawV = axSum(S.owned, 'jaw'), reachV = axSum(S.owned, 'reach');
+  const senseV = axSum(S.owned, 'sense'), locoV = axSum(S.owned, 'loco'), noctV = axSum(S.owned, 'noct');
+  const metabV = axSum(S.owned, 'metab');
+  const metabSave = metabV < -1e-4, metabCost = metabV > 1e-4;
+  const frgV = axSum(S.owned, 'forage'), iMul = intakeMul(S.owned), totalOut = fb * iMul;
+
+  const wV = axSum(S.owned, 'weapon'), W = weaponIdx();
+  const predDefPct = Math.round(Math.min(100, W * PRED_W_DEF * 100));
+  const huntPct = Math.round(W * PREY_W_K * 100);
+  const resV = axSum(S.owned, 'resist');
+  const disResPct = Math.round(clamp(resV * DIS_RES_W, -0.30, DIS_RES_CAP) * 100);
+  const pressResPct = Math.round(clamp(resV * RESIST_PRESS_W, -0.30, RESIST_PRESS_CAP) * 100);
+  const riskV = axSum(S.owned, 'risk'), rMul = riskMul(S.owned);
+  const rV = axSum(S.owned, 'r');
+  const sbV = axSum(S.owned, 'showBone'), sfV = axSum(S.owned, 'showFeather');
+  const rRec = rRecover(S.owned);
+  const mvpDrop = Math.round((1 - 1 / rMvp(S.owned)) * 100);
+  const landPct = Math.round(landFrac(S.owned) * 100);
+  const knowV = axSum(S.owned, 'know');
+  const knowDisp = knowRateOf() * spd * SPEED_X2;
+  const hasCulture = S.owned.has('文化累积');
+
+  const fmtSign = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+  const fmtPctSign = p => p < 0 ? '−' + (-p) + '%' : p + '%';
+
+  const topLeft = '<div class="ovc-info">' +
+    '<div class="ovc-head"><h3>' + fc.name + '</h3>' +
+      (fc.latin ? '<div class="ovc-latin">' + fc.latin + '</div>' : '') +
+    '</div>' +
+    (fc.text ? '<p class="ovc-desc">' + fmtEco(fc.text) + '</p>' : '') +
+    '<p class="ovc-nodes">拥有 <b>' + got + '</b> / ' + total + ' 个节点。</p>' +
+    '<div class="ovc-rows">' +
+      '<div class="ovc-row size-row">' +
+        '<span class="size-k"><span class="ovc-socket"><img class="ovc-ic" data-ovk="' + tierKey + '" data-ovc="#f0ce8e" alt=""></span><span class="k">体型</span></span>' +
+        '<span class="v"><span class="ovc-mass">' + m.toFixed(m < 10 ? 2 : 0) + ' kg</span>' + (thr ? '<span class="ovc-sub">（' + thr + '）</span>' : '') + '</span>' +
+      '</div>' +
+      '<div class="ovc-row"><span class="k">食性</span><span class="v">' +
+        dietLine.split('　').map(tok => '<span class="ovc-dt">' + tok + '</span>').join('') + '</span></div>' +
+      '<div class="ovc-row"><span class="k">演化点</span><span class="v">' + Math.floor(S.ep) + ' EP（已用 ' + Math.floor(S.spent) + '）</span></div>' +
+      '<div class="ovc-row"><span class="k">疆域</span><span class="v">' + (S.regions ? S.regions.length : 0) + ' 个区' +
         (S.regions && S.regions.length ? '\u2002' + realArea().toFixed(1) + ' Mkm²' : '') + '</span></div>' +
-      '<div class="ovrow"><span class="k">支系</span><span class="v">' +
-        (S.branches ? S.branches.length : 0) + ' 条</span></div>' +
-      (function () {
-        const ep = epParts(true);
-        const disp = ep.rate * S.speed * SPEED_X2;
-        return '<div class="ovrow"><span class="k">EP 速率</span><span class="v">' +
-          disp.toFixed(2) + ' EP/s（基础 ' + EP_BASE.toFixed(3) + ' × ' + ep.mult.toFixed(2) +
-          '，δ ' + ep.delta.toFixed(2) + '，占位 ' + Math.round(ep.occ * 100) + '%，裸身 ×' +
-          ep.rel.toFixed(2) + '）</span></div>';
-      })() +
+      '<div class="ovc-row"><span class="k">支系</span><span class="v">' + (S.branches ? S.branches.length : 0) + ' 条</span></div>' +
+      '<div class="ovc-ep-row">' +
+        ovBarHTML('EP 速率', '', epDisp.toFixed(2) + ' EP/s (' + spd + '×)', (ep.delta / EP_DELTA_CAP) * 100, 'gold') +
+      '</div>' +
     '</div>' +
-    '<div class="ovsil"><canvas id="ovSil" width="960" height="597" aria-label="物种剪影"></canvas></div>' +
-    '</div></div>' +
-    // 生态位与承载力合卡（v2026.398）：左生态雷达图（水/树/穴/飞/夜，去掉奔跑条）、
-    // 右承载力公式分组图（原始轴分组 → 三个因子读数 → 承载力倍率）。
-    '<div class="ovcard"><h3>生态位与承载力</h3><div class="en">NICHE &amp; CAPACITY</div>' +
-      '<div class="ovcols"><div class="ovcol-l"><div id="ecoline">' +
-      ecoPanelHTML((S.sel && regionOf(S.fi, S.sel)) ? S.sel
-        : (S.regions && S.regions.length ? S.regions[0].id : null)) +
-      '</div></div><div class="ovcol-r">' +
-      '<p class="capf"><b class="kw">承载力倍率</b> = <b class="kw">取食</b> × <b class="kw">可达</b>' +
-        ' ÷ <b class="kw">支出</b>；超过 1 的部分按对数压缩。</p>' +
-      capBarsHTML() +
-      '</div></div>' +
+  '</div>';
+
+  const topRight = '<div class="ovc-right-top">' +
+    '<div class="ovc-vis-box">' +
+      '<div class="ovc-sil-pane"><canvas id="ovSil" width="960" height="597" aria-label="物种剪影"></canvas></div>' +
+      ovRadarHTML(m) +
     '</div>' +
-    // 其他轴卡（v2026.408）：上面没列出的 eff 轴单独一张卡
-    '<div class="ovcard"><h3>其他轴</h3><div class="en">OTHER AXES</div>' +
-      '<p class="capf">没有列进上面两张卡片的演化轴；条满＝该轴的点数已买全。</p>' +
-      otherBarsHTML() + '</div>';
+    ovTempBandHTML() +
+  '</div>';
+
+  const bottomLeft = '<div class="ovc-col">' +
+    ovSecHTML('承载力方程') +
+    '<div class="ovc-capg"><div class="ovc-capb">' +
+      ovBarHTML('咬合力', fmtSign(jawV), '', (Math.max(0, jawV) / 1.90) * 100, '') +
+      ovBarHTML('够取', fmtSign(reachV), '', (Math.max(0, reachV) / 1.60) * 100, '') +
+    '</div><span class="ovc-caparr">→</span><div class="ovc-cappill"><span>取食因子</span><b>×' + fp.eat.toFixed(2) + '</b></div></div>' +
+    '<div class="ovc-capg"><div class="ovc-capb">' +
+      ovBarHTML('认知', fmtSign(senseV), '', (Math.max(0, senseV) / 2.70) * 100, '') +
+      ovBarHTML('奔跑', fmtSign(locoV), '', (Math.max(0, locoV) / 2.80) * 100, '') +
+      ovBarHTML('夜行', fmtSign(noctV), '', (Math.max(0, noctV) / 1.20) * 100, '') +
+    '</div><span class="ovc-caparr">→</span><div class="ovc-cappill"><span>可达因子</span><b>×' + fp.get.toFixed(2) + '</b></div></div>' +
+    '<div class="ovc-capg"><div class="ovc-capb">' +
+      ovBarHTML('代谢支出', (metabSave ? '节省 ' : '+') + Math.abs(metabV).toFixed(2), '', (Math.abs(metabV) / 0.10) * 100, metabSave ? 'green' : (metabCost ? 'red' : '')) +
+    '</div><span class="ovc-caparr">→</span><div class="ovc-cappill pay' + (metabCost ? '' : ' good') + '"><span>支出分母</span><b>÷' + fp.pay.toFixed(2) + '</b></div></div>' +
+    '<div class="ovc-eq">' +
+      '<span class="ovc-eqf"><span class="kw">' + fp.eat.toFixed(2) + '</span> × <span class="kw">' + fp.get.toFixed(2) + '</span> ÷ <span class="kw">' + fp.pay.toFixed(2) + '</span> = ' + fitRaw.toFixed(2) + (fitRaw > 1 ? '（对数压缩）' : '') + '</span>' +
+      '<span class="ovc-eqr"><span>承载力倍率</span><b>×' + fb.toFixed(2) + '</b></span>' +
+    '</div>' +
+    ovBarHTML('取食效率', fmtSign(frgV), '总份额 ×' + iMul.toFixed(2), (Math.max(0, frgV) / 3.50) * 100, frgV < -1e-4 ? 'red' : 'gold') +
+    '<div class="ovc-eff">' +
+      '<div class="ovc-socket xs"><img class="ovc-ic sm" data-ovk="n_颌力强化" data-ovc="#f0ce8e" alt=""></div>' +
+      '<div class="ovc-efft"><div class="t">最终承载总倍率</div><div class="d">承载力 ×' + fb.toFixed(2) + ' × 取食份额 ×' + iMul.toFixed(2) + '</div></div>' +
+      '<div class="ovc-effn">×' + totalOut.toFixed(2) + '</div>' +
+    '</div>' +
+  '</div>';
+
+  const bottomRight = '<div class="ovc-col">' +
+    ovSecHTML('生存与对抗') +
+    ovBarHTML('武器', fmtSign(wV), '反捕食 ' + (predDefPct > 0 ? '−' + predDefPct + '%' : '0%') + ' / 猎获 +' + huntPct + '%', (Math.max(0, wV) / 3.10) * 100, '') +
+    ovBarHTML('抵抗力', fmtSign(resV), '病害减免 ' + fmtPctSign(disResPct) + ' / 灾害减免 ' + fmtPctSign(pressResPct), (Math.max(0, resV) / 3.00) * 100, resV < -1e-4 ? 'red' : '') +
+    ovBarHTML('风险', fmtSign(riskV), '种群 ×' + rMul.toFixed(2), (Math.abs(riskV) / 0.70) * 100, riskV > 1e-4 ? 'red' : (riskV < -1e-4 ? 'green' : '')) +
+    ovSecHTML('繁殖与展示合算') +
+    ovBarHTML('繁殖率', fmtSign(rV), '', (Math.max(0, rV) / 0.33) * 100, rV < -1e-4 ? 'red' : '') +
+    ovBarHTML('骨质展示', fmtSign(sbV), '', (Math.max(0, sbV) / 1.60) * 100, '') +
+    ovBarHTML('羽饰展示', fmtSign(sfV), '', (Math.max(0, sfV) / 1.60) * 100, '') +
+    '<div class="ovc-rchips">' +
+      '<div class="ovc-rchip"><span>恢复速率</span><b>×' + rRec.toFixed(2) + '</b></div>' +
+      '<div class="ovc-rchip"><span>维持线</span><b>' + (mvpDrop > 0 ? '−' + mvpDrop + '%' : (mvpDrop < 0 ? '+' + (-mvpDrop) + '%' : '0%')) + '</b></div>' +
+      '<div class="ovc-rchip"><span>新区落地</span><b>' + landPct + '%</b></div>' +
+    '</div>' +
+    ovBarHTML('知识传递', fmtSign(knowV), knowDisp.toFixed(2) + ' K/s (' + spd + '×)', (Math.max(0, knowV) / 5.60) * 100, hasCulture ? 'blue' : 'dim') +
+  '</div>';
+
+  const html = '<div class="ovc-frame">' +
+    '<div class="ovc-top">' + topLeft + topRight + '</div>' +
+    '<div class="ovc-bottom">' + bottomLeft + bottomRight + '</div>' +
+  '</div>';
+
   // 内容没变（关了再开、切回概览）就把上次那棵 DOM 原样挂回去：零解析、零重排
   if (OV_LAST.el && OV_LAST.html === html) return OV_LAST.el;
   box.innerHTML = html;
   OV_LAST.html = html; OV_LAST.el = box;
-  // 剪影画布按「体型档 + 已拥有节点版本」缓存（v2026.5xx）：960×597 的拼接剪影
-  // 每次进概览都重画，是打开进化页那一下的大头之一；没变就直接把上次那张画布挂回去。
+  box.querySelectorAll('img[data-ovk]').forEach(im => setHudIcon(im, im.dataset.ovk, im.dataset.ovc));
+  // 剪影画布按「体型档 + 已拥有节点版本」缓存：没变就直接把上次那张画布挂回去。
   const silCv = box.querySelector('#ovSil');
   if (silCv) {
     const key = S.tier + '|' + AX_GEN + '|' + S.owned.size;
@@ -8312,16 +8462,17 @@ function dietAccText(owned) {
   for (const k of ['meat', 'plant', 'fish', 'insect', 'width']) {
     const v = k === 'width' ? clamp(a.width, -1, 1) : a[k];
     if (Math.abs(v) < 0.005) continue;
-    out.push(DIET_ZH[k] + ' ' + (v > 0 ? '+' : '−') + Math.round(Math.abs(v) * 100) + '%');
+    out.push(DIET_ZH[k] + '\u00A0' + (v > 0 ? '+' : '−') + Math.round(Math.abs(v) * 100) + '%');
   }
   return out;                       // 数组；拼接由调用方决定（见概览页的去重规则）
 }
-// 概览页那一行：落档名 + 增量。只有一项且与落档同名时合并，避免「肉食　肉食 +50%」。
+// 概览页食性行：不显示「杂食」前缀，且已有同通道偏移时不重复拼接落档名。
 function dietOverviewText() {
   const tag = DIET_TAG_ZH[S.diet] || '肉食';
   const it = dietAccText(S.owned);
-  if (!it.length) return tag;
-  if (it.length === 1 && it[0].indexOf(tag + ' ') === 0) return it[0];
+  if (!it.length) return S.diet === 'omni' ? '均衡' : tag;
+  if (S.diet === 'omni') return it.join('　');
+  if (it.some(s => s.indexOf(tag + '\u00A0') === 0 || s.indexOf(tag + ' ') === 0)) return it.join('　');
   return tag + '　' + it.join('　');
 }
 function dietZh(diet) {
