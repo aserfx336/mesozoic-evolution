@@ -6688,59 +6688,116 @@ const sameSeries = (a, b) => { const k = seriesOf(a); return !!k && k === series
 // 规则字段：need（全部要有）、not（一个都不能有）、any（每组至少一条）、min/max（kg）。
 // `not` 里放的是**最强的竞争标记**（例如暴龙科排除深切齿、鲨齿龙科排除前肢退化）——
 // 节点可以自由买，不给互斥的话两条规则会互相抢。
-// v2026.395：分类规则与文案按《物种分类规则与文案.xlsx》（用户 2026-12-20 修订版）同步。
+// v2026.395：分类规则与文案按《物种分类规则与文案.xlsx》同步；
+// v2026.7xx：按中生代兽脚类系统发育树补全 13 科/大支与 7 亚科/族（共 32 科 + 21 亚科/族 = 53 项），
+// 按「衍化特化优先 → 基干回落」排序，并顺带修复既有热河鸟科在 3 kg 抢先截胡小盗龙亚科的冲突。
 const FAMILY_RULES = [
-  { id: '孔子鸟科', latin: 'Confuciusornithidae', need: ['无齿喙', '尾综骨', '飞羽'], max: 3,
+  // ── 鸟胸类与鸟翼类（衍化 → 基干） ──
+  { id: '今鸟型类', latin: 'Ornithuromorpha', need: ['动力飞行', '尾综骨'], any: [['无齿喙', '半水生']],
+    not: ['加长指头'], max: 3,
+    text: '涵盖所有现代鸟类直系祖先的衍化鸟胸类，擅长动力飞行，广泛分布于滨水湿地或演化出无齿角质喙。' },
+  { id: '反鸟类', latin: 'Enantiornithes', need: ['动力飞行', '尾综骨', '抓握足', '树栖'],
+    not: ['无齿喙', '加长指头'], max: 3,
+    text: '白垩纪种类最繁盛的树栖鸟胸类，具有保留牙齿的颌部与抓握足，统治了中生代的林冠层。' },
+  { id: '孔子鸟科', latin: 'Confuciusornithidae', need: ['无齿喙', '尾综骨', '飞羽'],
+    not: ['动力飞行'], max: 3,
     text: '早白垩世热河生物群中物种多样性最高的基干鸟类之一，具有无牙角质喙和愈合尾综骨，有一定的飞行能力。' },
-  { id: '金翅鸟科', latin: 'Jinguofortisidae', need: ['尾综骨', '动力飞行'], not: ['无齿喙'], max: 3,
+  { id: '金翅鸟科', latin: 'Jinguofortisidae', need: ['尾综骨', '动力飞行'],
+    not: ['无齿喙', '半水生'], max: 3,
     text: '早白垩世的一类基干尾综骨鸟类，手部高度退化。' },
-  { id: '热河鸟科', latin: 'Sapeornithidae', need: ['飞羽'], not: ['无齿喙', '动力飞行', '尾综骨'], max: 3,
+  { id: '近鸟龙科', latin: 'Anchiornithidae', need: ['飞羽', '后足翼羽'], any: [['羽冠', '虹彩羽色']],
+    not: ['第二趾巨镰爪', '尾综骨'], max: 3,
+    text: '中晚侏罗世燕辽生物群的小型四翼近鸟类，常具羽冠或虹彩羽色，未演化出镰刀趾爪与尾综骨。' },
+  { id: '热河鸟科', latin: 'Sapeornithidae', need: ['飞羽'],
+    not: ['无齿喙', '动力飞行', '尾综骨', '第二趾巨镰爪'], max: 3,
     text: '早白垩世非常原始的鸟类，尾椎未愈合。' },
   { id: '擅攀鸟龙科', latin: 'Scansoriopterygidae', need: ['加长指头', '短尾'], max: 1,
     text: '一类独特的树栖恐龙，最外侧手指显著加长，尾骨缩短。' },
-  { id: '美颌龙科', latin: 'Compsognathidae', need: ['绒羽', '三指手'],
-    not: ['半月腕骨', '无齿喙', '巨型前爪'], max: 50,
-    text: '一类晚侏罗世至早白垩世的小型覆羽兽脚类恐龙，生活在欧洲、南美和亚洲。' },
-  { id: '阿尔瓦雷兹龙科', latin: 'Alvarezsauridae', need: ['前肢退化', '巨型前爪'], max: 50,
-    text: '一类奇特的小型兽脚类恐龙，前肢短而粗壮，只有一个巨大的拇指爪，用于挖掘蚁穴或拆开朽木。' },
-  // v2026.395：伤齿龙科排在驰龙科前（其 need 是驰龙科的超集；否则会永远被驰龙科抢先命中）
+
+  // ── 恐爪龙类（伤齿龙科排在驰龙科前，因 need 是驰龙科超集） ──
   { id: '伤齿龙科', latin: 'Troodontidae', need: ['大脑化', '视觉增强', '半月腕骨', '第二趾巨镰爪'], min: 1, max: 50,
     text: '与驰龙科共同构成恐爪龙类的一类中小型兽脚类恐龙，具有高智力与敏锐感官。' },
   { id: '驰龙科', latin: 'Dromaeosauridae', need: ['第二趾巨镰爪', '半月腕骨'], min: 3, max: 500,
     text: '繁盛于白垩纪的中小型兽脚类恐龙，遍布全球，具有强烈弯曲的第二趾爪。' },
-  { id: '似鸟龙科', latin: 'Ornithomimidae', need: ['长腿', '小头', '加长颈'], not: ['飞羽'], min: 50, max: 400,
-    text: '白垩纪中晚期的一类兽脚类恐龙，分布于北美洲与亚洲。其较小的头颅骨位于较长的颈部上，后肢长而强壮。' },
+
+  // ── 窃蛋龙下目（尾羽龙科 / 窃蛋龙科 / 近颌龙科） ──
+  { id: '尾羽龙科', latin: 'Caudipteridae', need: ['半月腕骨', '半翼', '尾羽扇'],
+    not: ['无齿喙', '飞羽', '巨型前爪'], min: 2, max: 50,
+    text: '早白垩世热河生物群的基干窃蛋龙类，前肢着生半翼、尾端具尾羽扇，尚保留部分牙齿且不会飞行。' },
+  { id: '窃蛋龙科', latin: 'Oviraptoridae', need: ['无齿喙', '短高颅', '半月腕骨'],
+    not: ['飞羽', '小头'], min: 3, max: 300,
+    text: '晚白垩世亚洲特有的覆羽手盗龙类，吻部短高呈无齿角质喙，具有趴巢孵卵的习性。' },
+  { id: '近颌龙科', latin: 'Caenagnathidae', need: ['无齿喙', '半月腕骨', '长腿', '短尾'],
+    not: ['小头', '巨型前爪'], min: 50, max: 2500,
+    text: '分布于白垩纪亚洲与北美洲的修长窃蛋龙类，后肢细长善奔，体型从数十公斤延伸至巨盗龙级别。' },
+
+  // ── 阿尔瓦雷兹龙类、恐手龙科、镰刀龙超科与似鸟龙科 ──
+  { id: '阿尔瓦雷兹龙科', latin: 'Alvarezsauridae', need: ['前肢退化', '巨型前爪'], max: 50,
+    text: '一类奇特的小型兽脚类恐龙，前肢短而粗壮，只有一个巨大的拇指爪，用于挖掘蚁穴或拆开朽木。' },
+  { id: '恐手龙科', latin: 'Deinocheiridae', need: ['无齿喙', '巨型前爪', '背脊', '半水生'],
+    not: ['飞羽'], min: 1000,
+    text: '白垩纪亚洲的巨型似鸟龙类，背脊隆起呈驼峰状，具鸭嘴状无齿喙与巨爪，偏爱湿地与水域环境。' },
   { id: '镰刀龙科', latin: 'Therizinosauridae', need: ['巨型前爪', '加长颈'], any: [['叶状齿', '无齿喙']],
     not: ['飞羽'], min: 500,
     text: '一类奇特的植食性兽脚类恐龙，其手部具有巨大的镰刀爪，生活在白垩纪的亚洲。' },
+  { id: '阿拉善龙科', latin: 'Alxasauridae', need: ['巨型前爪', '叶状齿', '绒羽'],
+    not: ['飞羽', '前肢退化'], min: 20, max: 450,
+    text: '早白垩世亚洲较基干的覆羽镰刀龙超科，体型尚属中小型，已演化出叶状齿与大型前爪用于采食植物。' },
+  { id: '似鸟龙科', latin: 'Ornithomimidae', need: ['长腿', '小头', '加长颈'],
+    not: ['飞羽', '方颧骨接触'], min: 50, max: 400,
+    text: '白垩纪中晚期的一类兽脚类恐龙，分布于北美洲与亚洲。其较小的头颅骨位于较长的颈部上，后肢长而强壮。' },
+
+  // ── 大型特化坚尾龙类与基干暴龙/美颌龙 ──
+  { id: '暴龙科', latin: 'Tyrannosauridae', need: ['前肢退化', '巨型头骨'],
+    not: ['方颧骨接触', '深切齿'], min: 500, max: 8000,
+    text: '晚白垩世北半球最成功的顶级掠食者，拥有极致的咬合力。' },
   { id: '棘龙科', latin: 'Spinosauridae', need: ['圆锥齿', '狭长颅'], any: [['背脊', '半水生']],
     not: ['方颧骨接触'], min: 500, max: 8000,
     text: '晚侏罗世至晚白垩世的一类食鱼兽脚类恐龙，生活在非洲、欧洲、南美和亚洲。' },
   { id: '鲨齿龙科', latin: 'Carcharodontosauridae', need: ['深切齿', '长骨气腔化'],
     not: ['方颧骨接触', '前肢退化', '深颌短脸'], min: 1500,
     text: '一类大型到巨型的兽脚类恐龙，以切割型牙齿和巨大的体型著称，在晚侏罗世至白垩纪中期占据顶级生态位。' },
-  { id: '暴龙科', latin: 'Tyrannosauridae', need: ['前肢退化', '巨型头骨'],
-    not: ['方颧骨接触', '深切齿'], min: 500, max: 8000,
-    text: '晚白垩世北半球最成功的顶级掠食者，拥有极致的咬合力。' },
-  { id: '新猎龙科', latin: 'Neovenatoridae', need: ['长骨气腔化'],
-    not: ['方颧骨接触'], min: 300, max: 2000,
-    text: '一类体型修长的兽脚类恐龙，生存于早白垩世的欧洲。' },
-  { id: '阿贝力龙科', latin: 'Abelisauridae', need: ['方颧骨接触', '前肢退化', '深颌短脸'],
-    min: 500, max: 2500,
-    text: '白垩纪南半球的顶级掠食者，拥有较高的颅骨、较短的脸部、极度退化的前肢和粗壮的后肢。' },
-  { id: '角鼻龙科', latin: 'Ceratosauridae', need: ['方颧骨接触', '角鼻'], not: ['头骨加固'],
-    min: 100, max: 1000, text: '一类较为原始的兽脚类恐龙，以鼻骨上方的角状突起为特征。' },
+  { id: '大盗龙科', latin: 'Megaraptoridae', need: ['近身压制', '长骨气腔化'],
+    not: ['方颧骨接触', '深切齿', '圆锥齿'], min: 300, max: 4000,
+    text: '白垩纪南半球与亚洲的轻量化掠食者，骨骼高度气腔化，依靠发达前肢与巨型拇指爪制服猎物。' },
   { id: '异特龙科', latin: 'Allosauridae', need: ['宽大张口', '深切齿'], not: ['方颧骨接触', '前肢退化'],
     min: 500, max: 3000,
     text: '晚侏罗世遍布全球的顶级掠食者，其牙齿适合切割和撕裂，能通过多次攻击使猎物失血。' },
+  { id: '原角鼻龙科', latin: 'Proceratosauridae', need: ['绒羽', '头冠', '三指手'],
+    not: ['半月腕骨', '方颧骨接触', '前肢退化'], min: 20, max: 2000,
+    text: '中侏罗世至早白垩世的基干暴龙超科，身披绒羽、保留三指前肢，以吻部上方醒目的头冠为特征。' },
+  { id: '美颌龙科', latin: 'Compsognathidae', need: ['绒羽', '三指手'],
+    not: ['半月腕骨', '无齿喙', '巨型前爪'], max: 50,
+    text: '一类晚侏罗世至早白垩世的小型覆羽兽脚类恐龙，生活在欧洲、南美和亚洲。' },
+  { id: '新猎龙科', latin: 'Neovenatoridae', need: ['长骨气腔化'],
+    not: ['方颧骨接触'], min: 300, max: 2000,
+    text: '一类体型修长的兽脚类恐龙，生存于早白垩世的欧洲。' },
   { id: '中棘龙科', latin: 'Metriacanthosauridae', need: ['眶后骨瘤'], not: ['方颧骨接触', '前肢退化'],
     min: 300, max: 2000,
     text: '异特龙超科中一个较为基干的演化支，生存于中侏罗世至早白垩世的亚洲和欧洲。' },
   { id: '巨齿龙科', latin: 'Megalosauridae', need: ['泪骨角'], not: ['方颧骨接触', '前肢退化'],
     min: 500, max: 4000,
     text: '中侏罗世至晚侏罗世的一类大型掠食者，与棘龙科亲缘关系较近。' },
+
+  // ── 角鼻龙类 ──
+  { id: '阿贝力龙科', latin: 'Abelisauridae', need: ['方颧骨接触', '前肢退化', '深颌短脸'],
+    min: 500, max: 2500,
+    text: '白垩纪南半球的顶级掠食者，拥有较高的颅骨、较短的脸部、极度退化的前肢和粗壮的后肢。' },
+  { id: '角鼻龙科', latin: 'Ceratosauridae', need: ['方颧骨接触', '角鼻'], not: ['头骨加固'],
+    min: 100, max: 1000, text: '一类较为原始的兽脚类恐龙，以鼻骨上方的角状突起为特征。' },
+  { id: '西北阿根廷龙科', latin: 'Noasauridae', need: ['方颧骨接触', '轻化颅骨', '加长小腿'],
+    not: ['角鼻', '三指手'], min: 3, max: 300,
+    text: '侏罗纪至白垩纪广泛分布于冈瓦纳与亚洲的小型角鼻龙类，身形纤细轻盈、后肢修长。' },
+
+  // ── 早中生代基干新兽脚类 ──
+  { id: '双脊龙科', latin: 'Dilophosauridae', need: ['头冠', '狭长颅'],
+    not: ['三指手', '方颧骨接触', '绒羽'], min: 100, max: 800,
+    text: '早侏罗世较早走向大型化的基干新兽脚类，吻部狭长且头顶具成对薄片头冠，前肢仍保留四指。' },
+  { id: '腔骨龙科', latin: 'Coelophysidae', need: ['狭长颅', '加长颈', '加长小腿'],
+    not: ['三指手', '方颧骨接触', '绒羽'], min: 3, max: 50,
+    text: '晚三叠世至早侏罗世繁盛全球的早期新兽脚类，颈细吻长、步履敏捷，是中生代最早的恐龙掠食者之一。' },
 ];
-// 亚科 / 族：只有先命中该科才继续往下走；命中即输出「科 · 亚科」。
+// 亚科 / 族：只有先命中该科才继续往下走；命中即输出「科 - 亚科」。
 const SUBFAMILY_RULES = {
   '暴龙科': [
     { id: '分支龙族', latin: 'Alioramini', need: ['狭长颅', '密列齿', '长腿'], min: 500, max: 1000,
@@ -6753,6 +6810,9 @@ const SUBFAMILY_RULES = {
   '驰龙科': [
     { id: '小盗龙亚科', latin: 'Microraptorinae', need: ['飞羽', '后足翼羽'], max: 3,
       text: '特化于树栖生活，用四翼滑翔。' },
+    { id: '哈兹卡盗龙亚科', latin: 'Halszkaraptorinae', need: ['半水生', '加长颈'],
+      not: ['后足翼羽', '圆锥齿', '长腿'], min: 3, max: 20,
+      text: '晚白垩世亚洲特化于半水生生活的奇特小驰龙类，颈部如鹅般修长，以哈兹卡盗龙为代表。' },
     { id: '半鸟亚科', latin: 'Unenlagiinae', need: ['圆锥齿', '狭长颅'], not: ['后足翼羽'],
       min: 3, max: 40, text: '一个主要分布于南半球的独特支系，拥有长而窄的吻部和许多牙齿。' },
     { id: '伶盗龙亚科', latin: 'Velociraptorinae', need: ['长腿'], not: ['后足翼羽'],
@@ -6779,8 +6839,29 @@ const SUBFAMILY_RULES = {
   '阿贝力龙科': [
     { id: '食肉牛龙亚科', latin: 'Carnotaurinae', need: ['皮内成骨', '奔跑足'], min: 500, max: 2000,
       text: '以食肉牛龙为代表，有极强的奔跑能力。' },
+    { id: '玛君龙亚科', latin: 'Majungasaurinae', need: ['短腿', '眶上角'],
+      not: ['奔跑足', '伏击猎手'], min: 500, max: 2000,
+      text: '分布于印度与马达加斯加的粗壮阿贝力龙类，后肢偏短、额顶生角，以玛君龙和胜王龙为代表。' },
     { id: '阿贝力龙亚科', latin: 'Abelisaurinae', need: ['伏击猎手'], min: 500, max: 1500,
       text: '主要分布于冈瓦纳大陆，是白垩纪晚期南半球陆地生态系统中的优势顶级伏击或力量型掠食者。' },
+  ],
+  '鲨齿龙科': [
+    { id: '南方巨兽龙族', latin: 'Giganotosaurini', need: ['巨型头骨'], min: 5000,
+      text: '白垩纪中期南美洲的超巨型鲨齿龙类，以南方巨兽龙和马普龙为代表，拥有极为庞大的头骨。' },
+  ],
+  '窃蛋龙科': [
+    { id: '窃蛋龙亚科', latin: 'Oviraptorinae', need: ['头冠'], min: 10, max: 300,
+      text: '头顶发育醒目的中空骨质头冠，以窃蛋龙和葬火龙为代表，常以尾羽扇覆盖巢穴。' },
+    { id: '河源龙亚科', latin: 'Heyuanninae', need: ['前肢强化'], not: ['头冠'], min: 3, max: 150,
+      text: '无骨质头冠，前肢粗壮且第一指爪发达，是一支偏向陆栖掘食的中小型窃蛋龙类。' },
+  ],
+  '西北阿根廷龙科': [
+    { id: '轻巧龙亚科', latin: 'Elaphrosaurinae', need: ['加长颈'], any: [['无齿喙', '叶状齿']],
+      min: 10, max: 300,
+      text: '颈部修长并向植食或杂食转型，以泥潭龙和轻巧龙为代表，成年个体往往退化牙齿。' },
+    { id: '西北阿根廷龙亚科', latin: 'Noasaurinae', any: [['圆锥齿', '细尖弯齿']],
+      not: ['无齿喙', '叶状齿'], min: 3, max: 100,
+      text: '以恶龙和西北阿根廷龙为代表，保有细长或圆锥状牙齿，主食小型脊椎动物与鱼虫。' },
   ],
 };
 // 未定科：按名下最派生的那个标记逐层回落，必须说清「属于哪一支」。
@@ -10989,7 +11070,7 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ' || e.key === 'p' || e.key === 'P') {
     // 面板开着时不响应空格：那两块表都按"读的时候时间停住"设计，
     // 在面板里按一下继续，等于让玩家在看不见地图的情况下空转时间。
-    if (S.phase !== 'play' || evoOpen || settingsOpen() || $('#eco').classList.contains('on')) return;
+    if (S.phase !== 'play' || evoOpen || codexOpen || settingsOpen() || $('#eco').classList.contains('on')) return;
     e.preventDefault();
     setPaused(!S.paused);
     return;
@@ -10998,7 +11079,8 @@ document.addEventListener('keydown', e => {
     if (confirmHomeLive) {
       confirmHomeLive = false; closeModal(); $('#setp').style.visibility = ''; return;
     }
-    if (settingsOpen()) closeSettings();
+    if (codexOpen) closeCodex();
+    else if (settingsOpen()) closeSettings();
     else if (evoOpen) closeEvo();
     else if ($('#eco').classList.contains('on')) closeEco();
     else if ($('#newsp').classList.contains('on')) closeNewsPanel();
@@ -11262,6 +11344,7 @@ function bindMenu() {
   // 以前按「有没有档」把它整个禁掉，一旦读档判定出岔子，玩家看到的就是个死按钮，
   // 也看不到「为什么读不了」。
   $('#mnLoad').onclick = () => { AudioFX.play('select'); showView('slots'); };
+  if ($('#mnCodex')) $('#mnCodex').onclick = () => { AudioFX.play('select'); openCodex(); };
   $('#mnBack').onclick = () => { AudioFX.play('close'); showView('main'); };
   // 类群卡（v2026.406）：由 MN_CLADE 表渲染，加新类群只要往表里添一条 + 放一张图标。
   // 卡片本身就是介绍（简介 / 代表），原先的右侧介绍卡（#mnCard）不再触发。
@@ -11300,6 +11383,318 @@ function bindMenu() {
   const n = saveSlots().filter(x => x && !x.bad).length;
   $('#mnLoad').title = n ? ('有 ' + n + ' 个存档') : '还没有存档';
 }
+
+// ── 生物图鉴界面（v2026.7xx，方案 A 紧贴行高版）─────────────────────────
+// 复用进化顶栏页签（兽脚类 / 蜥脚类 / 鸟臀目）、picPaint 预染节点图标缓存与
+// FAMILY_RULES / SUBFAMILY_RULES 单一数据源；首次打开惰性构建并缓存 DOM。
+let codexOpen = false;
+let codexBuilt = false;
+let codexClade = 'thero';
+let codexResizeTimer = 0;
+
+// 按中生代兽脚类系统发育树（晚三叠世基干 → 角鼻龙类 → 坚尾龙类 → 虚骨龙类 → 窃蛋龙下目 → 近鸟类与鸟胸类）排序展示
+const CODEX_THERO_ORDER = [
+  '腔骨龙科', '双脊龙科',
+  '西北阿根廷龙科', '角鼻龙科', '阿贝力龙科',
+  '巨齿龙科', '棘龙科',
+  '中棘龙科', '异特龙科', '新猎龙科', '大盗龙科', '鲨齿龙科',
+  '美颌龙科', '原角鼻龙科', '暴龙科',
+  '似鸟龙科', '恐手龙科', '阿拉善龙科', '镰刀龙科', '阿尔瓦雷兹龙科',
+  '尾羽龙科', '窃蛋龙科', '近颌龙科',
+  '伤齿龙科', '驰龙科', '擅攀鸟龙科', '近鸟龙科',
+  '热河鸟科', '孔子鸟科', '金翅鸟科', '反鸟类', '今鸟型类',
+];
+
+function codexHideTip() {
+  const tip = $('#cxTip');
+  if (tip) tip.style.display = 'none';
+}
+
+function codexPosTip(x, y) {
+  const tip = $('#cxTip');
+  if (!tip || tip.style.display !== 'block') return;
+  const tx = Math.max(8, Math.min(window.innerWidth - tip.offsetWidth - 10, x + 12));
+  const ty = Math.max(8, y - tip.offsetHeight - 10);
+  tip.style.left = tx + 'px';
+  tip.style.top = ty + 'px';
+}
+
+function codexNodeEl(name, isNot) {
+  const item = document.createElement('span');
+  item.className = 'cx-node-item' + (isNot ? ' is-not' : '');
+  const nd = NODES[name];
+  const tab = (nd && nd.col) ? (nd.col + '进化') : '进化节点';
+  item.dataset.node = name;
+  item.dataset.tab = tab;
+  if (isNot) item.dataset.not = '1';
+  const ic = document.createElement('i');
+  ic.className = 'cx-ic';
+  ic.setAttribute('aria-hidden', 'true');
+  const bgk = NODE_BG[name];
+  if (bgk) {
+    ic._pk = bgk;
+    ic._ic = ic;
+    picPaint(ic, 'ink');
+  }
+  const lb = document.createElement('span');
+  lb.className = 'cx-node-lbl';
+  lb.textContent = name;
+  item.appendChild(ic);
+  item.appendChild(lb);
+  return item;
+}
+
+function codexEntryEl(r, isSub) {
+  const art = document.createElement('article');
+  art.className = 'cx-entry' + (isSub ? ' sub' : '');
+  art.dataset.id = r.id;
+
+  const hd = document.createElement('div');
+  hd.className = 'cx-hd';
+  const nw = document.createElement('div');
+  nw.className = 'cx-name-wrap';
+  const tt = document.createElement('div');
+  tt.className = 'cx-title';
+  tt.textContent = r.id;
+  const lt = document.createElement('div');
+  lt.className = 'cx-latin';
+  lt.textContent = r.latin || '';
+  nw.appendChild(tt);
+  nw.appendChild(lt);
+  const ms = document.createElement('div');
+  ms.className = 'cx-mass';
+  ms.textContent = massRangeText(r);
+  hd.appendChild(nw);
+  hd.appendChild(ms);
+
+  const desc = document.createElement('div');
+  desc.className = 'cx-desc';
+  const dt = document.createElement('div');
+  dt.className = 'cx-desc-txt';
+  dt.textContent = r.text || '';
+  desc.appendChild(dt);
+
+  const nodes = document.createElement('div');
+  nodes.className = 'cx-nodes';
+  const strip = document.createElement('div');
+  strip.className = 'cx-node-strip';
+  for (const n of (r.need || [])) strip.appendChild(codexNodeEl(n, false));
+  for (const g of (r.any || [])) {
+    for (let i = 0; i < g.length; i++) {
+      if (i > 0) {
+        const op = document.createElement('span');
+        op.className = 'cx-op';
+        op.textContent = '或';
+        strip.appendChild(op);
+      }
+      strip.appendChild(codexNodeEl(g[i], false));
+    }
+  }
+  if (r.not && r.not.length) {
+    const ng = document.createElement('span');
+    ng.className = 'cx-not-group';
+    const op = document.createElement('span');
+    op.className = 'cx-op not-op';
+    op.textContent = '不含';
+    ng.appendChild(op);
+    for (const n of r.not) ng.appendChild(codexNodeEl(n, true));
+    strip.appendChild(ng);
+  }
+  nodes.appendChild(strip);
+
+  art.appendChild(hd);
+  art.appendChild(desc);
+  art.appendChild(nodes);
+  return art;
+}
+
+function codexPlaceholderEl(cladeKey) {
+  const c = MN_CLADE[cladeKey];
+  const list = document.createElement('div');
+  list.className = 'cx-list';
+  const art = document.createElement('article');
+  art.className = 'cx-entry';
+
+  const hd = document.createElement('div');
+  hd.className = 'cx-hd';
+  const nw = document.createElement('div');
+  nw.className = 'cx-name-wrap';
+  const tt = document.createElement('div');
+  tt.className = 'cx-title';
+  tt.textContent = c.n;
+  const lt = document.createElement('div');
+  lt.className = 'cx-latin';
+  lt.textContent = c.s.charAt(0) + c.s.slice(1).toLowerCase();
+  nw.appendChild(tt);
+  nw.appendChild(lt);
+  const ms = document.createElement('div');
+  ms.className = 'cx-mass';
+  ms.textContent = '后续版本开放';
+  hd.appendChild(nw);
+  hd.appendChild(ms);
+
+  const desc = document.createElement('div');
+  desc.className = 'cx-desc';
+  const dt = document.createElement('div');
+  dt.className = 'cx-desc-txt';
+  dt.textContent = c.intro;
+  desc.appendChild(dt);
+
+  const nodes = document.createElement('div');
+  nodes.className = 'cx-nodes';
+  const nt = document.createElement('div');
+  nt.className = 'cx-desc-txt';
+  nt.style.color = '#89a79e';
+  nt.textContent = '代表类群：' + c.reps + '该类群演化树与科属图鉴将在后续版本实装。';
+  nodes.appendChild(nt);
+
+  art.appendChild(hd);
+  art.appendChild(desc);
+  art.appendChild(nodes);
+  list.appendChild(art);
+  return list;
+}
+
+function syncCodexHeights() {
+  if (!codexOpen) return;
+  const pane = $('#codexBody .cx-pane:not(.hide)');
+  if (!pane) return;
+  const entries = pane.querySelectorAll('.cx-entry');
+  const pairs = [];
+  for (let i = 0; i < entries.length; i++) {
+    const d = entries[i].querySelector('.cx-desc');
+    const n = entries[i].querySelector('.cx-nodes');
+    if (!d || !n) continue;
+    d.style.height = '';
+    n.style.height = '';
+    pairs.push([d, n]);
+  }
+  const baseMin = window.innerWidth <= 640 ? 32 : 36;
+  const hs = pairs.map(p => Math.max(
+    baseMin,
+    Math.ceil(p[0].getBoundingClientRect().height),
+    Math.ceil(p[1].getBoundingClientRect().height)
+  ));
+  for (let i = 0; i < pairs.length; i++) {
+    const h = hs[i] + 'px';
+    pairs[i][0].style.height = h;
+    pairs[i][1].style.height = h;
+  }
+}
+
+function buildCodex() {
+  if (codexBuilt) return;
+  codexBuilt = true;
+  const body = $('#codexBody');
+  body.innerHTML = '';
+
+  // 兽脚类面板：按系统发育树顺序列出全部科与右移下级亚科/族
+  const byId = new Map();
+  for (const r of FAMILY_RULES) byId.set(r.id, r);
+  const ordered = [];
+  for (const id of CODEX_THERO_ORDER) if (byId.has(id)) ordered.push(byId.get(id));
+  for (const r of FAMILY_RULES) if (CODEX_THERO_ORDER.indexOf(r.id) < 0) ordered.push(r);
+
+  const theroPane = document.createElement('div');
+  theroPane.className = 'cx-pane';
+  theroPane.dataset.clade = 'thero';
+  const list = document.createElement('div');
+  list.className = 'cx-list';
+  for (const fam of ordered) {
+    const cl = document.createElement('section');
+    cl.className = 'cx-cluster';
+    cl.appendChild(codexEntryEl(fam, false));
+    const subs = SUBFAMILY_RULES[fam.id] || [];
+    for (const sub of subs) cl.appendChild(codexEntryEl(sub, true));
+    list.appendChild(cl);
+  }
+  theroPane.appendChild(list);
+  body.appendChild(theroPane);
+
+  // 蜥脚类 & 鸟臀目面板
+  for (const k of ['sauro', 'ornith']) {
+    const pane = document.createElement('div');
+    pane.className = 'cx-pane hide';
+    pane.dataset.clade = k;
+    pane.appendChild(codexPlaceholderEl(k));
+    body.appendChild(pane);
+  }
+
+  // 事件委托：悬停或移动端点击节点图标展示节点名与所属页签，滚动自动收起
+  const showTipFor = (item, x, y) => {
+    const tip = $('#cxTip');
+    if (!tip || !item) return;
+    const isNot = item.dataset.not === '1';
+    tip.innerHTML = (isNot ? '<em>不含</em>' : '') +
+      '<b>' + item.dataset.node + '</b><small>' + item.dataset.tab + '</small>';
+    tip.style.display = 'block';
+    codexPosTip(x, y);
+  };
+  body.addEventListener('mouseover', e => {
+    const item = e.target && e.target.closest ? e.target.closest('.cx-node-item') : null;
+    if (item) showTipFor(item, e.clientX, e.clientY);
+  });
+  body.addEventListener('mousemove', e => {
+    const item = e.target && e.target.closest ? e.target.closest('.cx-node-item') : null;
+    if (item) codexPosTip(e.clientX, e.clientY);
+    else codexHideTip();
+  });
+  body.addEventListener('mouseleave', codexHideTip);
+  body.addEventListener('click', e => {
+    const item = e.target && e.target.closest ? e.target.closest('.cx-node-item') : null;
+    if (item) showTipFor(item, e.clientX, e.clientY);
+    else codexHideTip();
+  });
+  body.addEventListener('scroll', codexHideTip, { passive: true });
+
+  $('#codexX').onclick = () => { AudioFX.play('close'); closeCodex(); };
+  $('#codexTabs').querySelectorAll('.etab[data-clade]').forEach(btn => {
+    btn.onclick = () => {
+      const k = btn.dataset.clade;
+      if (k === codexClade) return;
+      AudioFX.play('select');
+      setCodexClade(k);
+    };
+  });
+  window.addEventListener('resize', () => {
+    if (!codexOpen) return;
+    clearTimeout(codexResizeTimer);
+    codexResizeTimer = setTimeout(syncCodexHeights, 60);
+  });
+}
+
+function setCodexClade(k) {
+  codexClade = k;
+  codexHideTip();
+  $('#codexTabs').querySelectorAll('.etab[data-clade]').forEach(b => {
+    b.classList.toggle('on', b.dataset.clade === k);
+  });
+  $('#codexBody').querySelectorAll('.cx-pane').forEach(p => {
+    p.classList.toggle('hide', p.dataset.clade !== k);
+  });
+  $('#codexBody').scrollTop = 0;
+  requestAnimationFrame(syncCodexHeights);
+}
+
+function openCodex() {
+  buildCodex();
+  codexOpen = true;
+  const el = $('#codex');
+  el.classList.add('on');
+  el.setAttribute('aria-hidden', 'false');
+  setCodexClade(codexClade);
+}
+
+function closeCodex() {
+  codexOpen = false;
+  codexHideTip();
+  const el = $('#codex');
+  if (el) {
+    el.classList.remove('on');
+    el.setAttribute('aria-hidden', 'true');
+  }
+}
+
 function beginPick() {
   AudioFX.play('select');   // 开场这一下必须有声：玩家据此判断音效是开的
   S.phase = 'pick';
