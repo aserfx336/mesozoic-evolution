@@ -9539,8 +9539,7 @@ function ecoHTML(rid) {
   const ecoTag = (d, dp) => Math.abs(d) < (dp === 2 ? 0.005 : 0.05) ? '' :
     ' <i class="dv ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '') + d.toFixed(dp) + '</i>';
   const mine = S.regions.find(x => x.id === rid);
-  const m0 = massOf(), cap = C_DISP * Math.cbrt(m0);
-  const land = FR[S.fi].land || 120;
+  const m0 = massOf();
   const sp = (r.sa || []);
   const bmAll = sp.reduce((a, e) => a + e[1] * (e[2] || 1), 0) + (mine ? mine.N * m0 : 0);
   const pct = v => bmAll > 0 ? v / bmAll : 0;
@@ -9594,9 +9593,9 @@ function ecoHTML(rid) {
 
   const reproTip = rmE > 1.01 ? ' title="繁殖率让最小可维持降低 ' + Math.round((1 - 1 / rmE) * 100) + '%"' : '';
   const kpi3Html = '<div class="eco-kpi3">' +
-    '<div class="c" title="基础面积 ' + r.a.toFixed(2) + ' Mkm²，占陆地 ' + (100 * r.a / land).toFixed(1) + '%">' +
-      '<span class="k">面积 / 陆地占比</span>' +
-      '<span class="v">' + r.a.toFixed(1) + 'M' + ecoTag(aEco - r.a, 2) + ' / ' + (100 * r.a / land).toFixed(1) + '%</span>' +
+    '<div class="c" title="基础面积 ' + r.a.toFixed(2) + ' Mkm²">' +
+      '<span class="k">面积</span>' +
+      '<span class="v">' + r.a.toFixed(1) + 'M' + ecoTag(aEco - r.a, 2) + '</span>' +
     '</div>' +
     '<div class="c"' + reproTip + '>' +
       '<span class="k">你的种群 / 维持线</span>' +
@@ -9626,7 +9625,7 @@ function ecoHTML(rid) {
     '<div class="eco-foot"><span>血统：<b>' + linTxt + '</b></span><span>数据：<b>' + srcTxt + '</b></span></div>' +
   '</div></div>';
 
-  // ── 舱室 2：环境植被（4通道直接杀伤 + 病害/避险 + 滑翔配平 + 灾算弹窗入口 + 植被堆叠条） ──
+  // ── 舱室 2：环境植被（4通道直接杀伤 + 病害 + 滑翔配平 + 灾算弹窗入口 + 植被堆叠条） ──
   const sgn = v => (v > 0 ? '+' : '');
   const pc = v => Math.round(v * 100) + '%';
   const evParts = [];
@@ -9666,8 +9665,7 @@ function ecoHTML(rid) {
   const barW = Math.max(4, Math.min(100, totalN * 100));
   const disBar = '<div class="eco-bar' + (totalPct < 0 ? ' red' : '') + '">' +
     '<div class="wash" style="width:' + barW.toFixed(1) + '%"></div>' +
-    '<div class="row"><span class="lbl">病害 ' + lvl + '（压 ' + di.D.toFixed(2) + ' / 抗 ' + di.res.toFixed(2) +
-      (di.out > 0.01 ? ' / 疫' + Math.round(di.out * 100) + '%' : '') + '）<span style="white-space:nowrap">避险 ×' + risk.toFixed(2) + '</span></span>' +
+    '<div class="row"><span class="lbl">病害</span>' +
       '<span class="val">×' + totalN.toFixed(2) + ' (' + (totalPct > 0 ? '+' : '') + totalPct + '%)</span></div>' +
     '<div class="trk"><div class="ln" style="width:' + barW.toFixed(1) + '%"></div></div>' +
   '</div>' +
@@ -9823,25 +9821,7 @@ function ecoHTML(rid) {
     '<div data-ecopane="hist" style="display:' + (ecoBioTab === 'hist' ? 'flex' : 'none') + ';flex-direction:column;gap:5px">' + histPane + '</div>' +
   '</div></div>';
 
-  // ── 舱室 4：邻区走廊（2列可点跳转芯片） ──
-  const nb = nbRows(rid);
-  const nbHtml = nb.length
-    ? '<div class="eco-nbscroll"><div class="eco-nbgrid">' + nb.map(x => {
-        const cls = x.st === 'own' ? 'own' : x.st === 'reach' ? 'ok' : 'no';
-        const st = x.st === 'own' ? '你的' : x.st === 'reach' ? '可扩' : '差' + Math.round(x.g - cap);
-        const gap = x.g <= 2 ? '接壤' : Math.round(x.g) + 'km';
-        return '<button type="button" class="eco-nb ' + cls + '" data-econb="' + scatEsc(x.nid) + '" title="点击切至 ' + scatEsc(x.nid) + '（' + gapWord(x.g) + '）">' +
-          '<div><span class="id">' + scatEsc(x.nid) + '</span><span class="gap">' + gap + '</span></div>' +
-          '<span class="st">' + st + '</span></button>';
-      }).join('') + '</div></div>'
-    : '<div class="eco-subnote">当前无可达或相邻板块</div>';
-
-  const bay4 = '<div class="eco-bay"><div class="eco-rail">邻区走廊</div><div class="eco-bay-in">' +
-    ecoSecHd('邻区 (' + nb.length + ')', '上限 ' + Math.round(cap) + 'km', 'eco_season') +
-    nbHtml +
-  '</div></div>';
-
-  return '<div class="eco-dock">' + bay1 + bay2 + bay3 + bay4 + '</div>';
+  return '<div class="eco-dock">' + bay1 + bay2 + bay3 + '</div>';
 }
 
 function bindEcoInteractions(r) {
@@ -9855,12 +9835,6 @@ function bindEcoInteractions(r) {
       body.querySelectorAll('[data-ecopane]').forEach(p => {
         p.style.display = p.getAttribute('data-ecopane') === ecoBioTab ? 'flex' : 'none';
       });
-    };
-  });
-  body.querySelectorAll('[data-econb]').forEach(btn => {
-    btn.onclick = () => {
-      const nid = btn.getAttribute('data-econb');
-      if (nid) { AudioFX.play('hover'); openEco(nid); }
     };
   });
   const fbtn = body.querySelector('[data-ecopop="open"]');
@@ -9912,7 +9886,7 @@ function openEco(rid) {
   $('#ecotitle').textContent = rid + '  ' + r.b;
   const bd = $('#ecobadge');
   if (bd) {
-    bd.textContent = isOwned ? '你的辖区' : '未占领';
+    bd.textContent = isOwned ? '已占领' : '未占领';
     bd.className = 'eco-badge' + (isOwned ? '' : ' unowned');
   }
   $('#ecosub').textContent = S.ma.toFixed(1) + ' Ma  ' + periodName(S.ma) +
