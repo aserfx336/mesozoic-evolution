@@ -19,9 +19,28 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
   font-family:"Zalando Sans",system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
   font-size:14px;-webkit-font-smoothing:antialiased}
-#c{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block;background:#061015}
-#c.drag{cursor:grabbing}
-#c.hot{cursor:pointer}
+#c{display:none}
+#mapStage{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:hidden;
+  background:#061015;touch-action:none;cursor:grab;contain:strict;user-select:none;-webkit-user-select:none}
+#mapStage.drag{cursor:grabbing}
+#mapStage.hot{cursor:pointer}
+#mapWorld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+#mapWorld .mframe{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;
+  user-select:none;-webkit-user-drag:none}
+#mapSvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:block}
+#mapSvg > path,#mOccG > path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#mapCrisis{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
+  background:rgba(213,80,60,0.14);opacity:0}
+#mapCrisis.on{opacity:1}
+#mapLbls{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;contain:layout style}
+.mlbl{position:absolute;left:0;top:0;font:600 9.5px/1 "Zalando Sans","LXGW WenKai",serif;color:#f6e5bc;
+  text-shadow:-1px 0 1px rgba(6,16,21,.9),1px 0 1px rgba(6,16,21,.9),0 -1px 1px rgba(6,16,21,.9),0 1px 1px rgba(6,16,21,.9);
+  white-space:nowrap;pointer-events:none;will-change:transform}
+.mcand{position:absolute;left:0;top:0;pointer-events:none;text-align:center;will-change:transform}
+.mcand .dot{display:block;width:7px;height:7px;border-radius:50%;margin:0 auto;
+  background:rgba(255,228,150,.96);box-shadow:0 0 0 3px rgba(255,224,130,.32)}
+.mcand .nm{display:block;margin-top:4px;font:600 11px/1 "Zalando Sans","LXGW WenKai",serif;color:#f8e3b0;
+  text-shadow:0 1px 2px rgba(6,16,21,.92),1px 0 1px rgba(6,16,21,.82);white-space:nowrap}
 .hide{display:none!important}
 
 /* ── 顶栏 ───────────────────────────────────────────── */
@@ -124,17 +143,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #tlbar .tl-half{position:absolute;top:0;bottom:0;width:50%}
 #tlbar .tl-half.l{left:0}
 #tlbar .tl-half.r{right:0}
-#tlbar .tl-in{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
+#tlbar .tl-in{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;contain:strict}
 #tlbar .tl-half.l .tl-in{background:#08201e;
   clip-path:polygon(0 0,100% 0,100% 100%,var(--ch) 100%,0 calc(100% - var(--ch)))}
 #tlbar .tl-half.r .tl-in{background:#08201e;
   clip-path:polygon(0 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%)}
 /* v2026.391m：填充/亮条缩进 1px（只占描边内侧），不再盖住上下描边；
    z-index 抬到描边（.tl-in::after，z 自动＝0）之上，亮条不被边框切断。 */
-#tlbar .tl-fill{position:absolute;top:1px;bottom:1px;width:100%;overflow:hidden;z-index:2}
+#tlbar .tl-fill{position:absolute;top:1px;bottom:1px;width:100%;overflow:hidden;z-index:2;will-change:transform}
 /* v2026.383：填充的 8 段渐变整条删掉，只留平色的底 + 前缘 2px 亮线；位移走 transform 零重排。 */
-#tlbar .tl-half.l .tl-fill{right:0;background:#245a4a;transform:translateX(100%)}
-#tlbar .tl-half.r .tl-fill{left:0;background:#5e3029;transform:translateX(-100%)}
+#tlbar .tl-half.l .tl-fill{right:0;background:#245a4a;transform:translate3d(100%,0,0)}
+#tlbar .tl-half.r .tl-fill{left:0;background:#5e3029;transform:translate3d(-100%,0,0)}
 #tlbar .tl-fill::before{content:"";position:absolute;top:0;bottom:0;width:2px}
 #tlbar .tl-half.l .tl-fill::before{left:0;background:#7fc7a8}
 #tlbar .tl-half.r .tl-fill::before{right:0;background:#c98a7e}
@@ -277,14 +296,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 /* 未填充部分是**不透明**的实色块：格子里不留透明缝（留缝在非整数 DPR 下会漏出黑线）；
    轨道铺满外框、按外框同一条斜边裁角，底色不会溢出梯形。 */
 .seg .trk{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;
+  overflow:hidden;contain:strict;
   background-color:#172320;
   clip-path:polygon(0 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
-.seg .fill{position:absolute;top:0;right:0;bottom:0;left:0;clip-path:inset(0 100% 0 0);
-  transition:clip-path .12s linear;background-color:currentColor}
+.seg .fill{position:absolute;top:0;right:0;bottom:0;left:0;
+  transform:translate3d(-100%,0,0);will-change:transform;background-color:currentColor}
 /* 线层（z-index 3，压在格子上面）：外框三条直边 + 右侧 45° 斜边（8×8 方块里那条反对角线，
    往梯形内侧让 1px）+ 19 条 1px 分隔线（tile = 宽 ÷ 20，每格最后 1px 一条）。
    整层按梯形 polygon 裁切：斜边外的线头不会漏出来，线贴着轨道边缘画、内侧没有黑边。
-   只给分隔线一层 .6px 辉光：再大就会把格子洗白。 */
+   已移除 filter:drop-shadow（纯 CPU 合成器下每帧触发整条模糊重绘，导致常驻掉帧）；
+   改为略微提亮 --gl 实色线以保持同等辨识度。 */
 .seg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;pointer-events:none;
   background:
     linear-gradient(var(--gl),var(--gl)) left top/100% 1px no-repeat,
@@ -292,16 +313,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
     linear-gradient(var(--gl),var(--gl)) left top/1px 100% no-repeat,
     linear-gradient(to bottom right,transparent calc(50% - 1px),var(--gl) calc(50% - 1px),var(--gl) calc(50%),transparent calc(50%)) right top/var(--sk) var(--sk) no-repeat,
     linear-gradient(90deg,transparent 0 calc(100% - 1px),var(--gl) calc(100% - 1px)) 0 0/calc(100% / 20) 100% repeat-x;
-  clip-path:polygon(0 0,100% 0,calc(100% - var(--sk)) 100%,0 100%);
-  filter:drop-shadow(0 0 .6px var(--gw))}
-/* 色相不动（青 167.5° / 金 36.5° / 紫 269.5°）：
-   边线饱和度取上方框线 rgba(178,220,204,.7) 的 S .191（不沿用它的 .7 透明），
-   亮度保留总进度条亮色边界 #7fc7a8 的 V .780 → 实色；
-   亮格＝本体，饱和度取 #fitline（「99.7%」）字体色 #7ED9C6 的 S .419，亮度沿用 #245a4a 的 V .353；
-   暗格仍是 #172320；辉光 --gw ＝ 边线色相/S 不变、V 压 20%（.780×.8＝.624）。 */
-#nbar{color:#345a52;--gl:#a1c7bf;--gw:#819f99}
-#epbar{color:#5a4b34;--gl:#c7b8a1;--gw:#9f9381}
-#cbar{color:#47345a;--gl:#b4a1c7;--gw:#90819f}
+  clip-path:polygon(0 0,100% 0,calc(100% - var(--sk)) 100%,0 100%)}
+/* 色相不动（青 167.5° / 金 36.5° / 紫 269.5°），--gl 略提亮约 5% 以弥补移除 drop-shadow 滤镜。 */
+#nbar{color:#345a52;--gl:#acd4cb;--gw:#819f99}
+#epbar{color:#5a4b34;--gl:#d3c4ac;--gw:#9f9381}
+#cbar{color:#47345a;--gl:#bfa8d3;--gw:#90819f}
 #zoom{pointer-events:auto;display:flex;flex-direction:column;gap:5px;margin-left:auto}
 #zoom button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);
   background:rgba(18,26,33,.9);color:var(--dim);font-size:15px;cursor:pointer;font-family:inherit}
@@ -317,6 +333,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
    （实测 13ms@桌面，手机 60~90ms，就是点地面时的顿挫）。
    用 visibility 切换，图层留在缓存里复用；它同样不接收点击，绝对定位也不占流。 */
 #card,#mnCard{position:absolute;right:10px;top:81px;bottom:auto;z-index:16;width:220px;visibility:hidden;
+  contain:layout style paint;
   /* v2026.176：四角 45° 切角（10px）。直边仍由 border 画；**斜边没有 border**，
      所以另起一层 ::after 在四角补 1px 斜线（见下）。 */
   --cut:10px;
@@ -397,7 +414,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #card .row .l.ic .fr .bx{fill:none;stroke:rgba(var(--ui-cyan-rgb),.55);stroke-width:1}
 #card .row .l.ic .fr .tn{fill:rgba(var(--ui-cyan-rgb),.55)}
 #card .row .l.ic .im{position:relative;display:block;width:15px;height:15px;margin:3.5px;
-  object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
+  object-fit:contain;opacity:.92}
 /* 右侧值必须能换行：Bienotherium 这种属名一长，flex 会把整行推出卡片 */
 #card .row .v{flex:1;min-width:0;overflow-wrap:anywhere}
 #card .row .v b{color:var(--ui-key);font-weight:500}
@@ -2964,7 +2981,27 @@ input[type=range]{font-family:inherit}
 </defs></svg>
 
 <noscript><div id="nojs-tip" style="position:fixed;left:0;right:0;top:0;z-index:99999;padding:16px;background:#5a2a22;color:#ffd9cf;font:14px/1.7 sans-serif;text-align:center">这个页面需要 JavaScript 才能运行。<br>请用 Chrome / Edge / Safari 等浏览器打开，或在查看器设置里开启 JavaScript。</div></noscript>
-<canvas id="c"></canvas>
+<canvas id="c" width="1" height="1" aria-hidden="true"></canvas>
+<div id="mapStage">
+  <div id="mapWorld">
+    <img id="mapImgA" class="mframe" alt="" decoding="async">
+    <img id="mapImgB" class="mframe" alt="" decoding="async" style="visibility:hidden">
+    <svg id="mapSvg" viewBox="-180 -90 360 180" preserveAspectRatio="none" aria-hidden="true">
+      <defs id="mapDefs"></defs>
+      <path id="mGrid" fill="none" stroke="rgba(92,200,174,0.11)" stroke-width="0.8"/>
+      <path id="mReg" fill="none" stroke="rgba(120,230,190,0.24)" stroke-width="0.85"/>
+      <path id="mCoastGlow" fill="none" stroke="rgba(92,224,186,0.28)" stroke-width="2.2"/>
+      <path id="mCoast" fill="none" stroke="rgba(126,238,198,0.92)" stroke-width="1.25"/>
+      <path id="mCand" fill="rgba(235,178,68,0.30)" fill-rule="nonzero" stroke="rgba(255,224,130,0.92)" stroke-width="1.5"/>
+      <path id="mReachNew" fill="none" stroke="rgba(120,230,190,0.86)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path id="mReachOld" fill="none" stroke="rgba(150,200,175,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <g id="mOccG"></g>
+      <path id="mSel" fill="none" stroke="rgba(235,250,245,0.95)" stroke-width="1.7"/>
+    </svg>
+  </div>
+  <div id="mapCrisis" aria-hidden="true"></div>
+  <div id="mapLbls" aria-hidden="true"></div>
+</div>
 <div class="hruler"></div>
 <!-- 左上角的「MESOZOIC / WORLD MAP」装饰标签已删（v2026.124）：那块位置让给诊断角标 -->
 

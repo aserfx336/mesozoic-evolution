@@ -1112,17 +1112,18 @@ function regionOf(fi, id) {
 // ═══════════════════════════════════════════════════════════
 // 地图：解码 + 相机 + 渲染
 // ═══════════════════════════════════════════════════════════
-// ── 单层不透明 2D 战术全息地图引擎（方案 C，纯 CPU WebView 144Hz 优先）──
-// 34 帧底图由 tools/bake_holomap.py 离线 2× 超采样预烘焙为 WebP（window.MAPFRAMES）。
-// 运行时零 SDF、零 FBO 烘焙、零中间全图离屏画布、零透明叠加层：
-//   · 唯一不透明画布 #c（alpha:false），跳过 CPU 合成器逐像素 Alpha 混合；
-//   · 后台线程异步预解码为 ImageBitmap（最多常驻 3 帧），切帧只换位图引用，零主线程解码/flush 尖峰；
-//   · 拖动缩放与切帧直接对 #c 做一次九参数裁视口 drawImage，叠加视口裁剪后的批量矢量占领/可达层；
-//   · 静止零重绘（签名不变直接跳过）。
-const cv = $('#c');
-const cx = cv.getContext('2d', { alpha: false, desynchronized: true })
-  || cv.getContext('2d', { alpha: false })
-  || cv.getContext('2d');
+// ── 双缓冲 <img> + <svg> 战术全息地图引擎（纯 CPU WebView 60 FPS 全清）──
+// 34 帧底图由 tools/bake_holomap.py 离线烘焙为 WebP（window.MAPFRAMES），
+// 由两张 <img>（#mapImgA / #mapImgB）后台 async decode() 后零成本切换可见性；
+// 海岸线、区界、8 档琥珀网格占领区、可达虚线、候选区与选中描边全部在 #mapSvg 中独立脏检查；
+// 拖动/缩放只修改 #mapWorld 一条 CSS translate3d() scale()，彻底消除软件 Canvas 2D 重绘与拖动降质模糊。
+const mapStage = $('#mapStage');
+const mapWorld = $('#mapWorld');
+const mapSvg = $('#mapSvg');
+const mapCrisisEl = $('#mapCrisis');
+const mapLblsEl = $('#mapLbls');
+const cv = mapStage || $('#c');
+const cx = null;
 const GL_ON = false;
 const MF = (typeof window !== 'undefined' && window.MAPFRAMES) || null;
 const MC = (typeof window !== 'undefined' && window.MAPCOASTS) || null;
@@ -1131,7 +1132,11 @@ const COAST_H = (MC && MC.h) || 1024;
 const SEABASE = (MF && MF.seaBg) || '#061015';
 const CW = (MF && MF.w) || 1280;
 const CH = (MF && MF.h) || 640;
+const MAP_DOM_OK = typeof document !== 'undefined' && typeof document.createElementNS === 'function' && typeof Image !== 'undefined';
 let drawSig = '';
+let vecBaseSig = '', vecCandSig = '', vecReachSig = '', vecOccSig = '', vecSelSig = '', vecCrisSig = '';
+let lblSig = '', camSig = '';
+let _mapLastFi = -1;
 
 const COAST_CACHE = new Map();
 function decodeCoast(fi) {
@@ -1182,196 +1187,223 @@ function decodeCoast(fi) {
   return cached;
 }
 
-let _mfStage = null, _mfStageCtx = null;
-function getMfStage() {
-  if (_mfStage) return _mfStage;
-  if (typeof document === 'undefined' || !document.createElement) return null;
-  const c = document.createElement('canvas');
-  c.width = COAST_W; c.height = COAST_H;
-  const g = (c.getContext && (c.getContext('2d', { alpha: false }) || c.getContext('2d'))) || null;
-  if (!g || typeof g.drawImage !== 'function' || typeof g.beginPath !== 'function') return null;
-  _mfStage = c; _mfStageCtx = g;
-  return c;
-}
-
-function compositeMapFrame(im, fi) {
-  if (!im || !(im.naturalWidth || im.width)) return null;
-  const st = getMfStage();
-  if (!st || !_mfStageCtx) return null;
-  const g = _mfStageCtx;
-  g.setTransform(1, 0, 0, 1, 0, 0);
-  g.imageSmoothingEnabled = true;
-  try { g.imageSmoothingQuality = 'high'; } catch (e) {}
-  g.drawImage(im, 0, 0, COAST_W, COAST_H);
-
-  const pd = COAST_W / 360, ox = COAST_W / 2, oy = COAST_H / 2;
-  let hasReg = false;
-  const geo = GEO[fi];
-  if (geo && geo.regions && geo.regions.length) {
-    g.beginPath();
-    for (let j = 0; j < geo.regions.length; j++) {
-      const rings = regRings(fi, j);
-      for (const ring of rings) pathRingFast(g, ring, pd, ox, oy);
-    }
-    g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(120,230,190,0.24)';
-    g.lineWidth = 1.1;
-    g.stroke();
-    hasReg = true;
-  }
-
-  const coast = decodeCoast(fi);
-  if (coast && coast.rings.length) {
-    g.beginPath();
-    for (let i = 0; i < coast.rings.length; i++) pathRingFast(g, coast.rings[i], pd, ox, oy);
-    g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(92,224,186,0.28)';
-    g.lineWidth = 2.6;
-    g.stroke();
-    g.strokeStyle = 'rgba(126,238,198,0.92)';
-    g.lineWidth = 1.45;
-    g.stroke();
-  }
-  return { canvas: st, hasReg };
-}
-
-function mfCommitBmp(ent, fi, bmp, fallbackSrc) {
-  const src = bmp || fallbackSrc;
-  if (mfCache.get(fi) !== ent) {
-    if (bmp && bmp !== fallbackSrc && typeof bmp.close === 'function') {
-      try { bmp.close(); } catch (e) {}
-    }
-    return;
-  }
-  const prevBmp = ent.bmp;
-  ent.img = src;
-  ent.bmp = (bmp && bmp !== fallbackSrc) ? bmp : null;
-  ent.ready = !!(src && (src.width || src.naturalWidth));
-  if (prevBmp && prevBmp !== ent.bmp && typeof prevBmp.close === 'function') {
-    try { prevBmp.close(); } catch (e) {}
-  }
-  if (fi === S.fi) {
-    drawSig = '';
-    try { requestDraw(); } catch (e) {}
-  }
-}
-
-function mfUpgradeGeo(fi) {
-  const ent = mfCache.get(fi);
-  if (!ent || !ent.ready || ent.hasReg || !ent.rawImg || !GEO[fi]) return;
-  if (ent._upg) return;
-  ent._upg = true;
-  setTimeout(() => {
-    ent._upg = false;
-    if (mfCache.get(fi) !== ent || ent.hasReg || !GEO[fi]) return;
-    const comp = compositeMapFrame(ent.rawImg, fi);
-    if (!comp) return;
-    ent.hasReg = comp.hasReg;
-    if (typeof createImageBitmap === 'function') {
-      createImageBitmap(comp.canvas).then(
-        bmp => mfCommitBmp(ent, fi, bmp, ent.rawImg),
-        () => {}
-      );
-    }
-  }, 0);
-}
-// 占领区战术琥珀网格纹理（按物种份额 8 档分层，低份额淡透、高份额浓郁，零每帧离屏重绘）
+// 占领区战术琥珀网格纹理（按物种份额 8 档分层，低份额淡透、高份额浓郁，拖动缩放全程常亮锐利）
 const OCC_LEVELS = 8;
 const OCC_FILLS = [];
-const occPats = new Array(OCC_LEVELS).fill(null);
-for (let i = 0; i < OCC_LEVELS; i++) {
-  const t = i / (OCC_LEVELS - 1);
-  const bgA = +(0.09 + 0.43 * t).toFixed(3);
-  const gdA = +(0.06 + 0.18 * t).toFixed(3);
-  OCC_FILLS.push('rgba(235,166,52,' + bgA + ')');
-  try {
-    const pc = document.createElement('canvas');
-    pc.width = 6; pc.height = 6;
-    const px2 = pc.getContext('2d');
-    if (px2) {
-      px2.fillStyle = OCC_FILLS[i];
-      px2.fillRect(0, 0, 6, 6);
-      px2.fillStyle = 'rgba(255,222,118,' + gdA + ')';
-      px2.fillRect(0, 0, 6, 1);
-      px2.fillRect(0, 0, 1, 6);
-      occPats[i] = cx.createPattern(pc, 'repeat');
-    }
-  } catch (e) {}
+const OCC_STROKES = [
+  'rgba(255,222,116,0.36)',
+  'rgba(255,222,116,0.45)',
+  'rgba(255,222,116,0.54)',
+  'rgba(255,222,116,0.63)',
+  'rgba(255,222,116,0.72)',
+  'rgba(255,222,116,0.81)',
+  'rgba(255,222,116,0.90)',
+  'rgba(255,222,116,1.00)',
+];
+const _occPaths = [];
+const _occLastD = new Array(OCC_LEVELS).fill('');
+let _mGridEl = null, _mRegEl = null, _mCoastGlowEl = null, _mCoastEl = null;
+let _mCandEl = null, _mReachNewEl = null, _mReachOldEl = null, _mSelEl = null;
+let _mapSvgInited = false;
+function initMapSvg() {
+  if (_mapSvgInited || !MAP_DOM_OK) return;
+  const defs = $('#mapDefs');
+  const occG = $('#mOccG');
+  if (!defs || !occG) return;
+  _mapSvgInited = true;
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < OCC_LEVELS; i++) {
+    const t = i / (OCC_LEVELS - 1);
+    const bgA = +(0.09 + 0.43 * t).toFixed(3);
+    const gdA = +(0.06 + 0.18 * t).toFixed(3);
+    const bgCol = 'rgba(235,166,52,' + bgA + ')';
+    OCC_FILLS.push(bgCol);
+    const pat = document.createElementNS(NS, 'pattern');
+    pat.setAttribute('id', 'occP' + i);
+    pat.setAttribute('width', '3');
+    pat.setAttribute('height', '3');
+    pat.setAttribute('patternUnits', 'userSpaceOnUse');
+    const rc = document.createElementNS(NS, 'rect');
+    rc.setAttribute('width', '3');
+    rc.setAttribute('height', '3');
+    rc.setAttribute('fill', bgCol);
+    const gl = document.createElementNS(NS, 'path');
+    gl.setAttribute('d', 'M0 0H3M0 0V3');
+    gl.setAttribute('fill', 'none');
+    gl.setAttribute('stroke', 'rgba(255,222,118,' + gdA + ')');
+    gl.setAttribute('stroke-width', '0.45');
+    gl.setAttribute('vector-effect', 'none');
+    pat.appendChild(rc);
+    pat.appendChild(gl);
+    defs.appendChild(pat);
+
+    const op = document.createElementNS(NS, 'path');
+    op.setAttribute('id', 'mOcc' + i);
+    op.setAttribute('fill', 'url(#occP' + i + ')');
+    op.setAttribute('fill-rule', 'nonzero');
+    op.setAttribute('stroke', OCC_STROKES[i]);
+    op.setAttribute('stroke-width', '1.4');
+    occG.appendChild(op);
+    _occPaths.push(op);
+  }
+  _mGridEl = $('#mGrid');
+  _mRegEl = $('#mReg');
+  _mCoastGlowEl = $('#mCoastGlow');
+  _mCoastEl = $('#mCoast');
+  _mCandEl = $('#mCand');
+  _mReachNewEl = $('#mReachNew');
+  _mReachOldEl = $('#mReachOld');
+  _mSelEl = $('#mSel');
+  if (_mGridEl) {
+    let gd = '';
+    for (let lon = -360; lon <= 360; lon += 30) gd += 'M' + lon + ' -180V180';
+    for (let lat = -180; lat <= 180; lat += 30) gd += 'M-360 ' + lat + 'H360';
+    _mGridEl.setAttribute('d', gd);
+  }
 }
 
-const mfCache = new Map();
-const mfOrder = [];
-function mfDrop(k) {
-  const oldEnt = mfCache.get(k);
-  mfCache.delete(k);
-  if (oldEnt && oldEnt.bmp && typeof oldEnt.bmp.close === 'function') {
-    try { oldEnt.bmp.close(); } catch (e) {}
-  }
+// SVG 矢量路径缓存（按 fi 缓存，最多保留最近 4 帧控制低内存手机开销）
+const COAST_D_CACHE = new Map();
+const REG_ALL_D_CACHE = new Map();
+const REG_ONE_D_CACHE = new Map();
+function pruneMapCaches(curFi) {
+  const dropOld = m => {
+    if (m.size <= 4) return;
+    for (const k of [...m.keys()]) {
+      if (k < curFi - 1 && k !== curFi + 1) m.delete(k);
+    }
+  };
+  dropOld(COAST_CACHE);
+  dropOld(COAST_D_CACHE);
+  dropOld(REG_ALL_D_CACHE);
+  dropOld(REG_ONE_D_CACHE);
 }
-function mfLoad(fi) {
-  if (!MF || !MF.frames || !MF.frames[fi] || typeof Image === 'undefined') return null;
-  let ent = mfCache.get(fi);
-  if (ent) return ent;
-  ent = { img: null, bmp: null, rawImg: null, ready: false, hasReg: false, _upg: false };
-  mfCache.set(fi, ent);
-  mfOrder.push(fi);
-  let guard = mfOrder.length;
-  while (mfOrder.length > 3 && guard-- > 0) {
-    const old = mfOrder[0];
-    if (old === S.fi || old === S.fi + 1) {
-      mfOrder.push(mfOrder.shift());
+function ringToSvgD(ring) {
+  const n = ring.length;
+  if (!n) return '';
+  let px = ring[0], broke = false;
+  let d = 'M' + CL(px).toFixed(2) + ' ' + (-ring[1]).toFixed(2);
+  for (let i = 2; i < n; i += 2) {
+    const x = ring[i];
+    if (Math.abs(x - px) > 180) {
+      d += 'M' + CL(x).toFixed(2) + ' ' + (-ring[i + 1]).toFixed(2);
+      broke = true;
     } else {
-      mfOrder.shift();
-      mfDrop(old);
+      d += 'L' + CL(x).toFixed(2) + ' ' + (-ring[i + 1]).toFixed(2);
     }
+    px = x;
   }
-  const im = new Image();
-  ent.rawImg = im;
-  try { im.decoding = 'async'; } catch (e) {}
-  let decoded = false;
+  return broke ? d : d + 'Z';
+}
+function coastPathD(fi) {
+  let d = COAST_D_CACHE.get(fi);
+  if (d !== undefined) return d;
+  const coast = decodeCoast(fi);
+  if (!coast || !coast.rings.length) {
+    COAST_D_CACHE.set(fi, '');
+    return '';
+  }
+  const parts = new Array(coast.rings.length);
+  for (let i = 0; i < coast.rings.length; i++) parts[i] = ringToSvgD(coast.rings[i]);
+  d = parts.join('');
+  COAST_D_CACHE.set(fi, d);
+  return d;
+}
+function regAllPathD(fi) {
+  let d = REG_ALL_D_CACHE.get(fi);
+  if (d !== undefined) return d;
+  const geo = GEO[fi];
+  if (!geo || !geo.regions || !geo.regions.length) return '';
+  const parts = [];
+  for (let j = 0; j < geo.regions.length; j++) {
+    const rings = regRings(fi, j);
+    for (let k = 0; k < rings.length; k++) parts.push(ringToSvgD(rings[k]));
+  }
+  d = parts.join('');
+  REG_ALL_D_CACHE.set(fi, d);
+  return d;
+}
+function regOnePathD(fi, rid) {
+  let m = REG_ONE_D_CACHE.get(fi);
+  if (!m) { m = new Map(); REG_ONE_D_CACHE.set(fi, m); }
+  let d = m.get(rid);
+  if (d !== undefined) return d;
+  const F = FR[fi];
+  const r = F ? regionOf(fi, rid) : null;
+  if (!r || !GEO[fi]) return '';
+  const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+  if (!rings.length) { m.set(rid, ''); return ''; }
+  const parts = new Array(rings.length);
+  for (let i = 0; i < rings.length; i++) parts[i] = ringToSvgD(rings[i]);
+  d = parts.join('');
+  m.set(rid, d);
+  return d;
+}
+
+// 双缓冲 <img> 帧管理：#mapImgA / #mapImgB 永远保留当前已解码帧可见，下一帧后台 decode() 完毕再零闪烁翻转
+const mapSlots = {
+  els: MAP_DOM_OK ? [$('#mapImgA'), $('#mapImgB')] : [null, null],
+  fi: [-1, -1],
+  ready: [false, false],
+  active: 0,
+  token: [0, 0],
+};
+function showSlot(idx) {
+  if (!MAP_DOM_OK) return;
+  const a = mapSlots.els[idx], b = mapSlots.els[1 - idx];
+  if (a) a.style.visibility = 'visible';
+  if (b) b.style.visibility = 'hidden';
+  mapSlots.active = idx;
+}
+function primeSlot(idx, fi) {
+  if (!MAP_DOM_OK || !MF || !MF.frames || !MF.frames[fi]) return;
+  const im = mapSlots.els[idx];
+  if (!im) return;
+  if (mapSlots.fi[idx] === fi) {
+    if (mapSlots.ready[idx] && fi === S.fi) showSlot(idx);
+    return;
+  }
+  const tok = ++mapSlots.token[idx];
+  mapSlots.fi[idx] = fi;
+  mapSlots.ready[idx] = false;
+  if (idx !== mapSlots.active) im.style.visibility = 'hidden';
   const done = () => {
-    if (decoded) return;
-    decoded = true;
-    if (mfCache.get(fi) !== ent) return;
-    const comp = compositeMapFrame(im, fi);
-    if (comp) {
-      ent.hasReg = comp.hasReg;
-      if (typeof createImageBitmap === 'function') {
-        createImageBitmap(comp.canvas).then(
-          bmp => mfCommitBmp(ent, fi, bmp, im),
-          () => mfCommitBmp(ent, fi, null, im)
-        );
-        return;
-      }
-      // 无 createImageBitmap 的老 WebView：复制一份独立画布避免被后续帧覆盖
-      try {
-        const snap = document.createElement('canvas');
-        snap.width = COAST_W; snap.height = COAST_H;
-        const sg = snap.getContext('2d', { alpha: false }) || snap.getContext('2d');
-        if (sg) { sg.drawImage(comp.canvas, 0, 0); mfCommitBmp(ent, fi, null, snap); return; }
-      } catch (e) {}
-    }
-    if (typeof createImageBitmap === 'function') {
-      createImageBitmap(im).then(
-        bmp => mfCommitBmp(ent, fi, bmp, im),
-        () => mfCommitBmp(ent, fi, null, im)
-      );
-    } else {
-      mfCommitBmp(ent, fi, null, im);
-    }
+    if (mapSlots.token[idx] !== tok || mapSlots.fi[idx] !== fi) return;
+    mapSlots.ready[idx] = true;
+    if (fi === S.fi) showSlot(idx);
   };
   im.onerror = () => {};
   im.src = MF.frames[fi];
-  if (typeof im.decode === 'function') im.decode().then(done, () => { im.onload = done; if (im.complete) done(); });
-  else { im.onload = done; if (im.complete) done(); }
-  return ent;
+  if (typeof im.decode === 'function') {
+    im.decode().then(done, () => { im.onload = done; if (im.complete && im.naturalWidth) done(); });
+  } else {
+    im.onload = done;
+    if (im.complete && im.naturalWidth) done();
+  }
+}
+function mfLoad(fi) {
+  if (!MAP_DOM_OK || !MF || !MF.frames || !MF.frames[fi]) return null;
+  const act = mapSlots.active, oth = 1 - act;
+  if (mapSlots.fi[act] === fi) {
+    if (mapSlots.ready[act]) showSlot(act);
+    return mapSlots.els[act];
+  }
+  if (mapSlots.fi[oth] === fi) {
+    if (mapSlots.ready[oth]) showSlot(oth);
+    return mapSlots.els[oth];
+  }
+  const target = mapSlots.fi[act] === -1 ? act : oth;
+  primeSlot(target, fi);
+  return mapSlots.els[target];
 }
 function mfImg(fi) {
-  const ent = mfLoad(fi);
-  if (ent && ent.ready) return ent.img;
-  for (const [k, v] of mfCache) if (v.ready) return v.img;
+  if (!MAP_DOM_OK) return null;
+  if (mapSlots.fi[mapSlots.active] === fi && mapSlots.ready[mapSlots.active]) return mapSlots.els[mapSlots.active];
+  const oth = 1 - mapSlots.active;
+  if (mapSlots.fi[oth] === fi && mapSlots.ready[oth]) return mapSlots.els[oth];
   return null;
 }
+function mfUpgradeGeo() {}
 const LBL_C = new Map();
 function regionCen(fi, j) {
   const key = fi + ':' + j;
@@ -1384,7 +1416,13 @@ function regionCen(fi, j) {
   }
   return c;
 }
-window.__gl = () => ({ on: false, ready: !!mfImg(S.fi), busy: false, mode: 'holo2d', w: cv.width });
+window.__gl = () => ({
+  on: false,
+  ready: MAP_DOM_OK ? (mapSlots.fi[mapSlots.active] === S.fi && mapSlots.ready[mapSlots.active]) : false,
+  busy: false,
+  mode: 'holo-svg',
+  w: Math.round(Wd * dpr),
+});
 // 区色画在单独的离屏层上，再整体半透明叠到底图。
 // 为什么不直接设 globalAlpha：两个区共享同一条边界时，边界像素会被合成两次
 // （颜色变深），整片大陆就会出现"深色网格"。离屏层里每个像素只合成一次。
@@ -1469,7 +1507,10 @@ async function ensureGeo(fi) {
       r._bb = lo <= hi ? [lo, hi, a0, a1] : null;
     });
     GEO[fi] = g;
-    try { mfUpgradeGeo(fi); } catch (e) {}
+    if (fi === S.fi) {
+      vecBaseSig = ''; vecCandSig = ''; vecReachSig = ''; vecOccSig = ''; vecSelSig = ''; lblSig = '';
+      try { requestDraw(); } catch (e) {}
+    }
     return g;
   });
   geoLoading = { fi, p };
@@ -1582,60 +1623,13 @@ function setPerf(on) {
 // 诊断出口：`__perfOn` 与 `__perf()` 一起用，确认某台设备上到底开没开。
 window.__perfOn = PERF_ON;
 
-// ── 拖动期临时降分辨率 ───────────────────────────────────────────────
-// 拖动时每帧都要重画整张底图，瓶颈是**像素填充**不是 JS：同一段拖动在 dpr 2 下
-// 13.6 FPS、dpr 1 下 33 FPS（4× CPU 降速 + 软件光栅）。所以手指真的动起来之后
-// 把 backing store 砍到 1 倍，停手 160 ms 再恢复——拖动瞬间略糊，一松手就清晰。
-// v2026.365：旧版 `DRAG_DPR = 1` 对 dpr=1 的设备（4K@100% 就是）等于空转——
-// 拖动时仍按 8.3 Mpx 全分辨率重画，软件光栅下 draw 56 ms。
-// 改成**像素预算**：交互期间后备画布压到 ≤ DRAG_PIX，与设备 dpr 无关；
-// 小屏/高 DPR 屏仍按原来的 1× 上限封顶（不比以前更糊）。
-// 观感优先 + 拖拽 60 FPS 双档像素预算：
-// 静止/观览时画布后备缓冲拉满至 2.65 Mpx（支持 2340×1080 @ 3× 原生点对点锐利显示）；
-// 拖动/双指缩放期间（lowResOn）一次性降到 0.65 Mpx（2340×1080 下为 1170×540）并关闭插值，
-// 保证纯 CPU 软件光栅也稳定 60 FPS，松手 160 ms 后恢复原生高清采样。
-const IDLE_PIX = 2.65e6;
-const DRAG_PIX = 0.65e6;
-const DPR_FULL = () => {
-  const px = Math.max(1, (Wd || window.innerWidth || 1) * (Hd || window.innerHeight || 1));
-  return Math.min(window.devicePixelRatio || 1, 3.0, Math.sqrt(IDLE_PIX / px));
-};
-const DPR_DRAG = () => {
-  const px = Math.max(1, (Wd || window.innerWidth || 1) * (Hd || window.innerHeight || 1));
-  return Math.min(DPR_FULL(), 1.5, Math.sqrt(DRAG_PIX / px));
-};
-function applyCanvasDpr(targetDpr) {
-  if (!Wd || !Hd) return;
-  const nd = Math.max(0.5, targetDpr);
-  const nw = Math.max(1, Math.round(Wd * nd));
-  const nh = Math.max(1, Math.round(Hd * nd));
-  if (Math.abs(nd - dpr) < 0.05 && cv.width === nw && cv.height === nh) return;
-  dpr = nd;
-  cv.width = nw;
-  cv.height = nh;
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawSig = '';
-}
-let dprRestore = 0;
+// ── 全程原生全清（已移除拖动期降分辨率 lowResOn/lowResOff）────────────
+// 现在地图由 #mapWorld CSS translate3d() scale() 驱动，拖动与缩放均保持原生全清画质、
+// 琥珀网格纹理与份额文字始终锐利可见。
+const DPR_FULL = () => Math.min(window.devicePixelRatio || 1, 3.0);
 let lowResActive = false;
-
-function lowResOn() {
-  if (dprRestore) { clearTimeout(dprRestore); dprRestore = 0; }
-  if (!lowResActive) {
-    lowResActive = true;
-    applyCanvasDpr(DPR_DRAG());
-  }
-}
-function lowResOff(delay) {
-  if (dprRestore) clearTimeout(dprRestore);
-  dprRestore = setTimeout(() => {
-    dprRestore = 0;
-    lowResActive = false;
-    applyCanvasDpr(DPR_FULL());
-    drawSig = '';
-    requestDraw();
-  }, delay || 160);
-}
+function lowResOn() {}
+function lowResOff() {}
 const MAX_K = 18;
 // 最小缩放回到 0.6（能看到整张地图、四周留一点海）。
 // **横向不再循环**：只画一份，所以缩小时两侧露出的不是"第二块陆地"，而是海。
@@ -1643,20 +1637,11 @@ const MIN_K = .6;
 const MAP_CHECK = /[?&]mapcheck\b/.test(location.search);
 // 相机边界：推到极限时，地图仍占屏幕的 `EDGE_KEEP`（其余是空白/海）。
 // **这个口径与缩放无关**——任何倍率下都能推到这个状态，缩小也不会把镜头拽回中间。
-// 推导：设地图在屏上的宽 `P`，屏宽 `W`，视角中心 `cam.x`（1 单位 = 360°）。
-//   地图左边缘 `xL = W/2 − cam.x·P`；推到极限要 `xL = (1−EDGE_KEEP)·W`，
-//   解出 `cam.x = −(0.5 − EDGE_KEEP)·W / P`。`P` 随放大变小 → 上限自然放宽，
-//   所以缩小时不会突然"夹一下"。
-// 别再用「贴边位置 + 余量」的写法（`m ± e`）：那个 `m` 在缩到底时被截到 0.5，
-// 余量又是按 `m` 算的，缩放一变小余量跟着缩，镜头就被拉回中间了。
 const EDGE_KEEP = .25;
 const baseScale = () => Math.min(Wd / 360, Hd / 175);
 // 把相机夹住，别把地图拖出视口。x/y 是视图中心（0–1）。
-// 地图比视口小的时候（缩到底）行程为 0，自动锁在中线——那时也没得可拖。
 function clampCam() {
   const pd = PD();
-  // 直接按「地图边缘最多推到哪」算，和缩放无关（见 EDGE_KEEP 的推导）：
-  // x 一单位 = 360°，y 一单位 = 180°（SY 用的是 cam.y*180）。
   const qx = (0.5 - EDGE_KEEP) * Wd / (360 * pd);
   const qy = (0.5 - EDGE_KEEP) * Hd / (180 * pd);
   cam.x = Math.max(-qx, Math.min(1 + qx, cam.x));
@@ -1665,10 +1650,22 @@ function clampCam() {
 }
 const PD = () => baseScale() * cam.k;
 
-// 保留兼容入口：现在底图直接从预解码 ImageBitmap 绘制，调用 paintBase() 只标记重绘失效。
+// 失效全部图层签名（供 __setcam / 跨帧切换调用）
 const baseCam = { x: -1, y: -1, k: -1, dpr: -1 };
 function paintBase() {
   drawSig = '';
+  camSig = '';
+}
+function invalidateMapVecs() {
+  drawSig = '';
+  vecBaseSig = '';
+  vecCandSig = '';
+  vecReachSig = '';
+  vecOccSig = '';
+  vecSelSig = '';
+  vecCrisSig = '';
+  lblSig = '';
+  camSig = '';
 }
 // 投影：等距圆柱。cam.x/y 是视图中心（0–1 归一），cam.y=.5 时赤道在屏幕中线
 const sx = lon => (lon + 180 - cam.x * 360) * PD() + Wd / 2;
@@ -1677,18 +1674,11 @@ const invX = px => (px - Wd / 2) / PD() + cam.x * 360 - 180;
 const invY = py => (cam.y * 180 - 90) - (py - Hd / 2) / PD();
 
 // 右栏三块浮板的括号路径（v2026.170）：旧底栏栏位那套「内外两层 C 形括号」。
-// 高度随内容变（生态位约 200px、下一步约 120px），SVG 若用 preserveAspectRatio
-// 拉伸，8px 切角会被纵向拉成几十像素——所以按元素真实尺寸现算路径。
-// 外/内两层只差偏移 p 与切角 c：外层 p=0.5（让 1px 线居中）、c=8、臂长 26；
-// 内层 p=3、c=7.2、臂长 24。
 function rboxFrames() {
   document.querySelectorAll('#toasts .toast .tfrm').forEach(svg => {
     const b = svg.parentElement;
     const w = b.clientWidth, h = b.clientHeight;
     if (w < 30 || h < 30) return;
-    // 尺寸没变就不重画（v2026.179）。这是 ResizeObserver 自激的唯一缺口：
-    // 回调里改 viewBox/d 会让浏览器重新布局，若右栏文字换行把高度在 1~2px 之间抖，
-    // 就会「触发 → 重画 → 再触发」滚起来，手机上表现为越跑越卡直到主线程卡死。
     if (svg._w === w && svg._h === h) return;
     svg._w = w; svg._h = h;
     window.__rb = (window.__rb | 0) + 1;
@@ -1707,24 +1697,22 @@ function rboxFrames() {
 }
 
 function resize() {
-  // 转屏/改窗口时按完整分辨率重建：拖动中的"降分辨率"状态一并作废
-  if (dprRestore) { clearTimeout(dprRestore); dprRestore = 0; }
-  Wd = cv.clientWidth; Hd = cv.clientHeight;
+  const cw = (cv && typeof cv.clientWidth === 'number') ? cv.clientWidth : 0;
+  const ch = (cv && typeof cv.clientHeight === 'number') ? cv.clientHeight : 0;
+  Wd = cw; Hd = ch;
   dpr = DPR_FULL();
   lowResActive = false;
-  cv.width = Math.max(1, Math.round(Wd * dpr));
-  cv.height = Math.max(1, Math.round(Hd * dpr));
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (MAP_DOM_OK && mapWorld && Wd > 0 && Hd > 0) {
+    const bs = baseScale();
+    mapWorld.style.width = (360 * bs).toFixed(2) + 'px';
+    mapWorld.style.height = (180 * bs).toFixed(2) + 'px';
+  }
+  camSig = '';
   drawSig = '';
   if (cam.k < MIN_K) cam.k = MIN_K;
   clampCam();
   draw();
   rboxFrames();
-}
-
-// canvas 里的文字用内嵌字体：字体解码完成后再重绘一次，避免首帧落到后备字体
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => { drawSig = ''; draw(); });
 }
 
 // 画一条环。**遇到跨接缝就断开子路径**：等距圆柱上，相邻两点经度差 >180° 说明
@@ -1762,33 +1750,74 @@ function bbInView(bb, lo0, lo1, la0, la1) {
   return !(bb[1] < lo0 || bb[0] > lo1);
 }
 
-// ── 战术全息底图 + 零离屏直绘引擎（方案 C）──────────────────────────
-// 34 帧底图已由 tools/bake_holomap.py 离线烘焙为 WebP，运行时后台预解码为 ImageBitmap。
-// 拖动缩放与切帧直接对唯一不透明画布 #c 做一次九参数裁视口 drawImage，
-// 再叠加视口裁剪后的批量屏幕矢量（占领琥珀网格 / 可达青虚线 / 候选区 / 选中框），
-// 彻底消除软件 Skia 离屏画布 flush 尖峰，且任意倍率缩放边界保持矢量锐利。
+// ── 双缓冲 <img> + <svg> 渲染管线 ──────────────────────────────────
 if (MF && MF.frames && MF.frames[0] && typeof document !== 'undefined')
   document.documentElement.style.setProperty('--sea', 'url("' + MF.frames[0] + '")');
 
-const OCC_STROKES = [
-  'rgba(255,222,116,0.36)',
-  'rgba(255,222,116,0.45)',
-  'rgba(255,222,116,0.54)',
-  'rgba(255,222,116,0.63)',
-  'rgba(255,222,116,0.72)',
-  'rgba(255,222,116,0.81)',
-  'rgba(255,222,116,0.90)',
-  'rgba(255,222,116,1.00)',
-];
-const _occMat = (typeof DOMMatrix === 'function') ? new DOMMatrix() : null;
-
-// 预取下一帧的几何与 WebP 底图：切帧瞬间直接命中 ImageBitmap 缓存，零解码停顿
+// 分阶段预热下一帧：避免解码、解压、SVG 建路径与后端模拟缓存扎堆抢占主线程
+let _prefSeq = 0;
+let _prefTimers = [];
+function cancelPrefetch() {
+  _prefSeq++;
+  while (_prefTimers.length) {
+    try { clearTimeout(_prefTimers.pop()); } catch (e) {}
+  }
+}
 function prefetchLand(fi) {
+  cancelPrefetch();
   const n = fi + 1;
   if (n >= FR.length || !(FR[n].ma >= END_MA)) return;
-  setTimeout(() => {
-    try { mfLoad(n); } catch (e) {}
-    ensureGeo(n).catch(() => {});
+  const seq = _prefSeq;
+  const later = (fn, ms) => {
+    const id = setTimeout(() => {
+      if (seq !== _prefSeq || S.fi !== fi) return;
+      try { fn(); } catch (e) {}
+    }, ms);
+    _prefTimers.push(id);
+  };
+  // ① +600 ms：后台异步解码下一帧 WebP 到非活动 <img> 槽位
+  later(() => {
+    if (mapSlots.fi[mapSlots.active] !== n && mapSlots.fi[1 - mapSlots.active] !== n) {
+      primeSlot(1 - mapSlots.active, n);
+    }
+  }, 600);
+  // ② +1200 ms：异步解压下一帧几何分片，随后错峰预建 SVG 路径与后端缓存
+  later(() => {
+    ensureGeo(n).then(() => {
+      if (seq !== _prefSeq || S.fi !== fi) return;
+      later(() => coastPathD(n), 150);
+      later(() => regAllPathD(n), 230);
+      later(() => {
+        const regs = (FR[n] && FR[n].regions) || [];
+        for (let j = 0; j < regs.length; j++) regionCen(n, j);
+      }, 310);
+      later(() => {
+        if (!S.regions || !S.regions.length || !FR[n]) return;
+        const ids = [];
+        const seen = new Set();
+        const pushId = id => { if (id && !seen.has(id) && regionOf(n, id)) { seen.add(id); ids.push(id); } };
+        for (let i = 0; i < S.regions.length; i++) {
+          const rid = S.regions[i].id;
+          if (regionOf(n, rid)) pushId(rid);
+          else {
+            const old = FR[fi] ? regionOf(fi, rid) : null;
+            const kids = (old && old.si) || [];
+            for (let k = 0; k < kids.length; k++) pushId(kids[k]);
+          }
+        }
+        let idx = 0;
+        const warmOne = () => {
+          if (seq !== _prefSeq || S.fi !== fi || idx >= ids.length || S.crisis) return;
+          const rid = ids[idx++];
+          try {
+            cellOf(n, rid, S.tier, S.diet, null, true);
+            bareTarget(rid, n);
+          } catch (e) {}
+          if (idx < ids.length) later(warmOne, 32);
+        };
+        warmOne();
+      }, 390);
+    }).catch(() => {});
   }, 1200);
 }
 
@@ -1813,311 +1842,239 @@ function requestDraw() {
 }
 function requestBase() { requestDraw(); }
 
-// 屏幕空间经纬网与 10° 十字刻度：物理像素对齐单次 beginPath/stroke，3× DPR 下 1 物理像素锐利
-function drawTacticalGrid(ctx, pd) {
-  const snap = v => (Math.round(v * dpr) + 0.5) / dpr;
-  const lon0 = Math.floor(invX(0) / 30) * 30;
-  const lon1 = invX(Wd);
-  const lat0 = Math.floor(invY(Hd) / 30) * 30;
-  const lat1 = invY(0);
-  ctx.beginPath();
-  for (let lon = lon0; lon <= lon1; lon += 30) {
-    const x = snap(sx(lon));
-    ctx.moveTo(x, 0); ctx.lineTo(x, Hd);
+// 屏幕空间标签对象池（份额 % 与候选点始终在拖动/缩放中保持锐利可见）
+const _lblPool = [];
+const _candPool = [];
+const _lblActive = []; // [{el, lon, lat}]
+const _candActive = []; // [{el, lon, lat}]
+let _lblsHidden = false;
+function getLblEl(idx) {
+  let el = _lblPool[idx];
+  if (!el) {
+    el = document.createElement('span');
+    el.className = 'mlbl';
+    el.style.display = 'none';
+    if (mapLblsEl) mapLblsEl.appendChild(el);
+    _lblPool[idx] = el;
   }
-  for (let lat = lat0; lat <= lat1; lat += 30) {
-    const y = snap(SY(lat));
-    ctx.moveTo(0, y); ctx.lineTo(Wd, y);
+  return el;
+}
+function getCandEl(idx) {
+  let el = _candPool[idx];
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'mcand';
+    el.innerHTML = '<i class="dot"></i><span class="nm"></span>';
+    el.style.display = 'none';
+    if (mapLblsEl) mapLblsEl.appendChild(el);
+    _candPool[idx] = el;
   }
-  ctx.strokeStyle = 'rgba(92,200,174,0.11)';
-  ctx.lineWidth = Math.max(1 / dpr, 0.7);
-  ctx.stroke();
+  return el;
+}
 
-  if (!lowResActive && pd * 10 >= 28 && pd * 10 <= 360) {
-    const tl0 = Math.ceil(invX(0) / 10) * 10;
-    const ta0 = Math.ceil(invY(Hd) / 10) * 10;
-    ctx.beginPath();
-    for (let lon = tl0; lon <= lon1; lon += 10) {
-      const x = snap(sx(lon));
-      for (let lat = ta0; lat <= lat1; lat += 10) {
-        const y = snap(SY(lat));
-        ctx.moveTo(x - 2.5, y); ctx.lineTo(x + 2.5, y);
-        ctx.moveTo(x, y - 2.5); ctx.lineTo(x, y + 2.5);
+function syncMapVectors() {
+  if (!MAP_DOM_OK) return;
+  initMapSvg();
+  const fi = S.fi, F = FR[fi], geo = GEO[fi];
+  if (fi !== _mapLastFi) {
+    _mapLastFi = fi;
+    pruneMapCaches(fi);
+    mfLoad(fi);
+  }
+  const hasGeo = !!(geo && F);
+
+  // ① 底图海岸线 + 区界（仅在帧号或几何就绪变化时写入）
+  const bSig = fi + '|' + (hasGeo ? 1 : 0);
+  if (bSig !== vecBaseSig) {
+    vecBaseSig = bSig;
+    const cd = coastPathD(fi);
+    if (_mCoastGlowEl) _mCoastGlowEl.setAttribute('d', cd);
+    if (_mCoastEl) _mCoastEl.setAttribute('d', cd);
+    if (_mRegEl) _mRegEl.setAttribute('d', hasGeo ? regAllPathD(fi) : '');
+  }
+
+  const pick = S.phase === 'pick';
+  // ② 选地候选区
+  const cSig = hasGeo && pick ? (fi + '|' + S.cands.join(',')) : '0';
+  if (cSig !== vecCandSig) {
+    vecCandSig = cSig;
+    if (_mCandEl) {
+      if (hasGeo && pick && S.cands.length) {
+        const parts = [];
+        for (let k = 0; k < S.cands.length; k++) {
+          const d = regOnePathD(fi, S.cands[k]);
+          if (d) parts.push(d);
+        }
+        _mCandEl.setAttribute('d', parts.join(''));
+      } else {
+        _mCandEl.setAttribute('d', '');
       }
     }
-    ctx.strokeStyle = 'rgba(110,220,192,0.10)';
-    ctx.lineWidth = Math.max(1 / dpr, 0.65);
-    ctx.stroke();
+  }
+
+  // ③ 可达邻区虚线
+  const rSig = (hasGeo && S.phase === 'play' && S.reachable.length)
+    ? (fi + '|' + S.reachable.join(',') + '|o:' + S.regions.map(x => x.id).join(','))
+    : '0';
+  if (rSig !== vecReachSig) {
+    vecReachSig = rSig;
+    if (_mReachNewEl && _mReachOldEl) {
+      if (rSig === '0') {
+        _mReachNewEl.setAttribute('d', '');
+        _mReachOldEl.setAttribute('d', '');
+      } else {
+        const occSet = new Set();
+        for (let i = 0; i < S.regions.length; i++) occSet.add(S.regions[i].id);
+        const newParts = [], oldParts = [];
+        for (let k = 0; k < S.reachable.length; k++) {
+          const rid = S.reachable[k];
+          const d = regOnePathD(fi, rid);
+          if (!d) continue;
+          (occSet.has(rid) ? oldParts : newParts).push(d);
+        }
+        _mReachNewEl.setAttribute('d', newParts.join(''));
+        _mReachOldEl.setAttribute('d', oldParts.join(''));
+      }
+    }
+  }
+
+  // ④ 占领区 8 档琥珀网格纹理（按份额桶单独脏检查，只改变化的那一档）
+  let oSig = '0';
+  if (hasGeo && !pick && S.regions.length) {
+    oSig = fi + '|';
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
+      oSig += s.id + ':' + b + ',';
+    }
+  }
+  if (oSig !== vecOccSig) {
+    vecOccSig = oSig;
+    const buckets = new Array(OCC_LEVELS).fill('');
+    if (oSig !== '0') {
+      const arr = new Array(OCC_LEVELS);
+      for (let i = 0; i < S.regions.length; i++) {
+        const s = S.regions[i];
+        const d = regOnePathD(fi, s.id);
+        if (!d) continue;
+        const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
+        if (!arr[b]) arr[b] = [];
+        arr[b].push(d);
+      }
+      for (let b = 0; b < OCC_LEVELS; b++) if (arr[b]) buckets[b] = arr[b].join('');
+    }
+    for (let b = 0; b < OCC_LEVELS; b++) {
+      if (_occLastD[b] !== buckets[b]) {
+        _occLastD[b] = buckets[b];
+        if (_occPaths[b]) _occPaths[b].setAttribute('d', buckets[b]);
+      }
+    }
+  }
+
+  // ⑤ 当前选中区白边（点击区卡仅更新这唯一一条 <path>，零底图重绘）
+  const sSig = (hasGeo && !pick && S.sel) ? (fi + '|' + S.sel) : '0';
+  if (sSig !== vecSelSig) {
+    vecSelSig = sSig;
+    if (_mSelEl) _mSelEl.setAttribute('d', sSig === '0' ? '' : regOnePathD(fi, S.sel));
+  }
+
+  // ⑥ 危机红幕
+  const crSig = S.crisis ? '1' : '0';
+  if (crSig !== vecCrisSig) {
+    vecCrisSig = crSig;
+    if (mapCrisisEl) mapCrisisEl.classList.toggle('on', !!S.crisis);
+  }
+}
+
+function syncMapLabels() {
+  if (!MAP_DOM_OK || !mapLblsEl) return;
+  const fi = S.fi, F = FR[fi], geo = GEO[fi];
+  const pick = S.phase === 'pick';
+  const showShares = !pick && cam.k > 0.85 && (S.phase === 'play' || S.phase === 'over');
+  let sig = fi + '|' + (geo ? 1 : 0) + '|' + S.phase + '|' + (showShares ? 1 : 0) + '|';
+  if (geo) {
+    if (pick) sig += S.cands.join(',');
+    else if (showShares) {
+      for (let i = 0; i < S.regions.length; i++) {
+        const s = S.regions[i];
+        sig += s.id + ':' + (s.share >= 0.995 ? 'a' : Math.round(s.share * 100)) + ',';
+      }
+    }
+  }
+  if (sig === lblSig) return;
+  lblSig = sig;
+  camSig = ''; // 标签集合变更后立即重算屏幕坐标
+
+  _lblActive.length = 0;
+  _candActive.length = 0;
+  if (!geo || !F || (!pick && !showShares)) {
+    if (!_lblsHidden) {
+      _lblsHidden = true;
+      mapLblsEl.style.visibility = 'hidden';
+    }
+    return;
+  }
+  if (_lblsHidden) {
+    _lblsHidden = false;
+    mapLblsEl.style.visibility = 'visible';
+  }
+  let nLbl = 0, nCand = 0;
+  if (pick) {
+    for (let k = 0; k < S.cands.length; k++) {
+      const r = regionOf(fi, S.cands[k]);
+      if (!r) continue;
+      const c = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      const el = getCandEl(nCand++);
+      setTxt(el.lastChild, r.i);
+      el.style.display = 'block';
+      _candActive.push({ el, lon: c[0], lat: c[1] });
+    }
+  } else if (showShares) {
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const r = regionOf(fi, s.id);
+      if (!r) continue;
+      const c = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      const el = getLblEl(nLbl++);
+      setTxt(el, s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%');
+      el.style.display = 'block';
+      _lblActive.push({ el, lon: c[0], lat: c[1] });
+    }
+  }
+  for (let i = nLbl; i < _lblPool.length; i++) _lblPool[i].style.display = 'none';
+  for (let i = nCand; i < _candPool.length; i++) _candPool[i].style.display = 'none';
+}
+
+function applyCamTransform() {
+  if (!MAP_DOM_OK || !mapWorld || !Wd || !Hd) return;
+  const cSig = cam.x.toFixed(5) + ',' + cam.y.toFixed(5) + ',' + cam.k.toFixed(5) + ',' + Wd + ',' + Hd;
+  if (cSig === camSig) return;
+  camSig = cSig;
+  const pd = PD();
+  const x0 = -cam.x * 360 * pd + Wd / 2;
+  const y0 = (cam.y - 1) * 180 * pd + Hd / 2;
+  mapWorld.style.transform = 'translate3d(' + x0.toFixed(2) + 'px,' + y0.toFixed(2) + 'px,0) scale(' + cam.k.toFixed(5) + ')';
+  if (_lblsHidden) return;
+  const ox = (180 - cam.x * 360) * pd + Wd / 2;
+  const oy = (cam.y * 180 - 90) * pd + Hd / 2;
+  for (let i = 0; i < _lblActive.length; i++) {
+    const it = _lblActive[i];
+    const px = it.lon * pd + ox, py = oy - it.lat * pd;
+    it.el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
+  }
+  for (let i = 0; i < _candActive.length; i++) {
+    const it = _candActive[i];
+    const px = it.lon * pd + ox, py = oy - it.lat * pd;
+    it.el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-4px)';
   }
 }
 
 function draw() {
   if (!Wd || evoOpen) return;
-  const fi = S.fi, F = FR[fi], geo = GEO[fi];
-  const im = mfImg(fi);
-  const pick = S.phase === 'pick';
-  const showShares = !pick && !lowResActive && cam.k > .85 && (S.phase === 'play' || S.phase === 'over');
-  let stPart = fi + '|' + (im ? 1 : 0) + '|' + S.phase + '|' + (geo ? 1 : 0);
-  if (geo) {
-    if (pick) stPart += '|p:' + S.cands.join(',');
-    else {
-      if (S.phase === 'play' && S.reachable.length) stPart += '|r:' + S.reachable.join(',');
-      if (S.regions.length) {
-        stPart += '|o:';
-        for (let i = 0; i < S.regions.length; i++) {
-          const r = S.regions[i];
-          stPart += r.id + ':' + (showShares ? (r.share >= 0.995 ? 'a' : Math.round(r.share * 100)) : Math.round(r.share * (OCC_LEVELS - 1))) + ',';
-        }
-      }
-    }
-  }
-  const dSig = cam.x.toFixed(5) + ',' + cam.y.toFixed(5) + ',' + cam.k.toFixed(4) + ',' + Wd + ',' + Hd + ',' + dpr.toFixed(3) + ',' + (lowResActive ? 1 : 0) + '|' + stPart + '|' + (S.sel || '') + '|' + (S.crisis ? 1 : 0);
-  if (dSig === drawSig) return;
-  drawSig = dSig;
   const _dt0 = performance.now();
-
-  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  cx.imageSmoothingEnabled = !lowResActive;
-  if (!lowResActive) {
-    try { cx.imageSmoothingQuality = 'low'; } catch (e) {}
-  }
-  const pd = PD();
-  const ox = (180 - cam.x * 360) * pd + Wd / 2;
-  const oy = (cam.y * 180 - 90) * pd + Hd / 2;
-  const x0 = -180 * pd + ox;
-  const y0 = oy - 90 * pd;
-  const ww = 360 * pd, hh = 180 * pd;
-
-  // 只填充世界矩形外部的黑曜石深海，世界内部直接由预解码 ImageBitmap 一次不透明覆盖
-  cx.fillStyle = SEABASE;
-  if (!im) {
-    cx.fillRect(0, 0, Wd, Hd);
-  } else {
-    if (y0 > 0) cx.fillRect(0, 0, Wd, Math.ceil(y0) + 1);
-    if (y0 + hh < Hd) cx.fillRect(0, Math.floor(y0 + hh), Wd, Hd - Math.floor(y0 + hh) + 1);
-    const topC = Math.max(0, Math.floor(y0));
-    const botC = Math.min(Hd, Math.ceil(y0 + hh));
-    if (botC > topC) {
-      if (x0 > 0) cx.fillRect(0, topC, Math.ceil(x0) + 1, botC - topC);
-      if (x0 + ww < Wd) cx.fillRect(Math.floor(x0 + ww), topC, Wd - Math.floor(x0 + ww) + 1, botC - topC);
-    }
-    const sx0 = Math.max(0, -x0), sx1 = Math.min(ww, Wd - x0);
-    const sy0 = Math.max(0, -y0), sy1 = Math.min(hh, Hd - y0);
-    if (sx1 > sx0 && sy1 > sy0) {
-      const iw = im.width || im.naturalWidth || CW;
-      const ih = im.height || im.naturalHeight || CH;
-      cx.drawImage(im,
-        sx0 / ww * iw, sy0 / hh * ih, (sx1 - sx0) / ww * iw, (sy1 - sy0) / hh * ih,
-        x0 + sx0, y0 + sy0, sx1 - sx0, sy1 - sy0);
-    }
-  }
-
-  drawTacticalGrid(cx, pd);
-
-  if (!geo || !F) {
-    window.__pbMs = 0;
-    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
-    return;
-  }
-
-  const vLon0 = invX(0) - 2, vLon1 = invX(Wd) + 2;
-  const vLat0 = invY(Hd) - 2, vLat1 = invY(0) + 2;
-
-  // 高倍率静止时叠加视口裁剪后的原生 DPR 矢量区界与亮青海岸线，放大到 18× 依然锐利
-  if (!lowResActive && cam.k >= 1.45) {
-    cx.lineJoin = 'round';
-    if (geo.regions && geo.regions.length) {
-      let hasR = false;
-      cx.beginPath();
-      for (let j = 0; j < geo.regions.length; j++) {
-        const reg = F.regions[j];
-        if (reg && !bbInView(reg._bb, vLon0, vLon1, vLat0, vLat1)) continue;
-        const rings = regRings(fi, j);
-        for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
-        if (rings.length) hasR = true;
-      }
-      if (hasR) {
-        cx.strokeStyle = 'rgba(120,230,190,0.22)';
-        cx.lineWidth = 0.75;
-        cx.stroke();
-      }
-    }
-    const coast = decodeCoast(fi);
-    if (coast && coast.rings.length) {
-      let hasC = false;
-      cx.beginPath();
-      for (let i = 0; i < coast.rings.length; i++) {
-        if (!bbInView(coast.bbs[i], vLon0, vLon1, vLat0, vLat1)) continue;
-        pathRingFast(cx, coast.rings[i], pd, ox, oy);
-        hasC = true;
-      }
-      if (hasC) {
-        cx.strokeStyle = 'rgba(126,238,198,0.90)';
-        cx.lineWidth = 1.05;
-        cx.stroke();
-      }
-    }
-  }
-
-  if (pick) {
-    // 开局候选区：单次批量填充与描边
-    cx.beginPath();
-    let hasCand = false;
-    for (let k = 0; k < S.cands.length; k++) {
-      const r = regionOf(fi, S.cands[k]);
-      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
-      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      if (!rings.length) continue;
-      for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
-      hasCand = true;
-    }
-    if (hasCand) {
-      cx.lineJoin = 'round';
-      cx.fillStyle = 'rgba(235,178,68,0.30)';
-      cx.fill('nonzero');
-      cx.strokeStyle = 'rgba(255,224,130,0.92)';
-      cx.lineWidth = 1.6;
-      cx.stroke();
-    }
-    cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif';
-    cx.textAlign = 'center';
-    cx.textBaseline = 'top';
-    for (let k = 0; k < S.cands.length; k++) {
-      const r = regionOf(fi, S.cands[k]);
-      if (!r) continue;
-      const [clon, clat] = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      const px = clon * pd + ox, py = oy - clat * pd;
-      if (px < -40 || py < -30 || px > Wd + 40 || py > Hd + 30) continue;
-      cx.beginPath(); cx.arc(px, py, 6.5, 0, Math.PI * 2);
-      cx.strokeStyle = 'rgba(255,224,130,0.65)'; cx.lineWidth = 1; cx.stroke();
-      cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2);
-      cx.fillStyle = 'rgba(255,228,150,0.96)'; cx.fill();
-      cx.fillStyle = 'rgba(6,16,21,0.82)'; cx.fillText(r.i, px + 1, py + 10);
-      cx.fillStyle = '#f8e3b0'; cx.fillText(r.i, px, py + 9);
-    }
-    window.__pbMs = 0;
-    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
-    return;
-  }
-
-  // 可达邻区虚线（最多 2 次 stroke 批处理）
-  if (S.phase === 'play' && S.reachable.length) {
-    const occSet = new Set();
-    for (let i = 0; i < S.regions.length; i++) occSet.add(S.regions[i].id);
-    const newList = [], oldList = [];
-    for (let k = 0; k < S.reachable.length; k++) {
-      const rid = S.reachable[k];
-      const r = regionOf(fi, rid);
-      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
-      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      if (!rings.length) continue;
-      (occSet.has(rid) ? oldList : newList).push(rings);
-    }
-    if (newList.length || oldList.length) {
-      cx.save();
-      cx.setLineDash([4, 4]);
-      cx.lineWidth = 1.2;
-      if (newList.length) {
-        cx.beginPath();
-        for (let i = 0; i < newList.length; i++) {
-          for (const ring of newList[i]) pathRingFast(cx, ring, pd, ox, oy);
-        }
-        cx.strokeStyle = 'rgba(120,230,190,0.86)';
-        cx.stroke();
-      }
-      if (oldList.length) {
-        cx.beginPath();
-        for (let i = 0; i < oldList.length; i++) {
-          for (const ring of oldList[i]) pathRingFast(cx, ring, pd, ox, oy);
-        }
-        cx.strokeStyle = 'rgba(150,200,175,0.45)';
-        cx.stroke();
-      }
-      cx.restore();
-    }
-  }
-
-  // 占领区：按玩家物种份额分 8 档批量琥珀网格填充 + 对应亮度描边（每档一次路径）
-  if (S.regions.length) {
-    const buckets = new Array(OCC_LEVELS).fill(null);
-    let hasOcc = false;
-    for (let i = 0; i < S.regions.length; i++) {
-      const s = S.regions[i];
-      const r = regionOf(fi, s.id);
-      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
-      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      if (!rings.length) continue;
-      const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
-      if (!buckets[b]) buckets[b] = [];
-      buckets[b].push(rings);
-      hasOcc = true;
-    }
-    if (hasOcc) {
-      if (_occMat) {
-        _occMat.e = ((x0 % 6) + 6) % 6;
-        _occMat.f = ((y0 % 6) + 6) % 6;
-      }
-      cx.lineJoin = 'round';
-      cx.lineWidth = 1.45;
-      for (let b = 0; b < OCC_LEVELS; b++) {
-        const list = buckets[b];
-        if (!list) continue;
-        cx.beginPath();
-        for (let i = 0; i < list.length; i++) {
-          for (const ring of list[i]) pathRingFast(cx, ring, pd, ox, oy);
-        }
-        const pat = occPats[b];
-        if (!lowResActive && pat && _occMat && typeof pat.setTransform === 'function') {
-          try { pat.setTransform(_occMat); } catch (e) {}
-        }
-        cx.fillStyle = (!lowResActive && pat) ? pat : OCC_FILLS[b];
-        cx.fill('nonzero');
-        cx.strokeStyle = OCC_STROKES[b];
-        cx.stroke();
-      }
-    }
-  }
-
-  // 选中区锐利高光边（单区屏幕矢量，任意缩放清晰）
-  if (S.sel) {
-    const r = regionOf(fi, S.sel);
-    if (r && bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) {
-      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      if (rings.length) {
-        cx.beginPath();
-        for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
-        cx.strokeStyle = 'rgba(235,250,245,0.95)';
-        cx.lineWidth = 1.7;
-        cx.stroke();
-      }
-    }
-  }
-
-  if (S.crisis) {
-    cx.fillStyle = 'rgba(213,80,60,0.14)';
-    cx.fillRect(0, 0, Wd, Hd);
-  }
-
-  // 占领区份额文字
-  if (showShares && S.regions.length) {
-    cx.font = '600 9px "Zalando Sans","LXGW WenKai",serif';
-    cx.textAlign = 'center';
-    cx.textBaseline = 'middle';
-    cx.lineWidth = 2.6;
-    cx.strokeStyle = 'rgba(6,16,21,0.85)';
-    cx.fillStyle = '#f6e5bc';
-    for (let i = 0; i < S.regions.length; i++) {
-      const s = S.regions[i];
-      const r = regionOf(fi, s.id);
-      if (!r) continue;
-      const [clon, clat] = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      const px = clon * pd + ox, py = oy - clat * pd;
-      if (px < -40 || py < -20 || px > Wd + 40 || py > Hd + 20) continue;
-      const txt = s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%';
-      cx.strokeText(txt, px, py);
-      cx.fillText(txt, px, py);
-    }
-  }
+  syncMapVectors();
+  syncMapLabels();
+  applyCamTransform();
   window.__pbMs = 0;
   window.__drawMs = +(performance.now() - _dt0).toFixed(2);
 }
@@ -3043,131 +3000,95 @@ function diseaseOf(owned, dens, out) {
   if (!owned) return 1;
   return diseaseInfo(owned, dens, out).fit;
 }
+const _cellBaseC = new Map();
+let _cellBaseGen = -1;
 function cellOf(fi, rid, tier, diet, body, noEnv) {
-  const F = PT_BY_MA[FR[fi].ma];
-  if (!F) return null;
-  const row = F.R[rid]; if (!row) return null;
-  const k = clamp(tier - (PT.base || 0), 0, PT.mass.length - 1);
-  // 2026-12-01：不再只查一列。四条通道按配比 p 加权求和——
-  // 这就是「竞争后的份额 × 食性数值」里那个食性数值的落点。
-  const DV = channelsOf(body && body.owned, body && body.mass);
-  const CH2COL = { meat: 'carn', plant: 'herb', fish: 'pisc', insect: 'insect' };
-  let nBase = 0, kBase = 0, anyCol = false;
-  // 2026-12-01：Σ 里乘的是 **f（食性值本身）**，不是 p。
-  // p = f/Σf 会把 Σf 因子归一化掉，于是 width 只改配比、不改总量；
-  // 用 f 之后「食谱越宽吃到的越多」才成立，且没有 Σf 上限（用户要求）。
-  // 每通道的裸值（未乘 v/df/rf）单独存进 partN / partK，
-  // regionTarget 要用它算「该通道竞争后的份额」。
-  const partN = { meat: 0, plant: 0, fish: 0, insect: 0 };
-  const partK = { meat: 0, plant: 0, fish: 0, insect: 0 };
-  // 全零兜底：Σf=0 时 `channelsOf` 给的 p 是「纯肉食」，这里照它的口径用，
-  // 否则四条都是 0 → anyCol=false → 整个 cell 返回 null（开局空身直接没区）。
-  // Σf 恒 ≥ STAPLE_BONUS，DV 本身就是可用的四条通道值（v2026.165：零兜底已删）
-  const W = DV;
-  for (const key in CH2COL) {
-    const pw = W[key];
-    if (!(pw > 0)) continue;
-    const colName = CH2COL[key];
-    const col = row[k * DIET_TAGS.length + dietIdx(colName)];
-    if (!col) continue;
-    anyCol = true;
-    // 鱼食封顶改成**逐通道**：`pisc 列 ≤ FISH_N_CAP × carn 列`，再乘权重。
-    // 旧版是「`diet === 'pisc'` 时封 nBase」，现在 nBase 是加权值、标签又恒为 carn，
-    // 那条判定再也进不去——鱼列的高数值会跟着 width 一起漏进来。
-    // 逐列封顶对纯鱼食（p.fish=1）与旧行为等价，对混合配比只削鱼那一份。
-    let nCol = col[0];
-    if (key === 'fish') {
-      const cc = row[k * DIET_TAGS.length + dietIdx('carn')];
-      if (cc && cc[0] > 0) nCol = Math.min(nCol, FISH_N_CAP * cc[0]);
-      // 封顶之后再加捕鱼效率：封的是「鱼产量」这个基，效率是你能捞上来多少。
-      nCol *= 1 + FISH_HUNT_W * weaponIdxOf(body && body.owned ? body.owned : S.owned);
+  const canCache = !body && (noEnv || !Env.has(rid));
+  let cKey = '';
+  let base = null;
+  if (canCache) {
+    if (_cellBaseGen !== AX_GEN || _cellBaseC.size > 300) {
+      _cellBaseC.clear();
+      _cellBaseGen = AX_GEN;
     }
-    partN[key] = nCol;
-    partK[key] = col[1];
-    nBase += pw * nCol;
-    kBase += pw * col[1];
+    cKey = fi + '|' + rid + '|' + tier + '|' + diet;
+    base = _cellBaseC.get(cKey);
+    if (base === null) return null;
   }
-  if (!anyCol) return null;
-  // 立地兑现：同一副身体在森林与草原上能养活的只数不同（见 vegFit）。
-  // N 与 K 同乘——K 是容量、N 是平衡量，两者都是「这条通道供得起几只」。
-  // 混合生境的区按 bi 占比加权（一个 45% 森林 + 30% 草原的区不该只按森林算）。
-  // 温度适性也在这里乘：它是「这块地的气温适不适合你这副身体」，
-  // 与档位/食性一起决定这张表的数——放到 regionTarget 里会让 tierPreview、
-  // 群落面板、选点预览各算一套口径。
-  // 单元只有两个数：[平衡量, 容量]。第三个数（区里其它物种总量）删了——
-  // 它被算出来却没有任何地方读，白占 0.96 MB。
-  let v = vegFitRid(fi, rid, body) * tempFit(noEnv ? null : rid, regOf(fi, rid), body && body.owned);
-  // 生境兑现（v2026.35）：会爬树/会下水/会滑翔，得看这块地有没有树、有水、有高度。
-  // 乘在这里而不是 fitBonus：K、N、面板、选点预览读的是同一个数。
-  v *= habFit(fi, rid, body);
-  // 虫食通道的体型折减（见 insectFit）：查的是哪一档的体重，就用哪一档的折减
-  if (diet === 'insect') {
-    const ax = LADDER_AX[tier];
-    let mul = insectFit(ax ? ax.kg : massOf());
-    // **护栏**：虫食的 K 不许超过同体重肉食的 1.0 倍。ptable 的 insect 列是按
-    // 「100% 虫食 + 只顶掉同公会」解的，大体型上没有体型相近的竞争者，会算出
-    // 比肉食高 3~6 倍的 K（50 kg 实测）。这条不是模型，是给那张表擦屁股——
-    // 真要治，得让 ptable 的 insect 列带体型竞争。
-    const ci = k * DIET_TAGS.length + dietIdx('insect');
-    const cc = k * DIET_TAGS.length + dietIdx('carn');
-    if (row[ci] && row[cc] && row[ci][0] > 0 && row[cc][0] > 0)
-      mul = Math.min(mul, row[cc][0] / row[ci][0]);
-    v *= mul;
-  }
-  // 杂食地板（v2026.27）：换到 omni 不该是惩罚。ptable 的 omni 列在 0.8~20 kg
-  // 只有肉食的 0.64~1.2 倍，几颗带副食性的牙（细尖弯齿、空中捕食、食性拓宽）
-  // 会把玩家推进 omni，结果净收益为负——那几颗牙就成了陷阱。地板抬到肉食的 0.9。
-  // **鱼食列封顶（v2026.48）**：鱼食与肉食的 N 不是同一个「基」——
-  //   肉食走 `intake._alloc_groups` 末尾的猎物生物量（存量 × 捕食率，`PR.prep`）；
-  //   鱼食走 23 维分配里的 6 个鱼体型箱（鱼**产量**流量，`AQ.supply`）。
-  // 基不同，同一个格子两边能差一个量级：915 格实测 N(pisc)/N(carn) 的
-  // p50 0.93、p90 2.74、**p99 23.9、max 1922**。典型是 148 Ma 的 R04：
-  // 空身 300 kg 换一颗 9 EP 的圆锥齿，N 从 6.1 万跳到 44.3 万，而 K 只差 11%。
-  // 根因在求解器（一个物种独占鱼产量的一半——物理上不可能），但改求解器是
-  // 另一轮的事；这里只把**同一格、同体重的肉食者**当成尺子：鱼食可以是空位、
-  // 可以更划算，但不许比肉食强过 FISH_N_CAP 倍。p50 不动，砍的是尾巴。
-  // `row[cc][0] <= 0` 的 12 个格（1.3%）不封——那里肉食根本活不了，
-  // 拿 0 当尺子会把鱼也清零。
-  // 鱼食封顶在上面的循环里逐列做（只封 `pisc`），这里不再按标签封一次：
-  // nBase 现在是加权值，拿 `FISH_N_CAP × carn` 封总额会连肉食那几份一起削。
-  if (diet === 'omni') {
-    const cc = k * DIET_TAGS.length + dietIdx('carn');
-    if (row[cc] && row[cc][0] > 0) {
-      const fl = 0.9 * row[cc][0];
-      if (nBase < fl) { partN.meat += (fl - nBase) / Math.max(DV.meat, 1e-6); nBase = fl; }
+  if (!base) {
+    const F = PT_BY_MA[FR[fi].ma];
+    if (!F) return null;
+    const row = F.R[rid]; if (!row) return null;
+    const k = clamp(tier - (PT.base || 0), 0, PT.mass.length - 1);
+    const DV = channelsOf(body && body.owned, body && body.mass);
+    const CH2COL = { meat: 'carn', plant: 'herb', fish: 'pisc', insect: 'insect' };
+    let nBase = 0, kBase = 0, anyCol = false;
+    const partN = { meat: 0, plant: 0, fish: 0, insect: 0 };
+    const partK = { meat: 0, plant: 0, fish: 0, insect: 0 };
+    const W = DV;
+    for (const key in CH2COL) {
+      const pw = W[key];
+      if (!(pw > 0)) continue;
+      const colName = CH2COL[key];
+      const col = row[k * DIET_TAGS.length + dietIdx(colName)];
+      if (!col) continue;
+      anyCol = true;
+      let nCol = col[0];
+      if (key === 'fish') {
+        const cc = row[k * DIET_TAGS.length + dietIdx('carn')];
+        if (cc && cc[0] > 0) nCol = Math.min(nCol, FISH_N_CAP * cc[0]);
+        nCol *= 1 + FISH_HUNT_W * weaponIdxOf(body && body.owned ? body.owned : S.owned);
+      }
+      partN[key] = nCol;
+      partK[key] = col[1];
+      nBase += pw * nCol;
+      kBase += pw * col[1];
     }
+    if (!anyCol) {
+      if (canCache) _cellBaseC.set(cKey, null);
+      return null;
+    }
+    let v = vegFitRid(fi, rid, body) * tempFit(noEnv ? null : rid, regOf(fi, rid), body && body.owned);
+    v *= habFit(fi, rid, body);
+    if (diet === 'insect') {
+      const ax = LADDER_AX[tier];
+      let mul = insectFit(ax ? ax.kg : massOf());
+      const ci = k * DIET_TAGS.length + dietIdx('insect');
+      const cc = k * DIET_TAGS.length + dietIdx('carn');
+      if (row[ci] && row[cc] && row[ci][0] > 0 && row[cc][0] > 0)
+        mul = Math.min(mul, row[cc][0] / row[ci][0]);
+      v *= mul;
+    }
+    if (diet === 'omni') {
+      const cc = k * DIET_TAGS.length + dietIdx('carn');
+      if (row[cc] && row[cc][0] > 0) {
+        const fl = 0.9 * row[cc][0];
+        if (nBase < fl) { partN.meat += (fl - nBase) / Math.max(DV.meat, 1e-6); nBase = fl; }
+      }
+    }
+    if (!(kBase > 0) && nBase > 0) {
+      kBase = nBase;
+      for (const key in CH2COL) partK[key] = partN[key];
+    }
+    const rf = riskMul(body && body.owned ? body.owned : S.owned);
+    base = { nBase, kBase, partN, partK, v, rf };
+    if (canCache) _cellBaseC.set(cKey, base);
   }
-  // K 列缺失兜底（v2026.401）：ptable 里 15% 的格子 N>0 但 K=0（肉食 K 走
-  // solo_capacity、N 走 allocate_once，两套模型打架；数据侧已按 K=N 补齐，
-  // 这里再兜一层，防以后重建的表再出现洞）。K=0 会让原位换体型（useK）算出目标 0、
-  // 病害密度归零。只补 K≤0 的格子，K>0 的一律不动。
-  if (!(kBase > 0) && nBase > 0) {
-    kBase = nBase;
-    for (const key in CH2COL) partK[key] = partN[key];
-  }
-  // 病害只压 N（个体在死），不压 K（这块地没变小）——与上面两条乘法的
-  // 差别就在这里：veg / temp 变化会让份额不动、绝对数一起变；病害让份额也掉。
-  // 支系与主线共用同一块地的密度（支系的 N 量级更小，不单独维护密度）。
   const bod = body || null;
   const df = diseaseOf(bod && bod.owned ? bod.owned : S.owned,
-                       densityOf(rid, kBase * v),
+                       densityOf(rid, base.kBase * base.v),
                        noEnv ? 0 : Env.disFor(rid, (bod && bod.diet) || S.diet,
                                               (bod && bod.mass != null) ? bod.mass : massOf()));
-  // 避险与病害同级：只动个体数，不动容量（v2026.32）。
-  // **不要在这里压 `min(K, …)`**：ptable 的 N 与 K 是两个不同口径的数，实测
-  // N/K 中位 2.88、66% 的格子 N > K（N 是「挤进去之后剩多少」，K 是「含玩家群落里
-  // 你能占多少」）。压到 K 等于把三分之二的格子砍掉，那是全局重做，不是接一条通道。
-  const rf = riskMul(bod && bod.owned ? bod.owned : S.owned);
-  const g = v * df * rf;
+  const g = base.v * df * base.rf;
   const parts = {
-    meat: partN.meat * g, plant: partN.plant * g,
-    fish: partN.fish * g, insect: partN.insect * g,
+    meat: base.partN.meat * g, plant: base.partN.plant * g,
+    fish: base.partN.fish * g, insect: base.partN.insect * g,
   };
   const partsK = {
-    meat: partK.meat * v, plant: partK.plant * v,
-    fish: partK.fish * v, insect: partK.insect * v,
+    meat: base.partK.meat * base.v, plant: base.partK.plant * base.v,
+    fish: base.partK.fish * base.v, insect: base.partK.insect * base.v,
   };
-  return { N: nBase * g, K: kBase * v, parts, partsK, dfit: df, rfit: rf };
+  return { N: base.nBase * g, K: base.kBase * base.v, parts, partsK, dfit: df, rfit: base.rf };
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -3949,46 +3870,47 @@ function preyCached(mm, m, jaw) {
 //   m       —— 身体质量（玩家或支系；三份都按这个身体算）
 //   extinct —— 已被挤死的物种集合（只影响 B）
 //   want*   —— 要哪几份；不要的那份连字段都不读（支系只要 B，面板只要 pr）
+const _scanC = new Map();
+let _scanCFi = -1;
 function scanSpecies(rid, r, o) {
   const full = (r && r.sa) || [];
   const m = o.m, wantB = !!o.wantB, wantPr = !!o.wantPr, wantPy = !!o.wantPy, bare = !!o.bare;
   const meDiet = S.diet || 'carn';
-  // ① 竞争：体型段与「已被挤死」的判据。飞行/昼夜错峰已并入 myEco() 五轴。
+  const curR = rid ? regionOf(S.fi, rid) : null;
+  const canCache = !!(r && curR === r);
+  let sKey = '';
+  if (canCache) {
+    if (_scanCFi !== S.fi || _scanC.size > 256) {
+      _scanC.clear();
+      _scanCFi = S.fi;
+    }
+    const flags = (wantB ? 1 : 0) | (wantPr ? 2 : 0) | (wantPy ? 4 : 0) | (bare ? 8 : 0);
+    const extSig = (wantB && o.extinct && o.extinct.size) ? (o.extinct._v || o.extinct.size) : 0;
+    const crisisSig = S.crisis
+      ? (S.crisis.id + ':' + (S._phase | 0) + ':' + (S._hardKill || 0) + ':' + (S._hardFor || ''))
+      : '';
+    const hasP = (wantB && rid) ? Env.hasPress(rid) : false;
+    const envSig = hasP ? (Env.ver(rid) + ':' + Math.floor(Env.now() * 5)) : '0';
+    sKey = rid + '|' + AX_GEN + '|' + meDiet + '|' + m + '|' + flags + '|' + extSig + '|' + crisisSig + '|' + envSig;
+    const hit = _scanC.get(sKey);
+    if (hit !== undefined) return hit;
+  }
   const lo = m / 4, hi = m * 10, dead = wantB ? (o.extinct || null) : null;
-  const me = wantB ? myEco() : null;              // 玩家五轴位置：一次调用只要算一次
-  // 危机存活按**本区温度**折算，与物种无关——提到循环外，
-  // 旧写法每个物种都 `regionOf(S.fi, rid)` 查一次。
-  const T = rid ? (regionOf(S.fi, rid) || {}).T : 20;
-  // 野生身体的直接杀伤**与体重无关**（`pressParts` 的轴项全 0，只剩食性梯度），
-  // 而一个区一帧里至多几种食性。按食性缓存一次，把「每物种一次 pressParts」
-  // 压到「每食性一次」（v2026.120）。
-  let pressByDiet = null;      // 食性 → 直接杀伤；裸对象 + 内联查（不为每次扫描建闭包）
-  let ovByDiet = null;         // 物种食性 → [肉,植,鱼,虫] 四个通道各自的重叠度
-  // 竞争份额要**分通道**：每条通道只跟吃那条通道的物种抢。
-  // 旧写法只有一个 `B`（按 `S.diet` 一个标签筛），四通道共用同一个分母，
-  // 与「总份额 = Σ 通道值 × 该通道份额」对不上。
+  const me = wantB ? myEco() : null;
+  const T = curR ? curR.T : (rid ? 20 : 20);
+  let pressByDiet = null;
+  let ovByDiet = null;
   const Bd = { meat: 0, plant: 0, fish: 0, insect: 0 };
-  // ② 捕食
   const sI = (wantPr && !bare) ? senseIdx() : 0, lI = (wantPr && !bare) ? locoIdx() : 0;
   const pAqua = (wantPr && !bare) ? Math.min(1, Math.max(0, axSum(S.owned, 'aqua'))) : 0;
   let nCarn = 0, nHerb = 0, nBig = 0, nAmb = 0, nPur = 0, nPisc = 0, P = 0, P0 = 0, Ppisc = 0;
-  // ③ 猎物
   const jaw = (wantPy && !bare) ? jawIdx() : 0;
-  // 武器（v2026.157，第四条落点 v2026.166）：扫描里喂两处——肉食猎物（preyScore）
-  // 与防御（下面 up 的压力折减）。鱼食在 `cellOf` 的 fish 列、种间竞争在
-  // `regionTarget` 的通道循环。与体型无关，旧的 /(1+m/1500) 已删。
   const wpn = ((wantPy || wantPr) && !bare) ? weaponIdx() : 0;
   let S0 = 0, S1 = 0, S2 = 0;
 
   for (const e of full) {
     const n = e[1] || 0, mm = e[2] || 1, dt = e[3] || 'herb';
-    // 生态位向量**按需**查：旧写法只在「通过食性/体型筛选的竞争者」与「够得着的
-    // 鱼食者」身上查；提到循环头等于给每个物种都查一次（实测反而更慢）。
     let eq = null, eqDone = false;
-
-    // ── ① 竞争生物量 ───────────────────────────────────────────────
-    // 食性相近（重叠 > 0）、体型同档（[m/4, 10m)）、没被挤死。三条缺一不可：
-    // 植食恐龙挤不到肉食恐龙，1 t 的植食者与 20 g 的哺乳类不共享「位置」。
     if (wantB) {
       if (ovByDiet === null) ovByDiet = Object.create(null);
       let ovs = ovByDiet[dt];
@@ -4001,24 +3923,16 @@ function scanSpecies(rid, r, o) {
       if ((ovs[0] > 0 || ovs[1] > 0 || ovs[2] > 0 || ovs[3] > 0)
           && !(dead && dead.has(e[0])) && mm >= lo && mm < hi) {
         if (!eqDone) { eq = eqOf(e[0]); eqDone = true; }
-        // 直接杀伤通道按**每个物种自己**的食性折算（v2026.107）：汞灾里这片林子的
-        // 顶级捕食者先垮，植食者基本没事——群落的相对构成因此会变，不只是整体缩水。
-        // 野生群落没有节点记录，轴项按中性算；同一食性在本区内的值相同，缓存复用。
         if (pressByDiet === null) pressByDiet = Object.create(null);
         let pv = pressByDiet[dt];
         if (pv === undefined) pv = pressByDiet[dt] = Env.pressOf(rid, dt, null);
         let w = n * crisisSurvive(e, T, eq) * pv;
-        // 特殊生态位错开（§3.42 需求7）：按五轴的**差值**插值，不再一刀切。
-        // damp = 1 − (1 − f)·|玩家 − 竞争者|，与后端 guild.eco_damp 同一套语义。
         if (eq) {
           for (let k = 0; k < 5; k++) {
             const dv = Math.abs(me[k] - eq[k]);
             if (dv > 0.001) w *= 1 - (1 - ECO_W[k]) * Math.min(1, dv);
           }
         } else {
-          // 没有数值记录的物种：按「陆生 + 昼行」处理（等价 eq=[0,0,0,0,0]）。
-          // 补上夜行那一轴，否则 2368 属里只有 135 个有数值的会对「昼夜活动」有反应。
-          // 飞行用剂量式（v2026.33）：半翼与动力飞行在生态位这条线上才有区别。
           if (me[3] > 0) w *= 1 - (1 - ECO_W[3]) * Math.min(1, me[3]);
           if (me[4] > 0) w *= 1 - (1 - ECO_W[4]) * me[4];
         }
@@ -4028,29 +3942,23 @@ function scanSpecies(rid, r, o) {
         if (ovs[3]) Bd.insect += w * ovs[3];
       }
     }
-
-    // ── ② 捕食压力 ─────────────────────────────────────────────────
     if (wantPr) {
       if (dt === 'pisc') {
-        // 鱼食者：威胁要按**接触概率**折算（岸线相遇留底，你在水里才满额）。
         const w0 = predW(mm / m);
         if (w0 > 0.05) {
           if (!eqDone) { eq = eqOf(e[0]); eqDone = true; }
           const sAqua = eq ? eq[0] : PISC_AQUA_DEF;
-          // pAqua 归一到 AQUA_FULL：买一格半水生就算「你在水里」。
           const inWater = Math.min(1, pAqua / AQUA_FULL);
           const contact = sAqua * (AQUA_EDGE + (1 - AQUA_EDGE) * inWater);
           const w = w0 * contact;
           if (w > 0.01) {
-            // **只进 nPisc**：nBig/nAmb/nPur 是「陆上肉食者」的口径，面板与
-            // `__predScan` 都按它统计，混进去会得到自相矛盾的读数。
             nPisc++;
             const amb = (mm / m) >= PRED_AMBUSH_X;
             const wS = amb ? 0.85 : 0.25;
             const esc = PRED_EMAX * (wS * sI + (1 - wS) * lI);
             P0 += w;
             P += w * (1 - esc);
-            Ppisc += w;          // 鱼食者贡献的那一份（诊断：新旧口径的差就是它）
+            Ppisc += w;
           }
         }
       } else if (dt === 'carn' || dt === 'omni') {
@@ -4058,55 +3966,39 @@ function scanSpecies(rid, r, o) {
         const x = mm / m, w = predW(x);
         if (w > 0.05) {
           nBig++;
-          // 巨型（≥6 倍体重）＝伏击型：几乎全靠先发现；中型＝追击型：主要靠跑，
-          // 留 0.25 给感知——没看见就无从起跑（Sellers & Manning 2017 / Ostrom 1969）。
           const amb = x >= PRED_AMBUSH_X;
           if (amb) nAmb++; else nPur++;
           const wS = amb ? 0.85 : 0.25;
           const esc = PRED_EMAX * (wS * sI + (1 - wS) * lI);
-          // **减免放在求和内部**：三个暴龙 + 一只驰龙的区，长腿只对那一个驰龙有用。
-          P0 += w;                 // 无逃脱时的名义压力（P0−P 就是逃脱挣回来的）
+          P0 += w;
           P += w * (1 - esc);
         }
       } else if (dt === 'herb') nHerb++;
     }
-
-    // ── ③ 猎物构成 ─────────────────────────────────────────────────
-    // 只累加与 `down` 无关的原始和，`down` 出循环后再代入（见函数头）。
     if (wantPy) {
-      const bio = n * mm;                          // 生物量 = 个体数 × 体重
-      // pref / 反抗项按体重查表（v2026.122，见 `preyCached`）：这两条曲线只认体重比与咬合，
-      // 逐物种重算是纯浪费——它是整个模拟最大的单项（12 区 16 支系实测占步耗 29%）。
+      const bio = n * mm;
       const pref = preyCached(mm, m, jaw)[3];
       S0 += bio; S1 += bio * pref; S2 += bio * pref * pref;
     }
   }
-
-  // ② 的后处理：肉食占比 → 猎物折减；威胁权重 → 容量压制（指数，天然趋零）
   let pr = null;
   if (wantPr) {
     const ratio = (nCarn + nHerb) > 0 ? nCarn / (nCarn + nHerb) : 0;
     const down = Math.max(PRED_DOWN_FLOOR, 1 - PRED_DOWN_MAX * ratio);
-    // 防御（v2026.157）：一身爪牙按比例削掉「这次攻击成功」的概率。乘性而不是
-    // 加性——逃脱与反击是两道独立的关（先跑，跑不掉再顶回去），相加会把两条概率
-    // 当成同一件事。W=1 时压力最多削 45%。
-    // 无界之索求 槽 4：捕食压 ×2（仅作用于玩家本体，不改变全裸基准）
     if (!bare) P *= predPressResMul();
     const pEff = P * (1 - PRED_W_DEF * wpn);
     let up = pEff > 0 ? Math.max(PRED_FLOOR, Math.exp(-PRED_K * pEff)) : 1;
-    // 群居稀释只削「损失」：up 已经是 1 的区（没有捕食者）稀释无从谈起——
-    // 这正是「雨林里成群没用」的来源。放在逃脱之后：群居改的是「能否锁定个体」。
     if (up < 1 && !bare) up = 1 - (1 - up) * groupDelta(r);
     pr = { down, up, ratio, nCarn, nHerb, nBig, nAmb, nPur, nPisc, P, P0, Ppisc, w: wpn };
   }
-  // 总 B（给 rivalN / 面板）：按玩家四通道值加权，**但通道要先过 `compCh()` 的闸门**。
-  // 没过闸门的通道权重是 0——「点了一格食性拓宽」不等于你要跟整个植食公会抢草吃。
   let B = 0;
   if (wantB) {
     const fB = compCh();
     B = Bd.meat * fB.meat + Bd.plant * fB.plant + Bd.fish * fB.fish + Bd.insect * fB.insect;
   }
-  return { B, Bd, pr, sum: wantPy ? { S0, S1, S2, w: wpn, jaw } : null };
+  const res = { B, Bd, pr, sum: wantPy ? { S0, S1, S2, w: wpn, jaw } : null };
+  if (canCache) _scanC.set(sKey, res);
+  return res;
 }
 
 // ③ 的后处理：把原始和按 `down` 代入，得到猎物红利。
@@ -4314,6 +4206,7 @@ function trySqueeze(s) {
   let rnd = Math.random() * tot, pick = cands[0];
   for (const x of cands) { rnd -= x[1]; if (rnd <= 0) { pick = x; break; } }
   dead.add(pick[0]);
+  dead._v = (dead._v || 0) + 1;
   let epNote = '';
   const kt = resTier('khorne', 3);
   if (kt >= 0) {
@@ -4624,7 +4517,19 @@ const EP_R_LO = 0.9;
 const EP_R_SPAN = 4.9;
 const EP_R_HALF = 4.0;
 
+const _bareC = new Map();
+let _bareSig = '';
 function bareTarget(rid, fi) {
+  const here = S.regions.find(x => x.id === rid);
+  const useK = !!(here && here.ip);
+  const bSig = AX_GEN + '|' + S.tier + '|' + S.diet;
+  if (bSig !== _bareSig || _bareC.size > 256) {
+    _bareC.clear();
+    _bareSig = bSig;
+  }
+  const bKey = fi + '|' + rid + '|' + (useK ? 1 : 0);
+  const cached = _bareC.get(bKey);
+  if (cached !== undefined) return cached;
   const F = PT_BY_MA[FR[fi].ma];
   if (!F) return 0;
   const row = F.R[rid];
@@ -4634,18 +4539,16 @@ function bareTarget(rid, fi) {
   const ch = channelsOf(S.owned);
   const staple = ch.staple || domChOf(ch, S.diet);
   const fBare = (ch[staple] || 0) * 0.5;
-  if (!(fBare > 0)) return 0;
+  if (!(fBare > 0)) { _bareC.set(bKey, 0); return 0; }
   const colName = CH2COL_BARE[staple] || 'carn';
   const col = row[k * DIET_TAGS.length + dietIdx(colName)];
-  if (!col) return 0;
+  if (!col) { _bareC.set(bKey, 0); return 0; }
   let nCol = col[0];
   if (staple === 'fish') {
     const cc = row[k * DIET_TAGS.length + dietIdx('carn')];
     if (cc && cc[0] > 0) nCol = Math.min(nCol, FISH_N_CAP * cc[0]);
   }
   const kCol = col[1] > 0 ? col[1] : nCol;
-  const here = S.regions.find(x => x.id === rid);
-  const useK = !!(here && here.ip);
   let v = tempFit(null, r, S.owned);
   if (colName === 'insect') {
     const ax = LADDER_AX[S.tier];
@@ -4656,16 +4559,18 @@ function bareTarget(rid, fi) {
       mul = Math.min(mul, row[cc][0] / row[ci][0]);
     v *= mul;
   }
-  if (!(v > 0)) return 0;
+  if (!(v > 0)) { _bareC.set(bKey, 0); return 0; }
   const bareDf = useK ? 1 : diseaseInfo(EMPTY_OWNED, 0.55, 0).fit;
   const base = (useK ? kCol : nCol) * v * bareDf;
-  if (!(base > 0)) return 0;
+  if (!(base > 0)) { _bareC.set(bKey, 0); return 0; }
   const wantPy = colName === 'carn';
   const sc = r ? scanSpecies(rid, r, { m: massOf(), wantPr: true, wantPy, bare: true }) : null;
   const pr = sc ? sc.pr : null;
   const pb = sc ? preyScore(sc.sum, pr, true) : 1;
   const fUp = pr ? pr.up : 1;
-  return fBare * base * pb * fUp;
+  const out = fBare * base * pb * fUp;
+  _bareC.set(bKey, out);
+  return out;
 }
 
 // EP 速率只取决于「实际平均密度 ÷ 同体型全裸参考体的均衡密度」：
@@ -4828,13 +4733,40 @@ function livePopOf(baseN, rid) {
   const rel = clamp((POP_LIVE.walk + wave + POP_LIVE.tick) * damp, -0.007, 0.007);
   return Math.max(1, baseN * (1 + rel));
 }
+let _HUD = null;
+function hudEls() {
+  if (_HUD) return _HUD;
+  _HUD = {
+    ma: $('#ma'), per: $('#per'), tlProg: $('#tlProg'), tlCris: $('#tlCris'),
+    epv: $('#epv'), nnum: $('#nnum'), nunit: $('#nunit'), epval: $('#epval'),
+    epline: $('#epline'), fitline: $('#fitline'), cval: $('#cval'), cline: $('#cline'),
+    epbar: $('#epbar'), nbar: $('#nbar'), cbar: $('#cbar'), rciv: $('#rciv'),
+    tlTxL: $('#tlTxL'), tlTxR: $('#tlTxR'), tlIcL: $('#tlIcL'), tlIcR: $('#tlIcR'),
+    tlIcM: $('#tlIcM'), card: $('#card'),
+  };
+  return _HUD;
+}
+function paintFastBars() {
+  const H = hudEls();
+  const tVis = Math.min(TOTAL_SEC, S.t + simAcc);
+  setTlBar(H.tlProg, crisisProgAt(tVis), 1);
+  if (S.crisis && S.crisisDur) {
+    setTlBar(H.tlCris, clamp((tVis - S.crisisStart) / S.crisisDur, 0, 1), -1);
+  }
+  const epVis = S.epAcc + S.epRate * simAcc;
+  segFill(H.epbar, epVis - Math.floor(epVis));
+  if (S.owned.has('文化累积')) {
+    segFill(H.cbar, (S.know + S.knowRate * simAcc) / KNOW_GOAL);
+  }
+}
 function paintLivePop() {
+  const H = hudEls();
   const nv = fmtNSplitLive(livePopOf(totalN(), null));
-  setTxt($('#nnum'), nv[0]);
-  setTxt($('#nunit'), nv[1]);
+  setTxt(H.nnum, nv[0]);
+  setTxt(H.nunit, nv[1]);
   if (S.sel && CARD && CARD.el && CARD.el.style.visibility === 'visible') {
     const mine = S.regions.find(x => x.id === S.sel);
-    const bn = document.getElementById('cv_you_n');
+    const bn = CARD.youN;
     if (mine && bn) setTxt(bn, fmtNLive(livePopOf(mine.N, S.sel)));
   }
 }
@@ -4852,52 +4784,54 @@ function frameStep(now) {
     // 切走标签页再回来时别一口气补上百步（宁可慢，不要跳）
     if (simAcc > 0.5) simAcc = 0.5;
     if (simAcc >= SIM_STEP) {
-      // 预算换步数：这台机器一步要 stepMs，一帧只给它 STEP_BUDGET_MS。
-      // 够走就按 1/60 的定步长走（口径与倍速无关）；不够就把步数压到预算内、
-      // 用更大的 dt 把同一段时间走完——**时间一秒不丢，只是积分变粗**。
       const canDo = Math.max(1, Math.min(90, Math.floor(STEP_BUDGET_MS / Math.max(stepMs, 0.02))));
       const need = Math.floor(simAcc / SIM_STEP);
       const t0 = performance.now();
+      let didRun = 0;
       if (need <= canDo) {
-        // 弹卡会把 S.paused 置真：这一帧立刻停下，别再补步。
-        // 否则同一帧里继续 advance，下一张卡会盖掉刚弹的这张（v2026.134）。
         while (simAcc >= SIM_STEP) {
-          advance(SIM_STEP); simAcc -= SIM_STEP;
+          const fi0 = S.fi;
+          advance(SIM_STEP); simAcc -= SIM_STEP; didRun++;
           if (S.paused) { simAcc = 0; break; }
+          if (S.fi !== fi0) break; // 跨帧当帧立刻收手，避免同一帧堆叠额外步
         }
       } else {
         const dt = Math.min(0.5, simAcc / canDo);
+        let switched = false;
         for (let k = 0; k < canDo; k++) {
-          advance(dt);
+          const fi0 = S.fi;
+          advance(dt); didRun++;
           if (S.paused) break;
+          if (S.fi !== fi0) { switched = true; break; }
         }
-        simAcc = 0;
+        simAcc = switched ? Math.max(0, simAcc - dt * didRun) : 0;
       }
-      // 只跟踪「正常一步」的耗时：单帧抖动（GC、切帧重绘）不该把预算一路压低
-      const nRun = Math.max(1, Math.min(need, canDo));
+      const nRun = Math.max(1, didRun);
       stepMs += (Math.max(0.02, (performance.now() - t0) / nRun) - stepMs) * 0.20;
     }
   } else {
     simAcc = 0;
   }
   // 进化页整屏盖住地图且必处于暂停：主循环停掉 HUD 写入与地图重绘。
-  // 144Hz 下 HUD 与份额文字检查节流到 5 Hz（每 200 ms）；地图只在签名真的变化时重绘。
+  // EP 进度条与顶部总进度/危机条每 rAF 60 Hz 连续插值滑动；活体种群数提升到 ~15.4 Hz（65ms），HUD 提升到 ~6.25 Hz（160ms）。
   if (!evoOpen) {
     if (S.phase === 'play' && !S.paused) {
-      const popDue = now - _popLoopT >= 120;
+      paintFastBars();
+      const popDue = now - _popLoopT >= 65;
       stepPopLive(dtReal, popDue);
       if (popDue) {
         _popLoopT = now;
         paintLivePop();
       }
     }
-    if (now - _hudLoopT >= 200) {
+    if (now - _hudLoopT >= 160) {
       _hudLoopT = now;
       paintHUD();
       if (S.phase === 'play' && !S.paused) requestDraw();
     }
+    const cEl = hudEls().card;
     if (S.phase === 'play' && !S.paused && S.sel &&
-        $('#card').style.visibility === 'visible' &&
+        cEl && cEl.style.visibility === 'visible' &&
         now - _cardRefT >= 400 &&
         !document.querySelector('#card .acts button:hover')) {
       _cardRefT = now;
@@ -5104,12 +5038,12 @@ function advance(dt) {
   const dtMa = Math.max(0, maPrev - ma);
   const fi = frameAt(ma);
   if (fi !== prevFi) {
-    // 跨帧：几何与下一帧底图均已由 prefetchLand 提前异步解码，直接切换引用零卡顿
+    // 跨帧：几何与下一帧底图均已由 prefetchLand 提前异步解码，直接切换 slot 可见性零卡顿
     S.fi = fi;
     mfLoad(fi);
-    drawSig = '';
+    invalidateMapVecs();
     if (!GEO[fi]) {
-      ensureGeo(fi).then(() => { drawSig = ''; requestDraw(); }).catch(() => {});
+      ensureGeo(fi).then(() => { invalidateMapVecs(); requestDraw(); }).catch(() => {});
     }
     prefetchLand(fi);
     settleFrame(fi);
@@ -5448,6 +5382,8 @@ const CRISIS_PRESS_MUL = 1.35;
 //        野生群落另按 `disK` 平摊。半衰期 30 秒比植被还快——流行病烧完就没了。
 const Env = (() => {
   const o = {};                                     // rid -> {veg,temp,sea,dis,tox,ash,uv,fire,wipe}
+  let envVer = 0;
+  const VER = {};
   const CAP = { veg: 0.6, temp: 6, sea: 0.25, dis: 1, tox: 1, ash: 1, uv: 1, fire: 1, wipe: 1 };
   // 危机期的通道上限（v2026.111）：**取消封顶**。
   // 旧版所有灾害共用一套「安全边界」——veg 最多 −60%、temp 最多 ±6 ℃。那是给
@@ -5468,6 +5404,7 @@ const Env = (() => {
     // 会在下一次补算时跟着旧值一起被衰减，方向反了）。`mat` 顺手把 TS 对齐到 envT。
     if (!mat(rid)) o[rid] = {};
     TS[rid] = envT;
+    VER[rid] = ++envVer;
     // v2026.111：危机里的灾害走 CAP_STRONG（不封顶），背景事件仍走 CAP。
     // `strong` 由 fireEvent 按「这一发是不是发生在危机窗口内」传入——同一个函数
     // 被两条路共用，所以不能靠全局 S.crisis 判断（探针会手工造危机）。
@@ -5524,7 +5461,7 @@ const Env = (() => {
       else { e[k] = v; live++; }
     }
     if (dead) for (const k of dead) delete e[k];
-    if (!live) { delete o[rid]; delete TS[rid]; return null; }
+    if (!live) { delete o[rid]; delete TS[rid]; VER[rid] = ++envVer; return null; }
     return e;
   }
   // tick 现在只推进时钟：真正的衰减发生在下一次 `mat(rid)`。语义上等价于
@@ -5577,6 +5514,8 @@ const Env = (() => {
   function reset() {
     for (const k in o) delete o[k]; for (const k in HOST) delete HOST[k];
     for (const k in HALF) delete HALF[k]; for (const k in TS) delete TS[k];
+    for (const k in VER) delete VER[k];
+    envVer++;
   }
   // 疫情强度（0..1）。**故意不并进 kOf**：kOf 是「这块地的产出」，
   // 而疫情是「个体在死」——两者在份额上的表现相反（见 diseaseOf 的注释）。
@@ -5734,11 +5673,15 @@ const PRESS_AMP = { tox: 0.42, ash: 0.54, uv: 0.48, fire: 0.47 };
     reset();
     if (!d) return;
     const src = d.o || {}, hf = d.half || {};
-    for (const rid of Object.keys(src)) o[rid] = Object.assign({}, src[rid]);
+    for (const rid of Object.keys(src)) { o[rid] = Object.assign({}, src[rid]); VER[rid] = ++envVer; }
     for (const rid of Object.keys(hf)) HALF[rid] = Object.assign({}, hf[rid]);
   }
+  function has(rid) { return !!o[rid]; }
+  function hasPress(rid) { const e = o[rid]; return !!(e && (e.tox || e.ash || e.uv || e.fire)); }
+  function ver(rid) { return VER[rid] || 0; }
+  function now() { return envT; }
   return { add, tick, kOf, tOf, aOf, areaMul, disOf, disFor, hostOf, disK, of, reset, mat,
-           dump, load,
+           dump, load, has, hasPress, ver, now,
            pressParts, pressOf, pressLoss, wipeOf, liveOf, _o: o };
 })();
 
@@ -6707,7 +6650,6 @@ function settleFrame(fi) {
       S.regions.map(r => r.id + ':' + Math.round(r.N / 1e4) + 'w/' + Math.round(100 * r.share) + '%').join(' ') +
       '] S=' + (100 * S_of()).toFixed(2) + '%';
   }
-  paintHUD();
 }
 
 function autoDisperse(fi) {
@@ -6911,10 +6853,11 @@ function setTip(el, txt) {
 function segFill(el, frac) {
   if (!el) return;
   const f = clamp(frac || 0, 0, 1);
-  if (el._segF != null && Math.abs(el._segF - f) < 0.003) return;
-  el._segF = f;
-  const bar = el.querySelector('.fill') || el;
-  bar.style.clipPath = 'inset(0 ' + ((1 - f) * 100).toFixed(2) + '% 0 0)';
+  const q = Math.round(f * 2000);
+  if (el._segQ === q) return;
+  el._segQ = q;
+  const bar = el._fill || (el._fill = el.querySelector('.fill') || el);
+  bar.style.transform = 'translate3d(' + ((f - 1) * 100).toFixed(2) + '%,0,0)';
 }
 // 生态位面板的 HTML（v2026.208）：原来是右栏 `#ecoline` 的专属内容，现在抽成函数——
 // 右栏那张卡已删，改由物种概览页的 `.ovcard` 调用（同一份读数，换个位置）。
@@ -7038,11 +6981,11 @@ function ecoPanelHTML(selRid) {
 function setTlBar(el, frac, dir) {
   if (!el) return;
   const f = clamp(frac || 0, 0, 1);
-  const q = Math.round(f * 200);
+  const q = Math.round(f * 2000);
   if (el._q === q) return;
   el._q = q;
-  const pct = ((1 - f) * 100 * dir).toFixed(1);
-  el.style.transform = 'translateX(' + pct + '%)';
+  const pct = ((1 - f) * 100 * dir).toFixed(2);
+  el.style.transform = 'translate3d(' + pct + '%,0,0)';
 }
 // HUD 图标一次性离线着色（替代 SVG filter:url 与 brightness/invert 滤镜，避免纯 CPU 合成每帧跑滤镜）
 const HUD_TINT = {
@@ -7089,13 +7032,13 @@ function setHudIcon(im, key, color) {
   ent.q.push(im);
 }
 function paintHUD() {
+  const H = hudEls();
   const nowMs = performance.now();
-  // 只有「随时间真的会动」的两块才走节流：区数·面积·繁盛度（跟着种群走）与
-  // 进化角标的可买数（跟着 EP 走）。3 Hz 足够看清。
-  const hudTick = nowMs - (paintHUD._t || 0) >= 320;
+  // 只有「随时间真的会动」的两块才走节流：年代与繁盛度（4.2 Hz，比旧版 320ms 更高频）
+  const hudTick = nowMs - (paintHUD._t || 0) >= 240;
   if (hudTick) paintHUD._t = nowMs;
   if (hudTick) {
-    const maEl = $('#ma');
+    const maEl = H.ma;
     const maStr = S.ma.toFixed(1);
     if (maEl && maEl.firstChild && maEl.firstChild.nodeType === 3) {
       if (maEl.firstChild.nodeValue !== maStr) maEl.firstChild.nodeValue = maStr;
@@ -7103,79 +7046,51 @@ function paintHUD() {
       setHTML(maEl, maStr + '<small>Ma</small>');
     }
   }
-  setTxt($('#per'), periodName(S.ma) + (epochName(S.ma) ? '  ' + epochName(S.ma) : ''));
-  // 左槽＝「距下一个危机」的进度（v2026.379）：以上一场危机开演为 0 点，
-  // 每开一场危机就清零重来；最后一场（K–Pg）之后没有下一场，直接给满。
-  const pr = nextCrisisProg();
-  setTlBar($('#tlProg'), pr, 1);
-  setTxt($('#epv'), Math.floor(S.ep));
+  setTxt(H.per, periodName(S.ma) + (epochName(S.ma) ? '  ' + epochName(S.ma) : ''));
+  const pr = crisisProgAt(S.t);
+  setTlBar(H.tlProg, pr, 1);
+  setTxt(H.epv, Math.floor(S.ep));
   paintLivePop();
-  setTxt($('#epval'), Math.floor(S.ep));
-  // 物种数槽的进度条＝**繁盛度**（v2026.402）：与右侧那个百分数同口径（`fitness()`），
-  // 不再用「种群 ÷ 1.2 亿」——那个比例对大体型永远打不满，也跟过得好不好无关。
-  // 繁盛度条跟着 hudTick 走（fitness() 要逐区算目标值，每帧算是浪费），见下
-  // EP 进度条：显示「攒到下一个 EP 点」的实时进度（epAcc 的小数部分），
-  // 涨满一格 +1 EP 再回零——玩家能直接看到 EP 在涨，而不是一个静态的累积数。
+  setTxt(H.epval, Math.floor(S.ep));
   const epFrac = S.epAcc - Math.floor(S.epAcc);
-  segFill($('#epbar'), epFrac);
+  segFill(H.epbar, epFrac);
   if (S.phase === 'play' && S.regions && S.regions.length) S.epRate = epParts().rate;
   S.knowRate = knowRateOf();
-  // 速率钉在「演化点」数字的右侧；「已用 xx 节点 xx」不在这条底栏重复。
-  setTxt($('#epline'), (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
-  // 两个资源栏位（EP / 知识）随状态刷新
+  setTxt(H.epline, (S.epRate * S.speed * SPEED_X2).toFixed(2) + ' EP/s');
   const hasCiv = S.owned.has('文化累积');
-  $('#rciv').classList.toggle('hide', !hasCiv);
+  if (H.rciv) H.rciv.classList.toggle('hide', !hasCiv);
   if (hasCiv) {
-    setTxt($('#cval'), Math.floor(S.know));
-    // 第三槽右侧是**知识获取速率**（不是折扣）：折扣只在买卖节点时才有意义，
-    // 挂在首页底栏上是死的。与 `#epline` 同口径，乘速度倍率。
-    setTxt($('#cline'), (S.knowRate * S.speed * SPEED_X2).toFixed(2) + ' K/s');
-    segFill($('#cbar'), S.know / KNOW_GOAL);
+    setTxt(H.cval, Math.floor(S.know));
+    setTxt(H.cline, (S.knowRate * S.speed * SPEED_X2).toFixed(2) + ' K/s');
+    segFill(H.cbar, S.know / KNOW_GOAL);
   }
   if (evoOpen) paintEvoSlots();
-  // 选中区在这里算一次：生态面板的签名与「立地兑现」都要用它
-  const selRid = (S.sel && regionOf(S.fi, S.sel)) ? S.sel
-    : (S.regions && S.regions.length ? S.regions[0].id : null);
   if (hudTick) {
-  // v2026.382：右栏「疆域」那块（#statline：N 区 · 面积 · N 条后路）连 HTML 一起删了，
-  // 面积搬去物种概览的「领地」行、后路数在概览「支系」行，这里只剩繁盛度读数。
-  // 繁盛度读数（v2026.381）：只写百分数，排版同 `#epline`，颜色同 `#nbar`。
-  const fit = fitness();
-  segFill($('#nbar'), fit);
-  setTxt($('#fitline'), fmtPct(fit));
+    const fit = fitness();
+    segFill(H.nbar, fit);
+    setTxt(H.fitline, fmtPct(fit));
   }
-  // 事件计数
-  // 倒计时显示的是**还剩多少秒实时**，不是仿真秒。仿真秒与倍速无关（档位只改
-  // 每秒跑几步），所以必须除以当前速率 —— 否则 4× 档嘴上说「15 分」，实际
-  // 3 分钟就到了。危机的「还剩」同理。
-  // v2026.378：这两行字回到条上——左槽正下方一行倒计时，右槽正下方一行危机读数。
-  // 菱形的 title 留着（多一个「总进度 xx%」），鼠标悬停时还能看全。
-  const nextT = nextEventT();
-  const nextTx = nextT ? '距' + nextT.name + '还剩 ' + clockReal(nextT.sec - S.t) : '最后一段';
-  setTxt($('#tlTxL'), nextTx);
-  setTip($('#tlIcL'), '距下一个危机 ' + (pr * 100).toFixed(1) + '%\u2002' + nextTx);
-  // 危机条：事件持续期间才长，**没有危机时长度就是 0**（封口缩在中间菱形底下）。
-  const crEl = $('#tlCris');
+  const nextT = nextEventAt(S.t);
+  const nextTx = nextT ? '距' + nextT.name + '还剩 ' + clockReal(nextT.t - S.t) : '最后一段';
+  setTxt(H.tlTxL, nextTx);
+  setTip(H.tlIcL, '距下一个危机 ' + (pr * 100).toFixed(1) + '%\u2002' + nextTx);
+  const crEl = H.tlCris;
   if (S.crisis && S.crisisDur) {
     const u = clamp((S.t - S.crisisStart) / S.crisisDur, 0, 1);
     setTlBar(crEl, u, -1);
     const left = Math.max(0, S.crisisDur - (S.t - S.crisisStart));
-    // 灾害进度（v2026.106）：时段是容器，玩家要能看出里面还剩几次环境灾变。
     const pl = S.crisis.plan || [];
     const pk = pl.length ? '\u2002灾害 ' + Math.min(S._planIdx || 0, pl.length) + '/' + pl.length : '';
     const crTx = '☄ ' + S.crisis.name + '\u2002还剩 ' + clockReal(left) + '\u2002' +
       (100 - u * 100).toFixed(0) + '%' + pk;
-    setTxt($('#tlTxR'), crTx);
-    setTip($('#tlIcR'), crTx);
+    setTxt(H.tlTxR, crTx);
+    setTip(H.tlIcR, crTx);
   } else {
     setTlBar(crEl, 0, -1);
-    setTxt($('#tlTxR'), '');
-    setTip($('#tlIcR'), '当前没有危机');
+    setTxt(H.tlTxR, '');
+    setTip(H.tlIcR, '当前没有危机');
   }
-  // 暂停时中菱形图标换成暂停符号（v2026.384；v2026.386 起暂停只靠它提示，
-  // 原来的「已暂停」暂停牌已删）。结算、选地、开树时它同样会自己换回来。
-  // 只在这条布尔翻转时写一次 DOM。
-  const mIc = $('#tlIcM');
+  const mIc = H.tlIcM;
   if (mIc && mIc.firstElementChild) {
     const pz = !!(S.paused && S.phase === 'play' && !evoOpen);
     if (mIc._pz !== pz) {
@@ -7195,24 +7110,40 @@ function clock(sec) {
 function rateNow() { return S.speed * SPEED_X2; }
 // 仿真秒 → 按当前速率折算的实时秒，再格式化
 function clockReal(simSec) { return clock(simSec / rateNow()); }
-function nextEventT() {
-  for (const k of EV.kill) {
-    const t = tAt(k.t0);
-    if (t > S.t) return { name: k.name, sec: t };
+let _evTimes = null;
+let _evBrIdx = 0;
+function evTimesList() {
+  if (!_evTimes) {
+    _evTimes = (EV.kill || []).map(k => ({ name: k.name, t: tAt(k.t0) }));
   }
-  return null;
+  return _evTimes;
 }
-// 左槽进度：从「上一场危机开演」走到「下一场危机开演」的完成度。
-// 与 nextEventT() 同一份 EV.kill（按时间升序），所以两行读数永远对得上。
-function nextCrisisProg() {
-  let prev = 0, next = null;
-  for (const k of EV.kill) {
-    const t = tAt(k.t0);
-    if (t <= S.t) { prev = t; continue; }
-    next = t; break;
+function evBracketAt(tNow) {
+  const list = evTimesList();
+  const n = list.length;
+  if (!n) return { prev: 0, next: null };
+  if (_evBrIdx > 0 && (_evBrIdx >= n ? tNow < list[n - 1].t : tNow < list[_evBrIdx - 1].t)) {
+    _evBrIdx = 0;
   }
-  if (next == null || next <= prev) return 1;      // 已经没有下一场了
-  return clamp((S.t - prev) / (next - prev), 0, 1);
+  while (_evBrIdx < n && list[_evBrIdx].t <= tNow) _evBrIdx++;
+  const prev = _evBrIdx > 0 ? list[_evBrIdx - 1].t : 0;
+  const next = _evBrIdx < n ? list[_evBrIdx] : null;
+  return { prev, next };
+}
+function nextEventAt(tNow) {
+  return evBracketAt(tNow).next;
+}
+function nextEventT() {
+  const nx = evBracketAt(S.t).next;
+  return nx ? { name: nx.name, sec: nx.t } : null;
+}
+function crisisProgAt(tNow) {
+  const b = evBracketAt(tNow);
+  if (!b.next || b.next.t <= b.prev) return 1;
+  return clamp((tNow - b.prev) / (b.next.t - b.prev), 0, 1);
+}
+function nextCrisisProg() {
+  return crisisProgAt(S.t);
 }
 function toast(html, kind) {
   const d = document.createElement('div');
@@ -8127,23 +8058,19 @@ function pageStates(e) {
 // 空闲预建：开局后把各页签的 DOM 先建好（只建不挂，几十毫秒一页，分散到空闲片里）
 function prebuildPages() {
   const tabs = [...document.querySelectorAll('#evotabs .etab')].map(b => b.dataset.tab).filter(t => t && t !== 'overview');
-  const ric = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 200));
-  // 一个空闲片只做一件事：① 概览页剪影（2D 画布首绘，不排版）② 进化页外壳排版
-  // ③ 每个页签建 DOM + 排版 ④ 挂上当前页签再排一次。整页一次排完在手机上是一次 60ms+ 的卡顿。
-  const lay = () => { if (!evoOpen) void $('#evo').offsetWidth; };
+  const ric = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 8 }), 180));
   const jobs = [
     () => { if (!evoOpen) overviewEl(); },
-    lay,
-    ...tabs.map(t => () => { const e = pageEntry(t); if (e) lay(); }),
-    () => { if (!evoOpen) { renderTree(); lay(); } },
+    ...tabs.map(t => () => { pageEntry(t); }),
+    () => { if (!evoOpen) { renderTree(); void $('#evo').offsetWidth; } },
   ];
   const step = () => {
     const f = jobs.shift();
     if (!f) return;
     try { f(); } catch (e) {}
-    if (jobs.length) ric(step, { timeout: 1200 });
+    if (jobs.length) ric(step, { timeout: 1500 });
   };
-  ric(step, { timeout: 1200 });
+  ric(step, { timeout: 1500 });
 }
 
 // 壳：保住滚动位置（换挂载时 scrollHeight 会瞬间变，浏览器会把滚动钳回去）。
@@ -9824,16 +9751,10 @@ function spawnBranch(rid, mutId) {
 // 的 `clip-path`——手机上 8 行 × 2 层裁剪是开卡掉帧的大头。`decoding="async"` 让图片
 // 解码不阻塞布局。
 function labIc(file, zh) {
-  // v2026.218：卡片里的图标不再套切角框，只留素材本身——框太抢眼，一行一个方块
-  // 比数字还重。那套框（渐变 #icg + 青边 + 右上角三角）挪到顶部新闻图标上去了。
+  const srcAttr = (typeof window !== 'undefined' && window.__IMG) ? '' : ' src="' + nodePic(file) + '"';
   return '<span class="l ic" title="' + zh + '">' +
-    '<img class="im" decoding="async" src="' + nodePic(file) + '" alt="' + zh + '"></span>';
+    '<img class="im" data-k="' + file + '" decoding="async"' + srcAttr + ' alt="' + zh + '"></span>';
 }
-// 卡片骨架只建一次（v2026.304）。行数是固定的：头带 + 组成/气候/植被/环境/季节 +
-// 分隔线 + 你/下限/生物 + 按钮区。以前每次打开都 `c.innerHTML = …` 整块重来——
-// 解析二十多段字符串、重建 7 个 <img>、触发 7~12 次布局（实测 Layout 16~58 ms，
-// 手机翻倍）。现在节点建一次、之后只改 textContent / 小段 innerHTML，
-// 条件行（环境、下限）用 display 收起而不是删节点。
 let CARD = null;
 function cardSkeleton() {
   if (CARD) return CARD;
@@ -9852,9 +9773,18 @@ function cardSkeleton() {
     row('min', 'k_min', '下限') +
     row('bio', 'k_bio', '生物') +
     '<div class="acts"></div>';
-  CARD = { el: c, t: $('#chd_t'), a: $('#chd_a'), acts: c.querySelector('.acts') };
+  CARD = {
+    el: c, t: $('#chd_t'), a: $('#chd_a'), acts: c.querySelector('.acts'),
+    actsHtml: '', actsRid: null, actsCost: -1,
+    envShow: null, minShow: null,
+    lastRid: null, youStatic: '', youN: null,
+  };
   c.querySelectorAll('.row').forEach(r => {
     CARD[r.id.slice(3)] = { row: r, v: r.querySelector('.v') };
+  });
+  c.querySelectorAll('.row .l.ic img.im').forEach(im => {
+    const k = im.getAttribute('data-k');
+    if (k) setHudIcon(im, k, '#ffffff');
   });
   return CARD;
 }
@@ -9866,112 +9796,117 @@ function openCard(rid) {
   S.sel = rid;
   const r = regionOf(S.fi, rid);
   if (!r) return;
-  // 环境事件的偏移直接进卡片：温度、面积都读 Env，而不是只乘一个看不见的系数
   const aE = Env.aOf(rid, r), tE = Env.tOf(rid, r);
   const dA = aE - r.a, dT = tE - r.T;
   const dTag = (d, dp) => Math.abs(d) < (dp === 2 ? 0.005 : 0.05) ? '' :
     ' <i class="dv ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '') + d.toFixed(dp) + '</i>';
   const mine = S.regions.find(x => x.id === rid);
-  // ── 最小可维持种群（v2026.114 补）──────────────────────────────────────
-  // 判死线 = 参考密度 × 面积 × φ ÷ rMvp，三个输入里**没有一样跟「你占不占这块地」有关**，
-  // 所以在还没占的地上也能算出同一个数——「要不要扩张到这里」时就能先看到门槛。
-  // 与右侧抽屉、判死分支同源（都是 `mvpOf`），不另算一套。
   const lineC = mvpOf(r.a, S.owned);
   const canExp = S.reachable.includes(rid);
   const cost = expandCost(rid);
   const comps = competitorsOf2(rid, 2);
-  // 覆盖度读 Env：干旱/火山灰/野火会让「密林」当场退成「疏林/灌丛」，
-  // 卡片上看到的是生境类型变了，不只是一行百分比。植被面积 = 陆地面积 × 覆盖度。
   const coverC = vegCoverOf(r, rid);
-  // 温度适性：出带才有折扣，带内不显示（免得每张卡都挂一个 ×1.00）
   const tfC = tempFit(rid, r);
-  // v2026.426：适温折扣固定另起一行——留在均温行里会被窄卡从「适」「温」之间折行
   const tfTag = tfC >= 0.999 ? ''
     : '<br><i class="dv dn">适温 ×' + tfC.toFixed(2) + '</i>';
   const U = cardSkeleton();
   const _t1 = performance.now();
-  U.t.textContent = rid + ' ' + r.b;
-  U.a.innerHTML = aE.toFixed(2) + ' Mkm²' + dTag(dA, 2);
-  U.clim.v.innerHTML = '均温 ' + tE.toFixed(1) + '°C' + dTag(dT, 1) + tfTag +
-    '<br>降水 ' + Math.round(r.P) + ' mm';
-  // 环境行：只有这一区真的挂着事件才显示
+  setTxt(U.t, rid + ' ' + r.b);
+  setHTML(U.a, aE.toFixed(2) + ' Mkm²' + dTag(dA, 2));
+  setHTML(U.clim.v, '均温 ' + tE.toFixed(1) + '°C' + dTag(dT, 1) + tfTag +
+    '<br>降水 ' + Math.round(r.P) + ' mm');
   const ev = Env.of(rid);
   const pct = v => Math.round(v * 100) + '%';
-  // v2026.387：事件造成的植被折减（ev.veg）从「环境」行删掉，紧跟「覆盖 xx%」显示成红色百分数。
-  U.veg.v.innerHTML = '植被 ' + Math.round(coverC * 100) + '%' +
-    (ev && ev.veg ? ' <b style="color:var(--red)">' + (ev.veg > 0 ? '+' : '') + pct(ev.veg) + '</b>' : '');
+  setHTML(U.veg.v, '植被 ' + Math.round(coverC * 100) + '%' +
+    (ev && ev.veg ? ' <b style="color:var(--red)">' + (ev.veg > 0 ? '+' : '') + pct(ev.veg) + '</b>' : ''));
   let envTxt = '';
   if (ev) {
-    // 把直接杀伤通道也报出来（v2026.107）：玩家卡上只写一个数时，
-    // 肉食线看不到自己为什么比邻居掉得更狠。末尾那一条「对你 −X%」是按
-    // **你当前的食性与轴**算的净折减，和群落里别人不是同一个数。
     const bits = [];
     if (ev.tox) bits.push('毒物 ' + pct(ev.tox));
     if (ev.ash) bits.push('粉尘 ' + pct(ev.ash));
     if (ev.uv) bits.push('紫外 ' + pct(ev.uv));
     if (ev.fire) bits.push('野火 ' + pct(ev.fire));
     if (bits.length) {
-      // v2026.391k：卡上不再报「承载力 −X%」——那是地块产出（植被/面积/温度），
-      // 和直接杀伤不是一回事，挤在环境行里只会抢「对你 −X%」的位置；要看去生态面板的「环境」栏。
       const pl = Env.pressLoss(rid, S.diet || 'carn', S.owned);
       if (pl > 0.005) bits.push('<b>对你 −' + pct(pl) + '</b>' + (envKillResMul() !== 1 ? '<i class="dv bad">×' + envKillResMul().toFixed(2) + '</i>' : ''));
       envTxt = bits.join('　');
     }
   }
-  U.env.row.style.display = envTxt ? '' : 'none';
-  U.env.v.innerHTML = envTxt;
-  U.seas.v.innerHTML = '避难所 ' + Math.round(effFr(r) * 100) + '%' + (refugeResMul() !== 1 ? '<i class="dv bad">×' + refugeResMul().toFixed(2) + '</i>' : '');
+  const envShow = !!envTxt;
+  if (U.envShow !== envShow) { U.envShow = envShow; U.env.row.style.display = envShow ? '' : 'none'; }
+  if (envShow) setHTML(U.env.v, envTxt);
+  setHTML(U.seas.v, '避难所 ' + Math.round(effFr(r) * 100) + '%' + (refugeResMul() !== 1 ? '<i class="dv bad">×' + refugeResMul().toFixed(2) + '</i>' : ''));
   const shareTxt = mine ? fmtPct(mine.share).replace(/\.0%$/, '%') : '';
-  // 区卡先报实有个体数（青色强调，和「最小种群」同款），再报占比；整数百分比不带 .0。
-  U.you.v.innerHTML = (mine
-    ? '<b id="cv_you_n">' + fmtNLive(livePopOf(mine.N, rid)) + '</b>只 ' + shareTxt + '<br>' + perfTextHTML(rid)
-    : '不在这里<br>' + perfTextHTML(rid));
-  U.min.row.style.display = lineC > 0 ? '' : 'none';
-  U.min.v.innerHTML = lineC > 0 ? '最小种群 <b>' + fmtN(lineC) + '</b> 只' + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : '') : '';
-  U.bio.v.innerHTML = comps.length
+  const perfHtml = perfTextHTML(rid);
+  if (mine) {
+    const staticKey = '1|' + rid + '|' + shareTxt + '|' + perfHtml;
+    if (U.lastRid !== rid || U.youStatic !== staticKey || !U.youN) {
+      U.lastRid = rid;
+      U.youStatic = staticKey;
+      const html = '<b id="cv_you_n">' + fmtNLive(livePopOf(mine.N, rid)) + '</b>只 ' + shareTxt + '<br>' + perfHtml;
+      _lastW.set(U.you.v, html);
+      U.you.v.innerHTML = html;
+      U.youN = document.getElementById('cv_you_n');
+    } else {
+      setTxt(U.youN, fmtNLive(livePopOf(mine.N, rid)));
+    }
+  } else {
+    U.youN = null;
+    U.lastRid = rid;
+    U.youStatic = '0|' + rid + '|' + perfHtml;
+    setHTML(U.you.v, '不在这里<br>' + perfHtml);
+  }
+  const minShow = lineC > 0;
+  if (U.minShow !== minShow) { U.minShow = minShow; U.min.row.style.display = minShow ? '' : 'none'; }
+  if (minShow) {
+    setHTML(U.min.v, '最小种群 <b>' + fmtN(lineC) + '</b> 只' + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : ''));
+  }
+  setTxt(U.bio.v, comps.length
     ? (function () {
         const t = comps.slice().sort((a, b) => parseFloat(b[2]) - parseFloat(a[2]))[0];
-        // v2026.336：去掉「112–100 Ma」那个年代标签（作者要求）。
-        // 卡片这一行只回答「谁在跟我抢、抢走几成」，年代属于「证据」，不在这儿。
         return shortOf(t[0]) + ' ' + t[2] + '%';
       })()
-    : '没有竞争者';
-  U.acts.innerHTML =
+    : '没有竞争者');
+  const actsHtml =
     (mine
       ? '<button class="btn" id="cRet" ' + (S.regions.length < 2 ? 'disabled' : '') + '>撤回此处</button>'
       : canExp
         ? '<button class="btn primary" id="cExp">扩张  ' + cost + ' EP</button>'
         : '') +
     '<button class="btn" id="cEco">完整生态</button>';
-  // 定位（v2026.212）：固定在右下角（`#card` 的 right/top 在 CSS 里），
-  // 右栏两个方块在卡片上方。卡片高度上限写在 CSS，不读 getBoundingClientRect()。
   const _t2 = performance.now();
-  U.el.style.visibility = 'visible';
-  if ($('#cExp')) $('#cExp').onclick = () => {
-    AudioFX.play(S.ep < cost ? 'close' : 'confirm');
-    expand(rid, cost);
-  };
-  if ($('#cRet')) $('#cRet').onclick = () => { AudioFX.play('cancel'); retract(rid); };
-  $('#cEco').onclick = () => openEco(rid);
+  if (U.el.style.visibility !== 'visible') U.el.style.visibility = 'visible';
+  if (actsHtml !== U.actsHtml || U.actsRid !== rid || U.actsCost !== cost) {
+    U.actsHtml = actsHtml;
+    U.actsRid = rid;
+    U.actsCost = cost;
+    U.acts.innerHTML = actsHtml;
+    const expBtn = $('#cExp');
+    if (expBtn) expBtn.onclick = () => {
+      AudioFX.play(S.ep < cost ? 'close' : 'confirm');
+      expand(rid, cost);
+    };
+    const retBtn = $('#cRet');
+    if (retBtn) retBtn.onclick = () => { AudioFX.play('cancel'); retract(rid); };
+    const ecoBtn = $('#cEco');
+    if (ecoBtn) ecoBtn.onclick = () => openEco(rid);
+  }
   const _t3 = performance.now();
-  // 「此地兑现」跟选中区走，所以打开/关闭卡片时要立刻重画右栏——
-  // 否则读数要等到下一次 paintHUD（种群弛豫、EP 变化才触发）才更新。
-  paintHUD();
-  const _t4 = performance.now();
   (window.__cardT = window.__cardT || []).push({
     calc: +(_t1 - _t0).toFixed(2),
     fill: +(_t2 - _t1).toFixed(2),
     acts: +(_t3 - _t2).toFixed(2),
-    hud: +(_t4 - _t3).toFixed(2),
-    total: +(_t4 - _t0).toFixed(2)
+    hud: 0,
+    total: +(_t3 - _t0).toFixed(2)
   });
   if (window.__cardT.length > 40) window.__cardT.shift();
   requestDraw();
 }
 function closeCard() {
-  $('#card').style.visibility = 'hidden'; S.sel = null;
-  // 右栏位置是静态的（CSS `bottom:518px`），关闭时不用还原
-  paintHUD();          // 「此地兑现」要退回主区
+  const c = hudEls().card;
+  if (c && c.style.visibility !== 'hidden') c.style.visibility = 'hidden';
+  S.sel = null;
+  if (CARD) CARD.youN = null;
   requestDraw();
 }
 
@@ -10636,18 +10571,27 @@ function massWord(m) {
   return (m / 1000).toFixed(1) + ' t';
 }
 const dietWord = d => ({ carn: '肉', omni: '杂', herb: '植', pisc: '鱼', insect: '虫', insc: '虫' })[d] || (d || '?');
+const _comp2C = new Map();
+let _comp2Sig = '';
 function competitorsOf2(rid, k) {
+  const sig = S.fi + '|' + AX_GEN;
+  if (sig !== _comp2Sig || _comp2C.size > 128) {
+    _comp2C.clear();
+    _comp2Sig = sig;
+  }
+  const here = S.regions.find(x => x.id === rid);
+  const useK = !!(here && here.ip);
+  const envSig = Env.has(rid) ? (Env.ver(rid) + ':' + Math.floor(Env.now() * 2)) : 0;
+  const ck = rid + '|' + k + '|' + S.tier + '|' + S.diet + '|' + (useK ? 1 : 0) + '|' + envSig;
+  const cached = _comp2C.get(ck);
+  if (cached !== undefined) return cached;
   const c = cellOf(S.fi, rid, S.tier, S.diet);
   const out = [];
-  if (!c) return out;
+  if (!c) { _comp2C.set(ck, out); return out; }
   const r = regionOf(S.fi, rid);
-  const here = S.regions.find(x => x.id === rid);
   // 和 regionTarget 用同一口径：跨档保留下来的区算容量，其余算入侵平衡量
-  const own = (here && here.ip ? c.K : c.N) * massOf();
+  const own = (useK ? c.K : c.N) * massOf();
   const tot = (r.bm || 0) + own;
-  // v2026.315：只列**真的在跟你抢**的——食性同通道、体型同档。
-  // 旧写法直接取 `r.sa` 前 k 个（就是本区最大的物种），肉食恐龙的卡上排第一的
-  // 往往是板龙/梁龙这类植食巨兽，读起来就像「被食草恐龙挤」，其实它根本不抢你的饭。
   const mw = massOf(), loM = mw / 4, hiM = mw * 10;
   const cw0 = compCh();
   const list = (r.sa || []).filter(e => {
@@ -10657,11 +10601,10 @@ function competitorsOf2(rid, k) {
   list.sort((a, b) => (b[1] * (b[2] || 1)) - (a[1] * (a[2] || 1)));
   for (const e of list.slice(0, k)) {
     const nm = e[0], N = e[1], em = e[2] || 1;
-    // 百分比不能四舍五入成 0：侏罗纪的小哺乳类只有 1.4%，
-    // 显示成"0%"会读成"它不存在"，而它正是你在卡片上要判断的那个对手。
     const pc = tot > 0 ? 100 * N * em / tot : 0;
     out.push([zhOf(nm), N, pc >= 1 ? Math.round(pc) : pc.toFixed(1), nm]);
   }
+  _comp2C.set(ck, out);
   return out;
 }
 const ZH = { Coelophysis: '腔骨龙', Placerias: '扁肯氏兽', Phytosaurus: '植龙', Plateosaurus: '板龙', Dilophosaurus: '双脊龙', Syntarsus: '合踝龙' };
@@ -11768,7 +11711,7 @@ $('#newsp').onclick = e => { if (e.target && e.target.id === 'newsp') closeNewsP
 $('#evoX').onclick = closeEvo;
 $('#evoSave').onclick = () => { AudioFX.play('hover'); closeEvo(); };
 // 空闲时预建各页签 DOM，并把（隐藏着的）进化页先排好版——第一次打开就不用现排
-setTimeout(() => { try { prebuildPages(); } catch (e) {} }, 2500);
+setTimeout(() => { try { prebuildPages(); } catch (e) {} }, 900);
 document.querySelectorAll('#evotabs .etab').forEach(b => {
   b.onclick = () => {
     if (evoTab === b.dataset.tab) return;
@@ -13081,7 +13024,7 @@ function applySave(d) {
   // 9) 镜头 + 底图：帧可能变了，缓存必须作废
   const cm = d.cam;
   if (cm) { cam.x = cm[0]; cam.y = cm[1]; cam.k = cm[2]; clampCam(); } else fitView();
-  drawSig = '';
+  invalidateMapVecs();
   mfLoad(S.fi);
 
   const ph = $('#pickhint'); if (ph) ph.remove();
@@ -13089,7 +13032,7 @@ function applySave(d) {
   closeSettings();
   updateReach();
   ensureGeo(S.fi).then(() => {
-    drawSig = ''; requestDraw(); paintHUD();
+    invalidateMapVecs(); requestDraw(); paintHUD();
   }).catch(() => {});
   prefetchLand(S.fi);
   paintHUD();
@@ -13200,11 +13143,10 @@ async function boot() {
     throw e;
   }
   fitView();
-  drawSig = '';
+  invalidateMapVecs();
   draw();
-  // 预取下一帧的几何与底图
-  ensureGeo(1).catch(() => {});
-  mfLoad(1);
+  // 错峰预取下一帧底图与几何，避免启动期与 prebuildPages 抢主线程
+  prefetchLand(0);
   bindMenu();
   S.phase = 'intro';
   paintHUD();
@@ -13802,7 +13744,7 @@ window.__perf = () => ({
   speed: S.speed, speedX2: SPEED_X2,
   regions: S.regions.length, branches: S.branches.length,
   env: window.__envstat ? window.__envstat() : null,
-  canvas: { w: cv && cv.width, h: cv && cv.height, dpr },
+  canvas: { w: Math.round(Wd * dpr), h: Math.round(Hd * dpr), dpr },
 });
 // 诊断（v2026.119）：当前帧的区环规模。`draw()` 每 120 ms 要把这些环重新投影一遍，
 // 危机脉冲还会把**整帧所有区**填一次——点数就是这个函数的成本上界。
@@ -13958,8 +13900,8 @@ window.__jump = ma => {
   if (fi !== S.fi) {
     S.fi = fi;
     mfLoad(fi);
-    drawSig = '';
-    ensureGeo(fi).then(() => { drawSig = ''; requestDraw(); }).catch(() => {});
+    invalidateMapVecs();
+    ensureGeo(fi).then(() => { invalidateMapVecs(); requestDraw(); }).catch(() => {});
     settleFrame(fi);
     prefetchLand(fi);
   }
