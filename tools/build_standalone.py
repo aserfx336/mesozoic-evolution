@@ -124,7 +124,7 @@ def main():
 
     # 1) 文本数据脚本 → 合并 raw-deflate 压缩内联；已编码二进制脚本（music / mapframes）直接内联
     z_blobs = []
-    for name in ('world', 'tree', 'events', 'ptable', 'news', 'parts'):
+    for name in ('world', 'tree', 'events', 'ptable', 'news', 'parts', 'mapcoasts'):
         p = os.path.join(PLAY, 'data', name + '.js')
         assert os.path.exists(p), '缺少 data/%s.js' % name
         z_blobs.append(read(p).strip())
@@ -195,6 +195,13 @@ def main():
         + '<script>window.__runZ("' + z_game_b64 + '");</script>'
     )
     html = html.replace('<script src="game.js"></script>', bundle, 1)
+
+    # 仅在打包产物中移除 <style> 内注释以节省 ~55 KB（源文件注释保留不动）
+    html = re.sub(
+        r'(<style[^>]*>)([\s\S]*?)(</style>)',
+        lambda m: m.group(1) + re.sub(r'/\*[\s\S]*?\*/', '', m.group(2)) + m.group(3),
+        html,
+    )
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as fh:

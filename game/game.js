@@ -1125,10 +1125,156 @@ const cx = cv.getContext('2d', { alpha: false, desynchronized: true })
   || cv.getContext('2d');
 const GL_ON = false;
 const MF = (typeof window !== 'undefined' && window.MAPFRAMES) || null;
+const MC = (typeof window !== 'undefined' && window.MAPCOASTS) || null;
+const COAST_W = (MC && MC.w) || 2048;
+const COAST_H = (MC && MC.h) || 1024;
 const SEABASE = (MF && MF.seaBg) || '#061015';
 const CW = (MF && MF.w) || 1280;
 const CH = (MF && MF.h) || 640;
 let drawSig = '';
+
+const COAST_CACHE = new Map();
+function decodeCoast(fi) {
+  let cached = COAST_CACHE.get(fi);
+  if (cached !== undefined) return cached;
+  if (!MC || !MC.frames || !MC.frames[fi] || typeof atob !== 'function') {
+    COAST_CACHE.set(fi, null);
+    return null;
+  }
+  try {
+    const bin = atob(MC.frames[fi]);
+    const n = bin.length;
+    const buf = new Uint8Array(n);
+    for (let i = 0; i < n; i++) buf[i] = bin.charCodeAt(i);
+    let p = 0;
+    const rd = () => {
+      let v = 0, sh = 0, b;
+      do { b = buf[p++]; v += (b & 0x7F) * Math.pow(2, sh); sh += 7; } while (b & 0x80);
+      return v;
+    };
+    const rdz = () => { const v = rd(); return (v & 1) ? -((v + 1) >> 1) : (v >> 1); };
+    const nR = rd();
+    const rings = [];
+    const bbs = [];
+    const invW = 360 / COAST_W, invH = 180 / COAST_H;
+    for (let r = 0; r < nR; r++) {
+      const m = rd();
+      const arr = new Float32Array(m * 2);
+      let px = rd(), py = rd();
+      let lon = px * invW - 180, lat = 90 - py * invH;
+      let lo = lon, hi = lon, a0 = lat, a1 = lat;
+      arr[0] = lon; arr[1] = lat;
+      for (let i = 1; i < m; i++) {
+        px += rdz(); py += rdz();
+        lon = px * invW - 180; lat = 90 - py * invH;
+        arr[i * 2] = lon; arr[i * 2 + 1] = lat;
+        if (lon < lo) lo = lon; if (lon > hi) hi = lon;
+        if (lat < a0) a0 = lat; if (lat > a1) a1 = lat;
+      }
+      rings.push(arr);
+      bbs.push([lo, hi, a0, a1]);
+    }
+    cached = { rings, bbs };
+  } catch (e) {
+    cached = null;
+  }
+  COAST_CACHE.set(fi, cached);
+  return cached;
+}
+
+let _mfStage = null, _mfStageCtx = null;
+function getMfStage() {
+  if (_mfStage) return _mfStage;
+  if (typeof document === 'undefined' || !document.createElement) return null;
+  const c = document.createElement('canvas');
+  c.width = COAST_W; c.height = COAST_H;
+  const g = (c.getContext && (c.getContext('2d', { alpha: false }) || c.getContext('2d'))) || null;
+  if (!g || typeof g.drawImage !== 'function' || typeof g.beginPath !== 'function') return null;
+  _mfStage = c; _mfStageCtx = g;
+  return c;
+}
+
+function compositeMapFrame(im, fi) {
+  if (!im || !(im.naturalWidth || im.width)) return null;
+  const st = getMfStage();
+  if (!st || !_mfStageCtx) return null;
+  const g = _mfStageCtx;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.imageSmoothingEnabled = true;
+  try { g.imageSmoothingQuality = 'high'; } catch (e) {}
+  g.drawImage(im, 0, 0, COAST_W, COAST_H);
+
+  const pd = COAST_W / 360, ox = COAST_W / 2, oy = COAST_H / 2;
+  let hasReg = false;
+  const geo = GEO[fi];
+  if (geo && geo.regions && geo.regions.length) {
+    g.beginPath();
+    for (let j = 0; j < geo.regions.length; j++) {
+      const rings = regRings(fi, j);
+      for (const ring of rings) pathRingFast(g, ring, pd, ox, oy);
+    }
+    g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(120,230,190,0.24)';
+    g.lineWidth = 1.1;
+    g.stroke();
+    hasReg = true;
+  }
+
+  const coast = decodeCoast(fi);
+  if (coast && coast.rings.length) {
+    g.beginPath();
+    for (let i = 0; i < coast.rings.length; i++) pathRingFast(g, coast.rings[i], pd, ox, oy);
+    g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(92,224,186,0.28)';
+    g.lineWidth = 2.6;
+    g.stroke();
+    g.strokeStyle = 'rgba(126,238,198,0.92)';
+    g.lineWidth = 1.45;
+    g.stroke();
+  }
+  return { canvas: st, hasReg };
+}
+
+function mfCommitBmp(ent, fi, bmp, fallbackSrc) {
+  const src = bmp || fallbackSrc;
+  if (mfCache.get(fi) !== ent) {
+    if (bmp && bmp !== fallbackSrc && typeof bmp.close === 'function') {
+      try { bmp.close(); } catch (e) {}
+    }
+    return;
+  }
+  const prevBmp = ent.bmp;
+  ent.img = src;
+  ent.bmp = (bmp && bmp !== fallbackSrc) ? bmp : null;
+  ent.ready = !!(src && (src.width || src.naturalWidth));
+  if (prevBmp && prevBmp !== ent.bmp && typeof prevBmp.close === 'function') {
+    try { prevBmp.close(); } catch (e) {}
+  }
+  if (fi === S.fi) {
+    drawSig = '';
+    try { requestDraw(); } catch (e) {}
+  }
+}
+
+function mfUpgradeGeo(fi) {
+  const ent = mfCache.get(fi);
+  if (!ent || !ent.ready || ent.hasReg || !ent.rawImg || !GEO[fi]) return;
+  if (ent._upg) return;
+  ent._upg = true;
+  setTimeout(() => {
+    ent._upg = false;
+    if (mfCache.get(fi) !== ent || ent.hasReg || !GEO[fi]) return;
+    const comp = compositeMapFrame(ent.rawImg, fi);
+    if (!comp) return;
+    ent.hasReg = comp.hasReg;
+    if (typeof createImageBitmap === 'function') {
+      createImageBitmap(comp.canvas).then(
+        bmp => mfCommitBmp(ent, fi, bmp, ent.rawImg),
+        () => {}
+      );
+    }
+  }, 0);
+}
 // 占领区战术琥珀网格纹理（按物种份额 8 档分层，低份额淡透、高份额浓郁，零每帧离屏重绘）
 const OCC_LEVELS = 8;
 const OCC_FILLS = [];
@@ -1166,7 +1312,7 @@ function mfLoad(fi) {
   if (!MF || !MF.frames || !MF.frames[fi] || typeof Image === 'undefined') return null;
   let ent = mfCache.get(fi);
   if (ent) return ent;
-  ent = { img: null, bmp: null, ready: false };
+  ent = { img: null, bmp: null, rawImg: null, ready: false, hasReg: false, _upg: false };
   mfCache.set(fi, ent);
   mfOrder.push(fi);
   let guard = mfOrder.length;
@@ -1180,32 +1326,38 @@ function mfLoad(fi) {
     }
   }
   const im = new Image();
+  ent.rawImg = im;
   try { im.decoding = 'async'; } catch (e) {}
-  const commit = bmp => {
-    const src = bmp || im;
-    if (mfCache.get(fi) !== ent) {
-      if (bmp && bmp !== im && typeof bmp.close === 'function') {
-        try { bmp.close(); } catch (e) {}
-      }
-      return;
-    }
-    ent.img = src;
-    ent.bmp = (bmp && bmp !== im) ? bmp : null;
-    ent.ready = !!(src && (src.width || src.naturalWidth));
-    if (fi === S.fi) {
-      drawSig = '';
-      try { requestDraw(); } catch (e) {}
-    }
-  };
   let decoded = false;
   const done = () => {
     if (decoded) return;
     decoded = true;
     if (mfCache.get(fi) !== ent) return;
+    const comp = compositeMapFrame(im, fi);
+    if (comp) {
+      ent.hasReg = comp.hasReg;
+      if (typeof createImageBitmap === 'function') {
+        createImageBitmap(comp.canvas).then(
+          bmp => mfCommitBmp(ent, fi, bmp, im),
+          () => mfCommitBmp(ent, fi, null, im)
+        );
+        return;
+      }
+      // 无 createImageBitmap 的老 WebView：复制一份独立画布避免被后续帧覆盖
+      try {
+        const snap = document.createElement('canvas');
+        snap.width = COAST_W; snap.height = COAST_H;
+        const sg = snap.getContext('2d', { alpha: false }) || snap.getContext('2d');
+        if (sg) { sg.drawImage(comp.canvas, 0, 0); mfCommitBmp(ent, fi, null, snap); return; }
+      } catch (e) {}
+    }
     if (typeof createImageBitmap === 'function') {
-      createImageBitmap(im).then(commit, () => commit(im));
+      createImageBitmap(im).then(
+        bmp => mfCommitBmp(ent, fi, bmp, im),
+        () => mfCommitBmp(ent, fi, null, im)
+      );
     } else {
-      commit(im);
+      mfCommitBmp(ent, fi, null, im);
     }
   };
   im.onerror = () => {};
@@ -1317,6 +1469,7 @@ async function ensureGeo(fi) {
       r._bb = lo <= hi ? [lo, hi, a0, a1] : null;
     });
     GEO[fi] = g;
+    try { mfUpgradeGeo(fi); } catch (e) {}
     return g;
   });
   geoLoading = { fi, p };
@@ -1437,30 +1590,51 @@ window.__perfOn = PERF_ON;
 // 拖动时仍按 8.3 Mpx 全分辨率重画，软件光栅下 draw 56 ms。
 // 改成**像素预算**：交互期间后备画布压到 ≤ DRAG_PIX，与设备 dpr 无关；
 // 小屏/高 DPR 屏仍按原来的 1× 上限封顶（不比以前更糊）。
-// 纯 CPU 合成 144Hz 像素预算：
-// 画布后备缓冲固定封顶在 ~0.72 Mpx（约 2.8 MB），彻底避免拖动手势起止时反复重建画布触发
-// 16ms 级同步内存重分配与布局重排；交互拖拽期间仅关闭双线性插值并隐藏 10° 细十字，
-// 松手 120 ms 后平滑恢复高清采样。
-const IDLE_PIX = 0.72e6;
+// 观感优先 + 拖拽 60 FPS 双档像素预算：
+// 静止/观览时画布后备缓冲拉满至 2.65 Mpx（支持 2340×1080 @ 3× 原生点对点锐利显示）；
+// 拖动/双指缩放期间（lowResOn）一次性降到 0.65 Mpx（2340×1080 下为 1170×540）并关闭插值，
+// 保证纯 CPU 软件光栅也稳定 60 FPS，松手 160 ms 后恢复原生高清采样。
+const IDLE_PIX = 2.65e6;
+const DRAG_PIX = 0.65e6;
 const DPR_FULL = () => {
   const px = Math.max(1, (Wd || window.innerWidth || 1) * (Hd || window.innerHeight || 1));
-  return Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(IDLE_PIX / px));
+  return Math.min(window.devicePixelRatio || 1, 3.0, Math.sqrt(IDLE_PIX / px));
 };
+const DPR_DRAG = () => {
+  const px = Math.max(1, (Wd || window.innerWidth || 1) * (Hd || window.innerHeight || 1));
+  return Math.min(DPR_FULL(), 1.5, Math.sqrt(DRAG_PIX / px));
+};
+function applyCanvasDpr(targetDpr) {
+  if (!Wd || !Hd) return;
+  const nd = Math.max(0.5, targetDpr);
+  const nw = Math.max(1, Math.round(Wd * nd));
+  const nh = Math.max(1, Math.round(Hd * nd));
+  if (Math.abs(nd - dpr) < 0.05 && cv.width === nw && cv.height === nh) return;
+  dpr = nd;
+  cv.width = nw;
+  cv.height = nh;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawSig = '';
+}
 let dprRestore = 0;
 let lowResActive = false;
 
 function lowResOn() {
   if (dprRestore) { clearTimeout(dprRestore); dprRestore = 0; }
-  lowResActive = true;
+  if (!lowResActive) {
+    lowResActive = true;
+    applyCanvasDpr(DPR_DRAG());
+  }
 }
 function lowResOff(delay) {
   if (dprRestore) clearTimeout(dprRestore);
   dprRestore = setTimeout(() => {
     dprRestore = 0;
     lowResActive = false;
+    applyCanvasDpr(DPR_FULL());
     drawSig = '';
     requestDraw();
-  }, delay || 120);
+  }, delay || 160);
 }
 const MAX_K = 18;
 // 最小缩放回到 0.6（能看到整张地图、四周留一点海）。
@@ -1639,23 +1813,24 @@ function requestDraw() {
 }
 function requestBase() { requestDraw(); }
 
-// 屏幕空间经纬网与 10° 十字刻度：单次 beginPath/stroke，竖屏两极外无缝延续
+// 屏幕空间经纬网与 10° 十字刻度：物理像素对齐单次 beginPath/stroke，3× DPR 下 1 物理像素锐利
 function drawTacticalGrid(ctx, pd) {
+  const snap = v => (Math.round(v * dpr) + 0.5) / dpr;
   const lon0 = Math.floor(invX(0) / 30) * 30;
   const lon1 = invX(Wd);
   const lat0 = Math.floor(invY(Hd) / 30) * 30;
   const lat1 = invY(0);
   ctx.beginPath();
   for (let lon = lon0; lon <= lon1; lon += 30) {
-    const x = Math.round(sx(lon)) + 0.5;
+    const x = snap(sx(lon));
     ctx.moveTo(x, 0); ctx.lineTo(x, Hd);
   }
   for (let lat = lat0; lat <= lat1; lat += 30) {
-    const y = Math.round(SY(lat)) + 0.5;
+    const y = snap(SY(lat));
     ctx.moveTo(0, y); ctx.lineTo(Wd, y);
   }
   ctx.strokeStyle = 'rgba(92,200,174,0.11)';
-  ctx.lineWidth = 0.8;
+  ctx.lineWidth = Math.max(1 / dpr, 0.7);
   ctx.stroke();
 
   if (!lowResActive && pd * 10 >= 28 && pd * 10 <= 360) {
@@ -1663,15 +1838,15 @@ function drawTacticalGrid(ctx, pd) {
     const ta0 = Math.ceil(invY(Hd) / 10) * 10;
     ctx.beginPath();
     for (let lon = tl0; lon <= lon1; lon += 10) {
-      const x = Math.round(sx(lon)) + 0.5;
+      const x = snap(sx(lon));
       for (let lat = ta0; lat <= lat1; lat += 10) {
-        const y = Math.round(SY(lat)) + 0.5;
+        const y = snap(SY(lat));
         ctx.moveTo(x - 2.5, y); ctx.lineTo(x + 2.5, y);
         ctx.moveTo(x, y - 2.5); ctx.lineTo(x, y + 2.5);
       }
     }
     ctx.strokeStyle = 'rgba(110,220,192,0.10)';
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = Math.max(1 / dpr, 0.65);
     ctx.stroke();
   }
 }
@@ -1681,7 +1856,7 @@ function draw() {
   const fi = S.fi, F = FR[fi], geo = GEO[fi];
   const im = mfImg(fi);
   const pick = S.phase === 'pick';
-  const showShares = !pick && cam.k > .85 && (S.phase === 'play' || S.phase === 'over');
+  const showShares = !pick && !lowResActive && cam.k > .85 && (S.phase === 'play' || S.phase === 'over');
   let stPart = fi + '|' + (im ? 1 : 0) + '|' + S.phase + '|' + (geo ? 1 : 0);
   if (geo) {
     if (pick) stPart += '|p:' + S.cands.join(',');
@@ -1703,6 +1878,9 @@ function draw() {
 
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cx.imageSmoothingEnabled = !lowResActive;
+  if (!lowResActive) {
+    try { cx.imageSmoothingQuality = 'low'; } catch (e) {}
+  }
   const pd = PD();
   const ox = (180 - cam.x * 360) * pd + Wd / 2;
   const oy = (cam.y * 180 - 90) * pd + Hd / 2;
@@ -1744,6 +1922,42 @@ function draw() {
 
   const vLon0 = invX(0) - 2, vLon1 = invX(Wd) + 2;
   const vLat0 = invY(Hd) - 2, vLat1 = invY(0) + 2;
+
+  // 高倍率静止时叠加视口裁剪后的原生 DPR 矢量区界与亮青海岸线，放大到 18× 依然锐利
+  if (!lowResActive && cam.k >= 1.45) {
+    cx.lineJoin = 'round';
+    if (geo.regions && geo.regions.length) {
+      let hasR = false;
+      cx.beginPath();
+      for (let j = 0; j < geo.regions.length; j++) {
+        const reg = F.regions[j];
+        if (reg && !bbInView(reg._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+        const rings = regRings(fi, j);
+        for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
+        if (rings.length) hasR = true;
+      }
+      if (hasR) {
+        cx.strokeStyle = 'rgba(120,230,190,0.22)';
+        cx.lineWidth = 0.75;
+        cx.stroke();
+      }
+    }
+    const coast = decodeCoast(fi);
+    if (coast && coast.rings.length) {
+      let hasC = false;
+      cx.beginPath();
+      for (let i = 0; i < coast.rings.length; i++) {
+        if (!bbInView(coast.bbs[i], vLon0, vLon1, vLat0, vLat1)) continue;
+        pathRingFast(cx, coast.rings[i], pd, ox, oy);
+        hasC = true;
+      }
+      if (hasC) {
+        cx.strokeStyle = 'rgba(126,238,198,0.90)';
+        cx.lineWidth = 1.05;
+        cx.stroke();
+      }
+    }
+  }
 
   if (pick) {
     // 开局候选区：单次批量填充与描边
@@ -1853,10 +2067,10 @@ function draw() {
           for (const ring of list[i]) pathRingFast(cx, ring, pd, ox, oy);
         }
         const pat = occPats[b];
-        if (pat && _occMat && typeof pat.setTransform === 'function') {
+        if (!lowResActive && pat && _occMat && typeof pat.setTransform === 'function') {
           try { pat.setTransform(_occMat); } catch (e) {}
         }
-        cx.fillStyle = pat || OCC_FILLS[b];
+        cx.fillStyle = (!lowResActive && pat) ? pat : OCC_FILLS[b];
         cx.fill('nonzero');
         cx.strokeStyle = OCC_STROKES[b];
         cx.stroke();
