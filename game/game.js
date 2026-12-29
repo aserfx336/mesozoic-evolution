@@ -741,7 +741,8 @@ const EXPAND_SHOW = 0.15;
 // 「两个方向都投入」该有的复利。
 function rRecover(owned) {
   const o = owned || S.owned;
-  return Math.max(0.35, 1 + R_RECOVER * rEqOf(o));
+  const mul = (o === S.owned) ? recoverResMul() : 1;
+  return Math.max(0.35, (1 + R_RECOVER * rEqOf(o)) * mul);
 }
 // 下限单独一份：MVP 只在 N 低于它时才生效，正好是「配偶稀缺」的那一段。
 // v2026.105 起这条线**不再**乘 `rFloor`（见 rMvp）：繁殖率是把它**除小**的，不是乘大。
@@ -805,7 +806,8 @@ function refDens(tier, trim) {
 function mvpOf(area, owned, rm, tier, trim) {
   if (!(area > 0)) return 0;
   const A = Math.max(area, MVP_AREA_MIN);
-  return MVP_PHI * refDens(tier, trim) * A / (rm == null ? rMvp(owned) : rm);
+  const mul = (!owned || owned === S.owned) ? mvpResMul() : 1;
+  return MVP_PHI * refDens(tier, trim) * A / (rm == null ? rMvp(owned) : rm) * mul;
 }
 function mvpFloorOf(area, owned, rm, tier, trim) {
   return mvpOf(area, owned, rm, tier, trim) * MVP_FLOOR_REL;
@@ -824,14 +826,11 @@ const COST_EXPAND = [7, 8, 9];
 // ~66 EP（实测 auto=2 真人无干预跑完全程只有 66 点），开局 300 秒攒不到 5 点，
 // 连一次跨档（17 EP）都凑不齐——玩家还没进化就被 20 kg 三叠纪末退场给卷死（§3.39）。
 const EP_BASE = 0.027;                   // ≈ 设计稿 R0=0.030，恢复基础速率
-const START_EP = 20;                     // 开局送 20 EP：落地就能跨一档或扩一块地，
-                                          // 不用干等 300 秒。对齐设计稿 START=22 的意图
+const START_EP = 10;                     // 无共鸣基准开局 EP = 10（纷繁之流变 槽 1 额外 +10）
 const MUT_P = 0.25;
 const MUT_CAP = 3;
-// 危机期进化**打折**（不是加价）：自然筛选压力下，不适应就死，能适应的演化被
-// 强烈正选择——快速淘汰的同时也快速进化（§3.42 需求9）。0.5 折：危机期点节点
-// 便宜一半，鼓励玩家在灭绝窗口里抢时间、抢性状。体型档也一样打折（canBuy 已解禁）。
-const CRISIS_MUL = 0.5;
+// 无共鸣基准：危机期进化节点原价（1.0）；恒长之存续 槽 3 在 crisisPriceMul() 中折减至 0.7/0.6/0.5。
+const CRISIS_MUL = 1;
 
 // ── 知识 K（2026-11-20）──────────────────────────────────────────────
 // 文明线的第二条资源。**只在拥有「文化累积」之后产生**，速率绑定 EP 收入而不是
@@ -1966,7 +1965,262 @@ const S = {
   doom: { phase: 'idle', pick: null }, // K–Pg 前置决策「末日将临」：idle / choice / done
   speed: 1,
   paused: false, pauseBy: null,
+  res: [null, null, null, null, null], // 五槽共鸣选择（{ g, t } 或 null）
+  paid: {},                            // 实际花费账本：nodeId → { c:'ep'|'k', v:number }
+  disCd: { dis_resp: 0, dis_tick: 0, dis_trich: 0 }, // 3 种疫情冷却（秒）
+  squeezeCnt: 0,                       // 勇锐之直进 槽 3 竞争排斥失败计数
 };
+
+// ═══════════════════════════════════════════════════════════
+// 共鸣（被动技能）数据与统一查询层（英文仅存于后端数据，界面不显示）
+// ═══════════════════════════════════════════════════════════
+const RES_GODS = {
+  nurgle:   { id: 'nurgle',   zh: '恒长之存续', en: 'Eternal Persistence', glow: '#9AC942', rim: '#8EAA48', fill: '#3B4F24' },
+  khorne:   { id: 'khorne',   zh: '勇锐之直进', en: 'Valiant Advance',     glow: '#E62925', rim: '#C9382E', fill: '#6A0001' },
+  slaanesh: { id: 'slaanesh', zh: '无界之索求', en: 'Insatiable Reach',    glow: '#D456EB', rim: '#B858D6', fill: '#4E1E66' },
+  tzeentch: { id: 'tzeentch', zh: '纷繁之流变', en: 'Myriad Flux',         glow: '#2AD0F2', rim: '#24B7D9', fill: '#005273' },
+};
+const RES_GOD_ORDER = ['nurgle', 'khorne', 'slaanesh', 'tzeentch'];
+const RES_SLOT_ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+const RES_TIER_ROMAN = ['I', 'II', 'III'];
+
+const RES_SKILLS = [
+  // 槽位 I
+  {
+    nurgle: {
+      effPos: '度过危机后获得 EP', effNeg: '',
+      en: 'Hope, rebirth, resistance, and growth all arise directly from facing death and decay.',
+      zh: '希望、重生、抵抗与成长，皆直接源于面对死亡与衰朽。'
+    },
+    khorne: {
+      effPos: '更大的体型能够加快 EP 获取速度', effNeg: '',
+      en: 'It is the fate of the weak to die unknown, and the destiny of the strong to rule for eternity.',
+      zh: '弱者的宿命是默默无闻地死去，而强者的天命是永恒地统治。'
+    },
+    slaanesh: {
+      effPos: '更大的疆域能够加快 EP 获取速度', effNeg: '',
+      en: 'As excesses are breached, nothing can sate these heavier appetites for long.',
+      zh: '随着过度被突破，没有什么能长久满足这些更加沉重的胃口。'
+    },
+    tzeentch: {
+      effPos: '开局额外获得 10 EP', effNeg: '',
+      en: 'Fate is never random or meaningless, no blind series of happenstance or coincidence.',
+      zh: '命运从来不是随机或无意义的，没有盲目的一系列偶然或巧合。'
+    }
+  },
+  // 槽位 II
+  {
+    nurgle: {
+      effPos: '减小疫情发生概率', effNeg: '',
+      en: 'Rot and corrosion result in new life, virulent plagues, bacteria, and fungi feeding on the corpses of the dead, growing stronger on entropy.',
+      zh: '腐烂和腐蚀导致新的生命，致命的瘟疫，细菌和真菌以死者的尸体为食，在熵的作用下变得更强大。'
+    },
+    khorne: {
+      effPos: '增大竞争排斥概率', effNeg: '',
+      en: 'It is conflict that has propelled one species into a position of dominance over another.',
+      zh: '正是冲突，将一个物种推向了凌驾于另一物种之上的统治地位。'
+    },
+    slaanesh: {
+      effPos: '增大随机迁徙概率', effNeg: '',
+      en: 'Every breath is an opportunity to take in a new scent.',
+      zh: '每次呼吸都是一次吸入新气味的机会。'
+    },
+    tzeentch: {
+      effPos: '增大随机变异概率', effNeg: '',
+      en: 'There is but one truth in the universe, and that is change.',
+      zh: '宇宙中只有一条真理，那就是变化。'
+    }
+  },
+  // 槽位 III（分三档）
+  {
+    nurgle: {
+      effPos: '危机期间进化节点价格 ×70% / ×60% / ×50%', effNeg: '',
+      tiers: ['×70%', '×60%', '×50%'],
+      tierFmt: v => '危机期间进化节点价格 ' + v,
+      en: 'To face the dawn is to await the dusk and, in turn, to endure the night.',
+      zh: '面对黎明即是等待黄昏，进而，便是熬过漫漫长夜。'
+    },
+    khorne: {
+      effPos: '每有 3 / 2 / 1 个物种在与你的竞争中失败，获得 1 EP', effNeg: '',
+      tiers: ['每 3 个', '每 2 个', '每 1 个'],
+      tierFmt: v => v + '物种在竞争中失败，获得 1 EP',
+      en: 'Blood is energy, and rage, and endless fury, but above all blood is a source of power.',
+      zh: '血是能量，是狂怒，是无尽的暴怒，但最重要的是，血是力量的源泉。'
+    },
+    slaanesh: {
+      effPos: '危机时期迁入按正常比例且上限提升至 1 万 / 100 万 / 1 亿', effNeg: '',
+      tiers: ['1 万', '100 万', '1 亿'],
+      tierFmt: v => '危机时期迁入按正常比例且上限提升至 ' + v,
+      en: 'All beings want more than they have. They are never content.',
+      zh: '众生所追求的总比自己所拥有的更多。它们从不知足。'
+    },
+    tzeentch: {
+      effPos: '接管支系后，额外获得 1 / 2 / 3 个随机进化节点', effNeg: '',
+      tiers: ['+1 个', '+2 个', '+3 个'],
+      tierFmt: v => '接管支系后，额外获得 ' + v.replace('+', '') + '随机进化节点',
+      en: 'Foil one scheme and two more come to fruition.',
+      zh: '挫败一个计划，便有两个计划走向成熟。'
+    }
+  },
+  // 槽位 IV
+  {
+    nurgle: {
+      effPos: '抵抗力 +20%', effNeg: '恢复速度 ×0.75',
+      en: 'To struggle is to succumb, for in struggle one feeds the pace of entropy.',
+      zh: '抗争即是屈服，因为抗争者只是在助长熵的步伐。'
+    },
+    khorne: {
+      effPos: '武器 +30%', effNeg: '最小种群维持数量 ×1.25',
+      en: 'To hear blood pumping as a foe is cut in two is to know life and death.',
+      zh: '听见敌方被劈成两半时血液泵动的声音，便是知晓生与死。'
+    },
+    slaanesh: {
+      effPos: '繁殖率 +2%', effNeg: '捕食压 ×2',
+      en: 'Find pleasure in every moment, indulge in every whim.',
+      zh: '在每一刻寻找欢愉，沉溺于每一次心血来潮。'
+    },
+    tzeentch: {
+      effPos: '感知 +20%', effNeg: '避难所倍率 ×0.75',
+      en: 'When I saw that there was no truth, freedom came easily.',
+      zh: '当我看清并无真相时，自由便轻易到来。'
+    }
+  },
+  // 槽位 V（分三档）
+  {
+    nurgle: {
+      effPos: '代谢支出 −15% / −20% / −25%', effNeg: '扩张花费 ×1.5',
+      tiers: ['−15%', '−20%', '−25%'],
+      tierFmt: v => '代谢支出 ' + v,
+      en: 'Life is struggle and erosion.',
+      zh: '生命即是抗争与消磨。'
+    },
+    khorne: {
+      effPos: '取食效率 +15% / +20% / +25%', effNeg: '环境灾害杀伤 ×1.35',
+      tiers: ['+15%', '+20%', '+25%'],
+      tierFmt: v => '取食效率 ' + v,
+      en: 'There are as many sources of conflict as there are beings in the universe.',
+      zh: '宇宙中有多少生灵，便有多少冲突的根源。'
+    },
+    slaanesh: {
+      effPos: '扩张花费 ×80% / ×70% / ×60%', effNeg: '代谢支出 +15%',
+      tiers: ['×80%', '×70%', '×60%'],
+      tierFmt: v => '扩张花费 ' + v,
+      en: 'Perfection is the one thing that no creature can achieve no matter how desperately they seek it.',
+      zh: '完美，是任何生灵无论如何极力渴求都无法企及的唯一事物。'
+    },
+    tzeentch: {
+      effPos: '退化与同系列替换返还 80% / 90% / 100% 实际花费', effNeg: '承载力倍率 ×0.85',
+      tiers: ['80%', '90%', '100%'],
+      tierFmt: v => '退化与同系列替换返还 ' + v + ' 实际花费',
+      en: 'What might seem like failure is but one step on a long and winding path.',
+      zh: '看似失败之事，不过是漫长曲折之途上的一步。'
+    }
+  }
+];
+
+// 三叠纪末大灭绝后的 3 种疫情独立更新过程标定（越严重冷却越长，无共鸣整局各均约 3.0 次）
+const RES_DISEASE_CFG = [
+  { id: 'dis_resp',  cd: 300, wait: 772 }, // 轻（dis=0.45）
+  { id: 'dis_tick',  cd: 420, wait: 666 }, // 中（dis=0.55）
+  { id: 'dis_trich', cd: 540, wait: 565 }, // 重（dis=0.75）
+];
+
+function normalizeRes(raw) {
+  const out = [null, null, null, null, null];
+  if (!Array.isArray(raw)) return out;
+  for (let i = 0; i < 5; i++) {
+    const it = raw[i];
+    if (!it) continue;
+    const g = Array.isArray(it) ? it[0] : it.g;
+    const tRaw = Array.isArray(it) ? it[1] : it.t;
+    if (!RES_GODS[g]) continue;
+    const sk = RES_SKILLS[i] && RES_SKILLS[i][g];
+    const maxT = (sk && sk.tiers) ? sk.tiers.length - 1 : 0;
+    out[i] = { g, t: clamp(tRaw | 0, 0, maxT) };
+  }
+  return out;
+}
+
+function resSlot(slot1) {
+  return (S.res && S.res[slot1 - 1]) || null;
+}
+function resTier(god, slot1) {
+  const s = resSlot(slot1);
+  return (s && s.g === god) ? (s.t | 0) : -1;
+}
+function crisisPriceMul() {
+  if (!S.crisis) return 1;
+  const t = resTier('nurgle', 3);
+  return t >= 0 ? [0.7, 0.6, 0.5][t] : 1;
+}
+function crisisMigrateCap() {
+  const t = resTier('slaanesh', 3);
+  return t >= 0 ? [1e4, 1e6, 1e8][t] : 5000;
+}
+function hasCrisisNormalMig() { return resTier('slaanesh', 3) >= 0; }
+function diseaseProbMul() { return resTier('nurgle', 2) >= 0 ? 0.45 : 1; }
+function recoverResMul() { return resTier('nurgle', 4) >= 0 ? 0.75 : 1; }
+function mvpResMul() { return resTier('khorne', 4) >= 0 ? 1.25 : 1; }
+function predPressResMul() { return resTier('slaanesh', 4) >= 0 ? 2 : 1; }
+function refugeResMul() { return resTier('tzeentch', 4) >= 0 ? 0.75 : 1; }
+function effFr(r) { return clamp(((r && r.fr != null) ? r.fr : 0) * refugeResMul(), 0, 1); }
+function envKillResMul() { return resTier('khorne', 5) >= 0 ? 1.35 : 1; }
+function expandResMul() {
+  if (resTier('nurgle', 5) >= 0) return 1.5;
+  const st = resTier('slaanesh', 5);
+  return st >= 0 ? [0.8, 0.7, 0.6][st] : 1;
+}
+function carryCapResMul() { return resTier('tzeentch', 5) >= 0 ? 0.85 : 1; }
+function refundRate() {
+  const t = resTier('tzeentch', 5);
+  return t >= 0 ? [0.8, 0.9, 1.0][t] : 0.8;
+}
+function hasSeriesRefund() { return resTier('tzeentch', 5) >= 0; }
+function epResMul() {
+  let mul = 1;
+  if (resTier('khorne', 1) >= 0) {
+    const m = massOf();
+    if (m > 50) mul *= 1 + 0.28 * Math.log10(m / 50);
+  }
+  if (resTier('slaanesh', 1) >= 0 && S.regions && S.regions.length > 1) {
+    let sumA = 0, maxA = 0;
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const r = regionOf(S.fi, s.id);
+      const a = r ? Env.aOf(s.id, r) : 0;
+      sumA += a;
+      if (a > maxA) maxA = a;
+    }
+    const extraA = Math.max(0, sumA - maxA);
+    if (extraA > 0) mul *= 1 + 0.25 * Math.log1p(extraA / 10);
+  }
+  return mul;
+}
+function isFreeSeedNode(id) {
+  return SEED_NODES.indexOf(id) >= 0 || TIER_OF[id] === SEED_TIER;
+}
+function recordPaid(id, cur, val) {
+  if (!S.paid) S.paid = {};
+  S.paid[id] = { c: cur === 'k' ? 'k' : 'ep', v: Math.max(0, +val || 0) };
+}
+function paidOf(id) {
+  if (!id || isFreeSeedNode(id) || S.mutGot.has(id)) return { c: 'ep', v: 0 };
+  if (S.paid && Object.prototype.hasOwnProperty.call(S.paid, id)) {
+    const e = S.paid[id];
+    return e ? { c: e.c === 'k' ? 'k' : 'ep', v: Math.max(0, +e.v || 0) } : { c: 'ep', v: 0 };
+  }
+  return { c: 'ep', v: 0 };
+}
+function clearPaid(id) {
+  if (S.paid && Object.prototype.hasOwnProperty.call(S.paid, id)) delete S.paid[id];
+}
+function refundNodePaid(gid, rate) {
+  const p = paidOf(gid);
+  clearPaid(gid);
+  if (!(p.v > 0) || !(rate > 0)) return { ep: 0, k: 0 };
+  const v = p.v * rate;
+  return p.c === 'k' ? { ep: 0, k: v } : { ep: v, k: 0 };
+}
 
 function massOf() {
   const a = LADDER_AX[S.tier];
@@ -3134,6 +3388,27 @@ function ownedAgg() {
       }
     }
   }
+  // 共鸣（被动技能）单源轴注入：只作用于玩家本体 S.owned（全裸基准 EMPTY_OWNED 不经此处）
+  const addResAx = (k, v) => {
+    if (!v) return;
+    ax[k] = (ax[k] || 0) + v;
+    const w = EFF_W[k];
+    if (w !== undefined) {
+      b += (k === 'metab' ? -v : v) * w;
+      if (k === 'metab') bUp += v * w;
+      else if (B_INTAKE.indexOf(k) >= 0) bIn += v * w;
+      else if (B_ACCESS.indexOf(k) >= 0) bAc += v * w;
+      else bOrphan += v * w;
+    }
+  };
+  if (resTier('nurgle', 4) >= 0) addResAx('resist', 0.20);
+  if (resTier('khorne', 4) >= 0) addResAx('weapon', 0.30);
+  if (resTier('slaanesh', 4) >= 0) addResAx('r', 0.02);
+  if (resTier('tzeentch', 4) >= 0) addResAx('sense', 0.20);
+  { const t = resTier('nurgle', 5); if (t >= 0) addResAx('metab', -[0.15, 0.20, 0.25][t]); }
+  { const t = resTier('khorne', 5); if (t >= 0) addResAx('forage', [0.15, 0.20, 0.25][t]); }
+  if (resTier('slaanesh', 5) >= 0) addResAx('metab', 0.15);
+
   AGG = { ax, b, bIn, bAc, bUp, bOrphan, civ, wings };
   AGG_GEN = AX_GEN; AGG_N = S.owned.size;
   return AGG;
@@ -3289,7 +3564,7 @@ function fitBonus() {
   const raw = p.eat * p.get / p.pay;
   // 只压上沿：惩罚侧原样返回，收益侧走软转折（边际不归零）。
   const f = raw <= 1 ? raw : 1 + B_KNEE * Math.log1p((raw - 1) / B_KNEE);
-  return clamp(f, B_LO, B_HI);
+  return clamp(f, B_LO, B_HI) * carryCapResMul();
 }
 
 // 体重分桶（边界与 tools/build_play.py 的 BINS 一致）
@@ -3588,6 +3863,8 @@ function scanSpecies(rid, r, o) {
     // 防御（v2026.157）：一身爪牙按比例削掉「这次攻击成功」的概率。乘性而不是
     // 加性——逃脱与反击是两道独立的关（先跑，跑不掉再顶回去），相加会把两条概率
     // 当成同一件事。W=1 时压力最多削 45%。
+    // 无界之索求 槽 4：捕食压 ×2（仅作用于玩家本体，不改变全裸基准）
+    if (!bare) P *= predPressResMul();
     const pEff = P * (1 - PRED_W_DEF * wpn);
     let up = pEff > 0 ? Math.max(PRED_FLOOR, Math.exp(-PRED_K * pEff)) : 1;
     // 群居稀释只削「损失」：up 已经是 1 的区（没有捕食者）稀释无从谈起——
@@ -3810,8 +4087,20 @@ function trySqueeze(s) {
   let rnd = Math.random() * tot, pick = cands[0];
   for (const x of cands) { rnd -= x[1]; if (rnd <= 0) { pick = x; break; } }
   dead.add(pick[0]);
-  toast('<b>' + zhOf(pick[0]) + '</b> 在 ' + s.id + ' 因竞争排斥灭绝。', 'mut');
-  log('挤死：' + zhOf(pick[0]) + '（' + s.id + '）');
+  let epNote = '';
+  const kt = resTier('khorne', 3);
+  if (kt >= 0) {
+    const need = [3, 2, 1][kt];
+    S.squeezeCnt = (S.squeezeCnt || 0) + 1;
+    if (S.squeezeCnt >= need) {
+      const gain = Math.floor(S.squeezeCnt / need);
+      S.squeezeCnt = S.squeezeCnt % need;
+      S.ep += gain;
+      epNote = ' <small>+' + gain + ' EP</small>';
+    }
+  }
+  toast('<b>' + zhOf(pick[0]) + '</b> 在 ' + s.id + ' 因竞争排斥灭绝。' + epNote, 'mut');
+  log('挤死：' + zhOf(pick[0]) + '（' + s.id + '）' + (epNote ? ' +1 EP' : ''));
 }
 // 逐步读数（作者问「N 怎么算出来的」时用它）：`__trace(rid)` 打印一个区的每一级输入。
 // 只是把 regionTarget 内部的局部量倒出来，**不参与任何结算**。
@@ -4185,8 +4474,9 @@ function epParts(force) {
   const occ = sumEq > 0 ? sumN / sumEq : 0;
   const rel = sumBare > 0 ? sumEq / sumBare : 0;
   const mult = EP_R_LO + EP_R_SPAN * delta / (delta + EP_R_HALF);
-  const rate = EP_BASE * mult;
-  const val = { delta, deltaRaw, occ, rel, sumN, sumEq, sumBare, mult, rate };
+  const resMul = epResMul();
+  const rate = EP_BASE * mult * resMul;
+  const val = { delta, deltaRaw, occ, rel, sumN, sumEq, sumBare, mult, resMul, rate };
   _epC = { fi, gen: AX_GEN, rn, tier: S.tier, diet: S.diet, t: S.t, ms: nowMs, val };
   return val;
 }
@@ -4641,9 +4931,13 @@ function advance(dt) {
     // 时间，就能把同生态位的一个竞争者挤到当地灭绝——它从分母里消失，份额上升。
     // 自然界的竞争排斥：适应度全面占优的一方会逐渐排挤掉生态位重叠的对手。
     // 门槛用「本区还养得起你」（N ≥ floor），不再借用全局常数（v2026.40）。
-    if (viable && s.share >= 0.75 && s.N >= floor) {
+    const kSq = resTier('khorne', 2) >= 0;
+    const sqShare = kSq ? 0.60 : 0.75;
+    const sqHold = kSq ? 12 : 20;
+    const sqStep = kSq ? 6 : 15;
+    if (viable && s.share >= sqShare && s.N >= floor) {
       s._domT = (s._domT || 0) + dt;
-      if (s._domT >= 20 && Math.random() < dt / 15) {
+      if (s._domT >= sqHold && Math.random() < dt / sqStep) {
         trySqueeze(s);
         s._domT = 0;
       }
@@ -5099,6 +5393,14 @@ const PRESS_AMP = { tox: 0.42, ash: 0.54, uv: 0.48, fire: 0.47 };
     const fireFuel = Math.min(1, fireCan / 0.35) *
                      (1 - 0.35 * Math.max(0, fireCan - 0.35) / 0.65);
     p.fire = clamp(fire * PRESS_AMP.fire * fireFuel * (1 - escape), 0, PRESS_CAP);
+    // 勇锐之直进 槽 5：仅对玩家（owned != null）放大四条环境灾害直接杀伤通道
+    const km = owned != null ? envKillResMul() : 1;
+    if (km !== 1) {
+      p.tox = clamp(p.tox * km, 0, PRESS_CAP);
+      p.ash = clamp(p.ash * km, 0, PRESS_CAP);
+      p.uv = clamp(p.uv * km, 0, PRESS_CAP);
+      p.fire = clamp(p.fire * km, 0, PRESS_CAP);
+    }
     // mass 暂不参与：体型那一维已经由危机段的 bands/hardKill 收过一遍税，
     // 这里再加体型项就是双重计费。签名留着给将来的「寿命-富集」项。
     return p;
@@ -5167,6 +5469,8 @@ function initRandEvents(fromT) {
   // 下一步 tickRand 会把它当成「逾期事件」当场补爆。只取 fromT 之后仍开放的窗口。
   const from = Math.max(0, fromT || 0);
   for (const e of (EV.rand || [])) {
+    // 疫情改由三叠纪末大灭绝后的 tickDiseaseEvents 独立调度（带冷却、整局均约 3 次）
+    if (e.k === 'disease') continue;
     // v2026.110：EV.rand 只剩随机灾害；剧本灾害内联在 kill.plan 里，不再有 script 标记。
     const lo = tAt(e.a), hi = tAt(e.b);
     if (!(hi > lo)) continue;
@@ -5345,6 +5649,28 @@ function fireEvent(e) {
     try { openCard(S.sel); } catch (_) {}
   }
 }
+function tickDiseaseEvents(dt) {
+  if (S.phase !== 'play' || S.crisis || !(S.ma < 200.0)) return;
+  if (!S.disCd) S.disCd = { dis_resp: 0, dis_tick: 0, dis_trich: 0 };
+  const pm = diseaseProbMul();
+  for (let i = 0; i < RES_DISEASE_CFG.length; i++) {
+    const cfg = RES_DISEASE_CFG[i];
+    const cur = S.disCd[cfg.id] || 0;
+    if (cur > 0) {
+      S.disCd[cfg.id] = Math.max(0, cur - dt);
+      continue;
+    }
+    if (evCool > 0) continue;
+    if (Math.random() < (dt / cfg.wait) * pm) {
+      const e = evById(cfg.id);
+      if (e) {
+        fireEvent(e);
+        S.disCd[cfg.id] = cfg.cd;
+        evCool = EV_COOL;
+      }
+    }
+  }
+}
 function tickRand(dt) {
   Env.tick(dt);
   if (!evQ) initRandEvents();
@@ -5364,6 +5690,8 @@ function tickRand(dt) {
   }
   // 落后太多（跳代/读档）就整段丢掉，别一口气串爆
   while (evQ.length && S.t - evQ[0].at > 45) evQ.shift();
+  // 三叠纪末大灭绝后：3 种疫情改走带严重度冷却的随机更新过程（整局各均约 3 次）
+  tickDiseaseEvents(dt);
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -5852,10 +6180,10 @@ function tickEvent(dt) {
   const hk = hardKillOf(active);
   const hard = !defl && hk != null && massOf() >= hk;
   const refMode = S.crisisMode === 'refuge';
-  const refMulOf = r => (refMode && r && r.fr != null) ? Math.max(0, 1 - r.fr) : 1;
+  const refMulOf = r => (refMode && r && r.fr != null) ? Math.max(0, 1 - effFr(r)) : 1;
   const ctxOf = r => ({ owned: S.owned, T: r ? r.T : 20, phase: S._phase, diet: S.diet });
   // 逐区算：纬度不同（`ctxOf` 的 T），冷相位高纬死得多、暖相位低纬死得多；
-  // 选了避难所时每区再乘自己的 (1 − r.fr)——同一场危机里，避难所深的区掉得少。
+  // 选了避难所时每区再乘自己的 (1 − effFr(r))——同一场危机里，避难所深的区掉得少。
   // 这是「火山冬天先冻高纬」在数值上的唯一落点——危机期不弛豫，温度通道是旁路的。
   let mMain = 0;
   for (const s of S.regions) {
@@ -5889,15 +6217,24 @@ function openCrisis(ev) {
   const shed = S.regions.length > 1
     ? S.regions.slice().sort((a, b) => a.share - b.share)[0] : null;
   const MODES = ['refuge', 'shed', 'hold'];
+  const nt = resTier('nurgle', 3);
+  const priceLine = nt >= 0
+    ? (nt === 2 ? '<b>危机期间进化节点半价（×50%）</b>'
+        : '<b>危机期间进化节点价格 ×' + [70, 60, 50][nt] + '%</b>')
+    : '危机期间进化节点按原价购买';
+  const st = resTier('slaanesh', 3);
+  const migLine = st >= 0
+    ? '扩张时按正常比例迁入，最大种群数量上限提升至 <b>' + ['1 万', '100 万', '1 亿'][st] + '</b>。'
+    : '扩张时迁入的最大种群数量上限为 5000。';
   showEv({
     title: ev.name,
     img: evShot(ev.id),
     // 灾害次数（v2026.106）：只报次数、不列名字——列了就是剧透。
-    // plan 为空时把「没有环境灾变」直接讲给玩家：这是危机分层的第①条。
+    // 价格与迁入上限随当前共鸣动态变化。
     body: ev.note + '<br>' + planLine(ev) +
-      '<br><b>危机期间进化节点半价</b>，但扩张时迁入的最大种群数量为5000。',
+      '<br>' + priceLine + '，' + migLine,
     opts: [
-      // v2026.388：倍率逐区按避难所算（1 − r.fr），文案改成通用式，不再写死 55%。
+      // v2026.388：倍率逐区按避难所算（1 − effFr(r)），文案改成通用式，不再写死 55%。
       { name: '躲进避难所', eff: '根据各个区的避难所率减免损失', on: canRefuge, pick: 'confirm',
         why: canRefuge ? '' : '需要「洞穴栖息」「掘穴」或「半水生」' },
       { name: '放弃边缘地带', on: !!shed, pick: 'cancel',
@@ -5942,14 +6279,14 @@ function endCrisis() {
   // 推开的这一场仍然记进 extinctions：**它确实来过**，只是没落地。
   // 少了这一行，结局里「熬过 K–Pg」那两颗星会平白丢掉。
   if (defl) S.deflected = true;
-  // 撑过实筛的存活奖励：环境一变就可能灭绝（大体型死得更惨），
-  // 活下来就该有 EP 补偿。基础 8 + 体型加成，规模随占据地盘大小浮动（§3.33）。
-  const bonus = Math.round((8 + 10 * massFactor()) * (0.5 + fracHeld()));
-  S.ep += bonus;
+  // 基准机制：灾后默认不奖 EP；仅当装备「恒长之存续 槽 1」时按现行公式给予 EP 奖励。
+  const hasResBonus = resTier('nurgle', 1) >= 0;
+  const bonus = hasResBonus ? Math.round((8 + 10 * massFactor()) * (0.5 + fracHeld())) : 0;
+  if (bonus > 0) S.ep += bonus;
   const worst = (S._worstSev >= 2 && S._worst) ? ('最严重的灾害是' + S._worst + '。') : '';
   S._worst = null; S._worstSev = 0;
-  toast('<b>' + ev.name + '</b> 结束了。' +
-        '<small>' + worst + '度过危机 +' + bonus + ' EP</small>', '');
+  const sub = worst + (bonus > 0 ? ('度过危机 +' + bonus + ' EP') : '');
+  toast('<b>' + ev.name + '</b> 结束了。' + (sub ? '<small>' + sub + '</small>' : ''), '');
   // 立刻在新条件下解算一次，辐射红利自动出现在 N 上
   window.setTimeout(() => {
     settleFrame(S.fi);
@@ -6215,8 +6552,11 @@ function canMutate(id) {
 }
 
 function mutate(fi) {
-  if (S.mutN >= MUT_CAP) return;
-  if (Math.random() > MUT_P) return;
+  const tzMut = resTier('tzeentch', 2) >= 0;
+  const mCap = tzMut ? 5 : MUT_CAP;
+  const mProb = tzMut ? 0.55 : MUT_P;
+  if (S.mutN >= mCap) return;
+  if (Math.random() > mProb) return;
   const press = pressures(fi);
   const pool = [];
   for (const nd of TREE.nodes) {
@@ -6320,10 +6660,14 @@ function perfTextHTML(selRid) {
     // 承载力只给总数（v2026.295）：原来的「取 / 达 / 支」三因子已从卡片删掉——
     // 卡片窄，三个数一挤就换行，而玩家真要对账时会去「完整生态」页看分解。
     '<br>承载 <b style="color:var(--gold)">×' + ftV.fitb.toFixed(2) + '</b>' +
+      (carryCapResMul() !== 1 ? '<i class="dv bad">×' + carryCapResMul().toFixed(2) + '</i>' : '') +
     // 繁殖率的收益不再走承载力，必须在这里露出来，否则玩家只会觉得「点了没变化」。
     // 展示（v2026.25）只走这条线，所以哪怕一个 r 节点都没有，只要点了装饰也要显示。
     // 求偶单独一行：面板只有 130 px 宽，跟「下限 2.6 万」挤一行会把数值拆到下一行。
-    (rsum || showV > 0.01 ? '<br><b style="color:var(--gold)">恢复 ×' + rRecover(S.owned).toFixed(2) + '</b>' : '') +
+    (rsum || showV > 0.01 || recoverResMul() !== 1
+      ? '<br><b style="color:var(--gold)">恢复 ×' + rRecover(S.owned).toFixed(2) + '</b>' +
+        (recoverResMul() !== 1 ? '<i class="dv bad">×' + recoverResMul().toFixed(2) + '</i>' : '')
+      : '') +
     (showV > 0.01 ? '<br><b style="color:var(--gold)">求偶 ' + showV.toFixed(2) + '</b>' : '');
 }
 
@@ -6934,8 +7278,7 @@ function seriesMate(id) {
   for (const x of SERIES[k]) if (x !== id && S.owned.has(x)) return x;
   return null;
 }
-// 静默移除一个系列节点：不退款、不弹窗，并级联带走以它为前提的下游
-// （换了齿型，靠旧齿型才成立的节点自然也不成立了）。
+// 移除一个系列节点并级联带走以它为前提的下游；装备「纷繁之流变 槽 5」时按实际花费返还。
 function removeSeriesNode(id) {
   const gone = [id];
   for (let i = 0; i < gone.length; i++) {
@@ -6945,12 +7288,17 @@ function removeSeriesNode(id) {
       if (p && p.some(x => x === gone[i])) gone.push(oid);
     }
   }
+  const doRefund = hasSeriesRefund();
+  const rr = doRefund ? refundRate() : 0;
+  let epBack = 0, kBack = 0;
   for (const g of gone) {
     S.owned.delete(g);
-    if (S.mutGot.has(g)) { S.mutGot.delete(g); S.mutN = Math.max(0, S.mutN - 1); }
+    if (S.mutGot.has(g)) { S.mutGot.delete(g); S.mutN = Math.max(0, S.mutN - 1); clearPaid(g); }
+    else if (doRefund) { const rf = refundNodePaid(g, rr); epBack += rf.ep; kBack += rf.k; }
+    else clearPaid(g);
   }
   bumpAx(); recomputeDiet();
-  return gone;
+  return { gone, epBack, kBack };
 }
 function canBuy(id) {
   const nd = NODES[id];
@@ -6958,16 +7306,12 @@ function canBuy(id) {
   if (S.owned.has(id)) return { ok: false, why: '已拥有' };
   // 行星防御 / 深空拦截只能由 K–Pg 前置事件「末日将临」授予，进化页不开放手动购买。
   if (nd.eventOnly) return { ok: false, why: '只能通过事件「末日将临」获得' };
-  const price = Math.ceil(nd.cost * (S.crisis ? CRISIS_MUL : 1));
+  const price = priceOf(id);
   const miss = (nd.prev || []).filter(p => !S.owned.has(p));
   if (miss.length) return { ok: false, why: '先要：' + miss.join('、') };
   const alts = (nd.prevOne || []);
   if (alts.length && !alts.some(a => S.owned.has(a))) return { ok: false, why: '先要（任一）：' + alts.join('、') };
-  // 同系列 = 换一档（买新的自动退旧的，不退 EP）；跨系列才真的互斥。
-  // **跨系列互斥要无条件检查**（v2026.52）。旧写法外面套了 `if (!mate)`，
-  // 于是「同系列有旧档」时整条清单一律跳过——轻化颅骨移出系列后，
-  // 有轻化颅骨 + 头骨加固 的情况下 实心鼻骨 会被放行，而它俩本来就互斥。
-  // `!sameSeries` 已经把同系列的条目滤掉了，外层的 mate 判断纯属多余。
+  // 同系列 = 换一档（买新的自动退旧的）；跨系列才真的互斥。
   const mate = seriesMate(id);
   const ex = (nd.excl || []).find(e => S.owned.has(e) && !sameSeries(e, id));
   if (ex) return { ok: false, why: '与「' + ex + '」互斥' };
@@ -7003,15 +7347,10 @@ function costText(id, v) {
 }
 
 function priceOf(id) {
-  // 体型档「换一个物种」不再溢价：现实里动物大型化/小型化在演化上发生得很快
-  // （岛屿侏儒化/巨型化、捕食者体型分化都只需几万年到几十万年），不该比一条
-  // 普通性状贵。原来的 ×1.5 让跨满六档要 ~97 EP，逼玩家在「进化」和「铺地/点树」
-  // 之间二选一，而体型收益本来就平（个体数≈1/体重^⅔，总生物量几乎不涨）。
-  // 去掉溢价：跨档 10–14 EP，和一条高价性状同量级，跨满约 65 EP（§3.40）。
   const nd = NODES[id];
-  if (nd && nd.kCost) return nd.kCost;      // 知识买单的节点不打折：折扣本身就是知识
-  const tierMul = 1;
-  return Math.ceil(nd.cost * tierMul * (S.crisis ? CRISIS_MUL : 1));
+  if (!nd) return 0;
+  if (nd.kCost) return nd.kCost;      // 知识买单的节点不打折：折扣本身就是知识
+  return Math.ceil(nd.cost * crisisPriceMul());
 }
 
 // 进化页底栏的两个资源栏位（不带进度条），与 HUD 同口径（含倍速）。
@@ -8434,7 +8773,7 @@ function overviewEl() {
     '</div><span class="ovc-caparr">→</span><div class="ovc-cappill pay' + (metabCost ? '' : ' good') + '"><span>支出分母</span><b>÷' + fp.pay.toFixed(2) + '</b></div></div>' +
     '<div class="ovc-eq">' +
       '<span class="ovc-eqf"><span class="kw">' + fp.eat.toFixed(2) + '</span> × <span class="kw">' + fp.get.toFixed(2) + '</span> ÷ <span class="kw">' + fp.pay.toFixed(2) + '</span> = ' + fitRaw.toFixed(2) + (fitRaw > 1 ? '（对数压缩）' : '') + '</span>' +
-      '<span class="ovc-eqr"><span>承载力倍率</span><b>×' + fb.toFixed(2) + '</b></span>' +
+      '<span class="ovc-eqr"><span>承载力倍率</span><b>×' + fb.toFixed(2) + '</b>' + (carryCapResMul() !== 1 ? '<i class="dv bad">×' + carryCapResMul().toFixed(2) + '</i>' : '') + '</span>' +
     '</div>' +
     ovBarHTML('取食效率', fmtSign(frgV), '总份额 ×' + iMul.toFixed(2), (Math.max(0, frgV) / 3.50) * 100, frgV < -1e-4 ? 'red' : 'gold') +
     '<div class="ovc-eff">' +
@@ -8454,8 +8793,8 @@ function overviewEl() {
     ovBarHTML('骨质展示', fmtSign(sbV), '', (Math.max(0, sbV) / 1.60) * 100, '') +
     ovBarHTML('羽饰展示', fmtSign(sfV), '', (Math.max(0, sfV) / 1.60) * 100, '') +
     '<div class="ovc-rchips">' +
-      '<div class="ovc-rchip"><span>恢复速率</span><b>×' + rRec.toFixed(2) + '</b></div>' +
-      '<div class="ovc-rchip"><span>维持线</span><b>' + (mvpDrop > 0 ? '−' + mvpDrop + '%' : (mvpDrop < 0 ? '+' + (-mvpDrop) + '%' : '0%')) + '</b></div>' +
+      '<div class="ovc-rchip"><span>恢复速率</span><b>×' + rRec.toFixed(2) + (recoverResMul() !== 1 ? '<i class="dv bad">×' + recoverResMul().toFixed(2) + '</i>' : '') + '</b></div>' +
+      '<div class="ovc-rchip"><span>维持线</span><b>' + (mvpDrop > 0 ? '−' + mvpDrop + '%' : (mvpDrop < 0 ? '+' + (-mvpDrop) + '%' : '0%')) + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : '') + '</b></div>' +
       '<div class="ovc-rchip"><span>新区落地</span><b>' + landPct + '%</b></div>' +
     '</div>' +
     ovBarHTML('知识传递', fmtSign(knowV), knowDisp.toFixed(2) + ' K/s (' + spd + '×)', (Math.max(0, knowV) / 5.60) * 100, hasCulture ? 'blue' : 'dim') +
@@ -8714,16 +9053,20 @@ function selectNode(id) {
       const k = seriesOf(id);
       const same = k && k !== 'size' ? SERIES[k].filter(x => x !== id) : [];
       const cross = (nd.excl || []).filter(x => !sameSeries(id, x));
+      const rrPct = Math.round(refundRate() * 100);
+      const repTxt = hasSeriesRefund()
+        ? ('返还旧档实际花费的 <b>' + rrPct + '%</b>')
+        : '<b>不退 EP</b>';
       let h = '';
       if (k && k !== 'size')
         h += '<div class="sec"><div class="lab">同系列（换一档）</div><p>' +
           '这一格属于<b>' + SERIES_ZH[k] + '</b>：同一时间只能有一档生效。' +
-          '买下这一格会自动退掉你现在那一档，<b>不退 EP</b>；也不能手动退化。' +
+          '买下这一格会自动退掉你现在那一档，' + repTxt + '；也不能手动退化。' +
           (same.length ? '<br>其它档：' + same.join('、') : '') + '</p></div>';
       if (k === 'size')
         h += '<div class="sec"><div class="lab">体型档位</div><p>' +
           '体型是<b>严格顺序</b>：一次只能往上或往下跨一档。买下新的一档会替换掉当前档，' +
-          '<b>不退 EP</b>，也不能手动退化。</p></div>';
+          repTxt + '，也不能手动退化。</p></div>';
       if (cross.length) h += '<div class="sec"><div class="lab">互斥</div><p>' + cross.join('、') + '</p></div>';
       return h;
     })() +
@@ -8738,10 +9081,16 @@ function selectNode(id) {
     (S.owned.has(id)
       ? (TIER_OF[id] === SEED_TIER
           ? '<button class="btn" disabled>起点体型</button>'
-          : '<button class="btn" id="dSell"' + (sellBlock(id) ? ' disabled' : '') + '>' +
-            (sellBlock(id) ? '不能手动退化' :
-              (S.mutGot.has(id) ? (nd.kCost ? '退化（不返知识）' : '退化（不返 EP）') :
-                (nd.kCost ? '退化（退 80% 知识）' : '退化（退 80%）'))) + '</button>')
+          : (function () {
+              const blk = sellBlock(id);
+              const rrPct = Math.round(refundRate() * 100);
+              const pInfo = paidOf(id);
+              const lbl = blk ? '不能手动退化'
+                : (S.mutGot.has(id) || !(pInfo.v > 0)
+                    ? (nd.kCost ? '退化（不返知识）' : '退化（不返 EP）')
+                    : (pInfo.c === 'k' ? ('退化（退 ' + rrPct + '% 知识）') : ('退化（退 ' + rrPct + '%）')));
+              return '<button class="btn" id="dSell"' + (blk ? ' disabled' : '') + '>' + lbl + '</button>';
+            })())
       : '<button class="btn primary" id="dBuy"' + (cb.ok ? '' : ' disabled') + '>' +
         (cb.ok ? (cb.replace
           ? '替换 ' + costText(id, cb.kCost || cb.price)
@@ -8760,9 +9109,10 @@ function selectNode(id) {
 }
 
 function refundText(epBack, kBack) {
+  const fmt = v => Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1);
   const parts = [];
-  if (epBack > 0) parts.push(Math.floor(epBack) + ' EP');
-  if (kBack > 0) parts.push(Math.floor(kBack) + ' 知识');
+  if (epBack > 0.01) parts.push(fmt(epBack) + ' EP');
+  if (kBack > 0.01) parts.push(fmt(kBack) + ' 知识');
   return parts.length ? parts.join('、') : '0 EP';
 }
 
@@ -8782,15 +9132,21 @@ function buyNode(id, force) {
   // 能退，只是退完科名会跟着变（`familyOf()` 现算）。拒绝的代价是玩家被锁死在当前档位。
   let gate = null;
   if (isTier && TIER_OF[id] !== S.tier) gate = massGateBroken(TIER_OF[id]);
-  if (cb.kCost) { S.know -= cb.kCost; S.kSpent = (S.kSpent || 0) + cb.kCost; }
-  else { S.ep -= cb.price; S.spent += cb.price; }
-  // 同系列替换（v2026.44）：新档上来，旧档静默下（不返 EP——这是换牙，不是退货）。
+  if (cb.kCost) { S.know -= cb.kCost; S.kSpent = (S.kSpent || 0) + cb.kCost; recordPaid(id, 'k', cb.kCost); }
+  else { S.ep -= cb.price; S.spent += cb.price; recordPaid(id, 'ep', cb.price); }
+  // 同系列替换（v2026.44）：新档上来，旧档退下；装备「纷繁之流变 槽 5」时按实际花费返还。
   // 放在扣费之后：先付钱，再换，取消的路径不会出现「钱退了、牙没了」。
   if (cb.replace) {
-    const gone = removeSeriesNode(cb.replace);
+    const rep = removeSeriesNode(cb.replace);
+    const gone = rep.gone;
+    if (rep.epBack > 0) { S.ep += rep.epBack; S.spent = Math.max(0, S.spent - rep.epBack); }
+    if (rep.kBack > 0) { S.know += rep.kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - rep.kBack); }
     const kz = SERIES_ZH[seriesOf(id)] || '同类';
+    const repBack = (rep.epBack > 0 || rep.kBack > 0)
+      ? ('已经退化，返还 ' + refundText(rep.epBack, rep.kBack))
+      : '已经退化，不返还 EP';
     toast('<b>' + kz + '</b>换成了「' + id + '」。<small>' + gone.join('、') +
-      ' 已经退化，不返还 EP</small>', '');
+      ' ' + repBack + '</small>', '');
     log('系列替换：' + cb.replace + ' → ' + id + (gone.length > 1 ? '（连带 ' + gone.slice(1).join('、') + '）' : ''));
   }
   S.owned.add(id); bumpAx();
@@ -8802,20 +9158,29 @@ function buyNode(id, force) {
       // 玩家分不清哪个生效、退化时体重也不回退（§3.40 修）。
       const oldTierId = LADDER[S.tier];
       S.owned.delete(oldTierId);
+      let tierRepNote = '';
+      if (hasSeriesRefund()) {
+        const tr = refundNodePaid(oldTierId, refundRate());
+        if (tr.ep > 0) { S.ep += tr.ep; S.spent = Math.max(0, S.spent - tr.ep); }
+        if (tr.k > 0) { S.know += tr.k; S.kSpent = Math.max(0, (S.kSpent || 0) - tr.k); }
+        if (tr.ep > 0 || tr.k > 0) tierRepNote = '（返还旧档 ' + refundText(tr.ep, tr.k) + '）';
+      } else {
+        clearPaid(oldTierId);
+      }
       S.tier = t; S.trim = 0; bumpAx();
       // 跨档是原位换体型：这些区从现在起按「原位容量」结算，不按入侵容量
       for (const s of S.regions) s.ip = true;
-      // 级联退掉门控失效的节点（连同下游），按原购买币种退回 80%（知识节点退知识，其余退 EP）
+      // 级联退掉门控失效的节点（连同下游），按实际花费与当前返还率退回原币种
       if (gate && gate.size) {
+        const rr = refundRate();
         let epBack = 0, kBack = 0;
         const names = [];
         for (const gid of gate) {
           S.owned.delete(gid); bumpAx();
           names.push(gid);
           // 变异所得不退款：跨档撞掉一个白拿的性状，不该变成收入
-          if (S.mutGot.has(gid)) { S.mutGot.delete(gid); S.mutN = Math.max(0, S.mutN - 1); }
-          else if (NODES[gid] && NODES[gid].kCost) kBack += NODES[gid].kCost * 0.8;
-          else epBack += priceOf(gid) * 0.8;
+          if (S.mutGot.has(gid)) { S.mutGot.delete(gid); S.mutN = Math.max(0, S.mutN - 1); clearPaid(gid); }
+          else { const rf = refundNodePaid(gid, rr); epBack += rf.ep; kBack += rf.k; }
         }
         if (epBack > 0) { S.ep += epBack; S.spent = Math.max(0, S.spent - epBack); }
         if (kBack > 0) { S.know += kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - kBack); }
@@ -8827,7 +9192,7 @@ function buyNode(id, force) {
       }
       // 跨档不再自动分叉（§3.40）：分叉改成「占领多区后随机触发的分化事件」，
       // 玩家可自由选择接受/拒绝，见 tryDiverge()。
-      toast('<b>' + id + '</b>：体型跨到 ' + LADDER[t] + '。', '');
+      toast('<b>' + id + '</b>：体型跨到 ' + LADDER[t] + '。' + tierRepNote, '');
     }
   }
   recomputeDiet();
@@ -8923,21 +9288,21 @@ function sellNode(id) {
     // 体型门控级联（§3.42）：退化到种子体型后，minMass/maxMass 不再满足的门控
     // 节点也要跟着退——**身份节点同样退**（v2026.30）。
     const gate = massGateBroken(SEED_TIER);
+    const rr = refundRate();
     S.owned.delete(id);
     S.tier = SEED_TIER; S.trim = 0; bumpAx();
     for (const s of S.regions) s.ip = false;   // 回到种子体型，按入侵容量结算
-    let refund = Math.floor(priceOf(id) * 0.8);
-    S.ep += refund;
-    S.spent = Math.max(0, S.spent - refund);
+    const rfMain = refundNodePaid(id, rr);
+    const refund = rfMain.ep;
+    if (refund > 0) { S.ep += refund; S.spent = Math.max(0, S.spent - refund); }
     // 级联退掉门控失效的节点
     if (gate.size) {
       let epBack = 0, kBack = 0; const names = [];
       for (const gid of gate) {
         if (gid === id) continue;
         S.owned.delete(gid); names.push(gid); bumpAx();
-        if (S.mutGot.has(gid)) { S.mutGot.delete(gid); S.mutN = Math.max(0, S.mutN - 1); }
-        else if (NODES[gid] && NODES[gid].kCost) kBack += NODES[gid].kCost * 0.8;
-        else epBack += priceOf(gid) * 0.8;
+        if (S.mutGot.has(gid)) { S.mutGot.delete(gid); S.mutN = Math.max(0, S.mutN - 1); clearPaid(gid); }
+        else { const rf = refundNodePaid(gid, rr); epBack += rf.ep; kBack += rf.k; }
       }
       if (epBack > 0) { S.ep += epBack; S.spent = Math.max(0, S.spent - epBack); }
       if (kBack > 0) { S.know += kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - kBack); }
@@ -8951,7 +9316,7 @@ function sellNode(id) {
     // 文案必须跟着真实档位走：旧版写死「轻度小型化 20 kg」，而 SEED_TIER 早就是
     // 5（小型化 I 50 kg）——玩家退化后体重看着没动，其实是文案在骗人。
     toast('退回到起点体型 <b>' + tierId() + '（' + fmtKg(tierMass(SEED_TIER)) + '）</b>' +
-      '（放弃 ' + id + '），退回 ' + refund + ' EP。', '');
+      '（放弃 ' + id + '），退回 ' + refundText(refund, 0) + '。', '');
     for (const s of S.regions) {
       const tg = regionTarget(s.id, S.fi);
       s.B = tg.B;
@@ -8979,14 +9344,14 @@ function sellNode(id) {
       }
     }
   }
+  const rr = refundRate();
   let epBack = 0, kBack = 0;
   const mut = [];
   for (const d of drop) {
     S.owned.delete(d); bumpAx();
     // 变异所得是白拿的，退化只还「身份」，不还费用（否则就是刷资源的机器）
-    if (S.mutGot.has(d)) { S.mutGot.delete(d); S.mutN = Math.max(0, S.mutN - 1); mut.push(d); }
-    else if (NODES[d] && NODES[d].kCost) kBack += NODES[d].kCost * 0.8;
-    else epBack += priceOf(d) * 0.8;
+    if (S.mutGot.has(d)) { S.mutGot.delete(d); S.mutN = Math.max(0, S.mutN - 1); clearPaid(d); mut.push(d); }
+    else { const rf = refundNodePaid(d, rr); epBack += rf.ep; kBack += rf.k; }
   }
   if (epBack > 0) { S.ep += epBack; S.spent = Math.max(0, S.spent - epBack); }
   if (kBack > 0) { S.know += kBack; S.kSpent = Math.max(0, (S.kSpent || 0) - kBack); }
@@ -9081,10 +9446,11 @@ function openDiverge(candId, mut) {
 function tryMigrate(dt) {
   if (S.phase !== 'play' || S.crisis || S.paused) return;   // 别覆盖已有弹窗（分化等）
   if (!S.reachable.length) return;                   // 没有可去的邻区
-  if (S.regions.length < 2) return;
+  const sMig = resTier('slaanesh', 2) >= 0;
+  if (S.regions.length < (sMig ? 1 : 2)) return;
   S._migCd = (S._migCd || 0) + dt;
-  if (S._migCd < 150) return;                        // 冷却：与分化错开，别同时打断
-  if (Math.random() >= 1 / (75 * 75)) return;        // 频率略低于分化
+  if (S._migCd < (sMig ? 75 : 150)) return;          // 冷却：与分化错开，别同时打断
+  if (Math.random() >= (sMig ? 3 : 1) / (75 * 75)) return; // 频率略低于分化；无界槽2提升3倍
   const cand = S.regions.slice().sort((a, b) => b.N - a.N)[0];
   // 迁徙/分化要求「这个区已经稳稳站住」，门槛按本区容量算（v2026.40）。
   // 旧写法用全局 2 万：tier9 有 83% 的区容量都不到 2 万，等于大体型永远分不了家。
@@ -9253,20 +9619,20 @@ function openCard(rid) {
       // v2026.391k：卡上不再报「承载力 −X%」——那是地块产出（植被/面积/温度），
       // 和直接杀伤不是一回事，挤在环境行里只会抢「对你 −X%」的位置；要看去生态面板的「环境」栏。
       const pl = Env.pressLoss(rid, S.diet || 'carn', S.owned);
-      if (pl > 0.005) bits.push('<b>对你 −' + pct(pl) + '</b>');
+      if (pl > 0.005) bits.push('<b>对你 −' + pct(pl) + '</b>' + (envKillResMul() !== 1 ? '<i class="dv bad">×' + envKillResMul().toFixed(2) + '</i>' : ''));
       envTxt = bits.join('　');
     }
   }
   U.env.row.style.display = envTxt ? '' : 'none';
   U.env.v.innerHTML = envTxt;
-  U.seas.v.textContent = '避难所 ' + Math.round(r.fr * 100) + '%';
+  U.seas.v.innerHTML = '避难所 ' + Math.round(effFr(r) * 100) + '%' + (refugeResMul() !== 1 ? '<i class="dv bad">×' + refugeResMul().toFixed(2) + '</i>' : '');
   const shareTxt = mine ? fmtPct(mine.share).replace(/\.0%$/, '%') : '';
   // 区卡先报实有个体数（青色强调，和「最小种群」同款），再报占比；整数百分比不带 .0。
   U.you.v.innerHTML = (mine
     ? '<b>' + fmtN(mine.N) + '</b>只 ' + shareTxt + '<br>' + perfTextHTML(rid)
     : '不在这里<br>' + perfTextHTML(rid));
   U.min.row.style.display = lineC > 0 ? '' : 'none';
-  U.min.v.innerHTML = lineC > 0 ? '最小种群 <b>' + fmtN(lineC) + '</b> 只' : '';
+  U.min.v.innerHTML = lineC > 0 ? '最小种群 <b>' + fmtN(lineC) + '</b> 只' + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : '') : '';
   U.bio.v.innerHTML = comps.length
     ? (function () {
         const t = comps.slice().sort((a, b) => parseFloat(b[2]) - parseFloat(a[2]))[0];
@@ -9508,7 +9874,7 @@ function ecoFormulaHTML(r) {
     '<div class="eco-pophd"><b>灾害计算公式与 7 项抗性轴</b>' +
       '<button type="button" class="eco-popx" data-ecopop="close">关闭 ×</button></div>' +
     '<div class="eco-axes">' +
-      '<span>resist <b>' + axSum(S.owned, 'resist').toFixed(2) + '</b></span>' +
+      '<span>resist <b>' + axSum(S.owned, 'resist').toFixed(2) + '</b>' + (resTier('nurgle', 4) >= 0 ? '<i class="dv good">+0.20</i>' : '') + '</span>' +
       '<span>掘穴 <b>' + axSum(S.owned, 'fossor').toFixed(2) + '</b></span>' +
       '<span>半水生 <b>' + axSum(S.owned, 'aqua').toFixed(2) + '</b></span>' +
       '<span>树栖 <b>' + axSum(S.owned, 'arbor').toFixed(2) + '</b></span>' +
@@ -9528,7 +9894,9 @@ function ecoFormulaHTML(r) {
       '粉尘 — 掘穴 ×1.2、半水生 ×0.6（合起来封顶 72%）<br>' +
       '紫外 — 掘穴 ×1.0、树栖 ×0.7、夜行 ×0.55、半水生 ×0.35（封顶 78%）<br>' +
       '野火 — 半水生 ×1.3、掘穴 ×0.95、滑翔 ×1.2；树栖 −0.25（封顶 85%）<br>' +
-      '危机硬杀伤另有「躲进避难所」：损失 ×(1 − ' + Math.round(r.fr * 100) + '%)，需洞穴栖息／掘穴／半水生。</p>' +
+      '危机硬杀伤另有「躲进避难所」：损失 ×(1 − ' + Math.round(effFr(r) * 100) + '%)' +
+        (refugeResMul() !== 1 ? '<i class="dv bad">×' + refugeResMul().toFixed(2) + '</i>' : '') +
+      '，需洞穴栖息／掘穴／半水生。</p>' +
   '</div>';
 }
 
@@ -9592,6 +9960,8 @@ function ecoHTML(rid) {
   }
 
   const reproTip = rmE > 1.01 ? ' title="繁殖率让最小可维持降低 ' + Math.round((1 - 1 / rmE) * 100) + '%"' : '';
+  const mvpTagE = mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : '';
+  const refTagE = refugeResMul() !== 1 ? '<i class="dv bad">×' + refugeResMul().toFixed(2) + '</i>' : '';
   const kpi3Html = '<div class="eco-kpi3">' +
     '<div class="c" title="基础面积 ' + r.a.toFixed(2) + ' Mkm²">' +
       '<span class="k">面积</span>' +
@@ -9600,7 +9970,7 @@ function ecoHTML(rid) {
     '<div class="c"' + reproTip + '>' +
       '<span class="k">你的种群 / 维持线</span>' +
       '<span class="v ' + (mine ? (rat < 1 ? 'red' : 'gold') : '') + '">' +
-        (mine ? fmtN(nNow) : '0') + ' / ' + fmtN(lineE) + '</span>' +
+        (mine ? fmtN(nNow) : '0') + ' / ' + fmtN(lineE) + mvpTagE + '</span>' +
     '</div>' +
     '<div class="c">' +
       '<span class="k">密度倍率</span>' +
@@ -9612,7 +9982,7 @@ function ecoHTML(rid) {
     '<div class="cell"><span class="k">年降水</span><span class="v">' + Math.round(r.P) + ' mm</span></div>' +
     '<div class="cell"><span class="k">干燥度 AI</span><span class="v">' + r.ai.toFixed(2) + '</span></div>' +
     '<div class="cell"><span class="k">旱季 ' + r.dry + '/12月</span>' + ecoDryPips(r.dry) + '</div>' +
-    '<div class="cell"><span class="k">留居θ / 避难所</span><span class="v">' + r.sea.toFixed(2) + ' / ' + Math.round(r.fr * 100) + '%</span></div>' +
+    '<div class="cell"><span class="k">留居θ / 避难所</span><span class="v">' + r.sea.toFixed(2) + ' / ' + Math.round(effFr(r) * 100) + '%' + refTagE + '</span></div>' +
   '</div>';
 
   const linTxt = (r.si || []).length ? '下帧分成 ' + r.si.join('、') : '下帧保持整区';
@@ -9635,10 +10005,13 @@ function ecoHTML(rid) {
     if (ev.veg) evParts.push('植被 ' + sgn(ev.veg) + Math.round(ev.veg * 100) + '%');
     if (ev.dis) evParts.push('疫情 ' + Math.round(ev.dis * 100) + '%');
   }
+  const capM = carryCapResMul();
+  const kkEff = kk * capM;
+  const capTag = capM !== 1 ? '<i class="dv bad">×' + capM.toFixed(2) + '</i>' : '';
   const evBar = evParts.length
     ? '<div class="eco-evtags">' + evParts.map(t => '<span>' + t + '</span>').join('') +
-      (kk < 0.999 ? '<span>承载力 ×' + kk.toFixed(2) + '</span>' : '') + '</div>'
-    : '<div class="eco-subnote">本区此刻无活跃环境事件  承载力 <b style="color:#cfe8dd">×' + kk.toFixed(2) + '</b></div>';
+      (kkEff < 0.999 ? '<span>承载力 ×' + kkEff.toFixed(2) + capTag + '</span>' : '') + '</div>'
+    : '<div class="eco-subnote">本区此刻无活跃环境事件  承载力 <b style="color:#cfe8dd">×' + kkEff.toFixed(2) + '</b>' + capTag + '</div>';
 
   const chList = [
     { k: 'tox', n: '毒物' }, { k: 'ash', n: '粉尘' },
@@ -9703,8 +10076,9 @@ function ecoHTML(rid) {
     '</div>';
   }
 
+  const killTagE = envKillResMul() !== 1 ? '<i class="dv bad">×' + envKillResMul().toFixed(2) + '</i>' : '';
   const envMeta = killLoss > 0.0005
-    ? '直杀 −' + pc(killLoss) + '  存活 ×' + (1 - killLoss).toFixed(2)
+    ? '直杀 −' + pc(killLoss) + killTagE + '  存活 ×' + (1 - killLoss).toFixed(2)
     : '个体数 ×' + totalN.toFixed(2);
   const bay2 = '<div class="eco-bay"><div class="eco-rail">环境植被</div><div class="eco-bay-in">' +
     ecoSecHd('环境杀伤与病害', envMeta, 'k_env') +
@@ -9753,11 +10127,12 @@ function ecoHTML(rid) {
     const nPred = (prd.nAmb || 0) + (prd.nPur || 0) + (prd.nPisc || 0);
     const pbNow = preyBonus(r, prd), pbBase = preyBonus(r, null);
     preyCut = pbBase > 1.0001 ? Math.max(0, Math.round((pbBase - pbNow) / (pbBase - 1) * 100)) : 0;
+    const predTagE = predPressResMul() !== 1 ? '<i class="dv bad">×' + predPressResMul() + '</i>' : '';
     prdHtml = '<div class="eco-m22">' +
       '<div class="cell"><span class="k">肉杂 / 草食</span><span class="v">' + prd.nCarn + ' / ' + prd.nHerb + '</span></div>' +
       '<div class="cell"><span class="k">草虫被捕</span><span class="v" style="color:#e8a596">' + Math.round((prd.down - 1) * 100) + '%</span></div>' +
       '<div class="cell"><span class="k">捕食者 ' + nPred + '</span><span class="v" style="font-size:10px">伏' + (prd.nAmb || 0) + ' 追' + (prd.nPur || 0) + ' <span style="color:var(--blue)">水' + (prd.nPisc || 0) + '</span></span></div>' +
-      '<div class="cell"><span class="k">捕食压 / 平衡</span><span class="v" style="color:#e8a596">' + prd.P.toFixed(1) + ' / ×' + prd.up.toFixed(2) + '</span></div>' +
+      '<div class="cell"><span class="k">捕食压 / 平衡</span><span class="v" style="color:#e8a596">' + prd.P.toFixed(1) + predTagE + ' / ×' + prd.up.toFixed(2) + '</span></div>' +
     '</div>';
   }
   ecoLastItems = items;
@@ -10121,7 +10496,7 @@ function expandCost(rid) {
   // 而扩张改的是面积（f），面积才是 EP 的主引擎。落地人口（v2026.66）只改起点，
   // 稳态是 tg.N，所以那条注定只有几秒的量级；这条改的是**能铺多快**，会复利。
   // 上限 −15%（idx ≤ 1），一间屋的钱：十次扩张约省 20–30 EP。
-  return Math.max(1, Math.round(raw * (1 - EXPAND_SHOW * showIdx())));
+  return Math.max(1, Math.round(raw * (1 - EXPAND_SHOW * showIdx()) * expandResMul()));
 }
 function expand(rid, cost) {
   // 死地不卖（v2026.88）：`tempFit = 0` 的区（低于临界低温、或群系崩了）平衡量是 0，
@@ -10145,22 +10520,18 @@ function expand(rid, cost) {
   // 一个新区养不起那么多迁入个体。否则玩家在 K–Pg 期间反复扩张，每个新区都
   // 凭空冒出几百万只，危机末期的死亡率衰减又杀不掉它们，于是 250 kg 的物种
   // 反而「扩张活过了 K–Pg」——这是 §3.40 修的事实性 bug。
-  // 危机期迁入：只给象征性的少数个体（平衡量的 0.5%，且封顶 5000 只），
-  // 它们仍要按危机死亡率被削减，别再成为「扩张回血」的漏洞。
-  // 正常入场给平衡量的 25%（v2026.66 起按展示轴抬到最多 37.5%），但**不低于本区的
-  // MVP**（v2026.40）：落进一个容量很小的区时，25% 可能低于可繁殖下限，落地即濒危。
-  // 下界取「判死线 × 1.5」：落在地板与线之间等于**一落地就进残群计时**。1.5 倍是
-  // 「刚站住、还要再长一会儿」的那一档；上限仍是平衡量本身，别让碎块区凭空超出它
-  // 养得起的数。v2026.114 起判死线只跟面积/体重/繁殖率有关，与 `tg.N` 无关，
-  // 所以这里不再有「tg.N>0 才算」的条件，只有面积 > 0。
-  // 危机期仍只给象征性的少数个体。
+  // 危机期迁入：默认只给象征性的少数个体（平衡量的 0.5%，且封顶 5000 只）；
+  // 若装备「无界之索求 槽 3」，则按正常比例 landFrac() 迁入且上限提升至 1 万 / 100 万 / 1 亿。
   const ln0 = mvpOf(r.a, S.owned);
   const fl0 = tg.N > 0 ? Math.min(ln0 * 1.5, tg.N) : 0;
-  s.N = Math.max(1, S.crisis ? Math.min(5000, tg.N * 0.005) : Math.max(fl0, tg.N * landFrac()));
+  const crisisN = hasCrisisNormalMig()
+    ? Math.min(crisisMigrateCap(), tg.N * landFrac())
+    : Math.min(crisisMigrateCap(), tg.N * 0.005);
+  s.N = Math.max(1, S.crisis ? crisisN : Math.max(fl0, tg.N * landFrac()));
   s.B = tg.B; s.share = shareOf(s);
   S.ep += S.crisis ? 0 : 3;   // 危机期不享受首占奖励
   toast('扩张到了 <b>' + rid + '</b>（' + r.b + '）。<small>' +
-    (S.crisis ? '大灭绝中迁入困难，只有少数个体进入。'
+    (S.crisis ? (hasCrisisNormalMig() ? '大灭绝中借共鸣按正常比例迁入。' : '大灭绝中迁入困难，只有少数个体进入。')
       : '首占奖励 +3 EP' + (landFrac() > 0.2501 ? '（展示获得更多个体）' : '') + '。') + '</small>', '');
   closeCard();
   updateReach();
@@ -10383,7 +10754,9 @@ function possessCand(br) {
   const press = pressures(S.fi);
   const owned = new Set(br.owned);
   const add = [];
-  for (let guard = 0; add.length < 3 && guard < 60; guard++) {
+  const extraT = resTier('tzeentch', 3);
+  const targetAdd = 3 + (extraT >= 0 ? extraT + 1 : 0);
+  for (let guard = 0; add.length < targetAdd && guard < 120; guard++) {
     const m = divergeMutation(press);
     if (m && !owned.has(m.id)) { owned.add(m.id); add.push(m.id); }
   }
@@ -11056,7 +11429,7 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ' || e.key === 'p' || e.key === 'P') {
     // 面板开着时不响应空格：那两块表都按"读的时候时间停住"设计，
     // 在面板里按一下继续，等于让玩家在看不见地图的情况下空转时间。
-    if (S.phase !== 'play' || evoOpen || codexOpen || settingsOpen() || $('#eco').classList.contains('on')) return;
+    if (S.phase !== 'play' || evoOpen || codexOpen || resOpen || settingsOpen() || $('#eco').classList.contains('on')) return;
     e.preventDefault();
     setPaused(!S.paused);
     return;
@@ -11065,7 +11438,9 @@ document.addEventListener('keydown', e => {
     if (confirmHomeLive) {
       confirmHomeLive = false; closeModal(); $('#setp').style.visibility = ''; return;
     }
-    if (codexOpen) closeCodex();
+    if (resModalCtx) closeResTierModal();
+    else if (resOpen) closeResonance();
+    else if (codexOpen) closeCodex();
     else if (settingsOpen()) closeSettings();
     else if (evoOpen) closeEvo();
     else if ($('#eco').classList.contains('on')) closeEco();
@@ -11360,7 +11735,7 @@ function bindMenu() {
         if (!d) return;
         if (!d.open) { AudioFX.play('close'); return; }
         AudioFX.play('select');
-        beginPick();
+        openResonance();
       };
     });
   }
@@ -11686,6 +12061,294 @@ function closeCodex() {
   }
 }
 
+// ── 共鸣（被动技能）选择界面（方案 B 定制精简版）─────────────────────────
+let resOpen = false;
+let resBound = false;
+let resDraft = [null, null, null, null, null];
+let resActiveSlot = 0;
+let resModalCtx = null;
+
+function resEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function resEmblemHTML(godId, opts) {
+  opts = opts || {};
+  const cls = ['res-emblem', opts.hex ? 'hex' : '', godId ? ('g-' + godId) : 'empty'].filter(Boolean).join(' ');
+  const sz = opts.sz ? ' style="--esz:' + opts.sz + 'px"' : '';
+  if (!godId) {
+    return '<div class="' + cls + '"' + sz + '><span class="em-rm">' + resEsc(opts.label || '+') + '</span></div>';
+  }
+  return '<div class="' + cls + '"' + sz + '><img src="' + imgUrl('res_' + godId) + '" alt="' + resEsc(RES_GODS[godId].zh) + '"></div>';
+}
+
+function resEffectHTML(slotIdx, godId, pickedTier) {
+  const sk = RES_SKILLS[slotIdx][godId];
+  const posText = (sk.tiers && pickedTier != null) ? sk.tierFmt(sk.tiers[pickedTier]) : sk.effPos;
+  return '<div class="res-eff">' +
+    '<span class="res-eff-pos">' + resEsc(posText) + '</span>' +
+    (sk.effNeg ? '<span class="res-eff-neg">' + resEsc(sk.effNeg) + '</span>' : '') +
+  '</div>';
+}
+
+function resHelixSVG(coords, viewW, viewH) {
+  const strand1 = [], strand2 = [], rungs = [];
+  const x0 = viewW * 0.07, x1 = viewW * 0.93;
+  const cy = viewH * 0.50;
+  const amp = viewH * 0.145;
+  const strandY = (u, s) => {
+    const ph = u * Math.PI * 2.55 - 0.55;
+    const tilt = (u - 0.5) * viewH * 0.10;
+    return cy + (s === 1 ? -1 : 1) * Math.sin(ph) * amp - tilt;
+  };
+  const N = 48;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N;
+    const x = x0 + (x1 - x0) * u;
+    const y1 = strandY(u, 1), y2 = strandY(u, 2);
+    strand1.push(x.toFixed(1) + ',' + y1.toFixed(1));
+    strand2.push(x.toFixed(1) + ',' + y2.toFixed(1));
+    if (i % 2 === 1 && i < N) {
+      rungs.push('<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(130,224,196,.24)" stroke-width="1.4"/>');
+    }
+  }
+  const anchors = [
+    { u: 0.24, s: 1 },
+    { u: 0.50, s: 2 },
+    { u: 0.76, s: 1 },
+    { u: 0.36, s: 2 },
+    { u: 0.64, s: 1 },
+  ];
+  let tethers = '';
+  for (let i = 0; i < 5; i++) {
+    const c = coords[i], an = anchors[i];
+    const ax = x0 + (x1 - x0) * an.u;
+    const ay = strandY(an.u, an.s);
+    const p = resDraft[i];
+    const col = p ? RES_GODS[p.g].glow : (i === resActiveSlot ? '#f0ce8e' : 'rgba(150,226,204,.44)');
+    const op = p ? '0.92' : (i === resActiveSlot ? '0.84' : '0.44');
+    const sw = (p || i === resActiveSlot) ? '2' : '1.2';
+    tethers +=
+      '<line x1="' + c.sx + '" y1="' + c.sy + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + sw + '"/>' +
+      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="8.5" fill="rgba(5,12,15,.65)" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="1.8"/>' +
+      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="3.4" fill="' + col + '"/>';
+  }
+  return '<svg class="res-hsvg" viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs>' +
+      '<linearGradient id="resHxG1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a7f70" stop-opacity=".3"/><stop offset="50%" stop-color="#9beed4" stop-opacity=".95"/><stop offset="100%" stop-color="#3a7f70" stop-opacity=".3"/></linearGradient>' +
+      '<linearGradient id="resHxG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2c6058" stop-opacity=".25"/><stop offset="50%" stop-color="#60bfa8" stop-opacity=".78"/><stop offset="100%" stop-color="#2c6058" stop-opacity=".25"/></linearGradient>' +
+    '</defs>' +
+    '<g>' + rungs.join('') + '</g>' +
+    '<polyline points="' + strand2.join(' ') + '" fill="none" stroke="url(#resHxG2)" stroke-width="4" stroke-linecap="round"/>' +
+    '<polyline points="' + strand1.join(' ') + '" fill="none" stroke="url(#resHxG1)" stroke-width="5.2" stroke-linecap="round"/>' +
+    '<polyline points="' + strand1.join(' ') + '" fill="none" stroke="rgba(235,255,248,.68)" stroke-width="1.4" stroke-linecap="round"/>' +
+    tethers +
+  '</svg>';
+}
+
+function renderResonance() {
+  const helixEl = $('#resHelix');
+  const listEl = $('#resList');
+  if (!helixEl || !listEl) return;
+
+  const W = 520, H = 430;
+  const coords = [
+    { sx: 112, sy: 96 },
+    { sx: 262, sy: 90 },
+    { sx: 410, sy: 98 },
+    { sx: 186, sy: 334 },
+    { sx: 342, sy: 334 },
+  ];
+  const nodesHtml = coords.map((c, i) => {
+    const p = resDraft[i];
+    const sk = p ? RES_SKILLS[i][p.g] : null;
+    const tierBadge = (p && sk && sk.tiers) ? '<span class="res-stier">' + RES_TIER_ROMAN[p.t] + '</span>' : '';
+    const act = i === resActiveSlot ? ' active' : '';
+    const lp = (c.sx / W * 100).toFixed(2) + '%';
+    const tp = (c.sy / H * 100).toFixed(2) + '%';
+    return '<button type="button" class="res-snode' + act + '" data-res-slot="' + i + '" style="left:' + lp + ';top:' + tp + '" aria-label="槽位 ' + RES_SLOT_ROMAN[i] + '">' +
+      '<div class="res-sring">' +
+        resEmblemHTML(p ? p.g : null, { hex: true, label: RES_SLOT_ROMAN[i] }) +
+        tierBadge +
+      '</div>' +
+    '</button>';
+  }).join('');
+  helixEl.innerHTML = resHelixSVG(coords, W, H) + nodesHtml;
+
+  const curPick = resDraft[resActiveSlot];
+  listEl.innerHTML = RES_GOD_ORDER.map(gid => {
+    const g = RES_GODS[gid];
+    const sk = RES_SKILLS[resActiveSlot][gid];
+    const isPicked = !!(curPick && curPick.g === gid);
+    return '<button type="button" class="res-card g-' + gid + (isPicked ? ' picked' : '') + '" data-res-god="' + gid + '">' +
+      resEmblemHTML(gid) +
+      '<div class="res-cmain">' +
+        '<div class="res-godnm">' + resEsc(g.zh) + '</div>' +
+        resEffectHTML(resActiveSlot, gid, isPicked ? curPick.t : null) +
+        '<div class="res-zh">' + resEsc(sk.zh) + '</div>' +
+      '</div>' +
+    '</button>';
+  }).join('');
+}
+
+function closeResTierModal() {
+  resModalCtx = null;
+  const m = $('#resTierModal');
+  if (m) {
+    m.classList.remove('on');
+    m.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function openResTierModal(slotIdx, godId) {
+  const m = $('#resTierModal');
+  const sh = $('#resTierSheet');
+  if (!m || !sh) return;
+  const g = RES_GODS[godId];
+  const sk = RES_SKILLS[slotIdx][godId];
+  if (!g || !sk || !sk.tiers) return;
+  resModalCtx = { slot: slotIdx, god: godId };
+  const cur = resDraft[slotIdx];
+  const isSameGod = !!(cur && cur.g === godId);
+  sh.className = 'res-tsheet g-' + godId;
+  sh.innerHTML =
+    '<div class="res-thd">' +
+      resEmblemHTML(godId) +
+      '<div class="res-thd-txt">' +
+        '<h4>' + resEsc(g.zh) + '</h4>' +
+        '<div class="sub">槽位 ' + RES_SLOT_ROMAN[slotIdx] + '</div>' +
+      '</div>' +
+      '<button type="button" class="res-kbtn" id="resTierX" title="关闭">×</button>' +
+    '</div>' +
+    '<div class="res-tquotes">' +
+      resEffectHTML(slotIdx, godId, null) +
+      '<div class="res-zh">' + resEsc(sk.zh) + '</div>' +
+    '</div>' +
+    '<div class="res-topts">' +
+      sk.tiers.map((val, ti) => {
+        const isCur = isSameGod && cur.t === ti;
+        return '<button type="button" class="res-topt' + (isCur ? ' cur' : '') + '" data-res-tier="' + ti + '">' +
+          '<span class="tv">' + resEsc(val) + '</span>' +
+          '<span class="ts">' + resEsc(sk.tierFmt(val)) + '</span>' +
+          (sk.effNeg ? '<span class="tn">' + resEsc(sk.effNeg) + '</span>' : '') +
+        '</button>';
+      }).join('') +
+    '</div>' +
+    (isSameGod
+      ? '<div class="res-tfoot"><button type="button" class="res-unequip" id="resUnequip">卸下该槽位</button></div>'
+      : '');
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+}
+
+function bindResonanceUI() {
+  if (resBound) return;
+  resBound = true;
+  const backBtn = $('#resBack');
+  const goBtn = $('#resGo');
+  const helixEl = $('#resHelix');
+  const listEl = $('#resList');
+  const modalEl = $('#resTierModal');
+  const sheetEl = $('#resTierSheet');
+
+  if (backBtn) backBtn.onclick = () => { AudioFX.play('close'); closeResonance(); };
+  if (goBtn) goBtn.onclick = () => { AudioFX.play('confirm'); commitResonance(); };
+  if (helixEl) {
+    helixEl.onclick = e => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-res-slot]') : null;
+      if (!btn) return;
+      const idx = +btn.dataset.resSlot;
+      if (idx >= 0 && idx < 5 && idx !== resActiveSlot) {
+        resActiveSlot = idx;
+        AudioFX.play('select');
+        renderResonance();
+      }
+    };
+  }
+  if (listEl) {
+    listEl.onclick = e => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-res-god]') : null;
+      if (!btn) return;
+      const gid = btn.dataset.resGod;
+      const sk = RES_SKILLS[resActiveSlot] && RES_SKILLS[resActiveSlot][gid];
+      if (!sk) return;
+      if (sk.tiers) {
+        AudioFX.play('select');
+        openResTierModal(resActiveSlot, gid);
+      } else {
+        const cur = resDraft[resActiveSlot];
+        if (cur && cur.g === gid) {
+          resDraft[resActiveSlot] = null;
+          AudioFX.play('cancel');
+        } else {
+          resDraft[resActiveSlot] = { g: gid, t: 0 };
+          AudioFX.play('confirm');
+        }
+        renderResonance();
+      }
+    };
+  }
+  if (modalEl) {
+    modalEl.onclick = e => {
+      if (e.target === modalEl) { AudioFX.play('close'); closeResTierModal(); }
+    };
+  }
+  if (sheetEl) {
+    sheetEl.onclick = e => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#resTierX')) { AudioFX.play('close'); closeResTierModal(); return; }
+      if (t.closest('#resUnequip') && resModalCtx) {
+        resDraft[resModalCtx.slot] = null;
+        AudioFX.play('cancel');
+        closeResTierModal();
+        renderResonance();
+        return;
+      }
+      const tb = t.closest('[data-res-tier]');
+      if (tb && resModalCtx) {
+        resDraft[resModalCtx.slot] = { g: resModalCtx.god, t: +tb.dataset.resTier };
+        AudioFX.play('confirm');
+        closeResTierModal();
+        renderResonance();
+      }
+    };
+  }
+}
+
+function openResonance() {
+  bindResonanceUI();
+  resOpen = true;
+  closeResTierModal();
+  renderResonance();
+  const el = $('#resPick');
+  if (el) {
+    el.classList.add('on');
+    el.setAttribute('aria-hidden', 'false');
+  }
+}
+
+function closeResonance() {
+  closeResTierModal();
+  resOpen = false;
+  const el = $('#resPick');
+  if (el) {
+    el.classList.remove('on');
+    el.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function commitResonance() {
+  S.res = resDraft.map(x => x ? { g: x.g, t: x.t } : null);
+  S.ep = START_EP + (resTier('tzeentch', 1) >= 0 ? 10 : 0);
+  S.paid = {};
+  S.disCd = { dis_resp: 0, dis_tick: 0, dis_trich: 0 };
+  S.squeezeCnt = 0;
+  bumpAx();
+  closeResonance();
+  beginPick();
+}
+
 function beginPick() {
   AudioFX.play('select');   // 开场这一下必须有声：玩家据此判断音效是开的
   S.phase = 'pick';
@@ -11852,7 +12515,11 @@ function packSave() {
       s: bitPack(NEWSX.seen, SAVE_NEWS),
       n: svR2(NEWSX.next), p: NEWSX.promo ? 1 : 0,
       l: NEWSX.log.map(it => [it.id, svR1(it.ma)])
-    }
+    },
+    res: (S.res || [null, null, null, null, null]).map(x => x ? [x.g, x.t | 0] : null),
+    paid: S.paid || {},
+    dcd: S.disCd ? [svR1(S.disCd.dis_resp || 0), svR1(S.disCd.dis_tick || 0), svR1(S.disCd.dis_trich || 0)] : [0, 0, 0],
+    sqc: S.squeezeCnt | 0
   };
 }
 
@@ -11930,13 +12597,39 @@ const slotLabel = (x, i, long) => {
 // 跟着 AX_GEN / fi 的缓存一起失效，否则会出现「数字对、面板错」。
 function applySave(d) {
   if (!d) return false;
-  // 1) 身体：先置集合，再 bumpAx 让 axSum/myEco/tempBand 全部作废
+  // 1) 身体：先恢复共鸣与节点集合，再 bumpAx 让 axSum/myEco/tempBand 全部作废
+  S.res = normalizeRes(d.res);
+  resDraft = S.res.map(x => x ? { g: x.g, t: x.t } : null);
   S.owned = new Set(bitUnpack(d.own, SAVE_NODES));
   S.mutGot = new Set(bitUnpack(d.mut, SAVE_NODES));
   S.tier = d.tier; S.trim = 0; S.diet = d.diet;   // v2026.393：trim 滑块已删，旧档里的 trim 不再恢复
   S.ep = d.ep; S.epAcc = d.acc; S.spent = d.spent;
   S.know = d.know; S.knowAll = d.knowAll; S.kSpent = d.ksp || 0;
   S.mutN = S.mutGot.size;
+  if (d.paid && typeof d.paid === 'object') {
+    S.paid = {};
+    for (const k in d.paid) {
+      if (!S.owned.has(k) || isFreeSeedNode(k) || S.mutGot.has(k)) continue;
+      const e = d.paid[k];
+      if (e && typeof e === 'object') S.paid[k] = { c: e.c === 'k' ? 'k' : 'ep', v: Math.max(0, +e.v || 0) };
+    }
+  } else {
+    // 旧档向后兼容：未记录 paid 时按标称成本回填非种子/非变异已购节点
+    S.paid = {};
+    for (const id of S.owned) {
+      if (isFreeSeedNode(id) || S.mutGot.has(id)) continue;
+      const nd = NODES[id];
+      if (!nd || nd.eventOnly) continue;
+      S.paid[id] = nd.kCost ? { c: 'k', v: nd.kCost } : { c: 'ep', v: nd.cost || 0 };
+    }
+  }
+  const dcd = Array.isArray(d.dcd) ? d.dcd : [0, 0, 0];
+  S.disCd = {
+    dis_resp: Math.max(0, +dcd[0] || 0),
+    dis_tick: Math.max(0, +dcd[1] || 0),
+    dis_trich: Math.max(0, +dcd[2] || 0),
+  };
+  S.squeezeCnt = Math.max(0, d.sqc | 0);
   bumpAx();
   recomputeDiet();
 
@@ -11995,7 +12688,7 @@ function applySave(d) {
     for (const it of d.evq) {
       const e = it && evById(it[0]);
       const at = +(it[1]);
-      if (!e || !isFinite(at)) continue;
+      if (!e || e.k === 'disease' || !isFinite(at)) continue;
       evQ.push({ e, at });
     }
     evQ.sort((x, y) => x.at - y.at);
@@ -12090,6 +12783,13 @@ window.__save = {
 function startAt(rid) {
   AudioFX.play('confirm');
   S.phase = 'play';
+  if (S.t === 0 && S.spent === 0) {
+    S.ep = START_EP + (resTier('tzeentch', 1) >= 0 ? 10 : 0);
+    S.paid = {};
+    S.disCd = { dis_resp: 0, dis_tick: 0, dis_trich: 0 };
+    S.squeezeCnt = 0;
+  }
+  bumpAx();
   recomputeDiet();          // 种子节点（锯齿齿 meat+0.10）也走一遍落档，保证 S.diet 一致
   const ph = $('#pickhint'); if (ph) ph.remove();
   const r = regionOf(0, rid);
@@ -12915,6 +13615,67 @@ window.__jump = ma => {
   }
   paintHUD(); requestDraw();
 };
+window.__openRes = () => { openResonance(); return resOpen; };
+window.__closeRes = () => { closeResonance(); return resOpen; };
+window.__setRes = arr => {
+  const norm = normalizeRes(arr);
+  resDraft = norm.map(x => x ? { g: x.g, t: x.t } : null);
+  S.res = norm.map(x => x ? { g: x.g, t: x.t } : null);
+  bumpAx();
+  if (S.phase === 'play') { paintHUD(); requestDraw(); }
+  return S.res;
+};
+window.__resState = () => ({
+  open: resOpen,
+  activeSlot: resActiveSlot,
+  draft: resDraft.map(x => x ? { g: x.g, t: x.t } : null),
+  res: (S.res || []).map(x => x ? { g: x.g, t: x.t } : null),
+  paid: Object.assign({}, S.paid || {}),
+  disCd: Object.assign({}, S.disCd || {}),
+  squeezeCnt: S.squeezeCnt || 0,
+  mul: {
+    crisisPrice: crisisPriceMul(),
+    crisisCap: crisisMigrateCap(),
+    crisisNormalMig: hasCrisisNormalMig(),
+    diseaseProb: diseaseProbMul(),
+    recover: recoverResMul(),
+    mvp: mvpResMul(),
+    predPress: predPressResMul(),
+    refuge: refugeResMul(),
+    envKill: envKillResMul(),
+    expand: expandResMul(),
+    carryCap: carryCapResMul(),
+    refundRate: refundRate(),
+    seriesRefund: hasSeriesRefund(),
+    epRes: epResMul(),
+  },
+});
+window.__resData = () => ({ gods: RES_GODS, skills: RES_SKILLS });
+window.__trySqueeze = rid => {
+  const s = rid ? S.regions.find(x => x.id === rid) : S.regions[0];
+  if (s) trySqueeze(s);
+  return { ep: S.ep, squeezeCnt: S.squeezeCnt };
+};
+window.__tickDisease = dt => tickDiseaseEvents(dt);
+window.__tickRand = dt => tickRand(dt);
+window.__startCrisis = id => {
+  const ev = (window.EVENTS.kill || []).find(k => k.id === id) || window.EVENTS.kill[0];
+  S.crisis = ev; S.crisisMode = 'hold'; S.crisisStart = tAt(ev.t0); S.crisisDur = tAt(ev.t1) - S.crisisStart;
+  openCrisis(ev);
+  return ev.id;
+};
+window.__endCrisisNow = () => { if (S.crisis) endCrisis(); return S.ep; };
+window.__expand = (rid, cost) => expand(rid, cost);
+window.__expandCost = rid => expandCost(rid);
+window.__buyNode = (id, force) => buyNode(id, force);
+window.__sellNode = id => sellNode(id);
+window.__priceOf = id => priceOf(id);
+window.__fitBonus = () => fitBonus();
+window.__epParts = () => epParts(true);
+window.__mvpOf = rid => { const r = regionOf(S.fi, rid || (S.regions[0] && S.regions[0].id)); return r ? mvpOf(r.a, S.owned) : 0; };
+window.__predOf = rid => { const r = regionOf(S.fi, rid || (S.regions[0] && S.regions[0].id)); return r ? predationOf(r.i, r) : null; };
+window.__effFr = rid => { const r = regionOf(S.fi, rid || (S.regions[0] && S.regions[0].id)); return r ? effFr(r) : 0; };
+window.__rRecover = () => rRecover(S.owned);
 })();
 
 // 音乐面板里的两个开关（2026-11-19）。原来右下角那个圆钮会压住生态面板。
