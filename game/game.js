@@ -1047,6 +1047,19 @@ const fmtNSplit = n => {
   if (n >= 1e4) return [(n / 1e4).toFixed(n >= 1e6 ? 0 : 1), ' 万'];
   return [Math.round(n).toLocaleString('zh-CN'), ''];
 };
+const fmtNSplitLive = n => {
+  if (n >= 1e9) return [(n / 1e8).toFixed(2), ' 亿'];
+  if (n >= 1e8) return [(n / 1e8).toFixed(3), ' 亿'];
+  if (n >= 1e7) return [(n / 1e4).toFixed(0), ' 万'];
+  if (n >= 1e6) return [(n / 1e4).toFixed(1), ' 万'];
+  if (n >= 1e5) return [(n / 1e4).toFixed(2), ' 万'];
+  if (n >= 1e4) return [(n / 1e4).toFixed(3), ' 万'];
+  return [Math.round(n).toLocaleString('zh-CN'), ''];
+};
+const fmtNLive = n => {
+  const p = fmtNSplitLive(n);
+  return p[0] + p[1];
+};
 const fmtPct = v => (100 * v).toFixed(1) + '%';
 
 // ═══════════════════════════════════════════════════════════
@@ -4569,12 +4582,56 @@ function loop(now) {
     }
   }
 }
+const POP_LIVE = { phase: 0, walk: 0, vel: 0, tick: 0 };
+function resetPopLive() {
+  POP_LIVE.phase = 0; POP_LIVE.walk = 0; POP_LIVE.vel = 0; POP_LIVE.tick = 0;
+}
+function stepPopLive(dtReal, doTick) {
+  if (S.phase !== 'play' || S.paused || !S.regions || !S.regions.length) return;
+  const rate = clamp(Math.sqrt(S.speed || 1), 0.65, 2.5);
+  const dt = Math.min(0.1, dtReal) * rate;
+  POP_LIVE.phase += dt;
+  // 阻尼随机游走：均值回归 0，幅值柔和有界（约 ±0.45%）
+  const acc = -3.4 * POP_LIVE.walk - 2.6 * POP_LIVE.vel + (Math.random() - 0.5) * 0.14;
+  POP_LIVE.vel += acc * dt;
+  POP_LIVE.walk = clamp(POP_LIVE.walk + POP_LIVE.vel * dt, -0.0045, 0.0045);
+  if (doTick) POP_LIVE.tick = (Math.random() - 0.5) * 0.0014;
+}
+function ridPhaseOffset(rid) {
+  if (!rid) return 0;
+  let h = 0;
+  for (let i = 0; i < rid.length; i++) h = (h * 31 + rid.charCodeAt(i)) & 1023;
+  return (h / 1024) * Math.PI * 2;
+}
+function livePopOf(baseN, rid) {
+  if (!(baseN > 0)) return 0;
+  if (S.phase !== 'play') return baseN;
+  // 接近灭绝阈值时平滑衰减波动至 0，避免误导濒危判定
+  const damp = clamp((baseN - MVP) / (MVP * 2), 0, 1);
+  if (damp <= 0) return baseN;
+  const ph = POP_LIVE.phase + (rid && S.regions.length > 1 ? ridPhaseOffset(rid) : 0);
+  const wave = 0.0011 * Math.sin(ph * 2.3) + 0.0007 * Math.sin(ph * 5.1 + 1.3);
+  const rel = clamp((POP_LIVE.walk + wave + POP_LIVE.tick) * damp, -0.007, 0.007);
+  return Math.max(1, baseN * (1 + rel));
+}
+function paintLivePop() {
+  const nv = fmtNSplitLive(livePopOf(totalN(), null));
+  setTxt($('#nnum'), nv[0]);
+  setTxt($('#nunit'), nv[1]);
+  if (S.sel && CARD && CARD.el && CARD.el.style.visibility === 'visible') {
+    const mine = S.regions.find(x => x.id === S.sel);
+    const bn = document.getElementById('cv_you_n');
+    if (mine && bn) setTxt(bn, fmtNLive(livePopOf(mine.N, S.sel)));
+  }
+}
 let _cardRefT = 0;
 let _hudLoopT = 0;
+let _popLoopT = 0;
 function frameStep(now) {
   const dtReal = Math.min(0.25, (now - lastT) / 1000 || 0);
   lastT = now;
   if (PERF_ON && dtReal > 0) frameMs += (dtReal * 1000 - frameMs) * 0.15;
+  syncNewsPause();
   tickNews(dtReal);
   if (S.phase === 'play' && !S.paused) {
     simAcc += dtReal * S.speed * SPEED_X2;
@@ -4612,6 +4669,14 @@ function frameStep(now) {
   // 进化页整屏盖住地图且必处于暂停：主循环停掉 HUD 写入与地图重绘。
   // 144Hz 下 HUD 与份额文字检查节流到 5 Hz（每 200 ms）；地图只在签名真的变化时重绘。
   if (!evoOpen) {
+    if (S.phase === 'play' && !S.paused) {
+      const popDue = now - _popLoopT >= 120;
+      stepPopLive(dtReal, popDue);
+      if (popDue) {
+        _popLoopT = now;
+        paintLivePop();
+      }
+    }
     if (now - _hudLoopT >= 200) {
       _hudLoopT = now;
       paintHUD();
@@ -4646,8 +4711,16 @@ const NEWS_COLOR = {
 };
 // `seen` 是本局播过的 id，`log` 是面板要读的历史（新在上），`bag` 是洗牌袋。
 // 这三个**不放 S**：支系快照/读档不该把新闻历史卷回去，一局就是一局。
-const NEWSX = { seen: new Set(), log: [], bag: [], next: 9 + Math.random() * 4, promo: false, per: null };
+const NEWSX = { seen: new Set(), log: [], bag: [], next: 9 + Math.random() * 4, promo: false, per: null, rolling: false, rollLeft: 0, finish: null };
 const NEWS_BY_ID = new Map(NEWS_DB.map(n => [n.id, n]));
+let _newsBarPz = null;
+function syncNewsPause() {
+  const pz = !!(S.paused || S.phase !== 'play');
+  if (_newsBarPz === pz) return;
+  _newsBarPz = pz;
+  const bar = document.getElementById('newsbar');
+  if (bar) bar.classList.toggle('paused', pz);
+}
 
 function newsPeriodOf(ma) {
   for (const [a, b, n] of PERIOD) if (ma <= a && ma > b) return n;
@@ -4717,21 +4790,31 @@ function showNews(html) {
   t.style.setProperty('--nfrom', bw + 'px');
   t.style.setProperty('--nto', (-tw - 16) + 'px');
   t.style.setProperty('--nd', dur.toFixed(2) + 's');
+  NEWSX.rolling = true;
+  NEWSX.rollLeft = dur + 0.6;
   bar.classList.add('on');
   const finish = () => {
-    clearTimeout(t._clean);
-    t._clean = 0;
+    if (!NEWSX.rolling && !bar.classList.contains('on')) return;
+    NEWSX.rolling = false;
+    NEWSX.rollLeft = 0;
+    NEWSX.finish = null;
     t.onanimationend = null;
     bar.classList.remove('on');
     t.innerHTML = '';
   };
-  clearTimeout(t._clean);
+  NEWSX.finish = finish;
   t.onanimationend = finish;
-  t._clean = setTimeout(finish, Math.ceil(dur * 1000) + 600);
+  _newsBarPz = null;
+  syncNewsPause();
   return true;
 }
 function tickNews(dtReal) {
   if (S.phase !== 'play' || S.paused) return;
+  if (NEWSX.rolling) {
+    NEWSX.rollLeft -= dtReal;
+    if (NEWSX.rollLeft <= 0 && NEWSX.finish) NEWSX.finish();
+    return;
+  }
   if (NEWSX.next > 0) { NEWSX.next -= dtReal; return; }
   const bar = document.getElementById('newsbar');
   if (bar && bar.classList.contains('on')) { NEWSX.next = 3; return; }
@@ -6812,9 +6895,7 @@ function paintHUD() {
   const pr = nextCrisisProg();
   setTlBar($('#tlProg'), pr, 1);
   setTxt($('#epv'), Math.floor(S.ep));
-  const nv = fmtNSplit(totalN());
-  setTxt($('#nnum'), nv[0]);
-  setTxt($('#nunit'), nv[1]);
+  paintLivePop();
   setTxt($('#epval'), Math.floor(S.ep));
   // 物种数槽的进度条＝**繁盛度**（v2026.402）：与右侧那个百分数同口径（`fitness()`），
   // 不再用「种群 ÷ 1.2 亿」——那个比例对大体型永远打不满，也跟过得好不好无关。
@@ -9629,7 +9710,7 @@ function openCard(rid) {
   const shareTxt = mine ? fmtPct(mine.share).replace(/\.0%$/, '%') : '';
   // 区卡先报实有个体数（青色强调，和「最小种群」同款），再报占比；整数百分比不带 .0。
   U.you.v.innerHTML = (mine
-    ? '<b>' + fmtN(mine.N) + '</b>只 ' + shareTxt + '<br>' + perfTextHTML(rid)
+    ? '<b id="cv_you_n">' + fmtNLive(livePopOf(mine.N, rid)) + '</b>只 ' + shareTxt + '<br>' + perfTextHTML(rid)
     : '不在这里<br>' + perfTextHTML(rid));
   U.min.row.style.display = lineC > 0 ? '' : 'none';
   U.min.v.innerHTML = lineC > 0 ? '最小种群 <b>' + fmtN(lineC) + '</b> 只' + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : '') : '';
@@ -11249,6 +11330,7 @@ function setPaused(v) {
     b.classList.toggle('on', S.paused);
     b.title = S.paused ? '继续（空格）' : '暂停（空格）';
   }
+  syncNewsPause();
   paintHUD(); requestDraw();
 }
 $('#pauseBtn').onclick = () => { setPaused(!S.paused); };
@@ -11653,6 +11735,8 @@ function bindMenu() {
   introEl.style.backgroundPosition = 'center,center bottom';
   introEl.style.backgroundRepeat = 'no-repeat,no-repeat';
   introEl.style.display = 'flex';
+  const evoBgEl = $('#evoBg');
+  if (evoBgEl) evoBgEl.style.backgroundImage = 'url("' + imgUrl('evo_bg', 'jpg') + '")';
   const title = $('#mnTitle'), main = $('#mnMain'), dino = $('#mnDino'), slots = $('#mnSlots');
   const setBox = $('#mnSet');
   const card = $('#mnCard'), cT = $('#mcT'), cS = $('#mcS'), cB = $('#mcB'), next = $('#mcNext');
@@ -12091,6 +12175,15 @@ function resEffectHTML(slotIdx, godId, pickedTier) {
   '</div>';
 }
 
+const RES_SLOT_POS = [
+  { fx: 112 / 520, fy: 96 / 430 },
+  { fx: 262 / 520, fy: 90 / 430 },
+  { fx: 410 / 520, fy: 98 / 430 },
+  { fx: 186 / 520, fy: 334 / 430 },
+  { fx: 342 / 520, fy: 334 / 430 },
+];
+let _resHelixW = 0, _resHelixH = 0;
+
 function resHelixSVG(coords, viewW, viewH) {
   const strand1 = [], strand2 = [], rungs = [];
   const x0 = viewW * 0.07, x1 = viewW * 0.93;
@@ -12119,6 +12212,10 @@ function resHelixSVG(coords, viewW, viewH) {
     { u: 0.36, s: 2 },
     { u: 0.64, s: 1 },
   ];
+  const compact = viewH < 240;
+  const rOut = compact ? 6.5 : 8.5;
+  const rIn = compact ? 2.6 : 3.4;
+  const swOut = compact ? 1.5 : 1.8;
   let tethers = '';
   for (let i = 0; i < 5; i++) {
     const c = coords[i], an = anchors[i];
@@ -12129,11 +12226,11 @@ function resHelixSVG(coords, viewW, viewH) {
     const op = p ? '0.92' : (i === resActiveSlot ? '0.84' : '0.44');
     const sw = (p || i === resActiveSlot) ? '2' : '1.2';
     tethers +=
-      '<line x1="' + c.sx + '" y1="' + c.sy + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + sw + '"/>' +
-      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="8.5" fill="rgba(5,12,15,.65)" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="1.8"/>' +
-      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="3.4" fill="' + col + '"/>';
+      '<line x1="' + c.sx.toFixed(1) + '" y1="' + c.sy.toFixed(1) + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + sw + '"/>' +
+      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="' + rOut + '" fill="rgba(5,12,15,.65)" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + swOut + '"/>' +
+      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="' + rIn + '" fill="' + col + '"/>';
   }
-  return '<svg class="res-hsvg" viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="none" aria-hidden="true">' +
+  return '<svg class="res-hsvg" viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
     '<defs>' +
       '<linearGradient id="resHxG1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a7f70" stop-opacity=".3"/><stop offset="50%" stop-color="#9beed4" stop-opacity=".95"/><stop offset="100%" stop-color="#3a7f70" stop-opacity=".3"/></linearGradient>' +
       '<linearGradient id="resHxG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2c6058" stop-opacity=".25"/><stop offset="50%" stop-color="#60bfa8" stop-opacity=".78"/><stop offset="100%" stop-color="#2c6058" stop-opacity=".25"/></linearGradient>' +
@@ -12146,26 +12243,29 @@ function resHelixSVG(coords, viewW, viewH) {
   '</svg>';
 }
 
-function renderResonance() {
-  const helixEl = $('#resHelix');
-  const listEl = $('#resList');
-  if (!helixEl || !listEl) return;
+function measureResHelix(helixEl) {
+  const rw = Number(helixEl.clientWidth);
+  const rh = Number(helixEl.clientHeight);
+  return {
+    W: (Number.isFinite(rw) && rw >= 120) ? Math.round(rw) : 520,
+    H: (Number.isFinite(rh) && rh >= 100) ? Math.round(rh) : 430,
+  };
+}
 
-  const W = 520, H = 430;
-  const coords = [
-    { sx: 112, sy: 96 },
-    { sx: 262, sy: 90 },
-    { sx: 410, sy: 98 },
-    { sx: 186, sy: 334 },
-    { sx: 342, sy: 334 },
-  ];
-  const nodesHtml = coords.map((c, i) => {
+function renderResHelix() {
+  const helixEl = $('#resHelix');
+  if (!helixEl) return;
+  const { W, H } = measureResHelix(helixEl);
+  _resHelixW = W;
+  _resHelixH = H;
+  const coords = RES_SLOT_POS.map(p => ({ sx: p.fx * W, sy: p.fy * H }));
+  const nodesHtml = RES_SLOT_POS.map((pos, i) => {
     const p = resDraft[i];
     const sk = p ? RES_SKILLS[i][p.g] : null;
     const tierBadge = (p && sk && sk.tiers) ? '<span class="res-stier">' + RES_TIER_ROMAN[p.t] + '</span>' : '';
     const act = i === resActiveSlot ? ' active' : '';
-    const lp = (c.sx / W * 100).toFixed(2) + '%';
-    const tp = (c.sy / H * 100).toFixed(2) + '%';
+    const lp = (pos.fx * 100).toFixed(2) + '%';
+    const tp = (pos.fy * 100).toFixed(2) + '%';
     return '<button type="button" class="res-snode' + act + '" data-res-slot="' + i + '" style="left:' + lp + ';top:' + tp + '" aria-label="槽位 ' + RES_SLOT_ROMAN[i] + '">' +
       '<div class="res-sring">' +
         resEmblemHTML(p ? p.g : null, { hex: true, label: RES_SLOT_ROMAN[i] }) +
@@ -12174,6 +12274,20 @@ function renderResonance() {
     '</button>';
   }).join('');
   helixEl.innerHTML = resHelixSVG(coords, W, H) + nodesHtml;
+}
+
+function syncResHelixSize() {
+  if (!resOpen) return;
+  const helixEl = $('#resHelix');
+  if (!helixEl) return;
+  const { W, H } = measureResHelix(helixEl);
+  if (W !== _resHelixW || H !== _resHelixH) renderResHelix();
+}
+
+function renderResonance() {
+  const listEl = $('#resList');
+  renderResHelix();
+  if (!listEl) return;
 
   const curPick = resDraft[resActiveSlot];
   listEl.innerHTML = RES_GOD_ORDER.map(gid => {
@@ -12314,18 +12428,32 @@ function bindResonanceUI() {
       }
     };
   }
+  if (typeof ResizeObserver === 'function' && helixEl) {
+    try {
+      const resRo = new ResizeObserver(() => {
+        if (resOpen) syncResHelixSize();
+      });
+      resRo.observe(helixEl);
+    } catch (e) {}
+  }
+  window.addEventListener('resize', () => {
+    if (resOpen) syncResHelixSize();
+  });
 }
 
 function openResonance() {
   bindResonanceUI();
   resOpen = true;
   closeResTierModal();
-  renderResonance();
   const el = $('#resPick');
   if (el) {
     el.classList.add('on');
     el.setAttribute('aria-hidden', 'false');
   }
+  renderResonance();
+  requestAnimationFrame(() => {
+    if (resOpen) syncResHelixSize();
+  });
 }
 
 function closeResonance() {
@@ -12725,10 +12853,14 @@ function applySave(d) {
     if (!n) return null;
     return { id, ma, ep: newsEpochOf(ma), g: n.g, t: n.t };
   }).filter(Boolean);
+  if (NEWSX.finish) NEWSX.finish();
+  resetPopLive();
 
   // 8) 进入游戏态
   S.phase = 'play';
   S.paused = false; S.pauseBy = null;
+  _newsBarPz = null;
+  syncNewsPause();
   S.sel = null;
   S.speed = S.speed || 1;
 
@@ -12783,6 +12915,10 @@ window.__save = {
 function startAt(rid) {
   AudioFX.play('confirm');
   S.phase = 'play';
+  if (NEWSX.finish) NEWSX.finish();
+  resetPopLive();
+  _newsBarPz = null;
+  syncNewsPause();
   if (S.t === 0 && S.spent === 0) {
     S.ep = START_EP + (resTier('tzeentch', 1) >= 0 ? 10 : 0);
     S.paid = {};
