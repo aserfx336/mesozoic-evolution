@@ -19,28 +19,10 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
   font-family:"Zalando Sans",system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
   font-size:14px;-webkit-font-smoothing:antialiased}
-#c{display:none}
-#mapStage{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:hidden;
-  background:#061015;touch-action:none;cursor:grab;contain:strict;user-select:none;-webkit-user-select:none}
-#mapStage.drag{cursor:grabbing}
-#mapStage.hot{cursor:pointer}
-#mapWorld{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
-#mapWorld .mframe{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none;
-  user-select:none;-webkit-user-drag:none}
-#mapSvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:block}
-#mapSvg > path,#mOccG > path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
-#mapCrisis{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;
-  background:rgba(213,80,60,0.14);opacity:0}
-#mapCrisis.on{opacity:1}
-#mapLbls{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;contain:layout style}
-.mlbl{position:absolute;left:0;top:0;font:600 9.5px/1 "Zalando Sans","LXGW WenKai",serif;color:#f6e5bc;
-  text-shadow:-1px 0 1px rgba(6,16,21,.9),1px 0 1px rgba(6,16,21,.9),0 -1px 1px rgba(6,16,21,.9),0 1px 1px rgba(6,16,21,.9);
-  white-space:nowrap;pointer-events:none;will-change:transform}
-.mcand{position:absolute;left:0;top:0;pointer-events:none;text-align:center;will-change:transform}
-.mcand .dot{display:block;width:7px;height:7px;border-radius:50%;margin:0 auto;
-  background:rgba(255,228,150,.96);box-shadow:0 0 0 3px rgba(255,224,130,.32)}
-.mcand .nm{display:block;margin-top:4px;font:600 11px/1 "Zalando Sans","LXGW WenKai",serif;color:#f8e3b0;
-  text-shadow:0 1px 2px rgba(6,16,21,.92),1px 0 1px rgba(6,16,21,.82);white-space:nowrap}
+#c{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;
+  background:#061015;cursor:grab;touch-action:none}
+#c.drag{cursor:grabbing}
+#c.hot{cursor:pointer}
 .hide{display:none!important}
 
 /* ── 顶栏 ───────────────────────────────────────────── */
@@ -239,7 +221,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
    右半边的底**不填**，数字与速率浮在上面。
    图标框左边＝进度条左边，右侧竖线＝进度条右边。
    **所有定位用百分比**：三种宽度下都和 SVG 的线严格对齐，不再各写一套像素。 */
-.res{position:relative;width:172px;height:56px;flex:0 0 auto}
+.res{position:relative;width:172px;height:56px;flex:0 0 auto;contain:layout style}
 .res .frm{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none}
 .res .frm path{fill:none;stroke:rgba(178,220,204,.7);stroke-width:1;vector-effect:non-scaling-stroke}
 /* 图标框的实心底：八边形，颜色取底栏深青 #08201e（不透明）。
@@ -2981,27 +2963,7 @@ input[type=range]{font-family:inherit}
 </defs></svg>
 
 <noscript><div id="nojs-tip" style="position:fixed;left:0;right:0;top:0;z-index:99999;padding:16px;background:#5a2a22;color:#ffd9cf;font:14px/1.7 sans-serif;text-align:center">这个页面需要 JavaScript 才能运行。<br>请用 Chrome / Edge / Safari 等浏览器打开，或在查看器设置里开启 JavaScript。</div></noscript>
-<canvas id="c" width="1" height="1" aria-hidden="true"></canvas>
-<div id="mapStage">
-  <div id="mapWorld">
-    <img id="mapImgA" class="mframe" alt="" decoding="async">
-    <img id="mapImgB" class="mframe" alt="" decoding="async" style="visibility:hidden">
-    <svg id="mapSvg" viewBox="-180 -90 360 180" preserveAspectRatio="none" aria-hidden="true">
-      <defs id="mapDefs"></defs>
-      <path id="mGrid" fill="none" stroke="rgba(92,200,174,0.11)" stroke-width="0.8"/>
-      <path id="mReg" fill="none" stroke="rgba(120,230,190,0.24)" stroke-width="0.85"/>
-      <path id="mCoastGlow" fill="none" stroke="rgba(92,224,186,0.28)" stroke-width="2.2"/>
-      <path id="mCoast" fill="none" stroke="rgba(126,238,198,0.92)" stroke-width="1.25"/>
-      <path id="mCand" fill="rgba(235,178,68,0.30)" fill-rule="nonzero" stroke="rgba(255,224,130,0.92)" stroke-width="1.5"/>
-      <path id="mReachNew" fill="none" stroke="rgba(120,230,190,0.86)" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <path id="mReachOld" fill="none" stroke="rgba(150,200,175,0.45)" stroke-width="1.2" stroke-dasharray="4 4"/>
-      <g id="mOccG"></g>
-      <path id="mSel" fill="none" stroke="rgba(235,250,245,0.95)" stroke-width="1.7"/>
-    </svg>
-  </div>
-  <div id="mapCrisis" aria-hidden="true"></div>
-  <div id="mapLbls" aria-hidden="true"></div>
-</div>
+<canvas id="c"></canvas>
 <div class="hruler"></div>
 <!-- 左上角的「MESOZOIC / WORLD MAP」装饰标签已删（v2026.124）：那块位置让给诊断角标 -->
 
@@ -3229,7 +3191,6 @@ input[type=range]{font-family:inherit}
 <script src="data/news.js"></script>
 <script src="data/parts.js"></script>
 <script src="data/mapframes.js"></script>
-<script src="data/mapcoasts.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

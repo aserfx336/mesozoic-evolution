@@ -124,7 +124,7 @@ def main():
 
     # 1) 文本数据脚本 → 合并 raw-deflate 压缩内联；已编码二进制脚本（music / mapframes）直接内联
     z_blobs = []
-    for name in ('world', 'tree', 'events', 'ptable', 'news', 'parts', 'mapcoasts'):
+    for name in ('world', 'tree', 'events', 'ptable', 'news', 'parts'):
         p = os.path.join(PLAY, 'data', name + '.js')
         assert os.path.exists(p), '缺少 data/%s.js' % name
         z_blobs.append(read(p).strip())

@@ -28,7 +28,6 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = os.path.join(ROOT, 'game')
 OUT_JS = os.path.join(GAME, 'data', 'mapframes.js')
-OUT_COAST_JS = os.path.join(GAME, 'data', 'mapcoasts.js')
 
 SEA_BG_HEX = '#061015'
 SEA_BG_F = np.array([6.0, 16.0, 21.0], dtype=np.float32) / 255.0
@@ -147,47 +146,11 @@ def lerp(a, b, t):
     return a * (1.0 - t) + b * t
 
 
-def enc_varint(buf, v):
-    while v >= 0x80:
-        buf.append((v & 0x7F) | 0x80)
-        v >>= 7
-    buf.append(v)
-
-
-def enc_zz(buf, v):
-    enc_varint(buf, (v << 1) ^ (v >> 31))
-
-
-def encode_coasts(land_bin, eps=0.65):
-    cnts, _ = cv2.findContours(land_bin, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
-    rings = []
-    for c in cnts:
-        if cv2.contourArea(c) < 6:
-            continue
-        ap = cv2.approxPolyDP(c, eps, True).reshape(-1, 2)
-        if len(ap) < 3:
-            continue
-        rings.append(ap)
-    buf = bytearray()
-    enc_varint(buf, len(rings))
-    for ap in rings:
-        enc_varint(buf, len(ap))
-        px, py = int(ap[0, 0]), int(ap[0, 1])
-        enc_varint(buf, px)
-        enc_varint(buf, py)
-        for i in range(1, len(ap)):
-            nx, ny = int(ap[i, 0]), int(ap[i, 1])
-            enc_zz(buf, nx - px)
-            enc_zz(buf, ny - py)
-            px, py = nx, ny
-    return bytes(buf), len(rings), sum(len(r) for r in rings)
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--w', type=int, default=1920)
-    ap.add_argument('--h', type=int, default=960)
-    ap.add_argument('--q', type=int, default=68)
+    ap.add_argument('--w', type=int, default=1536)
+    ap.add_argument('--h', type=int, default=768)
+    ap.add_argument('--q', type=int, default=64)
     args = ap.parse_args()
 
     t0 = time.time()
@@ -251,9 +214,7 @@ def main():
     seaC_sh = np.array([0.068, 0.180, 0.212], dtype=np.float32)
 
     out_frames = []
-    out_coasts = []
     total_raw = 0
-    total_coast = 0
 
     for fi, F in enumerate(frames_meta):
         bin_path = os.path.join(GAME, 'map', 'f%02d.bin' % fi)
@@ -279,17 +240,13 @@ def main():
         dist_sea = cv2.distanceTransform(1 - land_bin, cv2.DIST_L2, 5)
         dist_land = cv2.distanceTransform(land_bin, cv2.DIST_L2, 5)
 
-        # 提取无损矢量海岸线（与 land_bin 像素精确对齐）
-        cbuf, cn_r, cn_p = encode_coasts(land_bin, eps=0.65)
-        total_coast += len(cbuf)
-        out_coasts.append(base64.b64encode(cbuf).decode('ascii'))
-
-        # 2) 气候植被/气温场
+        # 2) 气候植被/气温场 + 区界 ID 掩码
         reg_r = np.zeros((FH, FW), dtype=np.float32)
         reg_g = np.zeros((FH, FW), dtype=np.float32)
         reg_b = np.zeros((FH, FW), dtype=np.float32)
         reg_T = np.zeros((FH, FW), dtype=np.float32)
         reg_w = np.zeros((FH, FW), dtype=np.float32)
+        reg_id = np.zeros((H, W), dtype=np.int32)
 
         for j, r in enumerate(F['regions']):
             polys_all = list(geo['regions'][j]) if j < len(geo['regions']) else []
@@ -297,6 +254,9 @@ def main():
                 polys_all.extend(geo['patches'][j])
             if not polys_all:
                 continue
+            polys_px = [to_px(sr, W, H) for ring in polys_all for sr in split_ring(ring)]
+            if polys_px:
+                cv2.fillPoly(reg_id, polys_px, j + 1)
             tmp = np.zeros((FH, FW), dtype=np.uint8)
             p_sm = [to_px(sr, FW, FH) for ring in polys_all for sr in split_ring(ring)]
             if p_sm:
@@ -387,10 +347,19 @@ def main():
         cryo_col = np.array([0.58, 0.72, 0.74], dtype=np.float32) * np.clip(0.60 + 0.48 * hill_norm, 0.55, 1.15)[..., None]
         cC = lerp(cC, cryo_col, wh * 0.82)
 
-        # 轻度锐化地形细节 + 沿岸微暗衬托运行时无损青色海岸线
+        # 轻度锐化地形细节 + 微弱内部区界 + 细锐 #78e6be 海岸线（无宽外辉光）
         cC = np.clip(cC * 1.16 - cv2.GaussianBlur(cC, (0, 0), 1.0) * 0.16, 0.0, 1.0)
         shore_rim = np.clip(1.0 - dist_land / 4.0, 0.0, 1.0) * (land_bin > 0)
         cC *= (1.0 - 0.12 * shore_rim)[..., None]
+
+        rid_pad = np.pad(reg_id, 1, mode='edge')
+        reg_edge = ((reg_id != rid_pad[:-2, 1:-1]) | (reg_id != rid_pad[2:, 1:-1])
+                    | (reg_id != rid_pad[1:-1, :-2]) | (reg_id != rid_pad[1:-1, 2:])).astype(np.float32)
+        reg_edge *= (dist_land > 1.8)
+        cC = lerp(cC, np.array([0.47, 0.90, 0.75], dtype=np.float32), reg_edge * 0.20)
+
+        coast_hi = np.clip(1.0 - np.abs(dist_land - 1.0) / 1.0, 0.0, 1.0) * (land_bin > 0)
+        cC = lerp(cC, np.array([0.47, 0.90, 0.75], dtype=np.float32), coast_hi * 0.80)
 
         img = lerp(seaC, cC, land_aa)
         rgb = (np.clip(img, 0.0, 1.0) * 255.0).astype(np.uint8)
@@ -403,8 +372,7 @@ def main():
         total_raw += len(raw)
         out_frames.append('data:image/webp;base64,' + base64.b64encode(raw).decode('ascii'))
         if fi in (0, 10, 20, 33):
-            print('  f%02d (%3d Ma): terrain=%.1f KB, coast=%d rings/%d pts/%.1f KB'
-                  % (fi, ma, len(raw) / 1024.0, cn_r, cn_p, len(cbuf) / 1024.0))
+            print('  f%02d (%3d Ma): %.1f KB' % (fi, ma, len(raw) / 1024.0))
 
     payload = {
         'w': args.w,
@@ -417,19 +385,8 @@ def main():
     with open(OUT_JS, 'w', encoding='utf-8') as fh:
         fh.write(js)
 
-    coast_payload = {
-        'w': W,
-        'h': H,
-        'frames': out_coasts,
-    }
-    coast_js = ('// 由 tools/bake_holomap.py 自动生成，请勿手改。\n'
-                'window.MAPCOASTS=' + json.dumps(coast_payload, separators=(',', ':')) + ';\n')
-    with open(OUT_COAST_JS, 'w', encoding='utf-8') as fh:
-        fh.write(coast_js)
-
-    print('完成 %d 帧 (%dx%d q=%d)：原始 WebP %.1f KB，mapframes.js %.1f KB，mapcoasts.js %.1f KB（原始 %.1f KB），耗时 %.1fs'
-          % (len(out_frames), args.w, args.h, args.q, total_raw / 1024.0, len(js) / 1024.0,
-             len(coast_js) / 1024.0, total_coast / 1024.0, time.time() - t0))
+    print('完成 %d 帧 (%dx%d q=%d)：原始 WebP %.1f KB，mapframes.js %.1f KB，耗时 %.1fs'
+          % (len(out_frames), args.w, args.h, args.q, total_raw / 1024.0, len(js) / 1024.0, time.time() - t0))
 
 
 if __name__ == '__main__':

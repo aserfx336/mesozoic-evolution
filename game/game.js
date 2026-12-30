@@ -1112,82 +1112,24 @@ function regionOf(fi, id) {
 // ═══════════════════════════════════════════════════════════
 // 地图：解码 + 相机 + 渲染
 // ═══════════════════════════════════════════════════════════
-// ── 双缓冲 <img> + <svg> 战术全息地图引擎（纯 CPU WebView 60 FPS 全清）──
-// 34 帧底图由 tools/bake_holomap.py 离线烘焙为 WebP（window.MAPFRAMES），
-// 由两张 <img>（#mapImgA / #mapImgB）后台 async decode() 后零成本切换可见性；
-// 海岸线、区界、8 档琥珀网格占领区、可达虚线、候选区与选中描边全部在 #mapSvg 中独立脏检查；
-// 拖动/缩放只修改 #mapWorld 一条 CSS translate3d() scale()，彻底消除软件 Canvas 2D 重绘与拖动降质模糊。
-const mapStage = $('#mapStage');
-const mapWorld = $('#mapWorld');
-const mapSvg = $('#mapSvg');
-const mapCrisisEl = $('#mapCrisis');
-const mapLblsEl = $('#mapLbls');
-const cv = mapStage || $('#c');
-const cx = null;
+// ── 单层不透明 2D 战术全息地图引擎（纯 CPU WebView 全程恒定画质）──
+// 34 帧底图（含离线烘焙细青海岸线与微弱区界）由 tools/bake_holomap.py 预烘焙为 WebP（window.MAPFRAMES），
+// 运行时零 compositeMapFrame、零 SVG 图层、零占领区网格纹理、零份额文字；
+// 固定使用 3c4fa2d 拖拽期画质预算（0.65 Mpx, dpr ≤ 1.5, imageSmoothingEnabled = false），全程无清晰度跳变。
+const cv = $('#c');
+const cx = (cv && cv.getContext)
+  ? (cv.getContext('2d', { alpha: false, desynchronized: true })
+     || cv.getContext('2d', { alpha: false })
+     || cv.getContext('2d'))
+  : null;
 const GL_ON = false;
 const MF = (typeof window !== 'undefined' && window.MAPFRAMES) || null;
-const MC = (typeof window !== 'undefined' && window.MAPCOASTS) || null;
-const COAST_W = (MC && MC.w) || 2048;
-const COAST_H = (MC && MC.h) || 1024;
 const SEABASE = (MF && MF.seaBg) || '#061015';
-const CW = (MF && MF.w) || 1280;
-const CH = (MF && MF.h) || 640;
-const MAP_DOM_OK = typeof document !== 'undefined' && typeof document.createElementNS === 'function' && typeof Image !== 'undefined';
+const CW = (MF && MF.w) || 1920;
+const CH = (MF && MF.h) || 960;
 let drawSig = '';
-let vecBaseSig = '', vecCandSig = '', vecReachSig = '', vecOccSig = '', vecSelSig = '', vecCrisSig = '';
-let lblSig = '', camSig = '';
-let _mapLastFi = -1;
 
-const COAST_CACHE = new Map();
-function decodeCoast(fi) {
-  let cached = COAST_CACHE.get(fi);
-  if (cached !== undefined) return cached;
-  if (!MC || !MC.frames || !MC.frames[fi] || typeof atob !== 'function') {
-    COAST_CACHE.set(fi, null);
-    return null;
-  }
-  try {
-    const bin = atob(MC.frames[fi]);
-    const n = bin.length;
-    const buf = new Uint8Array(n);
-    for (let i = 0; i < n; i++) buf[i] = bin.charCodeAt(i);
-    let p = 0;
-    const rd = () => {
-      let v = 0, sh = 0, b;
-      do { b = buf[p++]; v += (b & 0x7F) * Math.pow(2, sh); sh += 7; } while (b & 0x80);
-      return v;
-    };
-    const rdz = () => { const v = rd(); return (v & 1) ? -((v + 1) >> 1) : (v >> 1); };
-    const nR = rd();
-    const rings = [];
-    const bbs = [];
-    const invW = 360 / COAST_W, invH = 180 / COAST_H;
-    for (let r = 0; r < nR; r++) {
-      const m = rd();
-      const arr = new Float32Array(m * 2);
-      let px = rd(), py = rd();
-      let lon = px * invW - 180, lat = 90 - py * invH;
-      let lo = lon, hi = lon, a0 = lat, a1 = lat;
-      arr[0] = lon; arr[1] = lat;
-      for (let i = 1; i < m; i++) {
-        px += rdz(); py += rdz();
-        lon = px * invW - 180; lat = 90 - py * invH;
-        arr[i * 2] = lon; arr[i * 2 + 1] = lat;
-        if (lon < lo) lo = lon; if (lon > hi) hi = lon;
-        if (lat < a0) a0 = lat; if (lat > a1) a1 = lat;
-      }
-      rings.push(arr);
-      bbs.push([lo, hi, a0, a1]);
-    }
-    cached = { rings, bbs };
-  } catch (e) {
-    cached = null;
-  }
-  COAST_CACHE.set(fi, cached);
-  return cached;
-}
-
-// 占领区战术琥珀网格纹理（按物种份额 8 档分层，低份额淡透、高份额浓郁，拖动缩放全程常亮锐利）
+// 占领区半透明琥珀分层（按物种份额 8 档，仅纯色平涂 + 细边，无网格纹理）
 const OCC_LEVELS = 8;
 const OCC_FILLS = [];
 const OCC_STROKES = [
@@ -1200,177 +1142,73 @@ const OCC_STROKES = [
   'rgba(255,222,116,0.90)',
   'rgba(255,222,116,1.00)',
 ];
-const _occPaths = [];
-const _occLastD = new Array(OCC_LEVELS).fill('');
-let _mGridEl = null, _mRegEl = null, _mCoastGlowEl = null, _mCoastEl = null;
-let _mCandEl = null, _mReachNewEl = null, _mReachOldEl = null, _mSelEl = null;
-let _mapSvgInited = false;
-function initMapSvg() {
-  if (_mapSvgInited || !MAP_DOM_OK) return;
-  const defs = $('#mapDefs');
-  const occG = $('#mOccG');
-  if (!defs || !occG) return;
-  _mapSvgInited = true;
-  const NS = 'http://www.w3.org/2000/svg';
-  for (let i = 0; i < OCC_LEVELS; i++) {
-    const t = i / (OCC_LEVELS - 1);
-    const bgA = +(0.09 + 0.43 * t).toFixed(3);
-    const gdA = +(0.06 + 0.18 * t).toFixed(3);
-    const bgCol = 'rgba(235,166,52,' + bgA + ')';
-    OCC_FILLS.push(bgCol);
-    const pat = document.createElementNS(NS, 'pattern');
-    pat.setAttribute('id', 'occP' + i);
-    pat.setAttribute('width', '3');
-    pat.setAttribute('height', '3');
-    pat.setAttribute('patternUnits', 'userSpaceOnUse');
-    const rc = document.createElementNS(NS, 'rect');
-    rc.setAttribute('width', '3');
-    rc.setAttribute('height', '3');
-    rc.setAttribute('fill', bgCol);
-    const gl = document.createElementNS(NS, 'path');
-    gl.setAttribute('d', 'M0 0H3M0 0V3');
-    gl.setAttribute('fill', 'none');
-    gl.setAttribute('stroke', 'rgba(255,222,118,' + gdA + ')');
-    gl.setAttribute('stroke-width', '0.45');
-    gl.setAttribute('vector-effect', 'none');
-    pat.appendChild(rc);
-    pat.appendChild(gl);
-    defs.appendChild(pat);
-
-    const op = document.createElementNS(NS, 'path');
-    op.setAttribute('id', 'mOcc' + i);
-    op.setAttribute('fill', 'url(#occP' + i + ')');
-    op.setAttribute('fill-rule', 'nonzero');
-    op.setAttribute('stroke', OCC_STROKES[i]);
-    op.setAttribute('stroke-width', '1.4');
-    occG.appendChild(op);
-    _occPaths.push(op);
-  }
-  _mGridEl = $('#mGrid');
-  _mRegEl = $('#mReg');
-  _mCoastGlowEl = $('#mCoastGlow');
-  _mCoastEl = $('#mCoast');
-  _mCandEl = $('#mCand');
-  _mReachNewEl = $('#mReachNew');
-  _mReachOldEl = $('#mReachOld');
-  _mSelEl = $('#mSel');
-  if (_mGridEl) {
-    let gd = '';
-    for (let lon = -360; lon <= 360; lon += 30) gd += 'M' + lon + ' -180V180';
-    for (let lat = -180; lat <= 180; lat += 30) gd += 'M-360 ' + lat + 'H360';
-    _mGridEl.setAttribute('d', gd);
-  }
+for (let i = 0; i < OCC_LEVELS; i++) {
+  const t = i / (OCC_LEVELS - 1);
+  const bgA = +(0.09 + 0.43 * t).toFixed(3);
+  OCC_FILLS.push('rgba(235,166,52,' + bgA + ')');
 }
 
-// SVG 矢量路径缓存（按 fi 缓存，最多保留最近 4 帧控制低内存手机开销）
-const COAST_D_CACHE = new Map();
-const REG_ALL_D_CACHE = new Map();
-const REG_ONE_D_CACHE = new Map();
-function pruneMapCaches(curFi) {
-  const dropOld = m => {
-    if (m.size <= 4) return;
-    for (const k of [...m.keys()]) {
-      if (k < curFi - 1 && k !== curFi + 1) m.delete(k);
+const mfCache = new Map();
+const mfOrder = [];
+function mfDrop(k) {
+  const oldEnt = mfCache.get(k);
+  mfCache.delete(k);
+  if (oldEnt && oldEnt.bmp && typeof oldEnt.bmp.close === 'function') {
+    try { oldEnt.bmp.close(); } catch (e) {}
+  }
+}
+function mfCommitBmp(ent, fi, bmp, fallbackSrc) {
+  const src = bmp || fallbackSrc;
+  if (mfCache.get(fi) !== ent) {
+    if (bmp && bmp !== fallbackSrc && typeof bmp.close === 'function') {
+      try { bmp.close(); } catch (e) {}
     }
-  };
-  dropOld(COAST_CACHE);
-  dropOld(COAST_D_CACHE);
-  dropOld(REG_ALL_D_CACHE);
-  dropOld(REG_ONE_D_CACHE);
-}
-function ringToSvgD(ring) {
-  const n = ring.length;
-  if (!n) return '';
-  let px = ring[0], broke = false;
-  let d = 'M' + CL(px).toFixed(2) + ' ' + (-ring[1]).toFixed(2);
-  for (let i = 2; i < n; i += 2) {
-    const x = ring[i];
-    if (Math.abs(x - px) > 180) {
-      d += 'M' + CL(x).toFixed(2) + ' ' + (-ring[i + 1]).toFixed(2);
-      broke = true;
-    } else {
-      d += 'L' + CL(x).toFixed(2) + ' ' + (-ring[i + 1]).toFixed(2);
-    }
-    px = x;
-  }
-  return broke ? d : d + 'Z';
-}
-function coastPathD(fi) {
-  let d = COAST_D_CACHE.get(fi);
-  if (d !== undefined) return d;
-  const coast = decodeCoast(fi);
-  if (!coast || !coast.rings.length) {
-    COAST_D_CACHE.set(fi, '');
-    return '';
-  }
-  const parts = new Array(coast.rings.length);
-  for (let i = 0; i < coast.rings.length; i++) parts[i] = ringToSvgD(coast.rings[i]);
-  d = parts.join('');
-  COAST_D_CACHE.set(fi, d);
-  return d;
-}
-function regAllPathD(fi) {
-  let d = REG_ALL_D_CACHE.get(fi);
-  if (d !== undefined) return d;
-  const geo = GEO[fi];
-  if (!geo || !geo.regions || !geo.regions.length) return '';
-  const parts = [];
-  for (let j = 0; j < geo.regions.length; j++) {
-    const rings = regRings(fi, j);
-    for (let k = 0; k < rings.length; k++) parts.push(ringToSvgD(rings[k]));
-  }
-  d = parts.join('');
-  REG_ALL_D_CACHE.set(fi, d);
-  return d;
-}
-function regOnePathD(fi, rid) {
-  let m = REG_ONE_D_CACHE.get(fi);
-  if (!m) { m = new Map(); REG_ONE_D_CACHE.set(fi, m); }
-  let d = m.get(rid);
-  if (d !== undefined) return d;
-  const F = FR[fi];
-  const r = F ? regionOf(fi, rid) : null;
-  if (!r || !GEO[fi]) return '';
-  const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
-  if (!rings.length) { m.set(rid, ''); return ''; }
-  const parts = new Array(rings.length);
-  for (let i = 0; i < rings.length; i++) parts[i] = ringToSvgD(rings[i]);
-  d = parts.join('');
-  m.set(rid, d);
-  return d;
-}
-
-// 双缓冲 <img> 帧管理：#mapImgA / #mapImgB 永远保留当前已解码帧可见，下一帧后台 decode() 完毕再零闪烁翻转
-const mapSlots = {
-  els: MAP_DOM_OK ? [$('#mapImgA'), $('#mapImgB')] : [null, null],
-  fi: [-1, -1],
-  ready: [false, false],
-  active: 0,
-  token: [0, 0],
-};
-function showSlot(idx) {
-  if (!MAP_DOM_OK) return;
-  const a = mapSlots.els[idx], b = mapSlots.els[1 - idx];
-  if (a) a.style.visibility = 'visible';
-  if (b) b.style.visibility = 'hidden';
-  mapSlots.active = idx;
-}
-function primeSlot(idx, fi) {
-  if (!MAP_DOM_OK || !MF || !MF.frames || !MF.frames[fi]) return;
-  const im = mapSlots.els[idx];
-  if (!im) return;
-  if (mapSlots.fi[idx] === fi) {
-    if (mapSlots.ready[idx] && fi === S.fi) showSlot(idx);
     return;
   }
-  const tok = ++mapSlots.token[idx];
-  mapSlots.fi[idx] = fi;
-  mapSlots.ready[idx] = false;
-  if (idx !== mapSlots.active) im.style.visibility = 'hidden';
+  const prevBmp = ent.bmp;
+  ent.img = src;
+  ent.bmp = (bmp && bmp !== fallbackSrc) ? bmp : null;
+  ent.ready = !!(src && (src.width || src.naturalWidth));
+  if (prevBmp && prevBmp !== ent.bmp && typeof prevBmp.close === 'function') {
+    try { prevBmp.close(); } catch (e) {}
+  }
+  if (fi === S.fi) {
+    drawSig = '';
+    try { requestDraw(); } catch (e) {}
+  }
+}
+function mfLoad(fi) {
+  if (!MF || !MF.frames || !MF.frames[fi] || typeof Image === 'undefined') return null;
+  let ent = mfCache.get(fi);
+  if (ent) return ent;
+  ent = { img: null, bmp: null, ready: false };
+  mfCache.set(fi, ent);
+  mfOrder.push(fi);
+  let guard = mfOrder.length;
+  while (mfOrder.length > 3 && guard-- > 0) {
+    const old = mfOrder[0];
+    if (old === S.fi || old === S.fi + 1) {
+      mfOrder.push(mfOrder.shift());
+    } else {
+      mfOrder.shift();
+      mfDrop(old);
+    }
+  }
+  const im = new Image();
+  try { im.decoding = 'async'; } catch (e) {}
+  let decoded = false;
   const done = () => {
-    if (mapSlots.token[idx] !== tok || mapSlots.fi[idx] !== fi) return;
-    mapSlots.ready[idx] = true;
-    if (fi === S.fi) showSlot(idx);
+    if (decoded) return;
+    decoded = true;
+    if (mfCache.get(fi) !== ent) return;
+    if (typeof createImageBitmap === 'function') {
+      createImageBitmap(im).then(
+        bmp => mfCommitBmp(ent, fi, bmp, im),
+        () => mfCommitBmp(ent, fi, null, im)
+      );
+    } else {
+      mfCommitBmp(ent, fi, null, im);
+    }
   };
   im.onerror = () => {};
   im.src = MF.frames[fi];
@@ -1380,27 +1218,12 @@ function primeSlot(idx, fi) {
     im.onload = done;
     if (im.complete && im.naturalWidth) done();
   }
-}
-function mfLoad(fi) {
-  if (!MAP_DOM_OK || !MF || !MF.frames || !MF.frames[fi]) return null;
-  const act = mapSlots.active, oth = 1 - act;
-  if (mapSlots.fi[act] === fi) {
-    if (mapSlots.ready[act]) showSlot(act);
-    return mapSlots.els[act];
-  }
-  if (mapSlots.fi[oth] === fi) {
-    if (mapSlots.ready[oth]) showSlot(oth);
-    return mapSlots.els[oth];
-  }
-  const target = mapSlots.fi[act] === -1 ? act : oth;
-  primeSlot(target, fi);
-  return mapSlots.els[target];
+  return ent;
 }
 function mfImg(fi) {
-  if (!MAP_DOM_OK) return null;
-  if (mapSlots.fi[mapSlots.active] === fi && mapSlots.ready[mapSlots.active]) return mapSlots.els[mapSlots.active];
-  const oth = 1 - mapSlots.active;
-  if (mapSlots.fi[oth] === fi && mapSlots.ready[oth]) return mapSlots.els[oth];
+  const ent = mfLoad(fi);
+  if (ent && ent.ready) return ent.img;
+  for (const [, v] of mfCache) if (v.ready) return v.img;
   return null;
 }
 function mfUpgradeGeo() {}
@@ -1418,10 +1241,10 @@ function regionCen(fi, j) {
 }
 window.__gl = () => ({
   on: false,
-  ready: MAP_DOM_OK ? (mapSlots.fi[mapSlots.active] === S.fi && mapSlots.ready[mapSlots.active]) : false,
+  ready: !!mfImg(S.fi),
   busy: false,
-  mode: 'holo-svg',
-  w: Math.round(Wd * dpr),
+  mode: 'holo2d',
+  w: cv ? (cv.width || 0) : 0,
 });
 // 区色画在单独的离屏层上，再整体半透明叠到底图。
 // 为什么不直接设 globalAlpha：两个区共享同一条边界时，边界像素会被合成两次
@@ -1508,7 +1331,7 @@ async function ensureGeo(fi) {
     });
     GEO[fi] = g;
     if (fi === S.fi) {
-      vecBaseSig = ''; vecCandSig = ''; vecReachSig = ''; vecOccSig = ''; vecSelSig = ''; lblSig = '';
+      drawSig = '';
       try { requestDraw(); } catch (e) {}
     }
     return g;
@@ -1623,17 +1446,20 @@ function setPerf(on) {
 // 诊断出口：`__perfOn` 与 `__perf()` 一起用，确认某台设备上到底开没开。
 window.__perfOn = PERF_ON;
 
-// ── 全程原生全清（已移除拖动期降分辨率 lowResOn/lowResOff）────────────
-// 现在地图由 #mapWorld CSS translate3d() scale() 驱动，拖动与缩放均保持原生全清画质、
-// 琥珀网格纹理与份额文字始终锐利可见。
-const DPR_FULL = () => Math.min(window.devicePixelRatio || 1, 3.0);
+// ── 全程恒定 3c4fa2d 拖拽档画质（零清晰度切换）────────────────────
+// 固定压在 0.65 Mpx / dpr ≤ 1.5（2340×1080 下为 1170×540），拖动、缩放与静止完全一致，
+// 纯 CPU 软件光栅全程无重采样/分辨率跳变。
+const MAP_PIX = 0.65e6;
+const DPR_MAP = () => {
+  const px = Math.max(1, (Wd || window.innerWidth || 1) * (Hd || window.innerHeight || 1));
+  return Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(MAP_PIX / px));
+};
 let lowResActive = false;
 function lowResOn() {}
 function lowResOff() {}
 const MAX_K = 18;
-// 最小缩放回到 0.6（能看到整张地图、四周留一点海）。
-// **横向不再循环**：只画一份，所以缩小时两侧露出的不是"第二块陆地"，而是海。
-const MIN_K = .6;
+// 最小缩放限制为 1.0（禁止缩到世界矩形明显小于屏幕）。
+const MIN_K = 1.0;
 const MAP_CHECK = /[?&]mapcheck\b/.test(location.search);
 // 相机边界：推到极限时，地图仍占屏幕的 `EDGE_KEEP`（其余是空白/海）。
 // **这个口径与缩放无关**——任何倍率下都能推到这个状态，缩小也不会把镜头拽回中间。
@@ -1650,22 +1476,13 @@ function clampCam() {
 }
 const PD = () => baseScale() * cam.k;
 
-// 失效全部图层签名（供 __setcam / 跨帧切换调用）
+// 失效重绘签名（供 __setcam / 跨帧切换调用）
 const baseCam = { x: -1, y: -1, k: -1, dpr: -1 };
 function paintBase() {
   drawSig = '';
-  camSig = '';
 }
 function invalidateMapVecs() {
   drawSig = '';
-  vecBaseSig = '';
-  vecCandSig = '';
-  vecReachSig = '';
-  vecOccSig = '';
-  vecSelSig = '';
-  vecCrisSig = '';
-  lblSig = '';
-  camSig = '';
 }
 // 投影：等距圆柱。cam.x/y 是视图中心（0–1 归一），cam.y=.5 时赤道在屏幕中线
 const sx = lon => (lon + 180 - cam.x * 360) * PD() + Wd / 2;
@@ -1700,19 +1517,25 @@ function resize() {
   const cw = (cv && typeof cv.clientWidth === 'number') ? cv.clientWidth : 0;
   const ch = (cv && typeof cv.clientHeight === 'number') ? cv.clientHeight : 0;
   Wd = cw; Hd = ch;
-  dpr = DPR_FULL();
+  dpr = DPR_MAP();
   lowResActive = false;
-  if (MAP_DOM_OK && mapWorld && Wd > 0 && Hd > 0) {
-    const bs = baseScale();
-    mapWorld.style.width = (360 * bs).toFixed(2) + 'px';
-    mapWorld.style.height = (180 * bs).toFixed(2) + 'px';
+  if (cv) {
+    cv.width = Math.max(1, Math.round(Wd * dpr));
+    cv.height = Math.max(1, Math.round(Hd * dpr));
   }
-  camSig = '';
+  if (cx && typeof cx.setTransform === 'function') {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   drawSig = '';
   if (cam.k < MIN_K) cam.k = MIN_K;
   clampCam();
   draw();
   rboxFrames();
+}
+
+// canvas 里的文字用内嵌字体：字体解码完成后再重绘一次，避免选地页落到后备字体
+if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => { drawSig = ''; draw(); });
 }
 
 // 画一条环。**遇到跨接缝就断开子路径**：等距圆柱上，相邻两点经度差 >180° 说明
@@ -1750,11 +1573,11 @@ function bbInView(bb, lo0, lo1, la0, la1) {
   return !(bb[1] < lo0 || bb[0] > lo1);
 }
 
-// ── 双缓冲 <img> + <svg> 渲染管线 ──────────────────────────────────
+// ── 单层不透明 2D 战术全息渲染管线 ──────────────────────────────────
 if (MF && MF.frames && MF.frames[0] && typeof document !== 'undefined')
   document.documentElement.style.setProperty('--sea', 'url("' + MF.frames[0] + '")');
 
-// 分阶段预热下一帧：避免解码、解压、SVG 建路径与后端模拟缓存扎堆抢占主线程
+// 分阶段预热下一帧：避免解码、解压、几何预处理与后端模拟缓存扎堆抢占主线程
 let _prefSeq = 0;
 let _prefTimers = [];
 function cancelPrefetch() {
@@ -1775,22 +1598,23 @@ function prefetchLand(fi) {
     }, ms);
     _prefTimers.push(id);
   };
-  // ① +600 ms：后台异步解码下一帧 WebP 到非活动 <img> 槽位
+  // ① +600 ms：后台异步解码下一帧 WebP 并转 ImageBitmap
   later(() => {
-    if (mapSlots.fi[mapSlots.active] !== n && mapSlots.fi[1 - mapSlots.active] !== n) {
-      primeSlot(1 - mapSlots.active, n);
-    }
+    mfLoad(n);
   }, 600);
-  // ② +1200 ms：异步解压下一帧几何分片，随后错峰预建 SVG 路径与后端缓存
+  // ② +1200 ms：异步解压下一帧几何分片，错峰预热 regRings（每批 10 区）与后端模拟缓存
   later(() => {
     ensureGeo(n).then(() => {
       if (seq !== _prefSeq || S.fi !== fi) return;
-      later(() => coastPathD(n), 150);
-      later(() => regAllPathD(n), 230);
-      later(() => {
-        const regs = (FR[n] && FR[n].regions) || [];
-        for (let j = 0; j < regs.length; j++) regionCen(n, j);
-      }, 310);
+      const regs = (FR[n] && FR[n].regions) || [];
+      let rIdx = 0;
+      const warmRings = () => {
+        if (seq !== _prefSeq || S.fi !== fi || rIdx >= regs.length) return;
+        const end = Math.min(regs.length, rIdx + 10);
+        for (; rIdx < end; rIdx++) regRings(n, rIdx);
+        if (rIdx < regs.length) later(warmRings, 24);
+      };
+      later(warmRings, 150);
       later(() => {
         if (!S.regions || !S.regions.length || !FR[n]) return;
         const ids = [];
@@ -1816,7 +1640,7 @@ function prefetchLand(fi) {
           if (idx < ids.length) later(warmOne, 32);
         };
         warmOne();
-      }, 390);
+      }, 360);
     }).catch(() => {});
   }, 1200);
 }
@@ -1842,239 +1666,227 @@ function requestDraw() {
 }
 function requestBase() { requestDraw(); }
 
-// 屏幕空间标签对象池（份额 % 与候选点始终在拖动/缩放中保持锐利可见）
-const _lblPool = [];
-const _candPool = [];
-const _lblActive = []; // [{el, lon, lat}]
-const _candActive = []; // [{el, lon, lat}]
-let _lblsHidden = false;
-function getLblEl(idx) {
-  let el = _lblPool[idx];
-  if (!el) {
-    el = document.createElement('span');
-    el.className = 'mlbl';
-    el.style.display = 'none';
-    if (mapLblsEl) mapLblsEl.appendChild(el);
-    _lblPool[idx] = el;
+// 屏幕空间 30° 经纬网（单次 beginPath/stroke，不含 10° 十字刻度）
+function drawTacticalGrid(ctx) {
+  const snap = v => (Math.round(v * dpr) + 0.5) / dpr;
+  const lon0 = Math.floor(invX(0) / 30) * 30;
+  const lon1 = invX(Wd);
+  const lat0 = Math.floor(invY(Hd) / 30) * 30;
+  const lat1 = invY(0);
+  ctx.beginPath();
+  for (let lon = lon0; lon <= lon1; lon += 30) {
+    const x = snap(sx(lon));
+    ctx.moveTo(x, 0); ctx.lineTo(x, Hd);
   }
-  return el;
-}
-function getCandEl(idx) {
-  let el = _candPool[idx];
-  if (!el) {
-    el = document.createElement('div');
-    el.className = 'mcand';
-    el.innerHTML = '<i class="dot"></i><span class="nm"></span>';
-    el.style.display = 'none';
-    if (mapLblsEl) mapLblsEl.appendChild(el);
-    _candPool[idx] = el;
+  for (let lat = lat0; lat <= lat1; lat += 30) {
+    const y = snap(SY(lat));
+    ctx.moveTo(0, y); ctx.lineTo(Wd, y);
   }
-  return el;
-}
-
-function syncMapVectors() {
-  if (!MAP_DOM_OK) return;
-  initMapSvg();
-  const fi = S.fi, F = FR[fi], geo = GEO[fi];
-  if (fi !== _mapLastFi) {
-    _mapLastFi = fi;
-    pruneMapCaches(fi);
-    mfLoad(fi);
-  }
-  const hasGeo = !!(geo && F);
-
-  // ① 底图海岸线 + 区界（仅在帧号或几何就绪变化时写入）
-  const bSig = fi + '|' + (hasGeo ? 1 : 0);
-  if (bSig !== vecBaseSig) {
-    vecBaseSig = bSig;
-    const cd = coastPathD(fi);
-    if (_mCoastGlowEl) _mCoastGlowEl.setAttribute('d', cd);
-    if (_mCoastEl) _mCoastEl.setAttribute('d', cd);
-    if (_mRegEl) _mRegEl.setAttribute('d', hasGeo ? regAllPathD(fi) : '');
-  }
-
-  const pick = S.phase === 'pick';
-  // ② 选地候选区
-  const cSig = hasGeo && pick ? (fi + '|' + S.cands.join(',')) : '0';
-  if (cSig !== vecCandSig) {
-    vecCandSig = cSig;
-    if (_mCandEl) {
-      if (hasGeo && pick && S.cands.length) {
-        const parts = [];
-        for (let k = 0; k < S.cands.length; k++) {
-          const d = regOnePathD(fi, S.cands[k]);
-          if (d) parts.push(d);
-        }
-        _mCandEl.setAttribute('d', parts.join(''));
-      } else {
-        _mCandEl.setAttribute('d', '');
-      }
-    }
-  }
-
-  // ③ 可达邻区虚线
-  const rSig = (hasGeo && S.phase === 'play' && S.reachable.length)
-    ? (fi + '|' + S.reachable.join(',') + '|o:' + S.regions.map(x => x.id).join(','))
-    : '0';
-  if (rSig !== vecReachSig) {
-    vecReachSig = rSig;
-    if (_mReachNewEl && _mReachOldEl) {
-      if (rSig === '0') {
-        _mReachNewEl.setAttribute('d', '');
-        _mReachOldEl.setAttribute('d', '');
-      } else {
-        const occSet = new Set();
-        for (let i = 0; i < S.regions.length; i++) occSet.add(S.regions[i].id);
-        const newParts = [], oldParts = [];
-        for (let k = 0; k < S.reachable.length; k++) {
-          const rid = S.reachable[k];
-          const d = regOnePathD(fi, rid);
-          if (!d) continue;
-          (occSet.has(rid) ? oldParts : newParts).push(d);
-        }
-        _mReachNewEl.setAttribute('d', newParts.join(''));
-        _mReachOldEl.setAttribute('d', oldParts.join(''));
-      }
-    }
-  }
-
-  // ④ 占领区 8 档琥珀网格纹理（按份额桶单独脏检查，只改变化的那一档）
-  let oSig = '0';
-  if (hasGeo && !pick && S.regions.length) {
-    oSig = fi + '|';
-    for (let i = 0; i < S.regions.length; i++) {
-      const s = S.regions[i];
-      const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
-      oSig += s.id + ':' + b + ',';
-    }
-  }
-  if (oSig !== vecOccSig) {
-    vecOccSig = oSig;
-    const buckets = new Array(OCC_LEVELS).fill('');
-    if (oSig !== '0') {
-      const arr = new Array(OCC_LEVELS);
-      for (let i = 0; i < S.regions.length; i++) {
-        const s = S.regions[i];
-        const d = regOnePathD(fi, s.id);
-        if (!d) continue;
-        const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
-        if (!arr[b]) arr[b] = [];
-        arr[b].push(d);
-      }
-      for (let b = 0; b < OCC_LEVELS; b++) if (arr[b]) buckets[b] = arr[b].join('');
-    }
-    for (let b = 0; b < OCC_LEVELS; b++) {
-      if (_occLastD[b] !== buckets[b]) {
-        _occLastD[b] = buckets[b];
-        if (_occPaths[b]) _occPaths[b].setAttribute('d', buckets[b]);
-      }
-    }
-  }
-
-  // ⑤ 当前选中区白边（点击区卡仅更新这唯一一条 <path>，零底图重绘）
-  const sSig = (hasGeo && !pick && S.sel) ? (fi + '|' + S.sel) : '0';
-  if (sSig !== vecSelSig) {
-    vecSelSig = sSig;
-    if (_mSelEl) _mSelEl.setAttribute('d', sSig === '0' ? '' : regOnePathD(fi, S.sel));
-  }
-
-  // ⑥ 危机红幕
-  const crSig = S.crisis ? '1' : '0';
-  if (crSig !== vecCrisSig) {
-    vecCrisSig = crSig;
-    if (mapCrisisEl) mapCrisisEl.classList.toggle('on', !!S.crisis);
-  }
-}
-
-function syncMapLabels() {
-  if (!MAP_DOM_OK || !mapLblsEl) return;
-  const fi = S.fi, F = FR[fi], geo = GEO[fi];
-  const pick = S.phase === 'pick';
-  const showShares = !pick && cam.k > 0.85 && (S.phase === 'play' || S.phase === 'over');
-  let sig = fi + '|' + (geo ? 1 : 0) + '|' + S.phase + '|' + (showShares ? 1 : 0) + '|';
-  if (geo) {
-    if (pick) sig += S.cands.join(',');
-    else if (showShares) {
-      for (let i = 0; i < S.regions.length; i++) {
-        const s = S.regions[i];
-        sig += s.id + ':' + (s.share >= 0.995 ? 'a' : Math.round(s.share * 100)) + ',';
-      }
-    }
-  }
-  if (sig === lblSig) return;
-  lblSig = sig;
-  camSig = ''; // 标签集合变更后立即重算屏幕坐标
-
-  _lblActive.length = 0;
-  _candActive.length = 0;
-  if (!geo || !F || (!pick && !showShares)) {
-    if (!_lblsHidden) {
-      _lblsHidden = true;
-      mapLblsEl.style.visibility = 'hidden';
-    }
-    return;
-  }
-  if (_lblsHidden) {
-    _lblsHidden = false;
-    mapLblsEl.style.visibility = 'visible';
-  }
-  let nLbl = 0, nCand = 0;
-  if (pick) {
-    for (let k = 0; k < S.cands.length; k++) {
-      const r = regionOf(fi, S.cands[k]);
-      if (!r) continue;
-      const c = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      const el = getCandEl(nCand++);
-      setTxt(el.lastChild, r.i);
-      el.style.display = 'block';
-      _candActive.push({ el, lon: c[0], lat: c[1] });
-    }
-  } else if (showShares) {
-    for (let i = 0; i < S.regions.length; i++) {
-      const s = S.regions[i];
-      const r = regionOf(fi, s.id);
-      if (!r) continue;
-      const c = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      const el = getLblEl(nLbl++);
-      setTxt(el, s.share >= 0.995 ? '独占' : Math.round(s.share * 100) + '%');
-      el.style.display = 'block';
-      _lblActive.push({ el, lon: c[0], lat: c[1] });
-    }
-  }
-  for (let i = nLbl; i < _lblPool.length; i++) _lblPool[i].style.display = 'none';
-  for (let i = nCand; i < _candPool.length; i++) _candPool[i].style.display = 'none';
-}
-
-function applyCamTransform() {
-  if (!MAP_DOM_OK || !mapWorld || !Wd || !Hd) return;
-  const cSig = cam.x.toFixed(5) + ',' + cam.y.toFixed(5) + ',' + cam.k.toFixed(5) + ',' + Wd + ',' + Hd;
-  if (cSig === camSig) return;
-  camSig = cSig;
-  const pd = PD();
-  const x0 = -cam.x * 360 * pd + Wd / 2;
-  const y0 = (cam.y - 1) * 180 * pd + Hd / 2;
-  mapWorld.style.transform = 'translate3d(' + x0.toFixed(2) + 'px,' + y0.toFixed(2) + 'px,0) scale(' + cam.k.toFixed(5) + ')';
-  if (_lblsHidden) return;
-  const ox = (180 - cam.x * 360) * pd + Wd / 2;
-  const oy = (cam.y * 180 - 90) * pd + Hd / 2;
-  for (let i = 0; i < _lblActive.length; i++) {
-    const it = _lblActive[i];
-    const px = it.lon * pd + ox, py = oy - it.lat * pd;
-    it.el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
-  }
-  for (let i = 0; i < _candActive.length; i++) {
-    const it = _candActive[i];
-    const px = it.lon * pd + ox, py = oy - it.lat * pd;
-    it.el.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-4px)';
-  }
+  ctx.strokeStyle = 'rgba(92,200,174,0.11)';
+  ctx.lineWidth = Math.max(1 / dpr, 0.65);
+  ctx.stroke();
 }
 
 function draw() {
-  if (!Wd || evoOpen) return;
+  if (!Wd || !Hd || !cx || evoOpen) return;
+  const fi = S.fi, F = FR[fi], geo = GEO[fi];
+  const im = mfImg(fi);
+  const pick = S.phase === 'pick';
+  let stPart = fi + '|' + (im ? 1 : 0) + '|' + S.phase + '|' + (geo ? 1 : 0);
+  if (geo) {
+    if (pick) stPart += '|p:' + S.cands.join(',');
+    else {
+      if (S.phase === 'play' && S.reachable.length) stPart += '|r:' + S.reachable.join(',');
+      if (S.regions.length) {
+        stPart += '|o:';
+        for (let i = 0; i < S.regions.length; i++) {
+          const r = S.regions[i];
+          stPart += r.id + ':' + Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(r.share * (OCC_LEVELS - 1)))) + ',';
+        }
+      }
+    }
+  }
+  const dSig = cam.x.toFixed(5) + ',' + cam.y.toFixed(5) + ',' + cam.k.toFixed(4) + ',' + Wd + ',' + Hd + ',' + dpr.toFixed(3) + '|' + stPart + '|' + (S.sel || '') + '|' + (S.crisis ? 1 : 0);
+  if (dSig === drawSig) return;
+  drawSig = dSig;
   const _dt0 = performance.now();
-  syncMapVectors();
-  syncMapLabels();
-  applyCamTransform();
+
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  cx.imageSmoothingEnabled = false;
+  const pd = PD();
+  const ox = (180 - cam.x * 360) * pd + Wd / 2;
+  const oy = (cam.y * 180 - 90) * pd + Hd / 2;
+  const x0 = -180 * pd + ox;
+  const y0 = oy - 90 * pd;
+  const ww = 360 * pd, hh = 180 * pd;
+
+  // 只填充世界矩形外部的黑曜石深海，世界内部直接由底图一次不透明覆盖
+  cx.fillStyle = SEABASE;
+  if (!im) {
+    cx.fillRect(0, 0, Wd, Hd);
+  } else {
+    if (y0 > 0) cx.fillRect(0, 0, Wd, Math.ceil(y0) + 1);
+    if (y0 + hh < Hd) cx.fillRect(0, Math.floor(y0 + hh), Wd, Hd - Math.floor(y0 + hh) + 1);
+    const topC = Math.max(0, Math.floor(y0));
+    const botC = Math.min(Hd, Math.ceil(y0 + hh));
+    if (botC > topC) {
+      if (x0 > 0) cx.fillRect(0, topC, Math.ceil(x0) + 1, botC - topC);
+      if (x0 + ww < Wd) cx.fillRect(Math.floor(x0 + ww), topC, Wd - Math.floor(x0 + ww) + 1, botC - topC);
+    }
+    const sx0 = Math.max(0, -x0), sx1 = Math.min(ww, Wd - x0);
+    const sy0 = Math.max(0, -y0), sy1 = Math.min(hh, Hd - y0);
+    if (sx1 > sx0 && sy1 > sy0) {
+      const iw = im.width || im.naturalWidth || CW;
+      const ih = im.height || im.naturalHeight || CH;
+      cx.drawImage(im,
+        sx0 / ww * iw, sy0 / hh * ih, (sx1 - sx0) / ww * iw, (sy1 - sy0) / hh * ih,
+        x0 + sx0, y0 + sy0, sx1 - sx0, sy1 - sy0);
+    }
+  }
+
+  drawTacticalGrid(cx);
+
+  if (!geo || !F) {
+    window.__pbMs = 0;
+    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
+    return;
+  }
+
+  const vLon0 = invX(0) - 2, vLon1 = invX(Wd) + 2;
+  const vLat0 = invY(Hd) - 2, vLat1 = invY(0) + 2;
+
+  if (pick) {
+    // 开局候选区：单次批量填充与细描边
+    cx.beginPath();
+    let hasCand = false;
+    for (let k = 0; k < S.cands.length; k++) {
+      const r = regionOf(fi, S.cands[k]);
+      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (!rings.length) continue;
+      for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
+      hasCand = true;
+    }
+    if (hasCand) {
+      cx.lineJoin = 'round';
+      cx.fillStyle = 'rgba(235,178,68,0.30)';
+      cx.fill('nonzero');
+      cx.strokeStyle = 'rgba(255,224,130,0.92)';
+      cx.lineWidth = 1.1;
+      cx.stroke();
+    }
+    cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif';
+    cx.textAlign = 'center';
+    cx.textBaseline = 'top';
+    for (let k = 0; k < S.cands.length; k++) {
+      const r = regionOf(fi, S.cands[k]);
+      if (!r) continue;
+      const [clon, clat] = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      const px = clon * pd + ox, py = oy - clat * pd;
+      if (px < -40 || py < -30 || px > Wd + 40 || py > Hd + 30) continue;
+      cx.beginPath(); cx.arc(px, py, 6.5, 0, Math.PI * 2);
+      cx.strokeStyle = 'rgba(255,224,130,0.65)'; cx.lineWidth = 1; cx.stroke();
+      cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2);
+      cx.fillStyle = 'rgba(255,228,150,0.96)'; cx.fill();
+      cx.fillStyle = 'rgba(6,16,21,0.82)'; cx.fillText(r.i, px + 1, py + 10);
+      cx.fillStyle = '#f8e3b0'; cx.fillText(r.i, px, py + 9);
+    }
+    window.__pbMs = 0;
+    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
+    return;
+  }
+
+  // 可达邻区虚线（最多 2 次 stroke 批处理）
+  if (S.phase === 'play' && S.reachable.length) {
+    const occSet = new Set();
+    for (let i = 0; i < S.regions.length; i++) occSet.add(S.regions[i].id);
+    const newList = [], oldList = [];
+    for (let k = 0; k < S.reachable.length; k++) {
+      const rid = S.reachable[k];
+      const r = regionOf(fi, rid);
+      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (!rings.length) continue;
+      (occSet.has(rid) ? oldList : newList).push(rings);
+    }
+    if (newList.length || oldList.length) {
+      cx.save();
+      cx.setLineDash([3.5, 3.5]);
+      cx.lineWidth = 0.85;
+      if (newList.length) {
+        cx.beginPath();
+        for (let i = 0; i < newList.length; i++) {
+          for (const ring of newList[i]) pathRingFast(cx, ring, pd, ox, oy);
+        }
+        cx.strokeStyle = 'rgba(120,230,190,0.86)';
+        cx.stroke();
+      }
+      if (oldList.length) {
+        cx.beginPath();
+        for (let i = 0; i < oldList.length; i++) {
+          for (const ring of oldList[i]) pathRingFast(cx, ring, pd, ox, oy);
+        }
+        cx.strokeStyle = 'rgba(150,200,175,0.45)';
+        cx.stroke();
+      }
+      cx.restore();
+    }
+  }
+
+  // 占领区：8 档纯色半透明琥珀平涂 + 细金边（已移除金色网格底线纹理与份额/%/独占文字）
+  if (S.regions.length) {
+    const buckets = new Array(OCC_LEVELS).fill(null);
+    let hasOcc = false;
+    for (let i = 0; i < S.regions.length; i++) {
+      const s = S.regions[i];
+      const r = regionOf(fi, s.id);
+      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (!rings.length) continue;
+      const b = Math.max(0, Math.min(OCC_LEVELS - 1, Math.round(s.share * (OCC_LEVELS - 1))));
+      if (!buckets[b]) buckets[b] = [];
+      buckets[b].push(rings);
+      hasOcc = true;
+    }
+    if (hasOcc) {
+      cx.lineJoin = 'round';
+      cx.lineWidth = 0.9;
+      for (let b = 0; b < OCC_LEVELS; b++) {
+        const list = buckets[b];
+        if (!list) continue;
+        cx.beginPath();
+        for (let i = 0; i < list.length; i++) {
+          for (const ring of list[i]) pathRingFast(cx, ring, pd, ox, oy);
+        }
+        cx.fillStyle = OCC_FILLS[b];
+        cx.fill('nonzero');
+        cx.strokeStyle = OCC_STROKES[b];
+        cx.stroke();
+      }
+    }
+  }
+
+  // 选中区细白高光边（降低宽度至 0.9）
+  if (S.sel) {
+    const r = regionOf(fi, S.sel);
+    if (r && bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) {
+      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
+      if (rings.length) {
+        cx.beginPath();
+        for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
+        cx.lineJoin = 'round';
+        cx.strokeStyle = 'rgba(235,250,245,0.92)';
+        cx.lineWidth = 0.9;
+        cx.stroke();
+      }
+    }
+  }
+
+  if (S.crisis) {
+    cx.fillStyle = 'rgba(213,80,60,0.14)';
+    cx.fillRect(0, 0, Wd, Hd);
+  }
+
   window.__pbMs = 0;
   window.__drawMs = +(performance.now() - _dt0).toFixed(2);
 }
@@ -6853,7 +6665,7 @@ function setTip(el, txt) {
 function segFill(el, frac) {
   if (!el) return;
   const f = clamp(frac || 0, 0, 1);
-  const q = Math.round(f * 2000);
+  const q = Math.round(f * 1200);
   if (el._segQ === q) return;
   el._segQ = q;
   const bar = el._fill || (el._fill = el.querySelector('.fill') || el);
@@ -6981,7 +6793,7 @@ function ecoPanelHTML(selRid) {
 function setTlBar(el, frac, dir) {
   if (!el) return;
   const f = clamp(frac || 0, 0, 1);
-  const q = Math.round(f * 2000);
+  const q = Math.round(f * 1200);
   if (el._q === q) return;
   el._q = q;
   const pct = ((1 - f) * 100 * dir).toFixed(2);
@@ -13023,7 +12835,7 @@ function applySave(d) {
 
   // 9) 镜头 + 底图：帧可能变了，缓存必须作废
   const cm = d.cam;
-  if (cm) { cam.x = cm[0]; cam.y = cm[1]; cam.k = cm[2]; clampCam(); } else fitView();
+  if (cm) { cam.x = cm[0]; cam.y = cm[1]; cam.k = clamp(cm[2], MIN_K, MAX_K); clampCam(); } else fitView();
   invalidateMapVecs();
   mfLoad(S.fi);
 
@@ -13317,7 +13129,7 @@ window.__hit = (x, y) => hitRegion(x, y);
 // 靠肉眼对截图猜坐标。
 window.__px = (lon, lat) => [sx(lon), SY(lat)];
 window.__cam = () => ({ x: cam.x, y: cam.y, k: cam.k });
-window.__setcam = (x, y, k) => { if (x != null) cam.x = x; if (y != null) cam.y = y; if (k != null) cam.k = Math.max(MIN_K, k); clampCam(); paintBase(); requestDraw(); return __cam(); };
+window.__setcam = (x, y, k) => { if (x != null) cam.x = x; if (y != null) cam.y = y; if (k != null) cam.k = clamp(k, MIN_K, MAX_K); clampCam(); paintBase(); requestDraw(); return __cam(); };
 window.__fit = () => fitBonus();
 // 承载力自检：某区在当前帧能养活多少（N=平衡量，K=容量）。夜行的取食折扣
 // （节点里的 forage−）就体现在这里——没有这个窗口，只能靠人口慢慢收敛去反推。
