@@ -4654,13 +4654,14 @@ function frameStep(now) {
 }
 
 // ── 新闻栏（v2026.290）────────────────────────────────────────
-// 127 条趣味播报，数据在 data/news.js（由 tools/build_news.py 从 xlsx 生成，别手改）。
-// 抽取链：时间窗 → 时期 → 触发条件 → 洗牌袋 → 一局不重复。
+// 172 条趣味播报（生态 127 + 文明彩蛋 45），数据在 data/news.js（由 tools/build_news.py 从 xlsx 生成，别手改）。
+// 抽取链：时间窗 → 时期 → 触发条件 →（文明节点/事件前置与飞升停播）→ 双洗牌袋（60% 文明提权）→ 一局不重复。
 // 冷却按**真实秒**：换成仿真秒的话，8× 速度下 15 s 会变成 2 s 一条，满屏都是横幅。
 // 它只是个氛围层，不该跟着倍速疯跑。
 const NEWS_DB = (window.NEWS || []);
 const NEWS_GAP = [15, 25];      // 两条之间（真实秒）
 const NEWS_WIN = 45;            // 事件触发后，带触发条件的条目还能播多久（仿真秒）
+const NEWS_CIV_PROB = 0.6;      // 文明池非空时优先抽取文明新闻的概率
 const NEWS_PROMO = '<b>亚空间传讯</b>　欢迎来Q群 1134119033，在这里可以聊天、交流游戏或者参与设计';
 // 面板里那条 3px 色条用；只列新新闻库的类群，缺的落到主题青。
 const NEWS_COLOR = {
@@ -4668,11 +4669,13 @@ const NEWS_COLOR = {
   假鳄类:'#7fc0b0', 昆虫:'#e0c47a', 哺乳类:'#9fc98a', 鸟类:'#9fb6e0',
   翼龙:'#8ab8d8', 蜥蜴类:'#a8a8c0', 无脊椎:'#c0a898', 两栖:'#86c2ae',
   犬颌兽类:'#c7ab7a', 地质:'#c8b48a', 灾变:'#e09080', 传讯:'#78e6be',
+  文明:'#b99bd8',
 };
-// `seen` 是本局播过的 id，`log` 是面板要读的历史（新在上），`bag` 是洗牌袋。
-// 这三个**不放 S**：支系快照/读档不该把新闻历史卷回去，一局就是一局。
-const NEWSX = { seen: new Set(), log: [], bag: [], next: 9 + Math.random() * 4, promo: false, per: null, rolling: false, rollLeft: 0, finish: null };
+// `seen` 是本局播过的 id，`log` 是面板要读的历史（新在上），`bag` / `civBag` 是双洗牌袋。
+// 这些**不放 S**：支系快照/读档不该把新闻历史卷回去，一局就是一局。
+const NEWSX = { seen: new Set(), log: [], bag: [], civBag: [], key: '', next: 9 + Math.random() * 4, promo: false, per: null, rolling: false, rollLeft: 0, finish: null };
 const NEWS_BY_ID = new Map(NEWS_DB.map(n => [n.id, n]));
+const NEWS_PRIO = NEWS_DB.filter(n => n.prioTrig);
 let _newsBarPz = null;
 function syncNewsPause() {
   const pz = !!(S.paused || S.phase !== 'play');
@@ -4697,40 +4700,102 @@ function newsTrigLive(trig) {
   for (const k in w) if (w[k] > S.t && k.indexOf(pre) === 0) return true;
   return false;
 }
+function newsCivAllowed() {
+  return !(S.ascended || S.owned.has('飞升'));
+}
+function newsEpidemicLive() {
+  if (newsTrigLive('dis_*')) return true;
+  if (S.regions && S.regions.length) {
+    for (let i = 0; i < S.regions.length; i++) {
+      const ev = Env.of(S.regions[i].id);
+      if (ev && ev.dis > 0) return true;
+    }
+  }
+  return false;
+}
 // 建袋：候选各一份，整袋洗匀。只随机 + seen 会有「最后三条迟迟抽不到」的长尾，袋子没有。
 function newsEligible(n) {
   if (!n || NEWSX.seen.has(n.id)) return false;
   if (n.a < S.ma - 1e-6 || n.b > S.ma + 1e-6) return false;
   if (n.p !== '通用' && n.p !== newsPeriodOf(S.ma)) return false;
   if (n.trig && !newsTrigLive(n.trig)) return false;
+  if (n.civ) {
+    if (!newsCivAllowed()) return false;
+    if (n.req) {
+      for (let i = 0; i < n.req.length; i++) if (!S.owned.has(n.req[i])) return false;
+    }
+    if (n.ev) {
+      for (let i = 0; i < n.ev.length; i++) if (!S.civSeen.has(n.ev[i])) return false;
+    }
+  }
   return true;
 }
-function newsFillBag() {
-  const bag = [];
-  for (const n of NEWS_DB) {
-    if (newsEligible(n)) bag.push(n.id);
-  }
+function shuffleNewsIds(bag) {
   for (let q = bag.length - 1; q > 0; q--) {
     const r = Math.floor(Math.random() * (q + 1));
     const t = bag[q]; bag[q] = bag[r]; bag[r] = t;
   }
-  NEWSX.bag = bag;
+  return bag;
 }
-function newsPick() {
-  // 时期一变就把袋子清空：跨期的存货留着只会让「白垩纪播三叠纪」重演一次。
-  const per = newsPeriodOf(S.ma);
-  if (per !== NEWSX.per) { NEWSX.per = per; NEWSX.bag = []; }
-  for (let pass = 0; pass < 4; pass++) {
-    if (!NEWSX.bag.length) newsFillBag();
-    if (!NEWSX.bag.length) return null;          // 本局这一时段抽干了
-    const id = NEWSX.bag.pop();
-    NEWSX.bag = NEWSX.bag.filter(x => x !== id);
+function newsFillEcoBag() {
+  const bag = [];
+  for (const n of NEWS_DB) {
+    if (!n.civ && newsEligible(n)) bag.push(n.id);
+  }
+  NEWSX.bag = shuffleNewsIds(bag);
+}
+function newsFillCivBag() {
+  const bag = [];
+  for (const n of NEWS_DB) {
+    if (n.civ && newsEligible(n)) bag.push(n.id);
+  }
+  NEWSX.civBag = shuffleNewsIds(bag);
+}
+function newsFillBag() {
+  newsFillEcoBag();
+  newsFillCivBag();
+}
+function newsPopFrom(arr) {
+  while (arr.length) {
+    const id = arr.pop();
     const n = NEWS_BY_ID.get(id);
-    // 建袋之后时间又走了：出袋时按**当前** ma / 时期 / 触发条件再筛一次。
-    if (!newsEligible(n)) continue;
-    return n;
+    if (newsEligible(n)) return n;
   }
   return null;
+}
+function newsPick() {
+  // 时期、节点构筑、文明事件集合或飞升状态一变就清空双袋，新解锁条目立刻可抽、已退化条目立刻剔除。
+  const per = newsPeriodOf(S.ma);
+  const key = AX_GEN + '|' + S.civSeen.size + '|' + (newsCivAllowed() ? 1 : 0);
+  if (per !== NEWSX.per || key !== NEWSX.key) {
+    NEWSX.per = per;
+    NEWSX.key = key;
+    NEWSX.bag = [];
+    NEWSX.civBag = [];
+  }
+  // 优先插播条件（如 CN09「马达加斯加关闭了港口。」在疫情期间优先触发）
+  for (let i = 0; i < NEWS_PRIO.length; i++) {
+    const p = NEWS_PRIO[i];
+    if (!newsEligible(p)) continue;
+    const live = p.prioTrig === 'dis_*' ? newsEpidemicLive() : newsTrigLive(p.prioTrig);
+    if (live) {
+      NEWSX.civBag = NEWSX.civBag.filter(x => x !== p.id);
+      NEWSX.bag = NEWSX.bag.filter(x => x !== p.id);
+      return p;
+    }
+  }
+  if (!NEWSX.civBag.length && newsCivAllowed()) newsFillCivBag();
+  if (!NEWSX.bag.length) newsFillEcoBag();
+  const hasCiv = NEWSX.civBag.length > 0;
+  const hasEco = NEWSX.bag.length > 0;
+  if (hasCiv && hasEco) {
+    const pickCiv = Math.random() < NEWS_CIV_PROB;
+    const first = pickCiv ? NEWSX.civBag : NEWSX.bag;
+    const second = pickCiv ? NEWSX.bag : NEWSX.civBag;
+    return newsPopFrom(first) || newsPopFrom(second);
+  }
+  if (hasCiv) return newsPopFrom(NEWSX.civBag) || newsPopFrom(NEWSX.bag);
+  return newsPopFrom(NEWSX.bag);
 }
 function newsRecord(id, g, t) {
   NEWSX.seen.add(id);
@@ -12816,6 +12881,8 @@ function applySave(d) {
   NEWSX.next = nw.n || 12;
   NEWSX.promo = !!nw.p;
   NEWSX.bag = [];
+  NEWSX.civBag = [];
+  NEWSX.key = '';
   NEWSX.per = null;
   NEWSX.log = (nw.l || []).map(([id, ma]) => {
     const n = NEWS_BY_ID.get(id);
@@ -12893,6 +12960,10 @@ function startAt(rid) {
     S.paid = {};
     S.disCd = { dis_resp: 0, dis_tick: 0, dis_trich: 0 };
     S.squeezeCnt = 0;
+    NEWSX.bag = [];
+    NEWSX.civBag = [];
+    NEWSX.key = '';
+    NEWSX.per = null;
   }
   bumpAx();
   recomputeDiet();          // 种子节点（锯齿齿 meat+0.10）也走一遍落档，保证 S.diet 一致
@@ -13114,6 +13185,9 @@ window.__ecoPanel = id => openEco(id || (S.regions[0] || {}).id);
 window.__start = (rid) => { startAt(rid || 'R02'); return S.phase; };
 window.__news = () => NEWSX.log.map(x => ({ id: x.id, ma: x.ma, ep: x.ep, g: x.g, t: x.t }));
 window.__newsSeen = () => Array.from(NEWSX.seen);
+window.__newsEligible = () => NEWS_DB.filter(newsEligible).map(n => n.id);
+window.__newsBags = () => ({ eco: NEWSX.bag.slice(), civ: NEWSX.civBag.slice(), key: NEWSX.key, per: NEWSX.per });
+window.__newsRawPick = () => { const n = newsPick(); return n ? n.id : null; };
 window.__newsPanel = v => { if (v === 0 || v === false) closeNewsPanel(); else openNewsPanel(); return !!$('#newsp').classList.contains('on'); };
 window.__newsPick = () => { const n = newsPick(); if (n) { newsRecord(n.id, n.g, n.t); showNews('<b>' + n.g + '</b>　' + n.t); } return n ? n.id : null; };
 // 连续抽 n 条（跳过冷却，只验「不重复 / 触发条件 / 时间窗」）
