@@ -1026,84 +1026,121 @@ body.view-dino .mnk{display:none}
   --ln:rgba(224,177,100,.38);--hi:rgba(240,206,142,.95);--tx:#f6d79c;
   --sea-f:brightness(1.0) contrast(2.8) saturate(.55) sepia(.85) hue-rotate(-12deg);--sea-o:.52;--scr:rgba(240,206,142,.055)}
 #intro .mbtn:active span{text-shadow:0 0 12px rgba(255,150,70,.25),0 1px 0 rgba(0,0,0,.5)}
-/* ── 类群选择卡（v2026.406）：骨架参考 PREDATION ALPHA 卡片 ──────────────
-   徽章图标 + 名称 + 拉丁名 + 菱形点下划线 → 大脚印水印主视觉 → 简介 / 代表两栏 → 满宽括号按钮。
-   卡片数不固定：宽屏三列自适应（4 张起自动换行），窄屏横滑 snap 一次一张。 */
+/* ── 类群选择卡（v2027.1）：左侧通高斜纹脊柱 + 45° 内凹旋转拉丁名槽 + 极简正文 ──
+   统一 1px 边框（外框与脊柱内侧分隔线同色同亮度），大标题与脚印水印在顶边与配图间垂直居中。
+   卡片数不固定：宽屏三列自适应，窄屏横滑 snap 一次一张，手机横屏紧凑同屏三列。 */
 #intro{overflow-y:auto}
 #intro .deckwrap{width:100%;margin-top:20px}
 #intro .deckwrap.hide{display:none}
-#intro .mn.wide{width:min(900px,94vw)}
-.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin-top:18px}
-.clade{--cl:rgba(190,204,200,.30);display:flex;position:relative;cursor:pointer;text-align:left;
-  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
-  background:var(--cl);padding:1px;transition:background .18s}
-.clade.on{--cl:rgba(178,220,204,.55)}
-.clade.on:hover{--cl:rgba(178,220,204,.85)}
-.clade.lock{--cl:rgba(150,175,168,.22);cursor:default}
-.clade .in{position:relative;display:flex;flex:1;flex-direction:column;min-height:352px;padding:15px 15px 13px;
-  clip-path:polygon(11.4px 0,100% 0,100% calc(100% - 11.4px),calc(100% - 11.4px) 100%,0 100%,0 11.4px);
+#intro .mn.wide{width:min(1060px,94vw)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;margin-top:18px;align-items:stretch}
+.clade{
+  --c-cut:15px;
+  --c-sw:36px;
+  --c-sn:14px;
+  --c-sd:22px;
+  --c-ny:52%;
+  --c-nh:94px;
+  --c-outer-bd:rgba(148,176,168,.36);
+  --c-spine-bd:var(--c-outer-bd);
+  --c-bg1:#0b1718;
+  --c-bg2:#081213;
+  --c-grid:rgba(120,230,190,.026);
+  --c-hatch:rgba(66,122,108,.44);
+  --c-hatch-bg:#071011;
+  --c-latin:#dceae4;
+  --c-title:#f2faf6;
+  --c-title-glow:rgba(150,240,210,.26);
+  --c-frame-ln:#7fae9c;
+  --c-lbl:rgba(158,184,174,.58);
+  --c-text:#e2eee8;
+  position:relative;display:flex;cursor:pointer;text-align:left;user-select:none;
+  padding:1px;
+  clip-path:polygon(var(--c-cut) 0,100% 0,100% calc(100% - var(--c-cut)),calc(100% - var(--c-cut)) 100%,0 100%,0 var(--c-cut));
+  background:var(--c-outer-bd);
+  transition:background .16s ease,transform .16s ease}
+.clade.on:hover{
+  --c-outer-bd:rgba(178,220,204,.64);
+  --c-hatch:rgba(82,152,134,.54);
+  --c-latin:#f4fff9;
+  --c-frame-ln:#98cbb8;
+  transform:translateY(-2px)}
+.clade.on:active{
+  --c-outer-bd:rgba(240,206,142,.82);
+  --c-bg1:#16130b;--c-bg2:#0c0a06;
+  --c-grid:rgba(240,206,142,.028);
+  --c-hatch:rgba(182,140,66,.40);--c-hatch-bg:#100d07;
+  --c-latin:#fbe2ad;--c-title:#fff4d8;
+  --c-title-glow:rgba(240,196,108,.36);
+  --c-frame-ln:#d8b36b;--c-lbl:rgba(218,192,136,.68)}
+.clade.lock{--c-outer-bd:rgba(150,175,168,.22);--c-bg1:#0a1516;--c-bg2:#061011;cursor:default}
+.clade .in{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:stretch;overflow:hidden;
+  clip-path:polygon(calc(var(--c-cut) - 0.6px) 0,100% 0,100% calc(100% - var(--c-cut) + 0.6px),calc(100% - var(--c-cut) + 0.6px) 100%,0 100%,0 calc(var(--c-cut) - 0.6px));
   background:
-    repeating-linear-gradient(0deg,rgba(120,230,190,.028) 0 1px,transparent 1px 28px),
-    repeating-linear-gradient(90deg,rgba(120,230,190,.028) 0 1px,transparent 1px 28px),
-    linear-gradient(180deg,#0c1c1c 0%,#081415 100%)}
-.clade.lock .in{background:
-    repeating-linear-gradient(0deg,rgba(120,230,190,.018) 0 1px,transparent 1px 28px),
-    repeating-linear-gradient(90deg,rgba(120,230,190,.018) 0 1px,transparent 1px 28px),
-    linear-gradient(180deg,#0a1717 0%,#061011 100%)}
-.clade .hd{display:flex;align-items:flex-end;gap:12px}
-/* 徽章 60px、图标 48px + 青色辉光（v2026.411→413）：徽章框 60px，图标与 drop-shadow 不变（5px/13px）。 */
-.clade .badge{position:relative;width:60px;height:60px;flex:0 0 auto;padding:0;
-  background:none;clip-path:none}
-/* 切角外框 / 内底画在伪元素上，.badge 本身不裁——60px 徽章装 48px 图标 + 13px 辉光时，
-   辉光可以正常溢出徽章边缘，不会被切角裁掉（v2026.413）。 */
-.clade .badge::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;
-  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
-  background:linear-gradient(180deg,rgba(178,220,204,.52),rgba(178,220,204,.18))}
-.clade .badge::after{content:"";position:absolute;top:1px;right:1px;bottom:1px;left:1px;
-  clip-path:polygon(9.4px 0,100% 0,100% calc(100% - 9.4px),calc(100% - 9.4px) 100%,0 100%,0 9.4px);
-  background:radial-gradient(58% 58% at 50% 48%,rgba(150,240,210,.26),rgba(120,230,190,.06) 62%,transparent 76%),#0c1e1d}
-.clade .badge i{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;
-  clip-path:none;background:none}
-.clade .badge img{width:48px;height:48px;object-fit:contain;
-  filter:brightness(0) invert(1) drop-shadow(0 0 3px rgba(150,240,210,.55)) drop-shadow(0 0 8px rgba(120,230,190,.28));opacity:.95}
-.clade .nm b{display:block;font-size:28.5px;font-weight:700;letter-spacing:.14em;color:#f2faf5;line-height:1.1;white-space:nowrap}
-.clade .nm span{display:block;font:500 9px var(--mono);letter-spacing:.28em;
-  color:rgba(150,232,206,.5);margin-top:4px}
-.clade.lock .badge img{opacity:.5}
-/* 类群插图（v2026.411）：水印图标换成分化/类群插图，边框完全复用事件卡的插图边框——
-   3:1 图 + 扫描线 .sc + 填缝遮罩与框线 SVG .fr（与 .sheet.ev .evshot 同一套规则，前缀换 .clade）。 */
-.clade .evshot{position:relative;z-index:0;isolation:isolate;margin:10px 0 4px}
+    repeating-linear-gradient(0deg,var(--c-grid) 0 1px,transparent 1px 28px),
+    repeating-linear-gradient(90deg,var(--c-grid) 0 1px,transparent 1px 28px),
+    linear-gradient(180deg,var(--c-bg1) 0%,var(--c-bg2) 100%)}
+/* 左侧通高斜线带 + 中段 45° 内凹旋转拉丁名槽（上/左/下紧贴外框，仅内侧右缘留 1px） */
+.clade .clade-spine{position:relative;flex:0 0 var(--c-sw);width:var(--c-sw);z-index:3}
+.clade .spine-frame{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--c-spine-bd);
+  clip-path:polygon(calc(var(--c-cut) - 0.6px) 0,100% 0,100% calc(var(--c-ny) - var(--c-nh)),var(--c-sn) calc(var(--c-ny) - var(--c-nh) + var(--c-sd)),var(--c-sn) calc(var(--c-ny) + var(--c-nh) - var(--c-sd)),100% calc(var(--c-ny) + var(--c-nh)),100% 100%,0 100%,0 calc(var(--c-cut) - 0.6px))}
+.clade .spine-fill{position:absolute;top:0;right:1px;bottom:0;left:0;background-color:var(--c-hatch-bg);
+  background-image:repeating-linear-gradient(45deg,var(--c-hatch) 0 4.5px,transparent 4.5px 13px);
+  clip-path:polygon(calc(var(--c-cut) - 0.6px) 0,100% 0,100% calc(var(--c-ny) - var(--c-nh) - 0.414px),calc(var(--c-sn) - 1px) calc(var(--c-ny) - var(--c-nh) + var(--c-sd) - 0.414px),calc(var(--c-sn) - 1px) calc(var(--c-ny) + var(--c-nh) - var(--c-sd) + 0.414px),100% calc(var(--c-ny) + var(--c-nh) + 0.414px),100% 100%,0 100%,0 calc(var(--c-cut) - 0.6px))}
+.clade .spine-latin-box{position:absolute;top:calc(var(--c-ny) - var(--c-nh) + var(--c-sd) - 4px);height:calc((var(--c-nh) - var(--c-sd)) * 2 + 8px);left:var(--c-sn);right:0;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.clade .spine-latin{display:block;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-weight:500;font-size:15px;line-height:1;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--c-latin);white-space:nowrap;text-shadow:0 0 8px rgba(0,0,0,.65)}
+/* 右侧主体内容区 */
+.clade .clade-body{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding:0 18px 22px 18px}
+.clade .c-head{position:relative;display:flex;align-items:center;padding:14px 0}
+.clade .c-wm{position:absolute;top:50%;right:2px;transform:translateY(-50%);z-index:0;
+  width:56px;height:56px;object-fit:contain;pointer-events:none;filter:brightness(0) invert(1);opacity:.075}
+.clade.lock .c-wm{opacity:.04}
+.clade .c-title{position:relative;z-index:2;margin:0;font-weight:700;font-size:34px;line-height:1.12;
+  letter-spacing:.12em;color:var(--c-title);white-space:nowrap;text-shadow:0 0 12px var(--c-title-glow)}
+/* 类群插图：复用事件卡的 3:1 图 + 扫描线 .sc + 框线 SVG .fr */
+.clade .evshot{position:relative;z-index:2;isolation:isolate;margin:0 0 16px 0}
 .clade .evshot .iw{position:relative;display:block;line-height:0}
 .clade .evimg{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   -webkit-clip-path:url(#evFrameClip);clip-path:url(#evFrameClip)}
 .clade .sc{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2;mix-blend-mode:screen;
-  background:repeating-linear-gradient(180deg,rgba(186,244,226,.055) 0 1px,transparent 1px 4px);
+  background:repeating-linear-gradient(180deg,rgba(196,248,230,.065) 0 1px,transparent 1px 4px);
   -webkit-clip-path:url(#evFrameClip);clip-path:url(#evFrameClip)}
 .clade .fr{position:absolute;left:0;right:0;top:0;bottom:0;width:100%;height:100%;
   pointer-events:none;z-index:3;overflow:visible;
-  filter:drop-shadow(0 0 2px rgba(105,185,158,.20))}
-.clade .fr .mk{display:none}   /* 2027-01-02：不再用黑底蒙版盖住缺口，缺口直接露卡片底纹 */
-.clade .fr .ln{fill:none;stroke:#7fae9c;stroke-width:1;vector-effect:non-scaling-stroke}
-/* 状态角标从插图右上移到标题栏右上角（v2026.411） */
-/* 状态角标（v2026.427）：从 .hd 流里拿出来，绝对定位到卡片右上角并上移（top 15→8px），
-   标题不再被它挤窄断行；.in 铺满宽后大字单行（配 .nm b white-space:nowrap）。 */
-.clade .tag{position:absolute;top:8px;right:10px;padding:3px 7px 3px 9px;
-  font:500 8.5px var(--mono);letter-spacing:.18em;color:#cfe8dd;white-space:nowrap;
-  border:1px solid rgba(178,220,204,.45);background:rgba(12,30,28,.7)}
-.clade.lock .tag{color:rgba(170,190,183,.75);border-color:rgba(150,175,168,.3);background:rgba(10,20,20,.7)}
-.clade .feat{display:flex;flex-direction:column;gap:6px;margin-top:6px}
-.clade .sec i{display:block;font-style:normal;font:500 9.5px var(--mono);
-  letter-spacing:.2em;color:rgba(150,200,182,.62);margin-bottom:3px}
-.clade .sec p{margin:0;font-size:12px;line-height:1.7;color:#dcebe4}
-.clade .act{margin-top:auto;padding-top:12px}
-.clade .cbtn{width:100%;justify-content:center;padding:10px 12px;
-  font-size:13px;letter-spacing:.24em;text-indent:.24em}
+  filter:drop-shadow(0 0 2px rgba(105,185,158,.24))}
+.clade .fr .mk{display:none}
+.clade .fr .ln{fill:none;stroke:var(--c-frame-ln);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.clade .feat{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+.clade .sec i{display:block;font-style:normal;font-size:12px;font-weight:500;
+  letter-spacing:.14em;color:var(--c-lbl);margin:0 0 6px 0}
+.clade .sec p{margin:0;font-size:13.5px;line-height:1.72;color:var(--c-text)}
 @media (max-width:720px){
   #intro .mn.wide{width:94vw}
   .deck{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px}
-  .clade{flex:0 0 80%;scroll-snap-align:center}
-  .clade .in{min-height:0}
+  .clade{flex:0 0 84%;scroll-snap-align:center}
+  .clade .c-title{font-size:30px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  body.view-dino #intro{padding:12px 14px 14px}
+  body.view-dino #intro h1{font-size:21px;letter-spacing:.2em;text-indent:.2em}
+  body.view-dino #intro .deckwrap{margin-top:8px}
+  body.view-dino #intro .mn.wide{width:min(96vw,1040px)}
+  body.view-dino .deck{gap:10px;margin-top:8px}
+  .clade{--c-cut:11px;--c-sw:26px;--c-sn:10px;--c-sd:16px;--c-nh:74px}
+  .clade .spine-fill{background-image:repeating-linear-gradient(45deg,var(--c-hatch) 0 3.5px,transparent 3.5px 10px)}
+  .clade .spine-latin{font-size:11px;letter-spacing:.06em}
+  .clade .clade-body{padding:0 11px 12px 12px}
+  .clade .c-head{padding:9px 0}
+  .clade .c-wm{right:0;width:38px;height:38px}
+  .clade .c-title{font-size:22px}
+  .clade .evshot{margin-bottom:10px}
+  .clade .feat{gap:8px}
+  .clade .sec i{font-size:10px;margin-bottom:3px}
+  .clade .sec p{font-size:11px;line-height:1.52}
 }
 @media (max-width:720px){
   #res{gap:10px}

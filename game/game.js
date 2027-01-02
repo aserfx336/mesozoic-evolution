@@ -12435,17 +12435,22 @@ function bindMenu() {
       const d = MN_CLADE[k], ico = imgUrl(d.icon), pic = imgUrl(d.pic, 'jpg');
       return '<div class="clade ' + (d.open ? 'on' : 'lock') + '" data-clade="' + k + '">' +
         '<div class="in">' +
-          '<div class="hd"><span class="badge"><i><img src="' + ico + '" alt=""></i></span>' +
-            '<span class="nm"><b>' + d.n + '</b><span>' + d.s + '</span></span></div>' +
-          // 2027-01-02：作者要求删掉头部下方的横线（.rule），卡片随之收紧
-          // 插图与边框（v2026.411）：直接复用事件卡的 EV_FRAME_SVG（扫描线 + 填缝遮罩 + 框线）
-          '<div class="evshot"><span class="iw"><img class="evimg" src="' + pic + '" alt="">' +
-            EV_FRAME_SVG + '</span></div>' +
-          '<div class="feat">' +
-            '<div class="sec"><i>简介</i><p>' + d.intro + '</p></div>' +
-            '<div class="sec"><i>代表</i><p>' + d.reps + '</p></div>' +
+          '<div class="clade-spine" aria-hidden="true">' +
+            '<div class="spine-frame"><div class="spine-fill"></div></div>' +
+            '<div class="spine-latin-box"><span class="spine-latin">' + d.s + '</span></div>' +
           '</div>' +
-          // v2026.415：去掉底部选择按钮，整张卡片可点（已开放卡直接 beginPick，锁卡无反应）
+          '<div class="clade-body">' +
+            '<div class="c-head">' +
+              '<b class="c-title">' + d.n + '</b>' +
+              '<img class="c-wm" src="' + ico + '" alt="" aria-hidden="true">' +
+            '</div>' +
+            '<div class="evshot"><span class="iw"><img class="evimg" src="' + pic + '" alt="">' +
+              EV_FRAME_SVG + '</span></div>' +
+            '<div class="feat">' +
+              '<div class="sec"><i>简介</i><p>' + d.intro + '</p></div>' +
+              '<div class="sec"><i>代表</i><p>' + d.reps + '</p></div>' +
+            '</div>' +
+          '</div>' +
         '</div></div>';
     }).join('');
     deck.querySelectorAll('[data-clade]').forEach(el => {
