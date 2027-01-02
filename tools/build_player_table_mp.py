@@ -5,7 +5,7 @@
 （两次 _solve_core + n² 竞争矩阵），不是数据加载，所以只能并行。
 16 核机器上 8 进程约 6–8 分钟。
 
-输出 game/data/ptable.js：
+输出 data/pt_raw/ptable.js（构建中间产物，由 tools/pack_ptdata.py 合并压缩成 game/data/ptdata.js）：
     {mass:[11 档 kg], diet:['carn','omni','pisc','herb'],
      frames:[{ma, R:{R01:[N,O,K, N,O,K, ...]}}]}   # 每档 4 个食性，顺序 mass×diet
 """
@@ -19,7 +19,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'game', 'data')
+OUT = os.path.join(ROOT, 'data', 'pt_raw')
 # 4 档食性（plant, meat, fish）：把 nodes 的 diet 增量（meat/fish/plant）
 # 离散成有限档位。代表三元组与 game.js 的落档规则一一对应：
 #   carn (0,1,0)  omni (0.35,0.65,0)  pisc (0,0.6,0.4)  herb (0.5,0.5,0)

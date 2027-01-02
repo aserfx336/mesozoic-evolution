@@ -661,8 +661,11 @@ const TOTAL_SEC = 4330;                 // 17 段（228→66 Ma），见 timebud
 // 卡在功能性灭绝线上），而 50 kg 有 28–30 个区、300 kg 有 52–53 个。
 // 三叠纪的捕食者本来就分两档——小型食虫的，和 50 kg 以上的——
 // 20 kg 正好落在中间的空档。旧值让开局没有任何金色陆地可选。
-const SEED_TIER = 5;                    // 50 kg
-const SEED_NODES = ['僵直尾', '三趾承重', '锯齿齿', '上颌窗'];
+// 玩家选择的类群（'thero' 兽脚类 / 'ornith' 鸟臀目），见 setClade()。开局种子节点、
+// 体型档、食性都按类群切换，所以这里是 let 而不是 const。
+let SEED_TIER = 5;                    // 50 kg（兽脚类；鸟臀目为 小型化 I 20 kg）
+let SEED_NODES = ['僵直尾', '三趾承重', '锯齿齿', '上颌窗'];
+let SEED_DIET = 'carn';               // 鸟臀目：'herb'
 // 开局落地点的「短期前瞻」：排除生态陷阱区（§3.38）。
 // 前 CAND_LOOKAHEAD 帧（228→203 Ma）内，20 kg 肉食者平衡量若跌破开局的
 // CAND_FLOOR 比例，该区就不该作为推荐落脚点——它开局份额高，但生态位很快崩塌
@@ -777,8 +780,32 @@ const DENS_BETA = 0.88;      // 档内 trim 用的密度-体重斜率（模型�
 // 模型在 20→50 kg 之间有个断崖（6.4e5 → 4.2e4），300 kg 以上则走平，单条幂律两端
 // 各差 2–3 倍，会把「哪个体型更难活」这个设计变量直接抹掉。重算方法见
 // `tools/_probe_mvpline.js` 导出的 CSV（按档取密度中位）。
-const REF_DENS = [3.54e8, 7.06e7, 1.96e7, 7.65e6, 6.40e5, 4.24e4,
-                  1.23e4, 1.06e4, 8.41e3, 1.34e4, 1.06e4];
+const REF_DENS_THERO = [3.54e8, 7.06e7, 1.96e7, 7.65e6, 6.40e5, 4.24e4,
+                        1.23e4, 1.06e4, 8.41e3, 1.34e4, 1.06e4];
+// 鸟臀目 11 档体重各不相同（1 / 3 / 8 / 20 / 80 / 300 / 600 / 1500 / 4000 / 8000 / 14000 kg），
+// 参考密度**不复用**兽脚类表——按同一口径重新实测：34 帧 × 全区 × 裸身（鸟臀目种子=前齿骨/
+// 叶状齿/四射骨盆/三趾承重，植食）的平衡密度 tN/面积 取中位，再按「开局期（228–203 Ma，前 6 帧）
+// 各档只有约 5.5% 的（帧×区）低于维持线」定标——与兽脚类起点档同量级（实测 5.57%，各帧 3/3/3/4/5/1）。
+// 不做这一步时，鸟臀目植食者在低产地区的密度尾巴比肉食者长得多：按裸身中位直接当尺子，
+// 开局期 20–300 kg 各档有 23–25% 的（帧×区）低于线，选到这些区一开局就判死。
+// 定标系数 k（× 未定标中位 [4.74e6, 2.26e6, 1.29e6, 1.02e6, 5.72e5, 2.02e5, 9.37e4, 1.28e5, 6.16e4, 5.07e4, 5.23e4]）：
+//   [0.579, 0.509, 0.558, 0.376, 0.355, 0.375, 0.386, 0.513, 0.510, 0.421, 0.472]
+// 定标后开局期六帧不达标数（t3）：4/54, 2/53, 5/57, 2/62, 5/59, 0/56（兽脚类 t5：3,3,3,4,5,1）。
+const REF_DENS_ORN = [4.14e6, 1.74e6, 1.09e6, 5.80e5, 3.07e5, 1.14e5,
+                      5.40e4, 9.90e4, 4.70e4, 3.20e4, 3.70e4];
+// 蜥脚类 11 档（3 / 8 / 20 / 80 / 300 / 700 / 2000 / 6000 / 15000 / 30000 / 60000 kg）有**自己的**
+// 体重档与承载力表（ptsau.js，按该树 sizeMassTable 烘焙），参考密度不复用兽脚类/鸟臀目。
+// 口径（2027-01-02 重标）：裸身（种子=叶状齿/蜥臀骨盆/五指前掌，植食）在开局期（228–203 Ma 前 6 帧）× 全区的
+//   x = tN × rMvp ÷ (0.10 × max(面积, 0.2))
+// ① 分位改为**按面积加权**取 5%：旧口径按区数取 5.5%，R03/R04/R01 三个大区块拉高权重，
+//    20 kg / 80 kg 档 228 Ma 首帧有 22.8% 陆地低于维持线（与"大部分陆地会死"的观感一致）；
+// ② 各档原始分位不是单调的（700→2000 kg 反跳 45%、30000→60000 kg 反跳 12%，是分布形状噪声），
+//    在 log 空间做保序回归（PAVA，面积加权）得随体重单调不增的尺子——蜥脚类越重越稀。
+// 结果：6 帧 × 全区低于线面积 2.9%–9.0%，228 Ma 首帧 6.1%–12.0%（除 t0 外只剩 R03 零产出区）。
+// 旧值（计数 5.5% 分位，留档）：[1.64e6, 1.03e6, 5.47e5, 2.89e5, 1.08e5, 4.82e4, 7.74e4, 3.35e4, 3.04e4, 1.71e4, 2.00e4]
+const REF_DENS_SAU = [1.05e6, 5.36e5, 2.57e5, 1.65e5, 7.99e4, 4.82e4,
+                      4.82e4, 3.12e4, 2.37e4, 1.81e4, 1.81e4];
+let REF_DENS = REF_DENS_THERO;   // 按类群切换（setClade / bindTreeData）
 const MVP_FLOOR_REL = 0.5;   // 地板 = 判死线的一半：「已经低于线、正在往下掉」的那一段
 const MVP_R_CAP = 2.40;      // 繁殖率最多把门槛压到 42%，别让高 r 对残群完全免疫
 // 密度判死总开关（**标定旋钮**，不参与手感）。探针要量「这场危机把 N 压到多低」时
@@ -989,6 +1016,307 @@ function canopyOf(r, rid) {
   const one = HAB[(r && r.b) || '温带森林'];
   return one && one.can != null ? one.can : 0.4;
 }
+// ── 鸟臀目植食细分：16 个植物功能群（stable 版） ───────────────────────────
+// 底层植物功能群由 habitat.py 定义；前端按「裸身肩高/取食上限 + reach 抬高 +
+// 咬合切断硬料」逐群算取食增益 G，再除以同档裸身基准 G_bare 得到植食通道倍率。
+// 裸身倍率恒为 1；只有 reach/jaw 节点会改变它。16 群数据见 data/vegg.js
+// （window.VEG_PACK，由 tools/build_veg_profile.py 烘焙，与承载力表同源）。
+// 参数口径见 docs/鸟臀目接入-2027-01-02.md「植食细分」一节。
+const VEG_ORN_H0 = [0.45, 0.60, 0.80, 1.20, 1.90, 2.90, 3.60, 4.50, 5.70, 6.80, 7.90];
+// 蜥脚类 11 档（3 / 8 / 20 / 80 / 300 / 700 / 2000 / 6000 / 15000 / 30000 / 60000 kg）的裸身取食上限 m。
+// 按鸟臀目表在档位体重上做对数插值（>14000 kg 沿 8000→14000 段斜率外推），再 ×1.2 长颈系数：
+//   鸟臀目插值 [0.60, 0.80, 1.20, 1.90, 2.90, 3.75, 4.82, 6.32, 8.05, 9.93, 12.47] × 1.2
+const VEG_SAU_H0 = [0.72, 0.96, 1.44, 2.28, 3.48, 4.50, 5.78, 7.59, 9.66, 11.91, 14.96];
+// 取食上限标尺（详细生态「植食构成」）：鸟臀目沿用 0/3/8 m；蜥脚类 0/10/20 m（上限更高）
+const VEG_RULER_ORN = { max: 8, mid: 3, midPct: 37.5, z1: 15, z2: 37.5 };
+const VEG_RULER_SAU = { max: 20, mid: 10, midPct: 50, z1: 30, z2: 60 };
+function _vegH0Table() { return CLADE === 'sauro' ? VEG_SAU_H0 : VEG_ORN_H0; }
+function _vegRuler() { return CLADE === 'sauro' ? VEG_RULER_SAU : VEG_RULER_ORN; }
+function _herbClade() { return CLADE === 'ornith' || CLADE === 'sauro'; }
+const VEG_ORN_SPAN = [
+  [0.05, 0.25], [0.25, 1.0], [0.6, 3.5], [0.6, 2.5], [3.0, 8.0], [8.0, 18.0],
+  [8.0, 22.0], [3.0, 11.0], [10.0, 32.0], [18.0, 45.0], [0.02, 0.30], [0.30, 1.2],
+  [1.2, 4.5], [4.5, 28.0], [0.0, 30.0], [0.0, 1.0]
+];
+// 各群年生产量被脊椎动物取走的比例（VHARV_G）
+const VEG_ORN_HARV = [0.28, 0.135, 0.12, 0.02, 0.04, 0.07, 0.03, 0.03, 0.06, 0.05,
+                      0.32, 0.18, 0.20, 0.15, 0.40, 0.30];
+// 切断门槛 R_g（与 Σjaw 同一单位；软料为负 → 裸身就几乎满效率）
+const VEG_ORN_TOUGH = [-0.60, -0.15, 0.15, 0.72, 0.82, -0.30, 0.62, 1.00,
+                       0.30, 0.50, -0.60, -0.30, -0.45, -0.40, -0.60, -0.60];
+// 各植物群在贡献条/图例里的颜色（与 UI 方案一致，青绿系为主，硬料偏暖）
+const VEG_ORN_COL = ['#35725c', '#5aa487', '#94c4ab', '#b78a54', '#7d9d8b', '#9cbd8d',
+                     '#6f9287', '#b39a70', '#678c82', '#557d75', '#3f8a6e', '#75bd9e',
+                     '#7bc49e', '#9ecfae', '#d5c27a', '#6ab4b0'];
+// 区卡短名（同科合并：木贼低层/上层→木贼；草本低层/上层→草本）
+const VEG_ORN_SHORT = ['木贼', '木贼', '种子蕨', '苏铁', '树蕨', '银杏', '罗汉松', '掌鳞杉',
+                       '松杉', '南洋杉', '草本', '草本', '灌木', '冠层', '果种', '水草'];
+const VEG_ORN_BMIN = 0.07, VEG_ORN_BW = 0.26;     // 咬合曲线下限 / 软化宽度
+const VEG_ORN_RK = 0.9, VEG_ORN_RG = 1.1;         // reach 饱和常数 / 高度放大系数
+// 取食姿势候选点：**固定**几何梯子（公比 1.11，从 lo 到 VEG_HMAX），与当前 hi 无关；
+// 只取 ≤ hi 的点 → hi 抬高只会让候选点变多，不会挪动已有采样点。
+// （旧写法在 [lo, hi] 上等比铺 12 点：hi 一高，原来的点心全部挪位，个别高度带
+//   会从采样缝里漏掉，买更多 reach 反而偶尔掉百分之几的增益——非单调。）
+const VEG_H_STEP = 1.11, VEG_HMAX = 45;
+const VEG_ORN_SG = 0.45;                          // 取食高度高斯宽度（与 habitat.eat_at 同）
+
+function _ornPhi(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+// 与 habitat.eat_at 同式：最适取食高度 hs 能从 [lo,hi] 高度带采到几成（0..1）
+function _ornEatAt(span, hs) {
+  const c = Math.max(span[0], 0.02), d = span[1];
+  if (d <= c || !(hs > 0)) return 0;
+  const sg = VEG_ORN_SG;
+  const z1 = (Math.log(c / hs) - sg * sg) / sg;
+  const z2 = (Math.log(d / hs) - sg * sg) / sg;
+  const amp = hs * Math.exp(sg * sg / 2) * Math.SQRT2 * sg * Math.sqrt(Math.PI);
+  const v = amp * (_ornPhi(z2) - _ornPhi(z1)) / (d - c);
+  return v > 0 ? (v > 1 ? 1 : v) : 0;
+}
+let _vegMap = null;
+const _vegC = new Map();       // 'ma|rid' -> { sh: Float32Array(16), spans: [[lo,hi]…] }
+function _vegFrameOf(fi) {
+  if (!_vegMap) {
+    _vegMap = {};
+    const P = window.VEG_PACK;
+    if (P && P.f) for (const f of P.f) _vegMap[f.m] = f;
+  }
+  const fr = FR[fi];
+  return fr ? _vegMap[fr.ma] : null;
+}
+function _vegCtxOf(fi, rid) {
+  const fr = FR[fi]; if (!fr) return null;
+  const key = fr.ma + '|' + rid;
+  let o = _vegC.get(key);
+  if (o !== undefined) return o;
+  const f = _vegFrameOf(fi);
+  let o2 = null;
+  if (f) {
+    const idx = f.ids.indexOf(rid);
+    if (idx >= 0) {
+      const s = f.d[idx];
+      let bin;
+      try { bin = atob(s); } catch (_) { bin = ''; }
+      if (bin.length >= 17) {
+        const sh = new Float32Array(16);
+        let tot = 0;
+        for (let i = 0; i < 16; i++) {
+          sh[i] = bin.charCodeAt(i) / 255;
+          tot += sh[i];
+        }
+        if (tot > 0) {
+          for (let i = 0; i < 16; i++) sh[i] /= tot;
+          const treeS = bin.charCodeAt(16) / 255;
+          const spans = [];
+          for (let i = 0; i < 16; i++) {
+            const base = VEG_ORN_SPAN[i];
+            const w = Math.min(1, Math.max(0, (base[1] - 5) / 15));
+            const k = 1 - (1 - treeS) * w;
+            spans.push([base[0] * k, base[1] * k]);
+          }
+          o2 = { sh: sh, spans: spans };
+        }
+      }
+    }
+  }
+  if (_vegC.size > 1900) _vegC.clear();
+  _vegC.set(key, o2);
+  return o2;
+}
+function ornBiteOf(g, jaw) {
+  const j = Math.max(0, jaw || 0);
+  return VEG_ORN_BMIN + (1 - VEG_ORN_BMIN) / (1 + Math.exp(-(j - VEG_ORN_TOUGH[g]) / VEG_ORN_BW));
+}
+function ornReachHeight(tier, reachSum) {
+  const T = _vegH0Table();
+  const t = Math.max(0, Math.min(T.length - 1, tier | 0));
+  const r = Math.max(0, reachSum || 0);
+  const ri = r > 0 ? 1 - Math.exp(-r / VEG_ORN_RK) : 0;
+  return T[t] * (1 + VEG_ORN_RG * ri);
+}
+function _ornPostures(tier, reachSum) {
+  const ax = LADDER_AX[Math.max(0, Math.min(LADDER_AX.length - 1, tier | 0))];
+  const m = ax ? ax.kg : 20;
+  const lo = Math.max(0.08, 0.05 * Math.pow(m, 0.18) * 1.2);
+  const hi = Math.max(lo, 0.6 * ornReachHeight(tier, reachSum));
+  const hs = [];
+  for (let h = lo; h <= hi && h <= VEG_HMAX; h *= VEG_H_STEP) hs.push(h);
+  return hs.length ? hs : [lo];
+}
+function _ornGainVal(fi, rid, tier, jaw, reach, out) {
+  const ctx = _vegCtxOf(fi, rid);
+  if (!ctx) return 0;
+  const hs = _ornPostures(tier, reach);
+  const j = Math.max(0, jaw || 0);
+  let G = 0;
+  for (let i = 0; i < 16; i++) {
+    const sh = ctx.sh[i];
+    if (!(sh > 1e-7)) { if (out) out.push({ i: i, share: sh, access: 0, bite: 0, contrib: 0, sep: ctx.spans[i] }); continue; }
+    let a = 0;
+    const spn = ctx.spans[i];
+    for (let k = 0; k < hs.length; k++) {
+      const v = _ornEatAt(spn, hs[k]);
+      if (v > a) a = v;
+    }
+    const b = ornBiteOf(i, j);
+    const part = sh * VEG_ORN_HARV[i] * a * b;
+    G += part;
+    if (out) out.push({ i: i, share: sh, access: a, bite: b, contrib: part, sep: spn });
+  }
+  return G;
+}
+const _ornMulC = new Map();    // 'fi|rid|tier|gen' -> 植食倍率
+const _ornBareC = new Map();   // 'fi|rid|tier' -> 裸身 G
+function _ornOwnedSet(owned) {
+  if (!owned) return S.owned;
+  return typeof owned.has === 'function' ? owned : new Set(owned);
+}
+function ornPlantGainRaw(fi, rid, tier, owned, wantGroups) {
+  const o = _ornOwnedSet(owned);
+  const T = _vegH0Table();
+  const t = Math.max(0, Math.min(T.length - 1, tier == null ? S.tier : (tier | 0)));
+  const jaw = Math.max(0, axSum(o, 'jaw'));
+  const reach = Math.max(0, axSum(o, 'reach'));
+  const groups = wantGroups ? [] : null;
+  const gc = _ornGainVal(fi, rid, t, jaw, reach, groups);
+  const gb = _ornGainVal(fi, rid, t, 0, 0, null);
+  const baseH = T[t];
+  const curH = ornReachHeight(t, reach);
+  return {
+    tier: t, jaw: jaw, reach: reach, baseH: baseH, height: curH,
+    G: gc, Gbare: gb, mul: gb > 1e-12 ? gc / gb : 1, groups: groups
+  };
+}
+function ornPlantMul(fi, rid, tier) {
+  if (!_herbClade() || !window.VEG_PACK) return 1;
+  const T = _vegH0Table();
+  const t = Math.max(0, Math.min(T.length - 1, tier == null ? S.tier : (tier | 0)));
+  const key = fi + '|' + rid + '|' + t + '|' + AX_GEN;
+  const hit = _ornMulC.get(key);
+  if (hit !== undefined) return hit;
+  const jaw = Math.max(0, axSum(S.owned, 'jaw'));
+  const reach = Math.max(0, axSum(S.owned, 'reach'));
+  if (jaw <= 1e-9 && reach <= 1e-9) { _ornMulC.set(key, 1); return 1; }
+  const bkey = fi + '|' + rid + '|' + t;
+  let gb = _ornBareC.get(bkey);
+  if (gb === undefined) {
+    gb = _ornGainVal(fi, rid, t, 0, 0, null);
+    if (_ornBareC.size > 2000) _ornBareC.clear();
+    _ornBareC.set(bkey, gb);
+  }
+  if (!(gb > 1e-12)) { _ornMulC.set(key, 1); return 1; }
+  const gc = _ornGainVal(fi, rid, t, jaw, reach, null);
+  let mul = gc / gb;
+  if (!isFinite(mul) || mul <= 0) mul = 1;
+  if (_ornMulC.size > 1600) _ornMulC.clear();
+  _ornMulC.set(key, mul);
+  return mul;
+}
+// 三档归类：够不着（可达<0.12）/ 咬不动（可达够但切断<0.35）/ 能吃；只收份额≥0.5%的群
+function ornVegBuckets(o) {
+  const eat = [], hard = [], far = [];
+  if (!o || !o.groups) return { eat: eat, hard: hard, far: far };
+  for (const x of o.groups) {
+    if (!(x.share >= 0.005)) continue;
+    x.nm = (window.VEG_PACK && window.VEG_PACK.g && window.VEG_PACK.g[x.i]) || '';
+    if (x.access < 0.12) far.push(x);
+    else if (x.bite < 0.35) hard.push(x);
+    else eat.push(x);
+  }
+  eat.sort((a, b) => b.contrib - a.contrib);
+  hard.sort((a, b) => b.contrib - a.contrib);
+  far.sort((a, b) => b.share - a.share);
+  return { eat: eat, hard: hard, far: far };
+}
+// 详细生态「植食构成」：高度标尺 + 贡献条 + 三档名单；数字只进 title 悬停。
+function ornVegPanelHTML(rid) {
+  if (!_herbClade()) return '';
+  const o = ornPlantGainRaw(S.fi, rid, S.tier, S.owned, true);
+  if (!(o.Gbare > 1e-12) || !o.groups) return '';
+  const b = ornVegBuckets(o);
+  const pct = v => Math.round(v * 100) + '%';
+  const tipOf = x => x.nm + '：份额 ' + pct(x.share) + '，可达 ' + pct(x.access) +
+    '，切断 ×' + x.bite.toFixed(2) + '，贡献 ' + pct(o.G > 1e-12 ? x.contrib / o.G : 0);
+  const names = arr => arr.map(x => '<span title="' + scatEsc(tipOf(x)) + '">' + scatEsc(x.nm) + '</span>')
+    .join('<span class="sep">、</span>');
+  const segs = b.eat.filter(x => o.G > 1e-12 && x.contrib / o.G >= 0.005);
+  const segTot = segs.reduce((a, x) => a + x.contrib, 0) || 1;
+  const bar = segs.length
+    ? segs.map(x => '<i style="width:' + (x.contrib / segTot * 100).toFixed(2) + '%;background:' +
+        (VEG_ORN_COL[x.i] || '#78e6be') + '" title="' + scatEsc(tipOf(x)) + '"></i>').join('')
+    : '<i style="width:100%;background:rgba(150,170,160,.18)"></i>';
+  const leg = segs.map(x => '<span title="' + scatEsc(tipOf(x)) + '"><em style="background:' +
+    (VEG_ORN_COL[x.i] || '#78e6be') + '"></em>' + scatEsc(x.nm) + '</span>').join('');
+  const ru = _vegRuler();
+  const hPct = Math.min(100, o.height / ru.max * 100);
+  const row = (cls, lab, arr) => arr.length
+    ? '<div class="bk"><span class="bt ' + cls + '">' + lab + '</span><div class="bn ' + cls + '">' + names(arr) + '</div></div>'
+    : '';
+  let bks = row('ok', '能吃', b.eat) + row('hard', '咬不动', b.hard) + row('far', '够不着', b.far);
+  if (!bks) bks = '<div class="bk"><span class="bt ok">能吃</span><div class="bn ok">' +
+    '<span style="color:var(--dim2)">无</span></div></div>';
+  return '<div class="eco-ornveg">' +
+    '<div class="oh"><span class="t">植食构成</span><span class="u">取食上限 <b>' + o.height.toFixed(2) + '</b> m' +
+      '<span class="mul">增益 ×<b>' + o.mul.toFixed(2) + '</b></span></span></div>' +
+    '<div class="ruler">' +
+      '<div class="rtrack" style="--z1:' + ru.z1 + '%;--z2:' + ru.z2 + '%"><i style="left:' + ru.midPct + '%"></i></div>' +
+      '<div class="rticks"><span style="left:0">0</span><span style="left:' + ru.midPct + '%">' + ru.mid + ' m</span><span style="left:100%">' + ru.max + ' m</span></div>' +
+      '<div class="rmark' + (hPct > 72 ? ' lft' : '') + '" style="left:' + hPct.toFixed(2) + '%"><b>' + o.height.toFixed(2) + ' m</b></div>' +
+    '</div>' +
+    '<div class="ebar">' + bar + '</div>' +
+    '<div class="eleg">' + leg + '</div>' +
+    '<div class="bks">' + bks + '</div>' +
+  '</div>';
+}
+const _ornPctC = new Map();
+// 区卡用：只给「能吃 xx%」= 本区可食植物产量里够得着又咬得动的比例（与详细生态同一套 G）。
+function ornPlantCardInfo(fi, rid, tier) {
+  if (!_herbClade() || !window.VEG_PACK) return null;
+  const T = _vegH0Table();
+  const t = Math.max(0, Math.min(T.length - 1, tier == null ? S.tier : (tier | 0)));
+  const key = fi + '|' + rid + '|' + t + '|' + AX_GEN;
+  const hit = _ornPctC.get(key);
+  if (hit !== undefined) return hit;
+  const o = ornPlantGainRaw(fi, rid, t, S.owned, true);
+  if (!o.groups || !(o.G > 1e-12)) { _ornPctC.set(key, null); return null; }
+  let D = 0;
+  for (const x of o.groups) D += x.share * VEG_ORN_HARV[x.i];
+  const pc = D > 0 ? Math.round(o.G / D * 100) : 0;
+  const b = ornVegBuckets(o);
+  const nm = arr => {
+    const seen = [];
+    for (const x of arr) { const n = VEG_ORN_SHORT[x.i] || x.nm; if (seen.indexOf(n) < 0) seen.push(n); }
+    return seen.join('、');
+  };
+  let tip = '能吃 ' + pc + '%（本区可食植物产量）';
+  if (b.eat.length) tip += '\n能吃：' + nm(b.eat);
+  if (b.hard.length) tip += '\n咬不动：' + nm(b.hard);
+  if (b.far.length) tip += '\n够不着：' + nm(b.far);
+  const v = { pct: pc, tip: tip };
+  if (_ornPctC.size > 1200) _ornPctC.clear();
+  _ornPctC.set(key, v);
+  return v;
+}
+window.__ornVeg = function (rid, tier, owned) {
+  const r = rid || (S.regions[0] && S.regions[0].id) || (typeof __regList === 'function' ? __regList()[0] : null);
+  if (!r) return null;
+  const o = ornPlantGainRaw(S.fi, r, tier == null ? S.tier : tier, owned || S.owned, true);
+  return {
+    rid: r, clade: CLADE, tier: o.tier, jaw: +o.jaw.toFixed(3), reach: +o.reach.toFixed(3),
+    h0: +o.baseH.toFixed(3), height: +o.height.toFixed(2), mul: +o.mul.toFixed(4),
+    G: +o.G.toFixed(5), Gbare: +o.Gbare.toFixed(5),
+    groups: o.groups.map(x => ({
+      g: (window.VEG_PACK && window.VEG_PACK.g ? window.VEG_PACK.g[x.i] : x.i),
+      share: +x.share.toFixed(4), access: +x.access.toFixed(3), bite: +x.bite.toFixed(3),
+      contrib: o.G > 1e-12 ? +(x.contrib / o.G).toFixed(4) : 0
+    }))
+  };
+};
+
 // 生态位-植被匹配因子（§ 需求3）：玩家的生态位节点与当前区植被的契合度。
 // 乘在 regionTarget 的目标平衡量上，让「树栖没树、长颈没林、伏击没遮蔽」真的吃亏，
 // 也让「追击在开阔草原、伏击在密林」真的吃香。
@@ -1065,26 +1393,95 @@ const fmtPct = v => (100 * v).toFixed(1) + '%';
 // ═══════════════════════════════════════════════════════════
 // 世界数据索引
 // ═══════════════════════════════════════════════════════════
-const W = window.WORLD, TREE = window.TREE, EV = window.EVENTS, PT = window.PTABLE;
+const W = window.WORLD, EV = window.EVENTS;
+// 两套类群数据（树 + 承载力表）：兽脚类走 TREE，鸟臀目走 TREE_ORNITH；承载力表由
+// data/ptdata.js（window.PT_PACK）解出两张（见 decodePtTable）。
+// 下面这些全局绑定在 setClade() 里按类群整体重绑——数据只读，运行时结构一个都不改。
+const PT_PACK = window.PT_PACK || null;
+// 承载力表包的数据流：单文件版由 build_standalone 把二进制单独 deflate+base64 挂在 __PTB（启动时
+// 用内联解压器还原）；开发页直接 atob(ptdata.js 里的 base64)。返回 Uint8Array。
+function ptPackBytes() {
+  if (window.__PTB && window.__b64 && window.__inf) return window.__inf(window.__b64(window.__PTB));
+  const s = PT_PACK && PT_PACK.bin;
+  if (!s) return null;
+  const bin = atob(s), n = bin.length, u = new Uint8Array(n);
+  for (let i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+// 从 PT_PACK 解出某个类群的承载力表，结构与原来的 window.PTABLE 完全一致：
+//   { base:0, mass:[11 档 kg], diet:[6 食性], frames:[{ ma, R: { rid: [[N,K] × 66] } }] }
+// 二进制布局（见 tools/pack_ptdata.py）：17 档并集 × 6 食性，行优先（帧→区→体重档→食性，每格 N,K）；
+// 前 2×格数 个 uint16 LE 是 code，紧接着 2×格数 个 uint8 是 exp。
+//   code < 1000 → 原值；code ≥ 1000 → (code-1000) × 10^exp（3 位有效数字）。
+function decodePtTable(clade) {
+  if (!PT_PACK || !PT_PACK.meta) return null;
+  const meta = PT_PACK.meta, nm = meta.mass.length, nd = meta.diet.length;
+  const buf = ptPackBytes();
+  if (!buf) return null;
+  let ncell = 0;
+  for (const f of meta.fr) ncell += f.ids.length * nm * nd;
+  const nv = ncell * 2;
+  if (buf.length < nv * 3 || nd !== 6) return null;
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  const expOff = nv * 2;
+  const P10 = [1, 10, 100, 1000, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9];
+  const map = clade === 'ornith' ? meta.or : (clade === 'sauro' ? meta.sa : meta.th);
+  const kc = map.length;
+  const inv = new Int16Array(nm).fill(-1);
+  for (let k = 0; k < kc; k++) inv[map[k]] = k;
+  const mass = new Array(kc);
+  for (let k = 0; k < kc; k++) mass[k] = meta.mass[map[k]];
+  let vi = 0;
+  const val = () => {
+    const c = dv.getUint16(vi * 2, true), e = buf[expOff + vi];
+    vi++;
+    return c < 1000 ? c : (c - 1000) * P10[e];
+  };
+  const frames = [];
+  for (const f of meta.fr) {
+    const R = {};
+    for (const rid of f.ids) {
+      const row = new Array(kc * nd);
+      for (let u = 0; u < nm; u++) {
+        const k = inv[u];
+        for (let d = 0; d < nd; d++) {
+          const n = val(), kk = val();
+          if (k >= 0) row[k * nd + d] = [n, kk];
+        }
+      }
+      R[rid] = row;
+    }
+    frames.push({ ma: f.ma, R: R });
+  }
+  return { base: 0, mass: mass, diet: meta.diet.slice(), frames: frames };
+}
+const TREE_THERO = window.TREE, TREE_ORN = window.TREE_ORNITH || null;
+const TREE_SAU = window.TREE_SAURO || null;
+const PT_THERO = decodePtTable('thero');
+let PT_ORN = null, PT_SAU = null;          // 鸟臀目 / 蜥脚类表首次切过去时再解（省启动时间）
+let TREE = TREE_THERO, PT = PT_THERO;
 const FR = W.frames;                       // 34 帧，降序
 const FR_MA = FR.map(f => f.ma);
 const NODES = {}; TREE.nodes.forEach(n => NODES[n.id] = n);
-const LADDER = TREE.axes.ladders.coel;
-const LADDER_AX = TREE.axes.axes.coel;
-const TIER_OF = {}; LADDER_AX.forEach((x, i) => TIER_OF[x.id] = i);
+const NODES_THERO = {}; TREE_THERO.nodes.forEach(n => NODES_THERO[n.id] = n);
+let LADDER = TREE.axes.ladders.coel;
+let LADDER_AX = TREE.axes.axes.coel;
+let TIER_OF = {}; LADDER_AX.forEach((x, i) => TIER_OF[x.id] = i);
 // 档位型体重门（v2026.392）：节点字段 `maxTier` 写档位名（如「轻度小型化」「小型化 III」），
 // 该档及其以下（更轻，tier 索引更小）才成立。与 `maxMass`（连续 kg 阈值）不同，它按
 // `S.tier` 索引比较、不受档内 trim（±1 个八度）影响——相邻档的 trim 区间本身是重叠的
 // （小型化 III 最高 1.68 kg、小型化 II 最低 1.5 kg），用 kg 阈值分不开档。
-const tierOk = (nd, t) => !nd.maxTier || TIER_OF[nd.maxTier] === undefined || t <= TIER_OF[nd.maxTier];
+const tierOk = (nd, t) =>
+  (!nd.maxTier || TIER_OF[nd.maxTier] === undefined || t <= TIER_OF[nd.maxTier]) &&
+  (!nd.minTier || TIER_OF[nd.minTier] === undefined || t >= TIER_OF[nd.minTier]);
 // 基干恐龙那一条体型链（8 kg → 中型化 300 → …）。当前主角走的是兽脚类
 // 链（coel），root 链上的节点拿不到 ptable 的档位行，买了也不改体重——
 // 与其让玩家花 8 EP 买一个 `mass=40` 的死文案，不如明确说「不属于你这支」。
-const LADDER_ROOT = (TREE.axes.ladders && TREE.axes.ladders.root) || [];
-const ROOT_ONLY = new Set(LADDER_ROOT.filter(x => x && TIER_OF[x] === undefined));
+let LADDER_ROOT = (TREE.axes.ladders && TREE.axes.ladders.root) || [];
+let ROOT_ONLY = new Set(LADDER_ROOT.filter(x => x && TIER_OF[x] === undefined));
 
 // 帧索引 → ptable 帧（按 ma 对齐，不靠顺序）
-const PT_BY_MA = {}; PT.frames.forEach(f => PT_BY_MA[f.ma] = f);
+let PT_BY_MA = {}; PT.frames.forEach(f => PT_BY_MA[f.ma] = f);
 
 function frameAt(ma) {
   // 帧 i 覆盖 [FR_MA[i+1], FR_MA[i])：从 228 往 223 走时，用的仍是 228 帧的群落
@@ -1694,8 +2091,7 @@ function draw() {
   const pick = S.phase === 'pick';
   let stPart = fi + '|' + (im ? 1 : 0) + '|' + S.phase + '|' + (geo ? 1 : 0);
   if (geo) {
-    if (pick) stPart += '|p:' + S.cands.join(',');
-    else {
+    {
       if (S.phase === 'play' && S.reachable.length) stPart += '|r:' + S.reachable.join(',');
       if (S.regions.length) {
         stPart += '|o:';
@@ -1754,47 +2150,6 @@ function draw() {
 
   const vLon0 = invX(0) - 2, vLon1 = invX(Wd) + 2;
   const vLat0 = invY(Hd) - 2, vLat1 = invY(0) + 2;
-
-  if (pick) {
-    // 开局候选区：单次批量填充与细描边
-    cx.beginPath();
-    let hasCand = false;
-    for (let k = 0; k < S.cands.length; k++) {
-      const r = regionOf(fi, S.cands[k]);
-      if (!r || !bbInView(r._bb, vLon0, vLon1, vLat0, vLat1)) continue;
-      const rings = regRings(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      if (!rings.length) continue;
-      for (const ring of rings) pathRingFast(cx, ring, pd, ox, oy);
-      hasCand = true;
-    }
-    if (hasCand) {
-      cx.lineJoin = 'round';
-      cx.fillStyle = 'rgba(235,178,68,0.30)';
-      cx.fill('nonzero');
-      cx.strokeStyle = 'rgba(255,224,130,0.92)';
-      cx.lineWidth = 1.1;
-      cx.stroke();
-    }
-    cx.font = '600 11px "Zalando Sans","LXGW WenKai",serif';
-    cx.textAlign = 'center';
-    cx.textBaseline = 'top';
-    for (let k = 0; k < S.cands.length; k++) {
-      const r = regionOf(fi, S.cands[k]);
-      if (!r) continue;
-      const [clon, clat] = regionCen(fi, r._j != null ? r._j : F.regions.indexOf(r));
-      const px = clon * pd + ox, py = oy - clat * pd;
-      if (px < -40 || py < -30 || px > Wd + 40 || py > Hd + 30) continue;
-      cx.beginPath(); cx.arc(px, py, 6.5, 0, Math.PI * 2);
-      cx.strokeStyle = 'rgba(255,224,130,0.65)'; cx.lineWidth = 1; cx.stroke();
-      cx.beginPath(); cx.arc(px, py, 3.5, 0, Math.PI * 2);
-      cx.fillStyle = 'rgba(255,228,150,0.96)'; cx.fill();
-      cx.fillStyle = 'rgba(6,16,21,0.82)'; cx.fillText(r.i, px + 1, py + 10);
-      cx.fillStyle = '#f8e3b0'; cx.fillText(r.i, px, py + 9);
-    }
-    window.__pbMs = 0;
-    window.__drawMs = +(performance.now() - _dt0).toFixed(2);
-    return;
-  }
 
   // 可达邻区虚线（最多 2 次 stroke 批处理）
   if (S.phase === 'play' && S.reachable.length) {
@@ -1934,7 +2289,7 @@ const S = {
   deflected: false,                   // 行星防御成功：K–Pg 没发生
   prevented: false,                   // 深空拦截成功：撞击根本没有发生（与 deflected 不是一个量级）
   ascended: false,                    // 飞升（v2026.92）：全族停下、退回采集，时间轴在 66.3 提前收束
-  tier: SEED_TIER, trim: 0, diet: 'carn',
+  tier: SEED_TIER, trim: 0, diet: SEED_DIET,
   // 温度带不再以落地地为中心：区间是绝对的 15–25 ℃（v2026.87），见 tempBand。
   _tempC: null, _tempH: null,    // 冷端下限 / 热端上限的累计值（℃，v2026.86），缓存键 AX_GEN
   // 起点档也是「你拥有的一档」：`S.tier` 指向它，节点却不在 owned 里时，
@@ -2319,7 +2674,10 @@ function biListOf(fi, rid) {
 // 组合，也是「长颈 + 食草的牙齿在林子多的地方更值钱」这句话的机制。
 function browseOf(owned, m) {
   let b = m > 1000 ? 1 : 0;                       // 大体型本身就把头抬过 1 m
-  if (owned.has('加长颈')) {
+  // 「加长颈」整层抬高觅食层是兽脚类自己的老机制（h.pg 分层兑现）。
+  // 鸟臀目没有这个节点；蜥脚类虽有同名节点，但植食改走 16 群模型（ornPlantMul），
+  // 若再叠一层 pg 兑现，买「加长颈」反而会掉兑现率——所以只让兽脚类吃这条规则。
+  if (CLADE === 'thero' && owned.has('加长颈')) {
     const teeth = owned.has('叶状齿') || owned.has('无齿喙');
     b = (m >= 2500 && teeth) ? 3 : 2;
   }
@@ -2499,8 +2857,12 @@ function baseBrowse() { return baseBrowseOf(S.tier); }
 // 杂食者按一半算（另一半是肉食通道，齿列没用）。
 function dentalOf(owned) {
   let d = 1.0;
-  if (owned.has('叶状齿')) d = 1.10;
-  else if (owned.has('无齿喙')) d = 1.05;
+  // 兽脚类：叶状齿/无齿喙本身不带数值，齿列加工效率靠这里补；
+  // 鸟臀目的牙齿数字写在各自节点的 eff 里（叶状齿 forage+0.1 等），不再叠这一层。
+  if (CLADE === 'thero') {
+    if (owned.has('叶状齿')) d = 1.10;
+    else if (owned.has('无齿喙')) d = 1.05;
+  }
   return d;
 }
 // 立地兑现率：拿它乘 ptable 的 N 与 K。
@@ -2834,6 +3196,9 @@ function cellOf(fi, rid, tier, diet, body, noEnv) {
     const k = clamp(tier - (PT.base || 0), 0, PT.mass.length - 1);
     const DV = channelsOf(body && body.owned, body && body.mass);
     const CH2COL = { meat: 'carn', plant: 'herb', fish: 'pisc', insect: 'insect' };
+    // 鸟臀目植食细分：只给植食通道乘「16 植物功能群」相对裸身的增益倍率。
+    // 其他通道（肉/鱼/虫）与兽脚类完全不动。
+    const ornPM = _herbClade() ? ornPlantMul(fi, rid, tier) : 1;
     let nBase = 0, kBase = 0, anyCol = false;
     const partN = { meat: 0, plant: 0, fish: 0, insect: 0 };
     const partK = { meat: 0, plant: 0, fish: 0, insect: 0 };
@@ -2851,10 +3216,12 @@ function cellOf(fi, rid, tier, diet, body, noEnv) {
         if (cc && cc[0] > 0) nCol = Math.min(nCol, FISH_N_CAP * cc[0]);
         nCol *= 1 + FISH_HUNT_W * weaponIdxOf(body && body.owned ? body.owned : S.owned);
       }
+      let kCol = col[1];
+      if (key === 'plant' && ornPM !== 1) { nCol *= ornPM; kCol *= ornPM; }
       partN[key] = nCol;
-      partK[key] = col[1];
+      partK[key] = kCol;
       nBase += pw * nCol;
-      kBase += pw * col[1];
+      kBase += pw * kCol;
     }
     if (!anyCol) {
       if (canCache) _cellBaseC.set(cKey, null);
@@ -2943,7 +3310,9 @@ function dietDelta(id) {
 //   ① 半水生 fish+0.30 → +0.12（它的语义是「进得了水」，不是「换了一张鱼食表」）；
 //   ② 鱼食要**齿列**（圆锥齿/密列齿），任何非牙齿节点都不可能单独跨档；
 //   ③ 杂食只看 plant/insect——**鱼是肉的一种**，吃点鱼不等于「又吃草又吃肉」。
-const FISH_TEETH = ['圆锥齿', '密列齿'];
+const FISH_TEETH_THERO = ['圆锥齿', '密列齿'];
+// 鸟臀目：鱼食齿列是「针状细齿」（数据里 diet 带 fish+0.3）；setClade 按类群切换。
+let FISH_TEETH = FISH_TEETH_THERO;
 function recomputeDiet() {
   const acc = { ...DIET_BASE };
   for (const id of S.owned) {
@@ -3904,7 +4273,7 @@ const PRED_W_DEF = 1.021;
 //     是「把对手那份抢过来」，所以空旷区（b≈0）武器不产生承载力。
 //   · 守恒上界：COMP_W ≤ 1 时恒有 n·(1+W·b/(n+b)) ≤ n+b，最狠也只是把对手那份
 //     全拿走，不会凭空超产。
-//   · 只动 N 不动 b：份额 N/(N+B) 自然上升，`trySqueeze` 的 75% 门槛自然更快达到，
+//   · 只动 N 不动 b：份额 N/(N+B) 自然上升，`trySqueeze` 的份额门槛（`squeezeShare`）自然更快达到，
 //     挤死仍走原来那条随机路径，不开第二套机制。
 const COMP_W = 2.0;
 const PRED_DOWN_MAX = 0.55, PRED_DOWN_FLOOR = 0.45;
@@ -3969,6 +4338,17 @@ function rivalN(r, m, extinct, rid) {
   // 疫情另走 `disK`（不进 kOf）。温度项**不传 owned**——对手没有身体数据，按中性算；
   // 副作用是好的：寒潮里你的份额会涨，「在灾难中压过不适应的一方」第一次有了落点。
   return rid ? B * Env.kOf(rid, r) * Env.disK(rid) * Env.liveOf(rid) : B;
+}
+// ── 竞争排斥（挤死）的份额门槛（2027-01-02 晚）────────────────────────────
+// 全类群同一公式，随武器轴 W 线性下降，不再是固定 0.75：
+//   sqShare = max(0.20, 0.75 − 0.45·W) − (勇锐之直进槽 2 ? 0.15 : 0)
+// 标定：鸟臀目把可同时拥有的武器全点上（Σweapon 3.2 → W = 1.2192）→ 0.201 ≈ 20%；
+//   兽脚类满武器（Σ 2.7 → W 1.0287）→ 0.287；蜥脚类（Σ 2.0 → W 0.762）→ 0.407。
+// 0.20 是武器项的下限（W ≥ 1.222 后不再降）；槽 2 的 −0.15 固定减在公式结果上（最低 0.05）。
+// 其余不变：sqHold（20 s / 12 s）与 sqStep（15 s / 6 s）照旧；候选筛选不看武器。
+const SQ_BASE = 0.75, SQ_W = 0.45, SQ_MIN = 0.20, SQ_PASSIVE = 0.15;
+function squeezeShare(weaponW, passive) {
+  return Math.max(SQ_MIN, SQ_BASE - SQ_W * (weaponW || 0)) - (passive ? SQ_PASSIVE : 0);
 }
 // 挤死一个同生态位竞争者：从该区的「食性相近 + 体型同档」者里挑一个，
 // 永久移出竞争分母（记入 s.extinct）。挑谁由「谁跟你抢得最凶」决定。
@@ -4875,7 +5255,6 @@ function openNewsPanel() {
       const per = newsPeriodOf(it.ma);
       if (per !== last) { last = per; html += '<div class="npsec">' + per + '</div>'; }
       html += '<div class="nprow"><time>' + it.ma.toFixed(1) + '<i>Ma</i></time>' +
-        '<span class="npg" style="background:' + (NEWS_COLOR[it.g] || '#78e6be') + '"></span>' +
         '<span class="npt">' + it.t + '</span></div>';
     }
     box.innerHTML = html;
@@ -5040,7 +5419,7 @@ function advance(dt) {
     // 自然界的竞争排斥：适应度全面占优的一方会逐渐排挤掉生态位重叠的对手。
     // 门槛用「本区还养得起你」（N ≥ floor），不再借用全局常数（v2026.40）。
     const kSq = resTier('khorne', 2) >= 0;
-    const sqShare = kSq ? 0.60 : 0.75;
+    const sqShare = squeezeShare(weaponIdx(), kSq);
     const sqHold = kSq ? 12 : 20;
     const sqStep = kSq ? 6 : 15;
     if (viable && s.share >= sqShare && s.N >= floor) {
@@ -6551,7 +6930,7 @@ function autoDisperse(fi) {
 // 扩散上限。动力飞行后不再受「陆路扩散半径」约束——能飞越海面与任何距离的
 // 走廊（§3.40）。返回 Infinity 时所有邻区都可扩张。
 function dispCap() {
-  if (S.owned.has('动力飞行')) return Infinity;
+  if (S.owned.has('动力飞行') || S.owned.has('叙事')) return Infinity;
   return C_DISP * Math.cbrt(massOf());
 }
 
@@ -6586,7 +6965,7 @@ const W_BASE = 0.05, W_NEUTRAL = 0.30;
 // 这张表原来是手写数组，已经漂过两处：里头的 `骨化腱` 早就不在树上了（悬空 id），
 // 而数据里标了 `irreversible` 的 `头骨加固 / 实心鼻骨 / 动力飞行` 反而不在表里——
 // 结果是这三个节点的卡面写着「不可逆」，却照样能变异出来。以数据为准，只有一处来源。
-const IRREVERSIBLE = TREE.nodes.filter(n => n.irreversible).map(n => n.id);
+let IRREVERSIBLE = TREE.nodes.filter(n => n.irreversible).map(n => n.id);
 
 function pressures(fi) {
   const p = { arid: 0, wet: 0, pred: 0, comp: 0, tiny: 0 };
@@ -6740,52 +7119,20 @@ function segFill(el, frac) {
 // 右栏那张卡已删，改由物种概览页的 `.ovcard` 调用（同一份读数，换个位置）。
 function perfTextHTML(selRid) {
   const myBio = selRid ? biomeOf(S.fi, selRid) : null;
-  const vf = selRid ? vegFitRid(S.fi, selRid) : 1;
-  const rsum = axSum(S.owned, 'r');
-  const showV = showIdx();
-  const selR = selRid ? regionOf(S.fi, selRid) : null;
-  const selPr = selR ? predationOf(selRid, selR) : null;
-  const pbV = selR ? preyBonus(selR, selPr) : 1;
-  const ftP = fitParts();
-  const ftV = { eat: ftP.eat, get: ftP.get, pay: ftP.pay, fitb: fitBonus() };
-  return '奔跑兑现 ' + vf.toFixed(2) + '×' +
-    // 前后配平（v2026.98）：只有长了后肢翼才有这个低头力矩。配平不足时这里必须
-    // 露出来，否则玩家只会看到「glide 明明点了却不涨」。
-    (function () {
-      const p = pitchOf();
-      if (!p.need) return '';
-      return ' \u2002 前后配平 ' + p.mul.toFixed(2) + '×' +
-        (p.mul < 0.995 ? '（力臂不够，滑翔打折）' : '');
-    })() +
-    // 生境兑现（v2026.35）：会爬树/会下水/会滑翔，在这块地上兑现几成。
-    // 没有生境节点就是 1.00，所以只有动了四条轴才显示。
-    // v2026.387：生境、逃脱各自另起一行（原来分别跟奔跑兑现、猎获挤在同一行）。
-    (selRid && (axSum(S.owned, 'aqua') || axSum(S.owned, 'arbor') ||
-                axSum(S.owned, 'glide') || axSum(S.owned, 'fossor'))
-      ? '<br>生境 ' + habFit(S.fi, selRid).toFixed(2) + '×' : '') +
-    '<br>' +
-    // 鱼食者的猎物是鱼，不在群落表里（v2026.47）——这一栏对它恒为 1，
-    // 显示「—」而不是「+0%」，否则看起来像「有这一项但没算出来」。
-    '猎获\xa0' + (S.diet === 'pisc' ? '<b style="opacity:.55">—</b>'
-      : '<b style="color:var(--green)">+' + Math.round((pbV - 1) * 100) + '%</b>') +
-    // 逃脱是**收益**（削掉几成捕食损失），与「猎获 +X%」同向，所以挂正号。
-    // 旧写法挂减号，读起来像扣分（v2026.317 改）。
-    '<br>逃脱\xa0' + (selPr && Math.round(evadeAt(selR) * 100) >= 1
-      ? '<b style="color:var(--green)">+' + Math.round(evadeAt(selR) * 100) + '%</b>' : '—') +
-    // 食性配比整行已删（v2026.185）：玩家点开节点卡就能看到四通道，面板里这行
-    // 只是把 `f` 归一化后重复一遍，还占掉本来就不够的宽度。
-    // 承载力只给总数（v2026.295）：原来的「取 / 达 / 支」三因子已从卡片删掉——
-    // 卡片窄，三个数一挤就换行，而玩家真要对账时会去「完整生态」页看分解。
-    '<br>承载 <b style="color:var(--gold)">×' + ftV.fitb.toFixed(2) + '</b>' +
-      (carryCapResMul() !== 1 ? '<i class="dv bad">×' + carryCapResMul().toFixed(2) + '</i>' : '') +
-    // 繁殖率的收益不再走承载力，必须在这里露出来，否则玩家只会觉得「点了没变化」。
-    // 展示（v2026.25）只走这条线，所以哪怕一个 r 节点都没有，只要点了装饰也要显示。
-    // 求偶单独一行：面板只有 130 px 宽，跟「下限 2.6 万」挤一行会把数值拆到下一行。
-    (rsum || showV > 0.01 || recoverResMul() !== 1
-      ? '<br><b style="color:var(--gold)">恢复 ×' + rRecover(S.owned).toFixed(2) + '</b>' +
-        (recoverResMul() !== 1 ? '<i class="dv bad">×' + recoverResMul().toFixed(2) + '</i>' : '')
-      : '') +
-    (showV > 0.01 ? '<br><b style="color:var(--gold)">求偶 ' + showV.toFixed(2) + '</b>' : '');
+  const parts = [];
+  // 生境兑现（会爬树/会下水/会滑翔/会掘穴，在这块地上兑现几成；没动这四条轴则不显示）
+  if (selRid && (axSum(S.owned, 'aqua') || axSum(S.owned, 'arbor') ||
+                 axSum(S.owned, 'glide') || axSum(S.owned, 'fossor'))) {
+    let h = '生境 ' + habFit(S.fi, selRid).toFixed(2) + '×';
+    const pp = pitchOf();
+    if (pp.need) {
+      h += ' 前后配平 ' + pp.mul.toFixed(2) + '×' + (pp.mul < 0.995 ? '（力臂不够，滑翔打折）' : '');
+    }
+    parts.push(h);
+  }
+  // 区卡不再显示「恢复 ×x」「求偶 x」（2027-01-02 作者要求，两类群统一删）。
+  // 生境兑现/滑翔配平行保留；繁殖率与求偶仍在物种概览/详细生态里看。
+  return parts.join('<br>');
 }
 
 function ecoPanelHTML(selRid) {
@@ -6867,7 +7214,7 @@ function setTlBar(el, frac, dir) {
 // HUD 图标一次性离线着色（替代 SVG filter:url 与 brightness/invert 滤镜，避免纯 CPU 合成每帧跑滤镜）
 const HUD_TINT = {
   news: '#cfe8dd', tl_prog: '#8fd6ad', tl_cris: '#f4b7a8',
-  tl_mid: '#ffffff', tl_pause: '#ffffff',
+  tl_mid: '#ffffff', tl_pause: '#ffffff', clade_ornith: '#ffffff', clade_sauropod: '#ffffff',
   hud_pop: '#ffffff', hud_evo: '#ffffff', hud_civ: '#ffffff',
   eco_you: '#f0ce8e', eco_climate: '#a9e8d0', eco_veg: '#a9e8d0',
   eco_biota: '#a9e8d0', eco_season: '#a9e8d0', eco_min: '#a9e8d0', k_env: '#a9e8d0',
@@ -6970,10 +7317,14 @@ function paintHUD() {
   const mIc = H.tlIcM;
   if (mIc && mIc.firstElementChild) {
     const pz = !!(S.paused && S.phase === 'play' && !evoOpen);
-    if (mIc._pz !== pz) {
+    // 时间线中央菱形：兽脚类用三趾脚印 tl_mid；鸟臀目用类群选择界面同一枚脚印（clade_ornith，
+    // 同为 200×200 剪影、同样染白），暂停时两边都用 tl_pause。
+    const midKey = pz ? 'tl_pause' : (CLADE === 'ornith' ? 'clade_ornith' : CLADE === 'sauro' ? 'clade_sauropod' : 'tl_mid');
+    if (mIc._ik !== midKey) {
+      mIc._ik = midKey;
       mIc._pz = pz;
       mIc.classList.toggle('pause', pz);
-      setHudIcon(mIc.firstElementChild, pz ? 'tl_pause' : 'tl_mid');
+      setHudIcon(mIc.firstElementChild, midKey);
     }
   }
 }
@@ -7099,7 +7450,7 @@ function massEffText(nd) {
 // 于是「换了深切齿却还在跟植食者抢饭」。
 // 现在：**同系列可以买，买了自动退掉旧的**（不退 EP，那是「换档」不是「退货」）；
 // 并且系列内**不许手动退化**——只能往上换一档。
-const SERIES = {
+const SERIES_THERO = {
   // 齿型：8 个「齿列形态」。**锯齿齿也在里面**（v2026.99）——它是开局的祖征基线，
   // 但基线同样是一档：一只动物不可能同时长着锯齿齿和叶状齿。以前把它排除在外，
   // 结果是「买了叶状齿之后，锯齿齿的 weapon+0.04/jaw+0.03/width+0.03 还挂着」，
@@ -7114,6 +7465,9 @@ const SERIES = {
   // 头骨**内容**（大脑化、小头、牙）同样不在此列。
   skull: ['狭长颅', '短高颅', '深颌短脸'],
 };
+// 同系列换档表按类群切换：兽脚类用上面两张；鸟臀目用树数据里的 series（齿型 7 档 / 颅型 4 档，
+// 见 setClade）。size 系列不入表，由 seriesOf 按 TIER_OF 兜底。
+let SERIES = SERIES_THERO;
 const SERIES_ZH = { tooth: '齿型', skull: '头骨形态', size: '体型' };
 function seriesOf(id) {
   for (const k in SERIES) if (SERIES[k].indexOf(id) >= 0) return k;
@@ -7321,6 +7675,10 @@ const FAMILY_FALLBACK = [
   { need: ['方颧骨接触'], parent: '角鼻龙类' },
   { need: [], parent: '宽阔兽脚类', base: true },
 ];
+// 分类规则同样按类群切换（兽脚类常量留给图鉴 buildCodex 用，不跟着类群变）
+let CUR_FAMILY_RULES = FAMILY_RULES;
+let CUR_SUBFAMILY_RULES = SUBFAMILY_RULES;
+let CUR_FAMILY_FALLBACK = FAMILY_FALLBACK;
 function famHit(r, o, m) {
   if (r.not && r.not.some(x => o.has(x))) return false;
   if (r.need && !r.need.every(x => o.has(x))) return false;
@@ -7333,9 +7691,31 @@ function famHit(r, o, m) {
 function familyOf(owned, mass) {
   const o = owned || S.owned;
   const m = mass == null ? massOf() : mass;
-  for (const r of FAMILY_RULES) {
+  // 鸟臀目 / 蜥脚类：规则直接来自各自树数据（familyRules：name/subfamily/latin/req/anyOf/forbid/minMass/maxMass/summary；
+  // familyFallback 同形），命中顺序即优先级；都没有就归「基干 + 类群名」。
+  if (CLADE !== 'thero') {
+    for (const r of (TREE.familyRules || [])) {
+      if ((r.forbid || []).some(x => o.has(x))) continue;
+      if (!(r.req || []).every(x => o.has(x))) continue;
+      const anyOf = r.anyOf || [];
+      if (anyOf.length && !anyOf.some(x => o.has(x))) continue;
+      if (r.minMass != null && m < r.minMass) continue;
+      if (r.maxMass != null && m > r.maxMass) continue;
+      return { rank: 'sub', name: r.name + ' - ' + r.subfamily, family: r.name, sub: r.subfamily,
+               latin: r.latin || '', text: r.summary || '', fam: r, rule: r };
+    }
+    for (const fb of (TREE.familyFallback || [])) {
+      if (!(fb.req || []).every(x => o.has(x))) continue;
+      return { rank: 'unranked', name: fb.name + ' - ' + fb.subfamily, family: fb.name, sub: fb.subfamily,
+               parent: fb.name, latin: '', text: fb.summary || '', fam: null, rule: null };
+    }
+    const baseN = '基干' + ((TREE.meta && TREE.meta.nameZh) || '该类群');
+    return { rank: 'unranked', name: baseN, parent: baseN, base: true,
+             fam: null, rule: null, text: '' };
+  }
+  for (const r of CUR_FAMILY_RULES) {
     if (!famHit(r, o, m)) continue;
-    const subs = SUBFAMILY_RULES[r.id] || [];
+    const subs = CUR_SUBFAMILY_RULES[r.id] || [];
     const sub = subs.find(x => famHit(x, o, m));
     if (sub) {
       return { rank: 'sub', name: r.id + ' - ' + sub.id, family: r.id, sub: sub.id,
@@ -7343,7 +7723,7 @@ function familyOf(owned, mass) {
     }
     return { rank: 'family', name: r.id, family: r.id, latin: r.latin, text: r.text, fam: r, rule: r };
   }
-  for (const f of FAMILY_FALLBACK) {
+  for (const f of CUR_FAMILY_FALLBACK) {
     if (!f.need.every(x => o.has(x))) continue;
     return { rank: 'unranked', name: f.base ? '宽阔兽脚类（基干）' : f.parent + '（未定科）',
              parent: f.parent, base: !!f.base, fam: null, rule: null,
@@ -7383,14 +7763,22 @@ function seriesMate(id) {
 }
 // 移除一个系列节点并级联带走以它为前提的下游；装备「纷繁之流变 槽 5」时按实际花费返还。
 function removeSeriesNode(id) {
-  const gone = [id];
-  for (let i = 0; i < gone.length; i++) {
-    for (const oid of [...S.owned]) {
-      if (gone.indexOf(oid) >= 0) continue;
-      const p = NODES[oid] && NODES[oid].prev;
-      if (p && p.some(x => x === gone[i])) gone.push(oid);
+  // 级联与 sellNode 同口径：prev（与）任一失效即退；prevOne（或）全部候选都失效才退。
+  // 旧版只沿 prev 走，鸟臀目里「或前置」指回换档节点的下游会悬空。
+  const drop = new Set([id]);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const oid of S.owned) {
+      if (drop.has(oid)) continue;
+      const nd = NODES[oid];
+      if (!nd) continue;
+      if ((nd.prev || []).some(p => drop.has(p))) { drop.add(oid); changed = true; continue; }
+      const po = nd.prevOne || [];
+      if (po.length && po.every(p => drop.has(p))) { drop.add(oid); changed = true; }
     }
   }
+  const gone = [...drop];
   const doRefund = hasSeriesRefund();
   const rr = doRefund ? refundRate() : 0;
   let epBack = 0, kBack = 0;
@@ -7431,6 +7819,8 @@ function canBuy(id) {
   }
   if (nd.maxMass && m > nd.maxMass) return { ok: false, why: '要体重 ≤ ' + nd.maxMass + ' kg' };
   if (nd.minMass && m < nd.minMass) return { ok: false, why: '要体重 ≥ ' + nd.minMass + ' kg' };
+  if (nd.minTier && TIER_OF[nd.minTier] !== undefined && S.tier < TIER_OF[nd.minTier])
+    return { ok: false, why: '要体重档 ≥「' + nd.minTier + '」' };
   if (!tierOk(nd, S.tier)) return { ok: false, why: '要体重档 ≤「' + nd.maxTier + '」' };
   // 后期文明科技用**知识**买单，不动 EP：EP 是生物演化预算，K 是文化积累，
   // 两者混用会让「长出器官」和「造出望远镜」抢同一份钱，很难讲通。
@@ -7521,7 +7911,7 @@ function dagOrder() {
 // 手工布局：存的是行列号 [col, row]，像素由 DAG 统一换算。
 // 同一换档系列（齿型 8 档 / 头骨形态 3 档 / 体型 11 档）全部相邻成块放置，
 // 互斥节点尽量紧邻，所有页内前置保持从左向右连线。
-const GRID_LAYOUT = {
+const GRID_LAYOUT_THERO = {
   '头部': {
     // 齿型换档（8 档成行）
     '锯齿齿': [0, 0],
@@ -7668,6 +8058,8 @@ const GRID_LAYOUT = {
     '飞升': [7, 3]
   }
 };
+// 手工排版表按类群切换：兽脚类 = 上面这张；鸟臀目 = 树数据自带的 gridLayout
+let GRID_LAYOUT = GRID_LAYOUT_THERO;
 
 
 
@@ -8005,7 +8397,7 @@ function emptyTab() {
 // 有专属底图的节点（生存列 12 个）：**图取代文字浮层**，图形本身成为方块里的「画」。
 // key 是 data/img 下的文件名（不含扩展名）；成品由 build_standalone 注入 window.__IMG，
 // 开发页回落相对路径。
-const NODE_BG = {
+const NODE_BG_THERO = {
   '储水组织':'n_储水组织', '半水生':'n_半水生', '散热调节':'n_散热调节', '树栖':'n_树栖',
   '求偶展示':'n_求偶展示', '皮内成骨':'n_皮内成骨', '皮肤色素':'n_皮肤色素', '绒羽':'n_绒羽',
   '虹彩羽色':'n_虹彩羽色', '迁徙':'n_迁徙', '食性拓宽':'n_食性拓宽', '食虫专精':'n_食虫专精',
@@ -8049,6 +8441,9 @@ const NODE_BG = {
   '小型化 III':'n_小型化 III', '巨型化':'n_巨型化', '尾羽扇':'n_尾羽扇', '小型化 I':'n_小型化 I',
   '骨盆气腔':'n_骨盆气腔', '小型化 V':'n_小型化 V', '小型化 IV':'n_小型化 IV', '超巨型化':'n_超巨型化'
 };
+// 当前类群的节点底图：兽脚类全部节点有图；鸟臀目只有「生存」列 17 个同名节点复用兽脚类贴图
+// （见 ORNITH_BG，丝状毛沿用绒羽的图），其它列与体型档一律不贴图、只显示文字。
+let NODE_BG = NODE_BG_THERO;
 function nodePic(k) {
   return (window.__IMG && window.__IMG[k]) || ('data/img/' + k + '.png');
 }
@@ -8634,6 +9029,31 @@ function massRangeText(r) {
 // 承载力公式分组图（v2026.397）：三条分组 → 三个因子读数 → 最终承载力倍率。
 // 左侧是进各因子的原始轴（进度分母见 CAP_AX），右侧读数是 fitParts() 的实际因子值：
 //   咬合力 / 够取 → 取食   认知 / 奔跑 / 夜行 → 可达   代谢支出 → 支出
+// 进度条满格值（各轴正向合计）。兽脚类沿用历来调好的常数；鸟臀目按当前树数据的 eff 现算
+// （见 computeAxFull / bindTreeData），条满 = 这条轴的点数已经买全。
+const AX_FULL_THERO = { jaw: 1.90, reach: 1.60, sense: 2.70, loco: 2.80, noct: 1.20, metab: 0.10,
+  forage: 3.50, weapon: 3.10, resist: 3.00, tempC: 12.50, tempH: 5.00, risk: 0.70, r: 0.33,
+  showBone: 1.60, showFeather: 1.60, know: 5.60 };
+let AX_FULL = AX_FULL_THERO;
+function computeAxFull() {
+  const f = {};
+  for (const k in AX_FULL_THERO) f[k] = 0;
+  for (const n of TREE.nodes) {
+    const a = parseEff(n.eff || '');
+    if (!a) continue;
+    for (const k in f) {
+      const v = a[k];
+      if (!v) continue;
+      const cost = (k === 'metab' || k === 'risk');
+      f[k] += cost ? Math.max(0, -v) : Math.max(0, v);
+    }
+  }
+  for (const k in f) {
+    if (!(f[k] > 0)) f[k] = AX_FULL_THERO[k];
+    else f[k] = Math.max(0.01, Math.round(f[k] * 100) / 100);
+  }
+  return f;
+}
 const CAP_GROUPS = [
   { name: '取食', key: 'eat', op: '×', rows: [['咬合力', 'jaw', 1.90], ['够取', 'reach', 1.60]] },
   { name: '可达', key: 'get', op: '×', rows: [['认知', 'sense', 2.70], ['奔跑', 'loco', 2.80], ['夜行', 'noct', 1.20]] },
@@ -8649,7 +9069,7 @@ function capBarsHTML() {
       const v = axSum(S.owned, k);
       // `metab` 是代价轴：省下来的（负值）才是好事，所以条画的是**绝对值**。
       const mag = cost ? Math.abs(v) : v;
-      const pct = Math.max(0, Math.min(100, (mag / full) * 100));
+      const pct = Math.max(0, Math.min(100, (mag / (AX_FULL[k] || full)) * 100));
       h += '<div class="cb"><span class="cn">' + nm + '</span>' +
            '<span class="ct' + (cost ? ' cst' : '') + '"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +
            '<span class="cv">' + (v >= 0 ? '+' : (cost ? '省' : '−')) +
@@ -8683,7 +9103,7 @@ function otherBarsHTML() {
   for (const [nm, k, full, cost] of OTHER_AXES) {
     const v = axSum(S.owned, k);
     const mag = cost ? Math.abs(v) : Math.max(0, v);
-    const pct = Math.max(0, Math.min(100, (mag / full) * 100));
+    const pct = Math.max(0, Math.min(100, (mag / (AX_FULL[k] || full)) * 100));
     const txt = (k === 'tempC' || k === 'tempH')
       ? (k === 'tempC' ? '−' : '+') + Math.abs(v).toFixed(1) + ' ℃'
       : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
@@ -8783,6 +9203,58 @@ function ovRadarHTML(m) {
     '</div>' +
   '</div>';
 }
+// 物种概览右上角：本局所带共鸣槽（5 槽蜂窝六边形，悬停/点按看具体效果）
+// 位置（单位 = 六边形边长 --hx）：上排 I/II/III，下排 IV/V 嵌在缝隙里，蜂窝共边。
+const OV_HX_POS = [
+  [0.48, 0.47], [1.92, 0.47], [3.36, 0.47],
+  [1.20, 0.94], [2.64, 0.94],
+];
+function ovResHexHTML() {
+  const res = (S && S.res) ? S.res : [];
+  let out = '<div class="ovc-res" aria-label="共鸣槽">';
+  for (let i = 0; i < 5; i++) {
+    const p = res[i] || null;
+    let tip, badge = '';
+    if (p && RES_GODS[p.g] && RES_SKILLS[i] && RES_SKILLS[i][p.g]) {
+      const g = RES_GODS[p.g], sk = RES_SKILLS[i][p.g];
+      const posTxt = (sk.tiers && p.t != null) ? sk.tierFmt(sk.tiers[p.t]) : sk.effPos;
+      tip = '<div class="ovc-tip"><div class="tt">槽位 ' + RES_SLOT_ROMAN[i] + ' ' + resEsc(g.zh) + '</div>' +
+        '<div class="ef pos">' + resEsc(posTxt) + '</div>' +
+        (sk.effNeg ? '<div class="ef neg">' + resEsc(sk.effNeg) + '</div>' : '') + '</div>';
+      if (sk.tiers) badge = '<span class="ovc-stier">' + RES_TIER_ROMAN[p.t] + '</span>';
+    } else {
+      tip = '<div class="ovc-tip"><div class="tt">槽位 ' + RES_SLOT_ROMAN[i] + '</div>' +
+        '<div class="ef dim">未选择共鸣</div></div>';
+    }
+    const pos = OV_HX_POS[i];
+    out += '<button type="button" class="ovc-hx" data-hx="' + i + '"' +
+      ' style="left:calc(var(--hx)*' + pos[0] + ');top:calc(var(--hx)*' + pos[1] + ')"' +
+      ' aria-label="槽位 ' + RES_SLOT_ROMAN[i] + (p ? '：' + resEsc(RES_GODS[p.g].zh) : '') + '">' +
+      resEmblemHTML(p ? p.g : null, { hex: true, label: RES_SLOT_ROMAN[i] }) +
+      badge + tip + '</button>';
+  }
+  return out + '</div>';
+}
+function bindOvResHex(box) {
+  const hs = box.querySelectorAll('.ovc-hx');
+  hs.forEach(h => {
+    h.addEventListener('click', e => {
+      e.stopPropagation();
+      const was = h.classList.contains('on');
+      hs.forEach(x => x.classList.remove('on'));
+      if (!was) h.classList.add('on');
+    });
+  });
+}
+if (!window.__ovHxDoc) {
+  window.__ovHxDoc = true;
+  document.addEventListener('pointerdown', e => {
+    const t = e.target;
+    if (t && t.closest && t.closest('.ovc-hx')) return;
+    document.querySelectorAll('.ovc-hx.on').forEach(x => x.classList.remove('on'));
+  }, true);
+}
+
 function overviewEl() {
   const box = document.createElement('div');
   box.className = 'ov';
@@ -8792,6 +9264,10 @@ function overviewEl() {
   const dietLine = dietOverviewText();
   const mr = (fc.rule && (fc.rule.min != null || fc.rule.max != null)) ? fc.rule : fc.fam;
   const thr = mr ? massRangeText(mr) : '';
+  // 当前体型档在代码里的体重范围（LADDER_AX 的 lo/hi），格式（xx kg~xx kg）
+  const tax = LADDER_AX[S.tier];
+  const kgTxt = v => v >= 1 ? String(+v.toFixed(1)) : String(+v.toFixed(2));
+  const tierRng = tax ? '（' + kgTxt(tax.lo) + ' kg~' + kgTxt(tax.hi) + ' kg）' : '';
   const tierKey = NODE_BG[tierId()] || 'n_轻度小型化';
   const spd = S.speed || 1;
   const ep = epParts(true);
@@ -8833,8 +9309,8 @@ function overviewEl() {
     '<p class="ovc-nodes">拥有 <b>' + got + '</b> / ' + total + ' 个节点。</p>' +
     '<div class="ovc-rows">' +
       '<div class="ovc-row size-row">' +
-        '<span class="size-k"><span class="ovc-socket"><img class="ovc-ic" data-ovk="' + tierKey + '" data-ovc="#f0ce8e" alt=""></span><span class="k">体型</span></span>' +
-        '<span class="v"><span class="ovc-mass">' + m.toFixed(m < 10 ? 2 : 0) + ' kg</span>' + (thr ? '<span class="ovc-sub">（' + thr + '）</span>' : '') + '</span>' +
+        '<span class="k">体型</span>' +
+        '<span class="v"><span class="ovc-mass">' + m.toFixed(m < 10 ? 2 : 0) + ' kg</span>' + (tierRng ? '<span class="ovc-sub">' + tierRng + '</span>' : '') + (thr ? '<span class="ovc-sub">（' + thr + '）</span>' : '') + (_herbClade() ? '<span class="ovc-sub">（取食上限 ' + ornReachHeight(S.tier, axSum(S.owned, 'reach')).toFixed(2) + ' m）</span>' : '') + '</span>' +
       '</div>' +
       '<div class="ovc-row"><span class="k">食性</span><span class="v">' +
         dietLine.split('　').map(tok => '<span class="ovc-dt">' + tok + '</span>').join('') + '</span></div>' +
@@ -8848,9 +9324,13 @@ function overviewEl() {
     '</div>' +
   '</div>';
 
+  // 鸟臀目 / 蜥脚类：物种曲线画像（按节点拼出来的剪影）一律不显示——那条金色体型图标也是体型档的图，
+  // 体型档不复用贴图，所以一并拿掉；共鸣蜂窝照常放在右上框左下角。
+  const isOrn = CLADE !== 'thero';
   const topRight = '<div class="ovc-right-top">' +
-    '<div class="ovc-vis-box">' +
-      '<div class="ovc-sil-pane"><canvas id="ovSil" width="960" height="597" aria-label="物种剪影"></canvas></div>' +
+    '<div class="ovc-vis-box' + (isOrn ? ' no-sil' : '') + '">' +
+      (isOrn ? '' : '<span class="ovc-socket ovc-sil-sock"><img class="ovc-ic" data-ovk="' + tierKey + '" data-ovc="#f0ce8e" alt=""></span>') + ovResHexHTML() +
+      '<div class="ovc-sil-pane">' + (isOrn ? '' : '<canvas id="ovSil" width="960" height="597" aria-label="物种剪影"></canvas>') + '</div>' +
       ovRadarHTML(m) +
     '</div>' +
     ovTempBandHTML() +
@@ -8859,22 +9339,21 @@ function overviewEl() {
   const bottomLeft = '<div class="ovc-col">' +
     ovSecHTML('承载力方程') +
     '<div class="ovc-capg"><div class="ovc-capb">' +
-      ovBarHTML('咬合力', fmtSign(jawV), '', (Math.max(0, jawV) / 1.90) * 100, '') +
-      ovBarHTML('够取', fmtSign(reachV), '', (Math.max(0, reachV) / 1.60) * 100, '') +
+      ovBarHTML('咬合力', fmtSign(jawV), '', (Math.max(0, jawV) / AX_FULL.jaw) * 100, '') +
+      ovBarHTML('够取', fmtSign(reachV), '', (Math.max(0, reachV) / AX_FULL.reach) * 100, '') +
     '</div><span class="ovc-caparr">→</span><div class="ovc-cappill"><span>取食因子</span><b>×' + fp.eat.toFixed(2) + '</b></div></div>' +
     '<div class="ovc-capg"><div class="ovc-capb">' +
-      ovBarHTML('认知', fmtSign(senseV), '', (Math.max(0, senseV) / 2.70) * 100, '') +
-      ovBarHTML('奔跑', fmtSign(locoV), '', (Math.max(0, locoV) / 2.80) * 100, '') +
-      ovBarHTML('夜行', fmtSign(noctV), '', (Math.max(0, noctV) / 1.20) * 100, '') +
+      ovBarHTML('认知', fmtSign(senseV), '', (Math.max(0, senseV) / AX_FULL.sense) * 100, '') +
+      ovBarHTML('奔跑', fmtSign(locoV), '', (Math.max(0, locoV) / AX_FULL.loco) * 100, '') +
+      ovBarHTML('夜行', fmtSign(noctV), '', (Math.max(0, noctV) / AX_FULL.noct) * 100, '') +
     '</div><span class="ovc-caparr">→</span><div class="ovc-cappill"><span>可达因子</span><b>×' + fp.get.toFixed(2) + '</b></div></div>' +
     '<div class="ovc-capg"><div class="ovc-capb">' +
-      ovBarHTML('代谢支出', (metabSave ? '节省 ' : '+') + Math.abs(metabV).toFixed(2), '', (Math.abs(metabV) / 0.10) * 100, metabSave ? 'green' : (metabCost ? 'red' : '')) +
+      ovBarHTML('代谢支出', (metabSave ? '节省 ' : '+') + Math.abs(metabV).toFixed(2), '', (Math.abs(metabV) / AX_FULL.metab) * 100, metabSave ? 'green' : (metabCost ? 'red' : '')) +
     '</div><span class="ovc-caparr">→</span><div class="ovc-cappill pay' + (metabCost ? '' : ' good') + '"><span>支出分母</span><b>÷' + fp.pay.toFixed(2) + '</b></div></div>' +
     '<div class="ovc-eq">' +
       '<span class="ovc-eqf"><span class="kw">' + fp.eat.toFixed(2) + '</span> × <span class="kw">' + fp.get.toFixed(2) + '</span> ÷ <span class="kw">' + fp.pay.toFixed(2) + '</span> = ' + fitRaw.toFixed(2) + (fitRaw > 1 ? '（对数压缩）' : '') + '</span>' +
-      '<span class="ovc-eqr"><span>承载力倍率</span><b>×' + fb.toFixed(2) + '</b>' + (carryCapResMul() !== 1 ? '<i class="dv bad">×' + carryCapResMul().toFixed(2) + '</i>' : '') + '</span>' +
     '</div>' +
-    ovBarHTML('取食效率', fmtSign(frgV), '总份额 ×' + iMul.toFixed(2), (Math.max(0, frgV) / 3.50) * 100, frgV < -1e-4 ? 'red' : 'gold') +
+    ovBarHTML('取食效率', fmtSign(frgV), '总份额 ×' + iMul.toFixed(2), (Math.max(0, frgV) / AX_FULL.forage) * 100, frgV < -1e-4 ? 'red' : 'gold') +
     '<div class="ovc-eff">' +
       '<div class="ovc-socket xs"><img class="ovc-ic sm" data-ovk="n_颌力强化" data-ovc="#f0ce8e" alt=""></div>' +
       '<div class="ovc-efft"><div class="t">最终承载总倍率</div><div class="d">承载力 ×' + fb.toFixed(2) + ' × 取食份额 ×' + iMul.toFixed(2) + '</div></div>' +
@@ -8884,19 +9363,19 @@ function overviewEl() {
 
   const bottomRight = '<div class="ovc-col">' +
     ovSecHTML('生存与对抗') +
-    ovBarHTML('武器', fmtSign(wV), '反捕食 ' + (predDefPct > 0 ? '−' + predDefPct + '%' : '0%') + ' / 猎获 +' + huntPct + '%', (Math.max(0, wV) / 3.10) * 100, '') +
-    ovBarHTML('抵抗力', fmtSign(resV), '病害减免 ' + fmtPctSign(disResPct) + ' / 灾害减免 ' + fmtPctSign(pressResPct), (Math.max(0, resV) / 3.00) * 100, resV < -1e-4 ? 'red' : '') +
-    ovBarHTML('风险', fmtSign(riskV), '种群 ×' + rMul.toFixed(2), (Math.abs(riskV) / 0.70) * 100, riskV > 1e-4 ? 'red' : (riskV < -1e-4 ? 'green' : '')) +
+    ovBarHTML('武器', fmtSign(wV), '反捕食 ' + (predDefPct > 0 ? '−' + predDefPct + '%' : '0%') + ' / 猎获 +' + huntPct + '%', (Math.max(0, wV) / AX_FULL.weapon) * 100, '') +
+    ovBarHTML('抵抗力', fmtSign(resV), '病害减免 ' + fmtPctSign(disResPct) + ' / 灾害减免 ' + fmtPctSign(pressResPct), (Math.max(0, resV) / AX_FULL.resist) * 100, resV < -1e-4 ? 'red' : '') +
+    ovBarHTML('风险', fmtSign(riskV), '种群 ×' + rMul.toFixed(2), (Math.abs(riskV) / AX_FULL.risk) * 100, riskV > 1e-4 ? 'red' : (riskV < -1e-4 ? 'green' : '')) +
     ovSecHTML('繁殖与展示合算') +
-    ovBarHTML('繁殖率', fmtSign(rV), '', (Math.max(0, rV) / 0.33) * 100, rV < -1e-4 ? 'red' : '') +
-    ovBarHTML('骨质展示', fmtSign(sbV), '', (Math.max(0, sbV) / 1.60) * 100, '') +
-    ovBarHTML('羽饰展示', fmtSign(sfV), '', (Math.max(0, sfV) / 1.60) * 100, '') +
+    ovBarHTML('繁殖率', fmtSign(rV), '', (Math.max(0, rV) / AX_FULL.r) * 100, rV < -1e-4 ? 'red' : '') +
+    ovBarHTML('骨质展示', fmtSign(sbV), '', (Math.max(0, sbV) / AX_FULL.showBone) * 100, '') +
+    ovBarHTML('羽饰展示', fmtSign(sfV), '', (Math.max(0, sfV) / AX_FULL.showFeather) * 100, '') +
     '<div class="ovc-rchips">' +
       '<div class="ovc-rchip"><span>恢复速率</span><b>×' + rRec.toFixed(2) + (recoverResMul() !== 1 ? '<i class="dv bad">×' + recoverResMul().toFixed(2) + '</i>' : '') + '</b></div>' +
       '<div class="ovc-rchip"><span>维持线</span><b>' + (mvpDrop > 0 ? '−' + mvpDrop + '%' : (mvpDrop < 0 ? '+' + (-mvpDrop) + '%' : '0%')) + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : '') + '</b></div>' +
       '<div class="ovc-rchip"><span>新区落地</span><b>' + landPct + '%</b></div>' +
     '</div>' +
-    ovBarHTML('知识传递', fmtSign(knowV), knowDisp.toFixed(2) + ' K/s (' + spd + '×)', (Math.max(0, knowV) / 5.60) * 100, hasCulture ? 'blue' : 'dim') +
+    ovBarHTML('知识传递', fmtSign(knowV), knowDisp.toFixed(2) + ' K/s (' + spd + '×)', (Math.max(0, knowV) / AX_FULL.know) * 100, hasCulture ? 'blue' : 'dim') +
   '</div>';
 
   const html = '<div class="ovc-frame">' +
@@ -8908,6 +9387,7 @@ function overviewEl() {
   if (OV_LAST.el && OV_LAST.html === html) return OV_LAST.el;
   box.innerHTML = html;
   OV_LAST.html = html; OV_LAST.el = box;
+  bindOvResHex(box);
   box.querySelectorAll('img[data-ovk]').forEach(im => setHudIcon(im, im.dataset.ovk, im.dataset.ovc));
   // 剪影画布按「体型档 + 已拥有节点版本」缓存：没变就直接把上次那张画布挂回去。
   const silCv = box.querySelector('#ovSil');
@@ -9053,6 +9533,36 @@ function selectNode(id) {
       (knowSleep ? '<div style="font-size:10.5px;color:var(--dim2);line-height:1.65;margin-top:6px">' +
         knowSleep + '</div>' : '') + '</div>'
     : '';
+  // 鸟臀目：reach / jaw 节点在卡上直接预演取食上限与硬料切断效率（16 群模型）
+  let ornNodeSec = '';
+  if (_herbClade() && !S.owned.has(id)) {
+    const aO = parseEff(effOf(nd) || '') || {};
+    const dJ = aO.jaw || 0, dR = aO.reach || 0;
+    if (dJ > 0.0001 || dR > 0.0001) {
+      const ownedAfter = new Set(S.owned);
+      if (cb.replace) ownedAfter.delete(cb.replace);
+      ownedAfter.add(id);
+      const j0 = Math.max(0, axSum(S.owned, 'jaw')), j1 = Math.max(0, axSum(ownedAfter, 'jaw'));
+      const r0 = Math.max(0, axSum(S.owned, 'reach')), r1 = Math.max(0, axSum(ownedAfter, 'reach'));
+      const h0 = ornReachHeight(S.tier, r0), h1 = ornReachHeight(S.tier, r1);
+      const lines = [];
+      if (dR > 0.0001) lines.push('取食上限　' + h0.toFixed(2) + ' → <b>' + h1.toFixed(2) + '</b> m');
+      if (dJ > 0.0001) {
+        const gi = [4, 3, 7], gn = ['树蕨', '苏铁类', '掌鳞杉科'];
+        const bt = gi.map((g, k) => gn[k] + ' ' + ornBiteOf(g, j0).toFixed(2) + '→' + ornBiteOf(g, j1).toFixed(2)).join('　');
+        lines.push('咬合 Σjaw　' + j0.toFixed(2) + ' → <b>' + j1.toFixed(2) + '</b>（' + bt + '）');
+      }
+      const rid0 = (S.regions && S.regions[0] && S.regions[0].id) || (S.cands && S.cands[0]) || null;
+      if (rid0) {
+        try {
+          const g0 = ornPlantGainRaw(S.fi || 0, rid0, S.tier, S.owned, null).mul;
+          const g1 = ornPlantGainRaw(S.fi || 0, rid0, S.tier, ownedAfter, null).mul;
+          if (g1 > g0 + 0.001) lines.push('本区植食增益　×' + g0.toFixed(2) + ' → <b>×' + g1.toFixed(2) + '</b>');
+        } catch (_) {}
+      }
+      if (lines.length) ornNodeSec = '<div class="sec"><div class="lab">植食取食</div><p>' + lines.join('<br>') + '</p></div>';
+    }
+  }
   const ecoSec = (() => {
       // 生态位五轴：节点在这一格上给多少，直接翻成中文，免得玩家去猜 aqua/fossor。
       const eff = effOf(nd) || '';
@@ -9103,36 +9613,13 @@ function selectNode(id) {
     '<div class="tag">' + nd.col + (nd.tier != null ? '   T' + nd.tier : '') + '   ' + costText(id) +
     (S.mutGot.has(id) ? '   变异所得（可退化，不返 EP）' : '') + '</div></div>' +
     '<div class="dbody">' +
-    numSec + ecoSec + prevSec + buyWarn +
+    numSec + ecoSec + ornNodeSec + prevSec + buyWarn +
     // 「得到什么」也改成有才显示（v2026.338）：体型那 11 个档作者清空了 gain——
     // 它们的「得到什么」本来就写在「数值」那行的体重读数里，再挂个空标题只会碍眼。
     (nd.gain ? '<div class="sec"><div class="lab">介绍</div><p>' + fmtEco(nd.gain) + '</p></div>' : '') +
-    // 形态与用法（v2026.53）：ecoNote 之前是死字段——31 个节点写了、game.js 从不读。
-    // 放在「得到什么」后：先说这格能得到什么，再说它在生态上意味着什么。
-    (nd.ecoNote ? '<div class="sec"><div class="lab">形态与用法</div><p>' +
-      fmtEco(nd.ecoNote) + '</p></div>' : '') +
-    // 形态变体（v2026.54）：同一格在不同支系身上长成什么样。半水生=涉水/游泳/湿地，
-    // 背脊=局部驼峰/全长隆脊/高帆，膜翼=四种虚构生态型。变量名 + 代表物种 + 一句话。
-    (nd.variants && nd.variants.length
-      ? '<div class="sec"><div class="lab">形态变体</div><p>' +
-        nd.variants.map(v =>
-          '<b>' + fmtEco(v.name) + '</b>' +
-          (v.rep ? '　<span style="color:var(--dim2)">' + fmtEco(v.rep) + '</span>' : '') +
-          '<br>' + fmtEco(v.text)).join('<br><br>') +
-        '</p></div>'
-      : '') +
-    // 「代价」改成有才显示（v2026.332）：作者重写头部文案时把 31 条代价全清空了，
-    // 无条件渲染会在卡上留一个空标题。其它段（形态与用法/不可逆/常见误解）本来就是这个写法。
-    (nd.price ? '<div class="sec"><div class="lab">代价</div><p>' + fmtEco(nd.price) + '</p></div>' : '') +
-    // 为什么退不回去（v2026.54）：只在点过退化按钮、看到「不能手动退化」时需要，
-    // 所以紧跟在「代价」后面，不埋在末尾。
+    // 为什么退不回去（v2026.54）：只在点过退化按钮、看到「不能手动退化」时需要，不埋在末尾。
     (nd.irrevWhy
       ? '<div class="sec"><div class="lab">不可逆</div><p>' + fmtEco(nd.irrevWhy) + '</p></div>'
-      : '') +
-    // 常见误解（v2026.54）：30 个节点写了「你以为 A，其实 B」。放在证据之前——
-    // 先破误解，再给化石证据，读起来才顺。
-    (nd.myth
-      ? '<div class="sec"><div class="lab">常见误解</div><p>' + fmtEco(nd.myth) + '</p></div>'
       : '') +
     // 「证据」同样（v2026.338）：`小型化 II` 作者没填证据，留个空标题不如不显示。
     (nd.rep ? '<div class="sec"><div class="lab">证据</div><p>' + fmtEco(nd.rep) + '</p></div>' : '') +
@@ -9172,8 +9659,12 @@ function selectNode(id) {
     (TIER_OF[id] === SEED_TIER
       ? '<div class="sec"><div class="lab">起点体型</div><p>这一档是你<b>开局自带</b>的身子（' +
         fmtKg(tierMass(SEED_TIER)) + '），不是买来的节点，也不能退——它是整局的底子。' +
-        '<br>228/223 Ma 的 20 kg 肉食档在全部 53 个区都是 N=0，50 kg 是能落地的最小一档，' +
-        '所以起点落在这一格，而不是祖征的 8 kg。</p></div>'
+        (CLADE === 'ornith'
+          ? '<br>鸟臀目从 20 kg 的「小型化 I」起步：往上可一路增重到超巨型化，往下可一路缩到小型化 IV。'
+          : CLADE === 'sauro'
+            ? '<br>蜥脚类从 20 kg 的「小型化 I」起步：往上可一路增重到极巨型化（60 吨），往下可一路缩到小型化 III。'
+            : '<br>228/223 Ma 的 20 kg 肉食档在全部 53 个区都是 N=0，50 kg 是能落地的最小一档，' +
+              '所以起点落在这一格，而不是祖征的 8 kg。') + '</p></div>'
       : '') +
     ownWarn +
     '<div class="acts">' +
@@ -9523,7 +10014,7 @@ function tryDiverge(dt) {
 function openDiverge(candId, mut) {
   showEv({
     title: '支系分化',
-    img: evShot('diverge'),
+    img: evShot(CLADE === 'ornith' ? 'clade_ornith_pic' : CLADE === 'sauro' ? 'clade_sauropod_pic' : 'diverge'),
     body: '在 <b>' + candId + '</b>，你的一部分种群演化出了新性状：<b>' + mut.id + '</b>。<br>' +
       (mut.gain || '') + '<br><br>接受后，它们会留在 <b>' + candId +
       '</b> 成为后备的支系，若主线物种灭绝，你能以支系的身份继续游玩。',
@@ -9679,34 +10170,38 @@ function openCard(rid) {
     ' <i class="dv ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '+' : '') + d.toFixed(dp) + '</i>';
   const mine = S.regions.find(x => x.id === rid);
   const lineC = mvpOf(r.a, S.owned);
-  const canExp = S.reachable.includes(rid);
-  const cost = expandCost(rid);
+  const pickPh = S.phase === 'pick';
+  const canExp = pickPh || S.reachable.includes(rid);
+  const cost = pickPh ? 0 : expandCost(rid);
   const comps = competitorsOf2(rid, 2);
   const coverC = vegCoverOf(r, rid);
   const tfC = tempFit(rid, r);
   const tfTag = tfC >= 0.999 ? ''
-    : '<br><i class="dv dn">适温 ×' + tfC.toFixed(2) + '</i>';
+    : '<br><i class="dv dn tf-ad">适温 ×' + tfC.toFixed(2) + '</i>';
   const U = cardSkeleton();
   const _t1 = performance.now();
   setTxt(U.t, rid + ' ' + r.b);
   setHTML(U.a, aE.toFixed(2) + ' Mkm²' + dTag(dA, 2));
-  setHTML(U.clim.v, '均温 ' + tE.toFixed(1) + '°C' + dTag(dT, 1) + tfTag +
-    '<br>降水 ' + Math.round(r.P) + ' mm');
+  setHTML(U.clim.v, '均温 ' + tE.toFixed(1) + '°C' + dTag(dT, 1) + tfTag);
   const ev = Env.of(rid);
   const pct = v => Math.round(v * 100) + '%';
-  setHTML(U.veg.v, '植被 ' + Math.round(coverC * 100) + '%' +
-    (ev && ev.veg ? ' <b style="color:var(--red)">' + (ev.veg > 0 ? '+' : '') + pct(ev.veg) + '</b>' : ''));
+  // 鸟臀目：在「植被」行下面直接加一行「能吃 xx%」（不加新行/图标）；详情退到 title 悬停。
+  let vegLine = '植被 ' + Math.round(coverC * 100) + '%' +
+    (ev && ev.veg ? ' <b style="color:var(--red)">' + (ev.veg > 0 ? '+' : '') + pct(ev.veg) + '</b>' : '');
+  if (CLADE === 'ornith' || CLADE === 'sauro') {
+    const pi = ornPlantCardInfo(S.fi, rid, S.tier);
+    if (pi) {
+      const tip = scatEsc(pi.tip).replace(/"/g, '&quot;').replace(/\n/g, '&#10;');
+      vegLine += '<br><span class="cpw" title="' + tip + '">能吃 <b class="cpg">' + pi.pct + '%</b></span>';
+    }
+  }
+  setHTML(U.veg.v, vegLine);
   let envTxt = '';
-  if (ev) {
-    const bits = [];
-    if (ev.tox) bits.push('毒物 ' + pct(ev.tox));
-    if (ev.ash) bits.push('粉尘 ' + pct(ev.ash));
-    if (ev.uv) bits.push('紫外 ' + pct(ev.uv));
-    if (ev.fire) bits.push('野火 ' + pct(ev.fire));
-    if (bits.length) {
-      const pl = Env.pressLoss(rid, S.diet || 'carn', S.owned);
-      if (pl > 0.005) bits.push('<b>对你 −' + pct(pl) + '</b>' + (envKillResMul() !== 1 ? '<i class="dv bad">×' + envKillResMul().toFixed(2) + '</i>' : ''));
-      envTxt = bits.join('　');
+  if (ev && (ev.tox || ev.ash || ev.uv || ev.fire)) {
+    const pl = Env.pressLoss(rid, S.diet || 'carn', S.owned);
+    if (pl > 0.005) {
+      envTxt = '<b>对你 −' + pct(pl) + '</b>' +
+        (envKillResMul() !== 1 ? '<i class="dv bad">×' + envKillResMul().toFixed(2) + '</i>' : '');
     }
   }
   const envShow = !!envTxt;
@@ -9720,7 +10215,8 @@ function openCard(rid) {
     if (U.lastRid !== rid || U.youStatic !== staticKey || !U.youN) {
       U.lastRid = rid;
       U.youStatic = staticKey;
-      const html = '<b id="cv_you_n">' + fmtNLive(livePopOf(mine.N, rid)) + '</b>只 ' + shareTxt + '<br>' + perfHtml;
+      const html = '<b id="cv_you_n">' + fmtNLive(livePopOf(mine.N, rid)) + '</b>只 ' + shareTxt +
+        (perfHtml ? '<br>' + perfHtml : '');
       _lastW.set(U.you.v, html);
       U.you.v.innerHTML = html;
       U.youN = document.getElementById('cv_you_n');
@@ -9731,19 +10227,21 @@ function openCard(rid) {
     U.youN = null;
     U.lastRid = rid;
     U.youStatic = '0|' + rid + '|' + perfHtml;
-    setHTML(U.you.v, '不在这里<br>' + perfHtml);
+    setHTML(U.you.v, '不在这里' + (perfHtml ? '<br>' + perfHtml : ''));
   }
   const minShow = lineC > 0;
   if (U.minShow !== minShow) { U.minShow = minShow; U.min.row.style.display = minShow ? '' : 'none'; }
   if (minShow) {
     setHTML(U.min.v, '最小种群 <b>' + fmtN(lineC) + '</b> 只' + (mvpResMul() !== 1 ? '<i class="dv bad">×' + mvpResMul().toFixed(2) + '</i>' : ''));
   }
-  setTxt(U.bio.v, comps.length
-    ? (function () {
-        const t = comps.slice().sort((a, b) => parseFloat(b[2]) - parseFloat(a[2]))[0];
-        return shortOf(t[0]) + ' ' + t[2] + '%';
-      })()
-    : '没有竞争者');
+  (function () {
+    const t = comps.length ? comps.slice().sort((a, b) => parseFloat(b[2]) - parseFloat(a[2]))[0] : null;
+    const compTxt = t ? shortOf(t[0]) + ' ' + t[2] + '%' : '没有竞争者';
+    const prd = predationOf(rid, r);
+    const pc = Math.round((prd.down - 1) * 100);
+    const pcTxt = (pc < 0 ? '−' + (-pc) : pc > 0 ? '+' + pc : '0') + '%';
+    setHTML(U.bio.v, compTxt + '<br>猎物 ' + pcTxt + '<br>捕食压 ' + prd.P.toFixed(1));
+  })();
   const actsHtml =
     (mine
       ? '<button class="btn" id="cRet" ' + (S.regions.length < 2 ? 'disabled' : '') + '>撤回此处</button>'
@@ -9760,6 +10258,7 @@ function openCard(rid) {
     U.acts.innerHTML = actsHtml;
     const expBtn = $('#cExp');
     if (expBtn) expBtn.onclick = () => {
+      if (S.phase === 'pick') { startAt(rid); return; }
       AudioFX.play(S.ep < cost ? 'close' : 'confirm');
       expand(rid, cost);
     };
@@ -10145,7 +10644,7 @@ function ecoHTML(rid) {
   const barW = Math.max(4, Math.min(100, totalN * 100));
   const disBar = '<div class="eco-bar' + (totalPct < 0 ? ' red' : '') + '">' +
     '<div class="wash" style="width:' + barW.toFixed(1) + '%"></div>' +
-    '<div class="row"><span class="lbl">病害</span>' +
+    '<div class="row"><span class="lbl">病害对个体数</span>' +
       '<span class="val">×' + totalN.toFixed(2) + ' (' + (totalPct > 0 ? '+' : '') + totalPct + '%)</span></div>' +
     '<div class="trk"><div class="ln" style="width:' + barW.toFixed(1) + '%"></div></div>' +
   '</div>' +
@@ -10191,7 +10690,7 @@ function ecoHTML(rid) {
     ecoSecHd('环境杀伤与病害', envMeta, 'k_env') +
     evBar + g4Html + disBar + glideHtml +
     '<button type="button" class="eco-fbtn" data-ecopop="open">查看灾害计算公式与 7 项抗性轴 ↗</button>' +
-    vegHtml +
+    vegHtml + ornVegPanelHTML(rid) +
   '</div></div>';
 
   // ── 舱室 3：群落体型（散点 / 物种清单 / 7档体型谱 3态切换 + 2×2 捕食摘要） ──
@@ -10237,14 +10736,14 @@ function ecoHTML(rid) {
     const predTagE = predPressResMul() !== 1 ? '<i class="dv bad">×' + predPressResMul() + '</i>' : '';
     prdHtml = '<div class="eco-m22">' +
       '<div class="cell"><span class="k">肉杂 / 草食</span><span class="v">' + prd.nCarn + ' / ' + prd.nHerb + '</span></div>' +
-      '<div class="cell"><span class="k">草虫被捕</span><span class="v" style="color:#e8a596">' + Math.round((prd.down - 1) * 100) + '%</span></div>' +
+      '<div class="cell"><span class="k">猎物</span><span class="v" style="color:#e8a596">' + (prd.down < 1 ? '−' + Math.round((1 - prd.down) * 100) : '0') + '%</span></div>' +
       '<div class="cell"><span class="k">捕食者 ' + nPred + '</span><span class="v" style="font-size:10px">伏' + (prd.nAmb || 0) + ' 追' + (prd.nPur || 0) + ' <span style="color:var(--blue)">水' + (prd.nPisc || 0) + '</span></span></div>' +
       '<div class="cell"><span class="k">捕食压 / 平衡</span><span class="v" style="color:#e8a596">' + prd.P.toFixed(1) + predTagE + ' / ×' + prd.up.toFixed(2) + '</span></div>' +
     '</div>';
   }
   ecoLastItems = items;
 
-  const scatPane = (items.length
+  const scatPane = prdHtml + (items.length
     ? ecoScatter(items) +
       '<div class="eco-sleg">' +
         '<span><i style="background:rgb(110,178,122)"></i>草食</span>' +
@@ -10256,7 +10755,7 @@ function ecoHTML(rid) {
         '<span><i class="r" style="border-color:rgb(214,96,78)"></i>竞争</span>' +
         '<span><i class="r" style="border-color:rgb(230,190,80)"></i>吃你</span>' +
       '</div>'
-    : '<div class="eco-subnote" style="padding:20px 0;text-align:center">本区当前无野生群落数据</div>') + prdHtml;
+    : '<div class="eco-subnote" style="padding:20px 0;text-align:center">本区当前无野生群落数据</div>');
 
   const ordered = items.slice().sort((a, b) => (a.me ? -1 : b.me ? 1 : b.share - a.share));
   const listPane = prdHtml + '<div class="eco-spscroll"><div class="eco-spgrid">' +
@@ -10294,7 +10793,7 @@ function ecoHTML(rid) {
       '<div class="grp">' +
         '<button type="button" data-ecotab="scat" class="' + (ecoBioTab === 'scat' ? 'on' : '') + '">二维散点 (' + items.length + ')</button>' +
         '<button type="button" data-ecotab="list" class="' + (ecoBioTab === 'list' ? 'on' : '') + '">物种清单</button>' +
-        '<button type="button" data-ecotab="hist" class="' + (ecoBioTab === 'hist' ? 'on' : '') + '">7档体型谱</button>' +
+        '<button type="button" data-ecotab="hist" class="' + (ecoBioTab === 'hist' ? 'on' : '') + '">体型分布</button>' +
       '</div>' +
       '<span class="hint">猎物 −' + preyCut + '%</span>' +
     '</div>' +
@@ -10708,6 +11207,9 @@ const EV_IMG = (window.__IMG && window.__IMG.modal_default) || 'data/img/modal_d
 // 开发页控制台一片红。
 const EV_PIC = {
   kpg: 'kpg', diverge: 'diverge', civ: 'civ',        // civ 是文明确事件的兜底图
+  // 鸟臀目 / 蜥脚类的分化事件复用各自类群选择界面的插图；兽脚类仍用 diverge。
+  clade_ornith_pic: 'clade_ornith_pic',
+  clade_sauropod_pic: 'clade_sauropod_pic',
   // 文明线逐事件配图（v2026.133）：键是事件 id，值是 data/img/ 下的文件名去扩展名。
   积累知识: 'know', 不安的预示: 'omen', 观测天象: 'sky',
   // 特殊流程事件（不在 CIV_EV 里）：键必须与 evShot('echo') 的调用 id 一致。
@@ -11205,7 +11707,7 @@ cv.addEventListener('pointerup', e => {
   if (wasDrag) return;
   const rid = hitRegion(e.clientX, e.clientY);
   (closeCard._skipSfx = true); if (!rid) { AudioFX.play('close'); closeCard(); return; }
-  if (S.phase === 'pick') { if (S.cands.includes(rid)) { AudioFX.play('hover'); startAt(rid); } return; }
+  if (S.phase === 'pick') { AudioFX.play('hover'); selPulseT0 = performance.now(); openCard(rid); return; }
   if (S.phase === 'play') {
     AudioFX.play('hover');
     // v2026.409：完整生态页开着时点地图上的另一个区 → 直接把生态页切到那个区
@@ -11240,7 +11742,7 @@ if (!window.PointerEvent) {
   const tap = (x, y) => {
     const rid = hitRegion(x, y);
     if (!rid) { closeCard(); return; }
-    if (S.phase === 'pick') { if (S.cands.includes(rid)) startAt(rid); return; }
+    if (S.phase === 'pick') { openCard(rid); return; }
     if (S.phase === 'play') {
       selPulseT0 = performance.now();   // v2026.430：点选区重置白边呼吸到最亮
       if ($('#eco').classList.contains('on')) openEco(rid);
@@ -11487,24 +11989,14 @@ function confirmHome() {
   const p = $('#setp');
   p.style.visibility = 'hidden';
   confirmHomeLive = true;
-  // 文案按**真实**存档状态写。以前这段是写死的「这一局还没有存档」，
-  // 玩家刚存完档也照样看到这句，会以为存档丢了。
   const have = saveSlots().map((x, k) => x && !x.bad ? (k + 1) : 0).filter(Boolean);
   const free = saveSlots().findIndex(x => !x) + 1;
   // v2026.348：三个选项分开——以前「放弃并返回」其实**会存**（走 carryAcrossReload），
   // 名字和行为对不上。现在只有「存档并返回」写盘，「放弃并返回」什么都不写。
   const target = have[0] || free || 0;       // 优先覆盖本局那一格，其次第一个空槽
-  const subTxt = have.length
-    ? '存档 ' + have.join('、') + ' 号槽里有这一局的进度。「存档并返回」会覆盖它；' +
-      '「放弃并返回」不写盘，槽里留的还是上一次存的样子。'
-    : (free
-      ? '「存档并返回」存进 ' + free + ' 号槽，之后可以从主菜单「载入游戏」接着打；' +
-        '「放弃并返回」什么都不写，占过的区、买过的节点、攒下的 EP 全部不算。'
-      : '三个槽都满了，这一局还没有存档。「放弃并返回」什么都留不下；' +
-        '想保住这一局，先回设置里挑一个槽覆盖。');
+  // 2027-01-02：作者要求删掉弹窗里那段白色说明（.sub），只留标题与三个按钮。
   showModal(
     '<h2>返回主界面？</h2>' +
-    '<div class="sub">' + subTxt + '</div>' +
     // 三个按钮一律整条铺满（默认 `.choice` 是两列，三颗会剩一颗吊在半边）
     '<div class="choice" style="grid-template-columns:1fr">' +
     '<button class="btn primary" data-do="stay">继续这一局</button>' +
@@ -11688,14 +12180,14 @@ function closeEvo() {
 // 开局
 // ═══════════════════════════════════════════════════════════
 function findCands() {
-  const F = FR[0], cap = C_DISP * Math.cbrt(20);
+  const F = FR[0], cap = C_DISP * Math.cbrt(20), seedDiet = S.diet || SEED_DIET;
   const out = [];
   for (const r of F.regions) {
     if (!['稀树草原', '温带森林'].includes(r.b)) continue;
     if (r.a < 2.5) continue;                                  // 太碎的地方撑不起第一群
     const nbOK = r.nb.filter(([nid, g]) => g <= cap && regionOf(0, nid));
     if (nbOK.length < 2) continue;
-    const c = cellOf(0, r.i, SEED_TIER, 'carn');
+    const c = cellOf(0, r.i, SEED_TIER, seedDiet);
     if (!c || c.N <= 0) continue;
     // 平衡量不到最小可维持只数＝残群区：落进去 2.5 Myr 就会散，不能当起点。
     // 判据与 `advance` 里那条残群计时同源，别写成两个数。`c.N` 是空身平衡量
@@ -11709,7 +12201,7 @@ function findCands() {
     const n0 = c.N;
     let minRatio = 1;
     for (let fi = 1; fi <= CAND_LOOKAHEAD && fi < FR.length; fi++) {
-      const cc = cellOf(fi, r.i, SEED_TIER, 'carn');
+      const cc = cellOf(fi, r.i, SEED_TIER, seedDiet);
       if (!cc) { minRatio = 0; break; }
       minRatio = Math.min(minRatio, cc.N / n0);
     }
@@ -11726,12 +12218,122 @@ function findCands() {
   // 偏好仍按 N √面积 排序，不改变正常情况下的选择。
   if (!out.length) {
     for (const r of F.regions) {
-      const c = cellOf(0, r.i, SEED_TIER, 'carn');
+      const c = cellOf(0, r.i, SEED_TIER, seedDiet);
       if (c && c.N > 0) out.push({ id: r.i, score: c.N * Math.sqrt(Math.max(r.a, 0.1)) });
     }
   }
   out.sort((a, b) => b.score - a.score);
   return out.slice(0, 3).map(x => x.id);
+}
+
+// ═══════════════════════════════════════════════════════════
+// 类群切换（2027-01-02）：兽脚类 / 鸟臀目共用同一套流程（共鸣 → 选开局地 → 演化），
+// 只是节点树、体型梯子、食性基线、分类规则、承载力表与存档位图按类群换一份。
+// 切类群时把上面那些 `let` 绑定的运行时结构整体重绑；两套静态数据本身都不改。
+// ═══════════════════════════════════════════════════════════
+let CLADE = 'thero';
+// 鸟臀目只有「生存」列 17 个同名节点复用兽脚类的节点贴图（丝状毛沿用绒羽的图）；
+// 头部/躯干/四肢与 11 个体型档一律不贴图（体型档明确不复用贴图），只显示文字。
+const ORNITH_BG = {
+  '掘穴': 'n_掘穴', '洞穴栖息': 'n_洞穴栖息', '半水生': 'n_半水生', '树栖': 'n_树栖',
+  '皮肤色素': 'n_皮肤色素', '皮内成骨': 'n_皮内成骨', '储水组织': 'n_储水组织',
+  '丝状毛': 'n_绒羽', '散热调节': 'n_散热调节', '求偶展示': 'n_求偶展示',
+  '巢域守卫': 'n_巢域守卫', '孵卵行为': 'n_孵卵行为', '群居': 'n_群居',
+  '迁徙': 'n_迁徙', '免疫强化': 'n_免疫强化', '昼夜活动': 'n_昼夜活动', '食性拓宽': 'n_食性拓宽',
+};
+// 蜥脚类同一口径：只有「生存」列里与兽脚类同名的 11 个节点复用兽脚类贴图（即树数据里的
+// survivalReuseIcons）；其余生存节点、头部 / 躯干 / 四肢与 11 个体型档全部不复用贴图，只显示文字。
+const SAURO_BG = {
+  '皮肤色素': 'n_皮肤色素', '皮内成骨': 'n_皮内成骨', '储水组织': 'n_储水组织',
+  '散热调节': 'n_散热调节', '求偶展示': 'n_求偶展示', '巢域守卫': 'n_巢域守卫',
+  '群居': 'n_群居', '迁徙': 'n_迁徙', '免疫强化': 'n_免疫强化',
+  '昼夜活动': 'n_昼夜活动', '食性拓宽': 'n_食性拓宽',
+};
+// 非兽脚类类群的名字（沿用 MN_CLADE 的键）：ornith / sauro
+const ALT_CLADES = { ornith: 1, sauro: 1 };
+function bindTreeData() {
+  const alt = CLADE !== 'thero';
+  const altTree = CLADE === 'ornith' ? TREE_ORN : (CLADE === 'sauro' ? TREE_SAU : null);
+  TREE = (alt && altTree) ? altTree : TREE_THERO;
+  if (CLADE === 'ornith' && TREE_ORN) PT = PT_ORN || (PT_ORN = decodePtTable('ornith'));
+  else if (CLADE === 'sauro' && TREE_SAU) PT = PT_SAU || (PT_SAU = decodePtTable('sauro'));
+  else PT = PT_THERO;
+  for (const k in NODES) delete NODES[k];
+  TREE.nodes.forEach(n => { NODES[n.id] = n; });
+  LADDER = TREE.axes.ladders.coel;
+  LADDER_AX = TREE.axes.axes.coel;
+  TIER_OF = {}; LADDER_AX.forEach((x, i) => { TIER_OF[x.id] = i; });
+  LADDER_ROOT = (TREE.axes.ladders && TREE.axes.ladders.root) || [];
+  ROOT_ONLY = new Set(LADDER_ROOT.filter(x => x && TIER_OF[x] === undefined));
+  PT_BY_MA = {}; PT.frames.forEach(f => { PT_BY_MA[f.ma] = f; });
+  IRREVERSIBLE = TREE.nodes.filter(n => n.irreversible).map(n => n.id);
+  if (alt && altTree) {
+    const t = TREE, meta = t.meta || {};
+    SEED_NODES = (meta.seedNodes || []).slice();
+    SEED_TIER = TIER_OF[meta.seedSizeNode];
+    if (SEED_TIER == null) SEED_TIER = TIER_OF['小型化 I'];
+    if (SEED_TIER == null) SEED_TIER = 0;
+    SEED_DIET = meta.seedDiet || 'herb';
+    SERIES = {};
+    for (const k in (t.series || {})) if (k !== 'size') SERIES[k] = t.series[k].slice();
+    FISH_TEETH = CLADE === 'ornith' ? ['针状细齿'] : [];
+    NODE_BG = CLADE === 'ornith' ? ORNITH_BG : SAURO_BG;
+    GRID_LAYOUT = t.gridLayout || {};
+    CUR_FAMILY_RULES = [];
+    CUR_SUBFAMILY_RULES = {};
+    CUR_FAMILY_FALLBACK = [];
+    SAVE_NODES = CLADE === 'ornith' ? SAVE_NODES_ORN : SAVE_NODES_SAU;
+    _ornMulC.clear(); _ornBareC.clear(); _ornPctC.clear();
+    AX_FULL = computeAxFull();
+    REF_DENS = CLADE === 'ornith' ? REF_DENS_ORN : REF_DENS_SAU;
+  } else {
+    SEED_TIER = 5; SEED_DIET = 'carn';
+    SEED_NODES = ['僵直尾', '三趾承重', '锯齿齿', '上颌窗'];
+    SERIES = SERIES_THERO;
+    FISH_TEETH = FISH_TEETH_THERO;
+    NODE_BG = NODE_BG_THERO;
+    GRID_LAYOUT = GRID_LAYOUT_THERO;
+    CUR_FAMILY_RULES = FAMILY_RULES;
+    CUR_SUBFAMILY_RULES = SUBFAMILY_RULES;
+    CUR_FAMILY_FALLBACK = FAMILY_FALLBACK;
+    SAVE_NODES = SAVE_NODES_THERO;
+    _ornMulC.clear(); _ornBareC.clear(); _ornPctC.clear();
+    AX_FULL = AX_FULL_THERO;
+    REF_DENS = REF_DENS_THERO;
+  }
+}
+function setClade(k) {
+  const ok = (k === 'ornith' && TREE_ORN && PT_PACK) || (k === 'sauro' && TREE_SAU && PT_PACK);
+  const nk = ok ? k : 'thero';
+  CLADE = nk;
+  bindTreeData();
+  document.body.classList.toggle('clade-ornith', nk === 'ornith');
+  document.body.classList.toggle('clade-sau', nk === 'sauro');
+  // 按树缓存的 UI（进化页 DOM / 连线 / 概览 / 剪影）全部作废
+  try { PAGE_C.clear(); } catch (_) {}
+  try {
+    const bd = $('#board');
+    if (bd) [...bd.children].forEach(c => { if (c._ent) bd.removeChild(c); });
+  } catch (_) {}
+  _dagOrd = null; boardW0 = 0;
+  OV_LAST.html = ''; OV_LAST.el = null; OV_SIL.key = '';
+  evoTab = 'overview';
+  // 这局的身体回到该类群的起点（切类群只会发生在开局前，或读档前——读档随后会整份覆盖）
+  S.owned = new Set(SEED_NODES.concat([LADDER[SEED_TIER]]));
+  S.mutGot = new Set(); S.mutN = 0; S.paid = {};
+  S.tier = SEED_TIER; S.trim = 0; S.diet = SEED_DIET;
+  S.ep = START_EP; S.epAcc = 0; S.spent = 0; S.epRate = 0;
+  S.know = 0; S.knowAll = 0; S.knowRate = 0; S.kSpent = 0;
+  S.regions = []; S.branches = []; S.cands = []; S.reachable = [];
+  S.gone = {}; S.extinctions = []; S._evWin = {};
+  S.t = 0; S.ma = START_MA; S.fi = 0; S.sel = null;
+  S._chVals = null;
+  bumpAx();
+  recomputeDiet();
+  // 选完类群立刻重画一次 HUD：开局选地阶段主循环还没启动（running=false），
+  // 不在这里刷的话，时间线中央徽章/进化解锁等都还停在启动时按兽脚类画的那一版。
+  try { paintHUD(); } catch (_) {}
+  return nk;
 }
 
 // ── 开场菜单（v2026.306）─────────────────────────────────
@@ -11745,12 +12347,12 @@ const MN_CLADE = {
     reps: '异特龙、霸王龙、镰刀龙、义县鸟。'
   },
   ornith: {
-    n: '鸟臀目', s: 'ORNITHISCHIA', icon: 'clade_ornith', pic: 'clade_ornith_pic', open: false,
-    intro: '恐龙两大目之一，与蜥臀目并列，拥有独特的四射型骨盆。四肢姿态多样，几乎全为植食性。',
+    n: '鸟臀目', s: 'ORNITHISCHIA', icon: 'clade_ornith', pic: 'clade_ornith_pic', open: true,
+    intro: '恐龙两大目之一，与蜥臀目并列，拥有独特的四射型骨盆。四肢姿态多样，几乎全为植食性。<br>（实际的出现时间比游戏的起始时间更晚）',
     reps: '剑龙、三角龙、鸭嘴龙。'
   },
   sauro: {
-    n: '蜥脚类', s: 'SAUROPODA', icon: 'clade_sauropod', pic: 'clade_sauropod_pic', open: false,
+    n: '蜥脚类', s: 'SAUROPODA', icon: 'clade_sauropod', pic: 'clade_sauropod_pic', open: true,
     intro: '蜥臀目下的一个演化支，颈椎极度延长，脊椎高度气腔化。多为四足行走的巨型植食者，占据高取食层生态位。',
     reps: '梁龙、腕龙、马门溪龙、阿根廷龙。'
   },
@@ -11798,7 +12400,7 @@ function bindMenu() {
     if (v === 'slots') renderSlots();
   }
 
-  // 载入屏：三个槽。空槽置灰不可点，有档的写「存档 N：189.8 Ma，2 区」。
+  // 载入屏：三个槽。空槽置灰不可点，有档的写「存档 N：鸟臀目，189.8 Ma」。
   function renderSlots() {
     const metas = saveSlots();
     slots.innerHTML = metas.map((m, k) => {
@@ -11834,9 +12436,8 @@ function bindMenu() {
       return '<div class="clade ' + (d.open ? 'on' : 'lock') + '" data-clade="' + k + '">' +
         '<div class="in">' +
           '<div class="hd"><span class="badge"><i><img src="' + ico + '" alt=""></i></span>' +
-            '<span class="nm"><b>' + d.n + '</b><span>' + d.s + '</span></span>' +
-            '<span class="tag">' + (d.open ? '已开放' : '暂未开放') + '</span></div>' +
-          '<div class="rule"></div>' +
+            '<span class="nm"><b>' + d.n + '</b><span>' + d.s + '</span></span></div>' +
+          // 2027-01-02：作者要求删掉头部下方的横线（.rule），卡片随之收紧
           // 插图与边框（v2026.411）：直接复用事件卡的 EV_FRAME_SVG（扫描线 + 填缝遮罩 + 框线）
           '<div class="evshot"><span class="iw"><img class="evimg" src="' + pic + '" alt="">' +
             EV_FRAME_SVG + '</span></div>' +
@@ -11853,6 +12454,9 @@ function bindMenu() {
         if (!d) return;
         if (!d.open) { AudioFX.play('close'); return; }
         AudioFX.play('select');
+        // 类群决定这一局用哪棵树（节点/体型梯子/分类规则/承载力表/存档位图）；
+        // 之后流程与兽脚类完全一致：选共鸣 → 选开局地。
+        setClade(el.dataset.clade);
         openResonance();
       };
     });
@@ -11898,10 +12502,21 @@ function codexPosTip(x, y) {
   tip.style.top = ty + 'px';
 }
 
-function codexNodeEl(name, isNot) {
+const _CX_ALT_NODES = {};
+function _cxAltNode(name, clade) {
+  let m = _CX_ALT_NODES[clade];
+  if (!m) {
+    m = _CX_ALT_NODES[clade] = {};
+    const t = clade === 'ornith' ? TREE_ORN : (clade === 'sauro' ? TREE_SAU : null);
+    if (t && t.nodes) t.nodes.forEach(n => { m[n.id] = n; });
+  }
+  return m[name];
+}
+function codexNodeEl(name, isNot, clade) {
   const item = document.createElement('span');
   item.className = 'cx-node-item' + (isNot ? ' is-not' : '');
-  const nd = NODES[name];
+  const cx = clade || 'thero';
+  const nd = cx === 'thero' ? NODES_THERO[name] : _cxAltNode(name, cx);
   const tab = (nd && nd.col) ? (nd.col + '进化') : '进化节点';
   item.dataset.node = name;
   item.dataset.tab = tab;
@@ -11909,7 +12524,7 @@ function codexNodeEl(name, isNot) {
   const ic = document.createElement('i');
   ic.className = 'cx-ic';
   ic.setAttribute('aria-hidden', 'true');
-  const bgk = NODE_BG[name];
+  const bgk = cx === 'ornith' ? ORNITH_BG[name] : cx === 'sauro' ? SAURO_BG[name] : NODE_BG_THERO[name];
   if (bgk) {
     ic._pk = bgk;
     ic._ic = ic;
@@ -11923,7 +12538,8 @@ function codexNodeEl(name, isNot) {
   return item;
 }
 
-function codexEntryEl(r, isSub) {
+function codexEntryEl(r, isSub, clade) {
+  const cx = clade || 'thero';
   const art = document.createElement('article');
   art.className = 'cx-entry' + (isSub ? ' sub' : '');
   art.dataset.id = r.id;
@@ -11957,7 +12573,7 @@ function codexEntryEl(r, isSub) {
   nodes.className = 'cx-nodes';
   const strip = document.createElement('div');
   strip.className = 'cx-node-strip';
-  for (const n of (r.need || [])) strip.appendChild(codexNodeEl(n, false));
+  for (const n of (r.need || [])) strip.appendChild(codexNodeEl(n, false, cx));
   for (const g of (r.any || [])) {
     for (let i = 0; i < g.length; i++) {
       if (i > 0) {
@@ -11966,7 +12582,7 @@ function codexEntryEl(r, isSub) {
         op.textContent = '或';
         strip.appendChild(op);
       }
-      strip.appendChild(codexNodeEl(g[i], false));
+      strip.appendChild(codexNodeEl(g[i], false, cx));
     }
   }
   if (r.not && r.not.length) {
@@ -11976,10 +12592,11 @@ function codexEntryEl(r, isSub) {
     op.className = 'cx-op not-op';
     op.textContent = '不含';
     ng.appendChild(op);
-    for (const n of r.not) ng.appendChild(codexNodeEl(n, true));
+    for (const n of r.not) ng.appendChild(codexNodeEl(n, true, cx));
     strip.appendChild(ng);
   }
   nodes.appendChild(strip);
+  if (!strip.children.length) nodes.style.display = 'none';
 
   art.appendChild(hd);
   art.appendChild(desc);
@@ -12061,6 +12678,77 @@ function syncCodexHeights() {
   }
 }
 
+// ── 鸟臀目图鉴：直接用 treeorn.js 的 familyRules（34 条）/ familyFallback ──
+// 25 个科名中 6 个有多条亚科/支（甲龙、结节龙、剑龙、肿头龙、角龙、鸭嘴龙）：
+// 有多个亚科的显示为“科 + 右移亚科”两层；单条的按科/支直接列一条。
+const CODEX_ORN_FAMILY_TEXT = {
+  '甲龙科': '全身披覆骨质装甲的甲龙类，包含半水生的辽宁龙支、重装尾锤的甲龙亚科，以及以装甲头骨与镶嵌骨甲为特征的沙莫龙亚科。',
+  '结节龙科': '无尾锤、以骨质鳞甲与肩部尖刺防御的装甲恐龙，包含多刺甲龙亚科与结节龙亚科。',
+  '剑龙科': '背脊排列双列骨板、尾端具尖刺的剑龙类，包含肯氏龙支与剑龙亚科。',
+  '肿头龙科': '颅顶增厚、以头饰与种内展示见长的头饰龙类，包含肿头龙亚科与平头龙支。',
+  '角龙科': '具骨质颈盾与多样角饰的角龙类，包含开角龙亚科、尖角龙亚科厚鼻龙族与尖角龙亚科棘角支。',
+  '鸭嘴龙科': '具研磨齿板与复杂头冠的鸭嘴龙类，包含赖氏龙亚科、栉龙亚科实冠支与栉龙亚科无冠巨型支。',
+};
+// ── 蜥脚类图鉴：同一格式，规则取 treesau.js 的 familyRules（32 条）/ 分组规则同鸟臀目 ──
+// 25 个科名中 6 个有多条亚科/支（萨尔塔龙科、泰坦巨龙类、腕龙科、雷巴齐斯龙科、梁龙科、叉龙科）：
+// 多条的显示为「科 + 右移亚科/支」两层；单条的按科/支直接列一条。
+const CODEX_SAU_FAMILY_TEXT = {
+  '萨尔塔龙科': '身被背甲骨板与皮内成骨的装甲泰坦巨龙类，包含前指退化、以宽轨步态稳健前行的萨尔塔龙亚科，与无甲而借强壮尾基起立的后凹尾龙亚科。',
+  '泰坦巨龙类': '白垩纪全球辐射的宽轨泰坦巨龙类，包含欧洲孤岛的矮化马扎尔龙支、南美六十吨级的隆柯龙巨兽支、北非滨海潮间带的潮汐巨龙支，以及前指尚未完全退化的安第斯龙基干支。',
+  '腕龙科': '前肢延长、鼻腔隆起的大鼻龙类，包含欧洲孤岛矮化的欧洲龙支与专精森林高冠取食的腕龙亚科。',
+  '雷巴齐斯龙科': '吻部特化、以低层采食见长的梁龙超科成员，包含排布横列齿板的尼日尔龙亚科与背椎神经棘成帆的利迈河龙亚科。',
+  '梁龙科': '体态修长、鞭尾防卫的梁龙超科经典支系，包含颈腹有厚实骨突的迷惑龙亚科与高效捋叶的梁龙亚科。',
+  '叉龙科': '颈背具分叉椎棘的中大型梁龙超科成员，包含长棘成双排皮帆的阿马加龙支与低头扫食中低层植被的叉龙亚科。',
+};
+function codexOrnRuleText(r, single) {
+  // 2027-01-02：作者要求图鉴介绍里的括号内容连同括号一并删掉，只留 summary 正文。
+  // 亚科名已由条目标题给出；代表属/年代不再在介绍里括注。
+  return r.summary || '';
+}
+function codexAltEntry(r, isSub, clade) {
+  return codexEntryEl({
+    id: isSub ? r.subfamily : r.name,
+    latin: r.latin || '',
+    min: r.minMass, max: r.maxMass,
+    need: r.req || [],
+    any: (r.anyOf && r.anyOf.length) ? [r.anyOf] : [],
+    not: r.forbid || [],
+    text: codexOrnRuleText(r, false)
+  }, !!isSub, clade);
+}
+function buildAltCodexList(clade, tree, famText) {
+  const list = document.createElement('div');
+  list.className = 'cx-list';
+  const rules = (tree && tree.familyRules) || [];
+  const groups = [], gmap = new Map();
+  for (const r of rules) {
+    let g = gmap.get(r.name);
+    if (!g) { g = { name: r.name, rules: [] }; gmap.set(r.name, g); groups.push(g); }
+    g.rules.push(r);
+  }
+  for (const g of groups) {
+    const cl = document.createElement('section');
+    cl.className = 'cx-cluster';
+    if (g.rules.length === 1) {
+      cl.appendChild(codexAltEntry(g.rules[0], false, clade));
+    } else {
+      let mn = null, mx = null;
+      for (const r of g.rules) {
+        if (r.minMass != null) mn = mn == null ? r.minMass : Math.min(mn, r.minMass);
+        if (r.maxMass != null) mx = mx == null ? r.maxMass : Math.max(mx, r.maxMass);
+      }
+      const latin = (g.rules[0].latin || '').split(' - ')[0];
+      cl.appendChild(codexEntryEl({
+        id: g.name, latin: latin, min: mn, max: mx, need: [], any: [], not: [],
+        text: famText[g.name] || ''
+      }, false, clade));
+      for (const r of g.rules) cl.appendChild(codexAltEntry(r, true, clade));
+    }
+    list.appendChild(cl);
+  }
+  return list;
+}
+
 function buildCodex() {
   if (codexBuilt) return;
   codexBuilt = true;
@@ -12090,12 +12778,19 @@ function buildCodex() {
   theroPane.appendChild(list);
   body.appendChild(theroPane);
 
-  // 蜥脚类 & 鸟臀目面板
-  for (const k of ['sauro', 'ornith']) {
+  // 蜥脚类 / 鸟臀目面板：各用自己的树数据 familyRules 构建（与兽脚类同格式）；没数据时退占位
+  {
     const pane = document.createElement('div');
     pane.className = 'cx-pane hide';
-    pane.dataset.clade = k;
-    pane.appendChild(codexPlaceholderEl(k));
+    pane.dataset.clade = 'sauro';
+    pane.appendChild(TREE_SAU ? buildAltCodexList('sauro', TREE_SAU, CODEX_SAU_FAMILY_TEXT) : codexPlaceholderEl('sauro'));
+    body.appendChild(pane);
+  }
+  {
+    const pane = document.createElement('div');
+    pane.className = 'cx-pane hide';
+    pane.dataset.clade = 'ornith';
+    pane.appendChild(buildAltCodexList('ornith', TREE_ORN, CODEX_ORN_FAMILY_TEXT));
     body.appendChild(pane);
   }
 
@@ -12219,7 +12914,7 @@ const RES_SLOT_POS = [
 let _resHelixW = 0, _resHelixH = 0;
 
 function resHelixSVG(coords, viewW, viewH) {
-  const strand1 = [], strand2 = [], rungs = [];
+  const strand1 = [], strand2 = [];
   const x0 = viewW * 0.07, x1 = viewW * 0.93;
   const cy = viewH * 0.50;
   const amp = viewH * 0.145;
@@ -12228,7 +12923,9 @@ function resHelixSVG(coords, viewW, viewH) {
     const tilt = (u - 0.5) * viewH * 0.10;
     return cy + (s === 1 ? -1 : 1) * Math.sin(ph) * amp - tilt;
   };
-  const N = 48;
+  const compact = viewH < 240;
+  const N = 56;
+  let dRungGlow = '', dRungBack = '', dRungFront = '', rungDots = '';
   for (let i = 0; i <= N; i++) {
     const u = i / N;
     const x = x0 + (x1 - x0) * u;
@@ -12236,9 +12933,59 @@ function resHelixSVG(coords, viewW, viewH) {
     strand1.push(x.toFixed(1) + ',' + y1.toFixed(1));
     strand2.push(x.toFixed(1) + ',' + y2.toFixed(1));
     if (i % 2 === 1 && i < N) {
-      rungs.push('<line x1="' + x.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="rgba(130,224,196,.24)" stroke-width="1.4"/>');
+      const dir = y2 > y1 ? 1 : -1;
+      const mid = (y1 + y2) / 2;
+      const h = Math.abs(y2 - y1) / 2;
+      const g = Math.min(h * 0.42, compact ? 2.2 : 2.8);
+      const xs = x.toFixed(1);
+      dRungGlow += 'M' + xs + ' ' + y1.toFixed(1) + 'L' + xs + ' ' + y2.toFixed(1);
+      // 靠前链的半段用亮青白，靠后链的半段用暗一些的薄荷绿——像碱基对的两半
+      dRungFront += 'M' + xs + ' ' + y1.toFixed(1) + 'L' + xs + ' ' + (mid - dir * g).toFixed(1);
+      dRungBack += 'M' + xs + ' ' + y2.toFixed(1) + 'L' + xs + ' ' + (mid + dir * g).toFixed(1);
+      // 两端连接点 + 中央氢键双点
+      const rA = compact ? 1.15 : 1.45;
+      rungDots += '<circle cx="' + xs + '" cy="' + y1.toFixed(1) + '" r="' + rA + '" fill="url(#resHxRDot)" fill-opacity=".95"/>' +
+        '<circle cx="' + xs + '" cy="' + y1.toFixed(1) + '" r="' + (rA + 1.1).toFixed(2) + '" fill="url(#resHxRDot)" fill-opacity=".22"/>' +
+        '<circle cx="' + xs + '" cy="' + y2.toFixed(1) + '" r="' + (rA * 0.72).toFixed(2) + '" fill="url(#resHxRDot)" fill-opacity=".55"/>' +
+        '<circle cx="' + xs + '" cy="' + (mid - dir * g * 0.42).toFixed(1) + '" r="' + (compact ? 0.65 : 0.8) + '" fill="url(#resHxRDot)" fill-opacity=".8"/>' +
+        '<circle cx="' + xs + '" cy="' + (mid + dir * g * 0.42).toFixed(1) + '" r="' + (compact ? 0.65 : 0.8) + '" fill="url(#resHxRDot)" fill-opacity=".8"/>';
     }
   }
+  // 变宽描边：把中心线按法向展开成带状路径，两端 15% 长度内从主线宽平滑收细到 15%
+  const taper = u => {
+    const e = Math.min(1, Math.min(u, 1 - u) / 0.15);
+    return 0.15 + 0.85 * (e * e * (3 - 2 * e));
+  };
+  const lineOf = s => {
+    const a = [];
+    for (let i = 0; i <= N; i++) {
+      const u = i / N;
+      a.push([u, x0 + (x1 - x0) * u, strandY(u, s)]);
+    }
+    return a;
+  };
+  const ribbon = (arr, base) => {
+    const L = [], R = [];
+    for (let i = 0; i <= N; i++) {
+      const p = arr[i], pa = arr[Math.max(0, i - 1)], pb = arr[Math.min(N, i + 1)];
+      let dx = pb[1] - pa[1], dy = pb[2] - pa[2];
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len; dy /= len;
+      const hw = base * taper(p[0]) * 0.5;
+      L.push((p[1] - dy * hw).toFixed(1) + ',' + (p[2] + dx * hw).toFixed(1));
+      R.push((p[1] + dy * hw).toFixed(1) + ',' + (p[2] - dx * hw).toFixed(1));
+    }
+    R.reverse();
+    return 'M' + L.join('L') + 'L' + R.join('L') + 'Z';
+  };
+  const arr1 = lineOf(1), arr2 = lineOf(2);
+  const ribShadow2 = ribbon(arr2, compact ? 4.4 : 5.4);
+  const ribMain2 = ribbon(arr2, compact ? 3.1 : 3.8);
+  const ribShadow1 = ribbon(arr1, compact ? 6 : 7.4);
+  const ribGlow1 = ribbon(arr1, compact ? 9 : 10.5);
+  const ribMain1 = ribbon(arr1, compact ? 4.4 : 5.4);
+  const ribSpec1 = ribbon(arr1, compact ? 1.3 : 1.7);
+
   const anchors = [
     { u: 0.24, s: 1 },
     { u: 0.50, s: 2 },
@@ -12246,7 +12993,6 @@ function resHelixSVG(coords, viewW, viewH) {
     { u: 0.36, s: 2 },
     { u: 0.64, s: 1 },
   ];
-  const compact = viewH < 240;
   const rOut = compact ? 6.5 : 8.5;
   const rIn = compact ? 2.6 : 3.4;
   const swOut = compact ? 1.5 : 1.8;
@@ -12259,20 +13005,104 @@ function resHelixSVG(coords, viewW, viewH) {
     const col = p ? RES_GODS[p.g].glow : (i === resActiveSlot ? '#f0ce8e' : 'rgba(150,226,204,.44)');
     const op = p ? '0.92' : (i === resActiveSlot ? '0.84' : '0.44');
     const sw = (p || i === resActiveSlot) ? '2' : '1.2';
+    const axe = ax.toFixed(1), aye = ay.toFixed(1);
     tethers +=
-      '<line x1="' + c.sx.toFixed(1) + '" y1="' + c.sy.toFixed(1) + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + sw + '"/>' +
-      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="' + rOut + '" fill="rgba(5,12,15,.65)" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + swOut + '"/>' +
-      '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="' + rIn + '" fill="' + col + '"/>';
+      '<circle class="hx-halo" cx="' + axe + '" cy="' + aye + '" r="' + (rOut + (compact ? 4 : 5.5)) + '" fill="' + col + '" fill-opacity=".15"/>' +
+      '<line x1="' + c.sx.toFixed(1) + '" y1="' + c.sy.toFixed(1) + '" x2="' + axe + '" y2="' + aye + '" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + sw + '"/>' +
+      '<circle cx="' + axe + '" cy="' + aye + '" r="' + rOut + '" fill="rgba(5,12,15,.80)" stroke="' + col + '" stroke-opacity="' + op + '" stroke-width="' + swOut + '"/>' +
+      '<circle cx="' + axe + '" cy="' + aye + '" r="' + (rOut * 0.56).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-opacity=".32" stroke-width="1"/>' +
+      '<circle cx="' + axe + '" cy="' + aye + '" r="' + rIn + '" fill="' + col + '"/>' +
+      '<circle cx="' + axe + '" cy="' + aye + '" r="' + (rIn * 0.44).toFixed(1) + '" fill="#f6fffc" fill-opacity=".92"/>';
   }
+
   return '<svg class="res-hsvg" viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
     '<defs>' +
-      '<linearGradient id="resHxG1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3a7f70" stop-opacity=".3"/><stop offset="50%" stop-color="#9beed4" stop-opacity=".95"/><stop offset="100%" stop-color="#3a7f70" stop-opacity=".3"/></linearGradient>' +
-      '<linearGradient id="resHxG2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2c6058" stop-opacity=".25"/><stop offset="50%" stop-color="#60bfa8" stop-opacity=".78"/><stop offset="100%" stop-color="#2c6058" stop-opacity=".25"/></linearGradient>' +
+      '<radialGradient id="resHxAura" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="0%" stop-color="#74efd2" stop-opacity=".15"/>' +
+        '<stop offset="48%" stop-color="#3aa892" stop-opacity=".07"/>' +
+        '<stop offset="100%" stop-color="#0a1c1a" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<linearGradient id="resHxG1" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#2a7566" stop-opacity=".10"/>' +
+        '<stop offset="14%" stop-color="#5fd0b8" stop-opacity=".62"/>' +
+        '<stop offset="36%" stop-color="#bdf8e8" stop-opacity=".98"/>' +
+        '<stop offset="50%" stop-color="#f4fffc" stop-opacity="1"/>' +
+        '<stop offset="64%" stop-color="#a8f2df" stop-opacity=".98"/>' +
+        '<stop offset="86%" stop-color="#5cc9b2" stop-opacity=".62"/>' +
+        '<stop offset="100%" stop-color="#245f55" stop-opacity=".10"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="resHxG2" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#1e5148" stop-opacity=".08"/>' +
+        '<stop offset="20%" stop-color="#46a08e" stop-opacity=".50"/>' +
+        '<stop offset="50%" stop-color="#7ad6bf" stop-opacity=".72"/>' +
+        '<stop offset="80%" stop-color="#46a08e" stop-opacity=".50"/>' +
+        '<stop offset="100%" stop-color="#1c4740" stop-opacity=".08"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="resHxSpec" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>' +
+        '<stop offset="30%" stop-color="#f2fffc" stop-opacity=".55"/>' +
+        '<stop offset="52%" stop-color="#ffffff" stop-opacity=".95"/>' +
+        '<stop offset="72%" stop-color="#e6fff8" stop-opacity=".5"/>' +
+        '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      // 阴影不是死黑：按绘画取「固有色压暗 + 冷色偏移 + 高饱和」的深青/蓝绿，两端随线收细淡出，中段最沉
+      '<linearGradient id="resHxSh1" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#0c4a42" stop-opacity="0"/>' +
+        '<stop offset="14%" stop-color="#0b4a45" stop-opacity=".34"/>' +
+        '<stop offset="36%" stop-color="#094340" stop-opacity=".58"/>' +
+        '<stop offset="54%" stop-color="#06333d" stop-opacity=".70"/>' +
+        '<stop offset="72%" stop-color="#0a3c3c" stop-opacity=".46"/>' +
+        '<stop offset="88%" stop-color="#0d4942" stop-opacity=".26"/>' +
+        '<stop offset="100%" stop-color="#0c4a42" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="resHxSh2" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0%" stop-color="#144d4a" stop-opacity="0"/>' +
+        '<stop offset="18%" stop-color="#124e4c" stop-opacity=".20"/>' +
+        '<stop offset="50%" stop-color="#0d424a" stop-opacity=".40"/>' +
+        '<stop offset="82%" stop-color="#114a48" stop-opacity=".24"/>' +
+        '<stop offset="100%" stop-color="#144d4a" stop-opacity="0"/>' +
+      '</linearGradient>' +
+      // 碱基对横档沿双螺旋方向渐变：亮度/颜色跟着所接那条链在该处的亮度走（中段白热，两端暗青）
+      '<linearGradient id="resHxRungF" gradientUnits="userSpaceOnUse" x1="' + x0.toFixed(1) + '" y1="0" x2="' + x1.toFixed(1) + '" y2="0">' +
+        '<stop offset="0%" stop-color="#2a7566" stop-opacity=".08"/>' +
+        '<stop offset="14%" stop-color="#6fdcc4" stop-opacity=".55"/>' +
+        '<stop offset="36%" stop-color="#c8fff2" stop-opacity=".88"/>' +
+        '<stop offset="50%" stop-color="#ffffff" stop-opacity=".96"/>' +
+        '<stop offset="64%" stop-color="#bff7e8" stop-opacity=".88"/>' +
+        '<stop offset="86%" stop-color="#66d4bc" stop-opacity=".55"/>' +
+        '<stop offset="100%" stop-color="#245f55" stop-opacity=".08"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="resHxRungB" gradientUnits="userSpaceOnUse" x1="' + x0.toFixed(1) + '" y1="0" x2="' + x1.toFixed(1) + '" y2="0">' +
+        '<stop offset="0%" stop-color="#1e5148" stop-opacity=".05"/>' +
+        '<stop offset="20%" stop-color="#4aab97" stop-opacity=".40"/>' +
+        '<stop offset="50%" stop-color="#86e0c9" stop-opacity=".62"/>' +
+        '<stop offset="80%" stop-color="#4aab97" stop-opacity=".40"/>' +
+        '<stop offset="100%" stop-color="#1c4740" stop-opacity=".05"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="resHxRDot" gradientUnits="userSpaceOnUse" x1="' + x0.toFixed(1) + '" y1="0" x2="' + x1.toFixed(1) + '" y2="0">' +
+        '<stop offset="0%" stop-color="#8ce8d2" stop-opacity=".20"/>' +
+        '<stop offset="18%" stop-color="#a8f0dc" stop-opacity=".50"/>' +
+        '<stop offset="40%" stop-color="#eafffa" stop-opacity=".86"/>' +
+        '<stop offset="55%" stop-color="#ffffff" stop-opacity=".95"/>' +
+        '<stop offset="72%" stop-color="#dcfcf2" stop-opacity=".78"/>' +
+        '<stop offset="100%" stop-color="#8ce8d2" stop-opacity=".15"/>' +
+      '</linearGradient>' +
     '</defs>' +
-    '<g>' + rungs.join('') + '</g>' +
-    '<polyline points="' + strand2.join(' ') + '" fill="none" stroke="url(#resHxG2)" stroke-width="4" stroke-linecap="round"/>' +
-    '<polyline points="' + strand1.join(' ') + '" fill="none" stroke="url(#resHxG1)" stroke-width="5.2" stroke-linecap="round"/>' +
-    '<polyline points="' + strand1.join(' ') + '" fill="none" stroke="rgba(235,255,248,.68)" stroke-width="1.4" stroke-linecap="round"/>' +
+    // 环境辉光
+    '<ellipse cx="' + (viewW * 0.5).toFixed(1) + '" cy="' + (viewH * 0.5).toFixed(1) + '" rx="' + (viewW * 0.47).toFixed(1) + '" ry="' + (viewH * 0.30).toFixed(1) + '" fill="url(#resHxAura)"/>' +
+    // 碱基对横档（先铺一层柔光，再画暗半段与亮半段，最后缀点）
+    '<path d="' + dRungGlow + '" fill="none" stroke="url(#resHxRungF)" stroke-opacity=".16" stroke-width="' + (compact ? 2.6 : 3.2) + '" stroke-linecap="round"/>' +
+    '<path d="' + dRungBack + '" fill="none" stroke="url(#resHxRungB)" stroke-width="' + (compact ? 1.1 : 1.3) + '" stroke-linecap="round"/>' +
+    '<path d="' + dRungFront + '" fill="none" stroke="url(#resHxRungF)" stroke-width="' + (compact ? 1.15 : 1.35) + '" stroke-linecap="round"/>' +
+    rungDots +
+    // 后链：投影（蓝绿渐变阴影） → 主色（末端收细）
+    '<path d="' + ribShadow2 + '" fill="url(#resHxSh2)" transform="translate(0,2)"/>' +
+    '<path d="' + ribMain2 + '" fill="url(#resHxG2)"/>' +
+    // 前链：投影（深青渐变阴影） → 单层辉光 → 主渐变 → 白热内芯（末端收细）
+    '<path d="' + ribShadow1 + '" fill="url(#resHxSh1)" transform="translate(0,2.4)"/>' +
+    '<path d="' + ribGlow1 + '" fill="#86ffe6" fill-opacity=".13"/>' +
+    '<path d="' + ribMain1 + '" fill="url(#resHxG1)"/>' +
+    '<path d="' + ribSpec1 + '" fill="url(#resHxSpec)"/>' +
     tethers +
   '</svg>';
 }
@@ -12479,6 +13309,11 @@ function openResonance() {
   bindResonanceUI();
   resOpen = true;
   closeResTierModal();
+  // 螺旋框复用进化页底图（底边中点对底边中点，cover 铺满不留边）
+  const hxBg = $('#resHelix');
+  if (hxBg) hxBg.style.backgroundImage =
+    'radial-gradient(ellipse 70% 68% at 50% 48%,rgba(2,8,10,.06) 0%,rgba(2,8,10,.32) 48%,rgba(1,5,7,.78) 82%,rgba(1,4,6,.94) 100%),' +
+    'url("' + imgUrl('evo_bg', 'jpg') + '")';
   const el = $('#resPick');
   if (el) {
     el.classList.add('on');
@@ -12516,10 +13351,6 @@ function beginPick() {
   S.phase = 'pick';
   S.cands = findCands();
   $('#intro').style.display = 'none';
-  const ph = document.createElement('div');
-  ph.id = 'pickhint';
-  ph.textContent = '请选择一块金色陆地';
-  document.body.appendChild(ph);
   requestDraw();
   // 预热地区卡（v2026.178）：首次 openCard ~15ms（8 个 SVG 的样式计算 + 8 张图标解码 +
   // 卡片多层背景），第二次起 2.4ms。手机上这 15ms 就是点地面时那一下顿挫。
@@ -12589,11 +13420,23 @@ const saveKey = i => 'meso_save_' + i;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
 })();
 
-const SAVE_NODES = TREE.nodes.map(n => n.id);
+const SAVE_NODES_THERO = TREE_THERO.nodes.map(n => n.id);
+const SAVE_NODES_ORN = TREE_ORN ? TREE_ORN.nodes.map(n => n.id) : [];
+const SAVE_NODES_SAU = TREE_SAU ? TREE_SAU.nodes.map(n => n.id) : [];
+let SAVE_NODES = SAVE_NODES_THERO;
 const SAVE_NEWS = NEWS_DB.map(n => n.id);
 const svR1 = v => Math.round(v * 10) / 10;
 const svR2 = v => Math.round(v * 100) / 100;
-const saveFp = () => SAVE_NODES.length + ':' + FR.length + ':' + EV.kill.length;
+// 类群是存档指纹的一部分：鸟臀目 / 蜥脚类的位图各是另一套节点表，前缀 `orn:` / `sau:` 区分；
+// 兽脚类保持原格式（`107:34:5`），旧档不失效。
+const normClade = c => (c === 'ornith' ? 'ornith' : c === 'sauro' ? 'sauro' : 'thero');
+const fpFor = clade => {
+  const c = normClade(clade);
+  const list = c === 'ornith' ? SAVE_NODES_ORN : c === 'sauro' ? SAVE_NODES_SAU : SAVE_NODES_THERO;
+  return (c === 'ornith' ? 'orn:' : c === 'sauro' ? 'sau:' : '') +
+    list.length + ':' + FR.length + ':' + EV.kill.length;
+};
+const saveFp = () => fpFor(CLADE);
 
 // 新闻库整体更换，旧存档一律清理：不做局部迁移，也不留「版本不符」的占位档。
 // 只删本地旧档；静态数据和其它运行时状态不受影响。
@@ -12605,7 +13448,8 @@ const saveFp = () => SAVE_NODES.length + ':' + FR.length + ':' + EV.kill.length;
       if (!raw) continue;
       let d = null;
       try { d = JSON.parse(raw); } catch (_) {}
-      if (!d || d.v !== SAVE_V || d.fp !== saveFp() ||
+      const cl = normClade(d && d.clade);
+      if (!d || d.v !== SAVE_V || d.fp !== fpFor(cl) ||
           (Array.isArray(d.regs) && d.regs.length === 0)) {
         localStorage.removeItem(saveKey(i));
         console.warn('[save] 清理旧档：槽 ' + i);
@@ -12635,7 +13479,7 @@ function bitUnpack(str, list) {
 
 function packSave() {
   return {
-    v: SAVE_V, fp: saveFp(),
+    v: SAVE_V, fp: saveFp(), clade: CLADE,
     t: svR2(S.t),
     cam: [svR2(cam.x), svR2(cam.y), svR2(cam.k)],
     ep: svR1(S.ep), acc: svR2(S.epAcc), spent: Math.round(S.spent),
@@ -12727,7 +13571,11 @@ function readRaw(slot) {
 }
 function readSave(slot) {
   const d = readRaw(slot);
-  if (!d || d.v !== SAVE_V || d.fp !== saveFp()) return null;
+  if (!d || d.v !== SAVE_V) return null;
+  const cl = normClade(d.clade);
+  if (cl === 'ornith' && !TREE_ORN) return null;
+  if (cl === 'sauro' && !TREE_SAU) return null;
+  if (d.fp !== fpFor(cl)) return null;
   return d;
 }
 const hasSave = slot => !!readSave(slot);
@@ -12735,7 +13583,8 @@ const hasSave = slot => !!readSave(slot);
 function saveMeta(slot) {
   const d = readSave(slot);
   if (!d) return null;
-  return { ma: maAt(d.t), t: d.t, n: (d.regs || []).length, sec: Math.round(d.t) };
+  return { ma: maAt(d.t), t: d.t, n: (d.regs || []).length, sec: Math.round(d.t),
+           clade: normClade(d.clade) };
 }
 // 槽位状态：null = 空；{bad} = 有档但读不了；其余是摘要
 function slotInfo(slot) {
@@ -12747,12 +13596,15 @@ function slotInfo(slot) {
 // 三个槽的状态
 const saveSlots = () => Array.from({ length: SAVE_SLOTS }, (_, k) => slotInfo(k + 1));
 const anySave = () => saveSlots().some(x => x && !x.bad);
-// 存档名格式（v2026.423）：「存档 1：66.7 Ma，11 区」——槽号后用全角冒号，
-// 年代与区数之间用全角逗号；空槽/坏档沿用冒号（「存档 1：空」「存档 1：版本不符」）。
+// 存档名格式（2027-01-02 定稿）：「存档 1：鸟臀目，155.4 Ma」——槽号后用全角冒号，
+// 接着是物种类群，再用全角逗号接年代；不再显示区数。
+// 空槽/坏档沿用冒号（「存档 1：空」「存档 1：版本不符」）。long 参数保留仅为兼容调用点。
 const slotLabel = (x, i, long) => {
   if (!x) return '存档 ' + i + '：空';
   if (x.bad) return '存档 ' + i + '：版本不符';
-  return '存档 ' + i + '：' + x.ma.toFixed(1) + ' Ma' + (long ? '，' + x.n + ' 区' : '');
+  const c = MN_CLADE[x.clade || 'thero'];
+  const cn = (c && c.n) || '兽脚类';
+  return '存档 ' + i + '：' + cn + '，' + x.ma.toFixed(1) + ' Ma';
 };
 
 // 读档：**不能 Object.assign(S, d)**。必须按开局那套重走一遍，重点是让所有
@@ -12924,6 +13776,9 @@ function loadSave(slot) {
   const d = readSave(slot);
   if (!d) { toast('没有可用的存档<small>可能是数据版本变了</small>', 'bad'); return false; }
   try {
+    // 存档属于哪个类群就切到哪个类群（位图按该类群的节点表解包，体型档也按该类群的梯子）
+    const cl = normClade(d.clade);
+    if (cl !== CLADE) setClade(cl);
     applySave(d);
     toast('已载入<small>' + S.ma.toFixed(1) + ' Ma，' + S.regions.length + ' 个区</small>', '');
     return true;
@@ -13036,6 +13891,11 @@ async function boot() {
   // 调试/截图：?auto=1 直接进选地，?auto=2 直接开局，?auto=2&ma=200 跳到某个年代
   const q = new URLSearchParams(location.search);
   S.dbg = !!q.get('auto');
+  // ?clade=ornith|sauro：调试/截图直接以该支进入（与在类群卡上点它等价）
+  {
+    const qc = q.get('clade');
+    if (PT_PACK && ((qc === 'ornith' && TREE_ORN) || (qc === 'sauro' && TREE_SAU))) setClade(qc);
+  }
   if (S.dbg) document.body.insertAdjacentHTML('beforeend',
     '<div id="dbg" style="position:fixed;left:8px;bottom:96px;z-index:40;font:11px ui-monospace;color:#8fa;background:rgba(0,0,0,.6);padding:4px 6px;border-radius:5px;max-width:98%"></div>');
   if (q.get('auto')) {

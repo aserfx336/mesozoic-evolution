@@ -6,7 +6,7 @@
 承载力表、离线烘焙战术全息底图全部内联，双击就开。
 
 体积瘦身（v2026.7xx）：
-  · 纯文本大脚本（world / ptable / parts / tree / events / news / game.js）与 34 帧 fNN.bin
+  · 纯文本大脚本（world / tree / treeorn / treesau / vegg / events / ptdata / news / parts / game.js）与 34 帧 fNN.bin
     全部做 RFC 1951 raw-deflate 9 级压缩，运行时用 2.5 KB 同步纯 JS 解压器还原（不依赖
     DecompressionStream 与 TextDecoder，兼容全部老 Android 第三方 WebView 与 smoke 测试）；
   · data/img/ 中 PNG 剪影做无损 WebP 压缩（像素 100% 比特一致）、JPG 插图转 Q78 WebP，
@@ -22,7 +22,10 @@ import os
 import re
 import zlib
 
-from PIL import Image
+try:
+    from PIL import Image
+except Exception:
+    Image = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLAY = os.path.join(ROOT, 'game')
@@ -124,10 +127,19 @@ def main():
 
     # 1) 文本数据脚本 → 合并 raw-deflate 压缩内联；已编码二进制脚本（music / mapframes）直接内联
     z_blobs = []
-    for name in ('world', 'tree', 'events', 'ptable', 'news', 'parts'):
+    pt_b64 = ''
+    for name in ('world', 'tree', 'treeorn', 'treesau', 'vegg', 'events', 'ptdata', 'news', 'parts'):
         p = os.path.join(PLAY, 'data', name + '.js')
         assert os.path.exists(p), '缺少 data/%s.js' % name
-        z_blobs.append(read(p).strip())
+        txt = read(p).strip()
+        if name == 'ptdata':
+            # 承载力表包：二进制 payload 不留在文本里（base64 文本再 deflate 会多背 ~15%），
+            # 单独 raw-deflate + base64 挂到 __PTB，运行时用内联解压器还原（见 game.js ptPackBytes）。
+            obj = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
+            pt_b64 = deflate_b64(base64.b64decode(obj['bin']))
+            obj['bin'] = ''
+            txt = 'window.PT_PACK=' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';'
+        z_blobs.append(txt)
     z_data_b64 = deflate_b64(('\n;\n'.join(z_blobs)).encode('utf-8'))
 
     raw_blobs = []
@@ -158,6 +170,8 @@ def main():
             mime, b = optimize_img(os.path.join(imgdir, fn))
             imgs[os.path.splitext(fn)[0]] = 'data:%s;base64,%s' % (mime, base64.b64encode(b).decode('ascii'))
     maps_js += 'window.__IMG=' + json.dumps(imgs, separators=(',', ':')) + ';'
+    if pt_b64:
+        maps_js += 'window.__PTB=' + json.dumps(pt_b64) + ';'
     print('  插图 %d 张（%.0f KB）' % (len(imgs), sum(len(v) for v in imgs.values()) / 1024))
     print('  压缩数据表：%.0f KB，压缩地图分片：%.0f KB' % (len(z_data_b64) / 1024, len(json.dumps(mp)) / 1024))
 
